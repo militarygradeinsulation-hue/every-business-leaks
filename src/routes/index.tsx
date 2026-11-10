@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import css from "@/site/site.css.txt?raw";
-import body from "@/site/body.html?raw";
+import portfolioCss from "@/site/portfolio.css?raw";
+import rawBody from "@/site/body.html?raw";
+import buildCatalog from "@/site/build-catalog.json";
+import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 import scripts from "@/site/scripts.js.txt?raw";
 
 const TITLE = "Joseph Toney | Every business leaks.";
 const DESC =
   "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
+const body = enhancePortfolioPage(rawBody, buildCatalog);
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -38,6 +42,12 @@ function Index() {
     if (ran) return;
     ran = true;
     document.body.classList.add("no-js");
+    // Keep a readable fallback if a companion project screenshot is unavailable.
+    document.querySelectorAll<HTMLImageElement>(".build-reel-shot img").forEach((image) => {
+      const hideMissingImage = () => { image.hidden = true; };
+      if (image.complete && image.naturalWidth === 0) hideMissingImage();
+      else image.addEventListener("error", hideMissingImage, { once: true });
+    });
     const run = () => new Function(scripts)();
     if ((window as unknown as { THREE?: unknown }).THREE) return run();
     const s = document.createElement("script");
@@ -48,7 +58,7 @@ function Index() {
   }, []);
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <style dangerouslySetInnerHTML={{ __html: css + "\n" + portfolioCss }} />
       <div dangerouslySetInnerHTML={{ __html: body }} />
     </>
   );

@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import rawBody from "@/site/body.html?raw";
+import catalog from "@/site/build-catalog.json";
+import css from "@/site/portfolio.css?raw";
+import siteCss from "@/site/site.css.txt?raw";
+import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
+
+const enhancedBody = enhancePortfolioPage(rawBody, catalog);
+const doc = new DOMParser().parseFromString(enhancedBody, "text/html");
+
+describe("Portfolio experience and build reel", () => {
+  it("imports all 67 distinct linked builds", () => {
+    expect(catalog).toHaveLength(67);
+    expect(new Set(catalog.map(build => build.url)).size).toBe(67);
+    expect(catalog.every(build =>
+      build.title.length > 0 && build.description.length > 0 &&
+      build.url.startsWith("https://") && build.image.startsWith("https://"),
+    )).toBe(true);
+  });
+
+  it("renders each build in one accessible primary card and one hidden scrolling copy", () => {
+    expect(doc.querySelectorAll(".build-reel-card")).toHaveLength(134);
+    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll('.build-reel-set[aria-hidden="true"] .build-reel-card')).toHaveLength(67);
+    expect(doc.querySelectorAll('.build-reel-set[aria-hidden="true"] .build-reel-card:not([tabindex="-1"])')).toHaveLength(0);
+    expect(doc.querySelectorAll(".build-reel-lane")).toHaveLength(2);
+  });
+
+  it("keeps the featured work, report gallery, experience and contact section in order", () => {
+    const sections = ["work", "build-gallery", "reports", "experience", "about", "book"];
+    const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
+    expect(positions.every(position => position >= 0)).toBe(true);
+    expect([...positions].sort((a,b) => a-b)).toEqual(positions);
+    expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
+    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(6);
+    expect(doc.querySelector('#experience .portfolio-proof')?.textContent).toContain("957");
+  });
+
+  it("has responsive scrolling and reduced-motion rules", () => {
+    expect(css).toContain("@media (max-width:800px)");
+    expect(css).toContain("overflow-x:auto");
+    expect(css).toContain("@media (prefers-reduced-motion:reduce)");
+    expect(css).toContain("animation-play-state:paused");
+    expect(siteCss).not.toContain("min-height:160svh");
+    expect(siteCss).toContain(".scene.tall .stick{position:static");
+  });
+
+  it("preserves external link safety on carousel cards", () => {
+    const cards = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".build-reel-card"));
+    expect(cards.every(card => card.target === "_blank" && card.rel.includes("noopener"))).toBe(true);
+  });
+});

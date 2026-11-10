@@ -1,23 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import css from "@/site/site.css.txt?raw";
+import body from "@/site/body.html?raw";
+import scripts from "@/site/scripts.js.txt?raw";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Joseph Toney | Every business leaks.";
+const DESC =
+  "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+let ran = false;
+
 function Index() {
+  useEffect(() => {
+    if (ran) return;
+    ran = true;
+    document.body.classList.add("no-js");
+    const run = () => new Function(scripts)();
+    if ((window as unknown as { THREE?: unknown }).THREE) return run();
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    s.onload = run;
+    s.onerror = run;
+    document.head.appendChild(s);
+  }, []);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <div dangerouslySetInnerHTML={{ __html: body }} />
+    </>
   );
 }

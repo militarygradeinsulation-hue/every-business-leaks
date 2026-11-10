@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The home page renders the original uploaded site verbatim from src/site/ (CSS, body HTML, scripts as raw imports) to keep it pixel-identical.

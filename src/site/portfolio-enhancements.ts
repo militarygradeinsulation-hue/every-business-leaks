@@ -65,7 +65,7 @@ function buildLane(builds: PortfolioBuild[], label: string, reverse: boolean, st
 
 function renderBuildGallery(builds: PortfolioBuild[]): string {
   const ordered = sortForPresentation(builds);
-  const rows = [
+  const rows: [PortfolioBuild[], PortfolioBuild[]] = [
     ordered.filter((_, index) => index % 2 === 0),
     ordered.filter((_, index) => index % 2 === 1),
   ];

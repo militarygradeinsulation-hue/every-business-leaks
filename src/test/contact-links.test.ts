@@ -5,7 +5,7 @@ const page = new DOMParser().parseFromString(body, "text/html");
 
 describe("Official contact destinations", () => {
   const destinations = [
-    ["booking", "https://cal.com/aetheristechnology/dean-network"],
+    ["booking", "https://cal.com/aetheristechnology/dean-network-meeting"],
     ["telephone", "tel:+13173762110"],
     ["email", "mailto:aetheris.technology@outlook.com"],
     ["business website", "https://BusinessForensics.tech"],

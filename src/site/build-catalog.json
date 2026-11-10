@@ -1,0 +1,404 @@
+[
+  {
+    "title": "YourBrain Knowledge Engine",
+    "description": "Second-brain workspace that captures thinking and turns scattered notes into usable knowledge.",
+    "url": "https://yourbrain.technology/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/879e1d2c-0e14-4fa0-a3fe-d95f2d4c9ee1/yourbrain-technology.jpg"
+  },
+  {
+    "title": "WhisperFlow Queue",
+    "description": "Voice-to-text pipeline that queues, transcribes, and organizes spoken input at volume.",
+    "url": "https://whisper-flow-queue.lovable.app/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/1dda0bfd-950d-4431-834f-af4ab48d0b87/whisper-flow-queue-lovable-app.jpg"
+  },
+  {
+    "title": "Buildable Land System",
+    "description": "Land feasibility screening tool for judging whether a parcel is worth building on.",
+    "url": "https://buildable-land-system.lovable.app/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/606d3e6f-4e2c-4ebd-b89e-648436b39b27/buildable-land-system-lovable-app.jpg"
+  },
+  {
+    "title": "Forensic Marketing",
+    "description": "Diagnostic marketing lab that traces where leads, spend, and follow-up actually break.",
+    "url": "https://forensic.marketing/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/a47b60bf-0b83-4ffb-84c2-8443288f0e11/forensic-marketing.jpg"
+  },
+  {
+    "title": "ObsidianVibe Studio",
+    "description": "Workflow experimentation space for idea development and systems that carry memory forward.",
+    "url": "https://obsidianvibe.live/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/679820dd-673b-4016-bc50-2cd264e7b1d4/obsidianvibe-live.jpg"
+  },
+  {
+    "title": "Craft Command Center",
+    "description": "Command surface for running builds, tracking progress, and directing work in one view.",
+    "url": "https://build-craft-wonder.lovable.app/command",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/57451cc8-3352-4db9-b922-20ab5e8de795/build-craft-wonder-lovable-app-command.jpg"
+  },
+  {
+    "title": "Aetheris Technology",
+    "description": "Home of the AI systems architecture practice: automation, operating design, transformation.",
+    "url": "https://aetheris.technology/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/d6fa7ec6-0799-4da5-8bf9-9f7f0cd71720/aetheris-technology.jpg"
+  },
+  {
+    "title": "Aetheris Filament",
+    "description": "Production tracker for filament and 3D print operations, jobs, and material use.",
+    "url": "https://aetherisfilament.app/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2484e032-fdb9-4c85-bf6c-4cdcd31925c6/aetherisfilament-app.jpg"
+  },
+  {
+    "title": "WorkflowWeaver",
+    "description": "Maps a business process end to end and weaves the automation around it.",
+    "url": "https://workflowweaver1.lovable.app/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/176e9e4b-c67d-4adf-800f-61e830432cc9/workflowweaver1-lovable-app.jpg"
+  },
+  {
+    "title": "PixelPerfect Review Board",
+    "description": "Visual review surface for checking layout, spacing, and design fidelity.",
+    "url": "https://pixel-perfect-view-120.lovable.app/",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/bbd99eec-ac32-4fdf-9e4b-36f37f5fc815/pixel-perfect-view-120-lovable-app.jpg"
+  },
+  {
+    "title": "Performance Command Dashboard",
+    "description": "Executive KPI board that puts revenue, activity, and trend movement on one screen.",
+    "url": "https://performancedashboard2.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/4721d348-2065-4dba-a63f-3d642583c1b6/performancedashboard2-lovable-app.jpg"
+  },
+  {
+    "title": "ContentGap Analyzer",
+    "description": "Finds the topics competitors cover and the content a brand is missing.",
+    "url": "https://contentgap1.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/f3abece8-bf11-47c9-bb14-af9eaa474c29/contentgap1-lovable-app.jpg"
+  },
+  {
+    "title": "Governance Control Dashboard",
+    "description": "Oversight view for data ownership, policy adherence, and system accountability.",
+    "url": "https://governancedashboard2.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/cfd9b644-5efe-496a-befa-219a296dced8/governancedashboard2-lovable-app.jpg"
+  },
+  {
+    "title": "HVAC FieldPro",
+    "description": "Service business app for jobs, technicians, dispatch, and field paperwork.",
+    "url": "https://hvacfieldpro.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/218a9066-e19e-4b76-bcf1-e3ca32a7a21b/hvacfieldpro-lovable-app.jpg"
+  },
+  {
+    "title": "CloudMemory Vault",
+    "description": "Persistent memory layer so AI tools keep context instead of restarting each session.",
+    "url": "https://cloudmemory2.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/03f6b3c5-abe0-430d-8ef5-1d266b67fb80/cloudmemory2-lovable-app.jpg"
+  },
+  {
+    "title": "CreatorSignal",
+    "description": "Creator analytics that separate real audience signal from vanity numbers.",
+    "url": "https://creatorsignal.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/00af0cae-54b9-4a04-bfdf-ed8d539243eb/creatorsignal-lovable-app.jpg"
+  },
+  {
+    "title": "Operating Framework Builder",
+    "description": "Turns loose ideas into a structured operating framework a team can follow.",
+    "url": "https://framework2.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/06d0707b-79ea-4f3c-a4cc-0a6f7914e0a5/framework2-lovable-app.jpg"
+  },
+  {
+    "title": "AskCrawl",
+    "description": "Crawls a website and answers questions using only what that site actually says.",
+    "url": "https://ask-crawl-spark.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2a3c5177-d153-4068-ab0c-68294f8dd9cf/ask-crawl-spark-lovable-app.jpg"
+  },
+  {
+    "title": "The Monolith",
+    "description": "Unified console that pulls fragmented tools into a single operating surface.",
+    "url": "https://themonolith.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2e660cd8-f9bb-4207-996e-e0e0aa9a6de2/themonolith-lovable-app.jpg"
+  },
+  {
+    "title": "Reboot Revive Run",
+    "description": "Turnaround playbook for restarting a stalled business function and keeping it running.",
+    "url": "https://reboot-revive-run.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/79743208-5f77-4637-9858-34bb41d7fbb7/reboot-revive-run-lovable-app.jpg"
+  },
+  {
+    "title": "CreatorSignal Growth Edition",
+    "description": "Second-generation creator tracker focused on audience growth and content performance.",
+    "url": "https://creatorsignal2.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2d0a09c5-6aa6-49ee-a48e-742a47bfba1c/creatorsignal2-lovable-app.jpg"
+  },
+  {
+    "title": "LeadPulse",
+    "description": "Live lead-flow monitor that shows response speed and where inquiries go cold.",
+    "url": "https://leadpulsebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/14e0c4a6-1b67-4286-8cad-bbb181306db4/leadpulsebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Perfect System Builder",
+    "description": "Blueprinting tool for designing a business system before anyone builds it.",
+    "url": "https://perfect-system-builder.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/084630ca-aec7-41dc-adb4-b560078f0522/perfect-system-builder-lovable-app.jpg"
+  },
+  {
+    "title": "Transition Guardian",
+    "description": "Protects handoffs and role changes so knowledge does not walk out the door.",
+    "url": "https://transition-guardian.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/129ff2e4-0f69-4d4f-bc1e-c1b60d42fc1d/transition-guardian-lovable-app.jpg"
+  },
+  {
+    "title": "PromptForge",
+    "description": "Workbench for writing, testing, and version-tracking production prompts.",
+    "url": "https://prompt-forge-ai-59.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/6098538f-be8d-4fce-a170-15acd0652d2d/prompt-forge-ai-59-lovable-app.jpg"
+  },
+  {
+    "title": "Lumina CineCraft",
+    "description": "Cinematic shot planning and visual storytelling workspace.",
+    "url": "https://lumina-cine-craft.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/bda1ab24-0985-48a1-a649-726d3a49d42c/lumina-cine-craft-lovable-app.jpg"
+  },
+  {
+    "title": "Build Your Spark",
+    "description": "Idea launchpad that takes a rough concept to a working first version.",
+    "url": "https://build-your-spark-554.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/b296a354-8b21-48e2-b9cf-274e0449c1f3/build-your-spark-554-lovable-app.jpg"
+  },
+  {
+    "title": "Lumina Visual Studio",
+    "description": "Image generation studio tuned for consistent brand-quality output.",
+    "url": "https://luminabyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/17071f81-afe3-4035-aeac-60397dab0a3a/luminabyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aetheris Eye",
+    "description": "Visual inspection tool that reads images and reports what it finds.",
+    "url": "https://aetheriseye.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/7f814e2a-45b8-4609-b81b-4ee9da46a8d7/aetheriseye-lovable-app.jpg"
+  },
+  {
+    "title": "RapidDesigner",
+    "description": "Generates polished layouts fast when a page is needed the same day.",
+    "url": "https://rapiddesigner.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/217505d7-7bf6-41ad-9703-46bf80b288c4/rapiddesigner-lovable-app.jpg"
+  },
+  {
+    "title": "The Persona Chip",
+    "description": "Builds durable customer personas that AI tools can reuse consistently.",
+    "url": "https://thepersonachip.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2acc9354-9c86-4a04-8a9e-21aab5c4386a/thepersonachip-lovable-app.jpg"
+  },
+  {
+    "title": "Attic to Art",
+    "description": "Turns forgotten items into listed, priced, sellable inventory.",
+    "url": "https://attic-to-art.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/b5ea3ff9-564d-426f-b01b-989ec1c009f2/attic-to-art-lovable-app.jpg"
+  },
+  {
+    "title": "PromptOpto",
+    "description": "Rewrites and optimizes prompts for sharper, more reliable answers.",
+    "url": "https://promptopto.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/daa36207-4cf5-4f61-ab08-1726ce6d01f0/promptopto-lovable-app.jpg"
+  },
+  {
+    "title": "Humanize",
+    "description": "Reworks machine-written copy until it reads like a person wrote it.",
+    "url": "https://humanizebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/3f254e9e-dac8-4a33-92aa-629d829ff02e/humanizebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Layers",
+    "description": "Layered design workspace for composing visuals piece by piece.",
+    "url": "https://layersbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/a12910de-ae86-4f93-b2ce-cb79f50d0340/layersbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Vertex Roofing",
+    "description": "Contractor site and lead capture build for a roofing operation.",
+    "url": "https://vertexroofingbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/e49226b8-52ed-4e53-ac37-ea031c575bfa/vertexroofingbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Obsidian Intel",
+    "description": "Competitive intelligence desk for tracking rivals and market movement.",
+    "url": "https://obsidianintelaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/16665dbc-eae8-419a-966a-0ccb02ce7876/obsidianintelaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "BitSynth",
+    "description": "Crypto data workspace that turns market noise into readable signal.",
+    "url": "https://bitsynthbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/c0a18b6f-ac41-4b91-b8b1-f26222fe9207/bitsynthbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aetheris Jobsite",
+    "description": "Jobsite tracker for crews, progress, and daily field accountability.",
+    "url": "https://aetherisjobsite.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2d945710-6da7-4457-8cd9-4a8146443c13/aetherisjobsite-lovable-app.jpg"
+  },
+  {
+    "title": "AetherDispatch",
+    "description": "Dispatch and routing board for getting the right crew to the right job.",
+    "url": "https://aetherdispatch.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/b867da4b-b3f5-483d-bc33-b2ada1bb8ebf/aetherdispatch-lovable-app.jpg"
+  },
+  {
+    "title": "Aetheris Forge AI Builder",
+    "description": "Builder that assembles working AI apps from a plain description.",
+    "url": "https://aetherisforgeaibuilder.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/609c7338-5364-4fb2-8703-33f99cc177e8/aetherisforgeaibuilder-lovable-app.jpg"
+  },
+  {
+    "title": "Intro Relay",
+    "description": "Warm introduction network that routes referrals through trusted contacts.",
+    "url": "https://intro-relay.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/27c65dc3-696d-41f2-9e7b-1586c2bcf593/intro-relay-lovable-app.jpg"
+  },
+  {
+    "title": "ApexShield",
+    "description": "Safety and compliance tracking for field and regulated work.",
+    "url": "https://apexshieldbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/ba13b7c0-622a-400c-88a4-6676bef22b0a/apexshieldbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aetheris Synth",
+    "description": "Sound synthesis playground for generating and shaping audio.",
+    "url": "https://aetherissynth.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/3abdae72-e4cc-462e-8c33-67c2aa0c69d5/aetherissynth-lovable-app.jpg"
+  },
+  {
+    "title": "FieldLine AI",
+    "description": "Field assistant that answers crew questions from the company&#x27;s own playbook.",
+    "url": "https://fieldlineaibyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/34fba5c9-1bda-46f5-88e4-7c8fcb66608b/fieldlineaibyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aurelia Vale",
+    "description": "Luxury brand concept build with a high-end editorial presentation.",
+    "url": "https://aureliavalebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/21819257-ad59-48a4-aec3-cb72f95886c5/aureliavalebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "EmberQuote",
+    "description": "Quoting engine that produces consistent, defensible pricing fast.",
+    "url": "https://emberquotebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2b7d7096-635b-44ce-936b-60eccb05fe1c/emberquotebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "FieldLine Scheduling",
+    "description": "Crew scheduling board that keeps field capacity and commitments aligned.",
+    "url": "https://fieldlinebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/fde1774d-06f7-445e-ab18-75cb5fc7cd1b/fieldlinebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Field Notes Journal",
+    "description": "Daily jobsite logbook that preserves what happened and who decided it.",
+    "url": "https://fieldnotesjournalbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/cdc3bb06-f3c5-432b-8365-6ba10e9cc4cc/fieldnotesjournalbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "LogicLoom",
+    "description": "Visual logic designer for mapping rules, branches, and decisions.",
+    "url": "https://logicloombyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/34296a38-9062-4eb5-a062-cbedb9d8f3bb/logicloombyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aura Invoice",
+    "description": "Invoicing and billing flow built for small operating teams.",
+    "url": "https://aurainvoicebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/302eae8e-5510-4d77-a710-69247329d3aa/aurainvoicebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Halo Logistics",
+    "description": "Freight and shipment visibility board for logistics operations.",
+    "url": "https://halologisticsbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/5b07fcf7-00bd-4c52-9657-df3b2ec7d21a/halologisticsbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "CodeCoder",
+    "description": "Coding companion that drafts, explains, and cleans up implementation work.",
+    "url": "https://codecoderbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/502e5d7d-36d7-4365-a98d-de93cdfb6ea3/codecoderbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Aurelia",
+    "description": "Brand experience build focused on refined presentation and pacing.",
+    "url": "https://aureliabyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2cbe179d-e677-4016-a422-d90675cd1275/aureliabyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "AetherFlow",
+    "description": "Workflow orchestration layer that connects steps, owners, and triggers.",
+    "url": "https://aetherflowbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/3e0c2ebb-37a1-4ec0-9d41-ffe16cd0c1cc/aetherflowbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "FrictionMap",
+    "description": "Audit tool that pinpoints where daily operations lose time and money.",
+    "url": "https://frictionmapbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/3558fdca-a532-4ee4-84ad-1c6e073072fa/frictionmapbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "MCP Console",
+    "description": "Control console for managing model context and connected tooling.",
+    "url": "https://mcpconsolebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/2bb8fa75-ce85-4ad2-838e-dc52b36ab8e4/mcpconsolebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "BlockBase",
+    "description": "Blockchain data explorer built for readable on-chain insight.",
+    "url": "https://blockbasebyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/d2e755f2-dc90-40a8-9fd2-76146758c584/blockbasebyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Deficiency Tracker",
+    "description": "Punch list and quality tracker that closes open field items.",
+    "url": "https://deficiencybyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/c14c2350-da31-45a9-9f82-e8d9f2a7b8ca/deficiencybyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Tax Studio",
+    "description": "Structured workspace for organizing tax documents and filing workflow.",
+    "url": "https://taxstudiobyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/f531f3c4-2541-4759-8eb8-26bff9017b7b/taxstudiobyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "AI Vision Studio",
+    "description": "Full image generation and editing suite for commercial visual work.",
+    "url": "https://aivisionstudiobyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/aa86969c-147e-4d21-9221-b2051f4f01da/aivisionstudiobyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "NanoStudio Pro",
+    "description": "Precision image editor for fast, surgical visual fixes.",
+    "url": "https://nanostudioprobyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/8515755f-fc8f-4140-9dde-4e003c67e412/nanostudioprobyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Monolith Ops Shell",
+    "description": "Single operating shell for running an entire company&#x27;s tooling.",
+    "url": "https://monolithbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/d0578c96-7195-4aa9-a051-372170ae650b/monolithbyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "LexStream",
+    "description": "Legal document review stream that surfaces the clauses that matter.",
+    "url": "https://lexstreambyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/d1997747-3c6d-4781-8c2b-86579d5f8c2e/lexstreambyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "StitchVideo",
+    "description": "Video assembly tool that stitches clips into a finished cut.",
+    "url": "https://stitchvideobyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/8741388c-f8cc-47ea-8819-eaba0cd96977/stitchvideobyaetheris-lovable-app.jpg"
+  },
+  {
+    "title": "Atelier Curriculum",
+    "description": "Course and curriculum design studio for structured teaching programs.",
+    "url": "https://ateliercurriculum.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/1ca561b2-8e3c-453b-b38c-3bfa6e667691/ateliercurriculum-lovable-app.jpg"
+  },
+  {
+    "title": "Digital Assets Library",
+    "description": "Asset library that keeps brand files findable and version-clean.",
+    "url": "https://digitalassetsbyaetheris.lovable.app",
+    "image": "https://huggable-images-hub.lovable.app/__l5e/assets-v1/88888e90-b80c-4b8a-9d5c-0e900ff8ac21/digitalassetsbyaetheris-lovable-app.jpg"
+  }
+]

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import rawBody from "@/site/body.html?raw";
 import catalog from "@/site/build-catalog.json";
@@ -6,7 +7,7 @@ import siteCss from "@/site/site.css.txt?raw";
 import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 
 // Vitest stubs .css imports as empty even with ?raw, so read the stylesheet from disk.
-const css = readFileSync(new URL("../site/portfolio.css", import.meta.url), "utf8");
+const css = readFileSync(resolve(process.cwd(), "src/site/portfolio.css"), "utf8");
 
 const enhancedBody = enhancePortfolioPage(rawBody, catalog);
 const doc = new DOMParser().parseFromString(enhancedBody, "text/html");

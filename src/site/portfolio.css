@@ -1,0 +1,84 @@
+
+/* Selected work scrolls past the visitor; content is visible without JavaScript. */
+.build-gallery{position:relative;z-index:2;overflow:hidden;padding:clamp(76px,8vw,116px) 0 clamp(68px,7vw,100px);background:rgba(6,10,20,.89);border-top:1px solid var(--line)}
+.build-gallery-head,.build-gallery-foot{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+.build-gallery-head{display:flex;align-items:end;justify-content:space-between;gap:24px 48px}
+.portfolio-kicker{margin:0 0 18px;color:var(--brass);letter-spacing:.23em;text-transform:uppercase;font:700 12px/1.45 var(--f)}
+.build-gallery-head h2,.portfolio-experience-head h2{margin:0;color:var(--text);font-weight:850;font-variation-settings:'wdth' 125;font-size:clamp(44px,7.2vw,116px);line-height:.91;letter-spacing:-.04em;text-transform:uppercase}
+.build-gallery-head h2 span,.portfolio-experience-head h2 span{color:var(--red)}
+.build-gallery-head>p,.portfolio-experience-head>p{margin:0 0 4px;max-width:390px;color:var(--soft);font-size:clamp(16px,1.45vw,19px);line-height:1.5}
+.build-reel-rows{display:grid;gap:16px;margin-block:clamp(32px,4vw,56px) 28px;min-width:0}
+.build-reel-lane{overflow:hidden;width:100%;outline-offset:-3px}
+.build-reel-lane:focus-visible{outline:2px solid var(--red)}
+.build-reel-track{display:flex;width:max-content;animation:portfolio-reel 105s linear infinite;will-change:transform}
+.build-reel-lane.reverse .build-reel-track{animation-direction:reverse;animation-duration:112s}
+.build-reel-lane:hover .build-reel-track,.build-reel-lane:focus-within .build-reel-track,.build-reel-lane:focus .build-reel-track{animation-play-state:paused}
+@keyframes portfolio-reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.build-reel-set{display:flex;flex:0 0 auto;gap:16px;padding-right:16px}
+.build-reel-card{position:relative;display:flex;flex-direction:column;flex:0 0 clamp(245px,23vw,345px);width:clamp(245px,23vw,345px);overflow:hidden;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(17,25,43,.86);color:var(--text);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.build-reel-card:hover,.build-reel-card:focus-visible{border-color:var(--red);background:#172239;transform:translateY(-3px)}
+.build-reel-shot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 70% 25%,#233653,#0B1426 70%);border:1px solid rgba(238,242,248,.08)}
+.build-reel-monogram{font-size:clamp(44px,5vw,76px);font-weight:850;letter-spacing:-.06em;color:rgba(238,242,248,.16);font-variation-settings:'wdth' 125}
+.build-reel-shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .65s cubic-bezier(.2,.8,.1,1)}
+.build-reel-card:hover img{transform:scale(1.05)}
+.build-reel-shot img[hidden]{display:none}
+.build-reel-number{position:absolute;top:10px;right:10px;z-index:1;padding:3px 8px;border:1px solid rgba(238,242,248,.22);border-radius:999px;background:rgba(6,10,20,.78);color:#fff;font-size:11px;letter-spacing:.06em}
+.build-reel-copy{display:flex;flex-direction:column;gap:8px;min-height:106px;padding:15px 8px 18px}
+.build-reel-copy strong{font-size:17px;line-height:1.13;font-weight:800;font-variation-settings:'wdth' 120;letter-spacing:.005em}
+.build-reel-copy>span{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:13px;line-height:1.45;color:var(--soft)}
+.build-reel-arrow{position:absolute;right:17px;bottom:12px;font-size:15px;color:var(--brass)}
+.build-gallery-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 30px;color:var(--mute);font-size:13px}
+.build-gallery-foot a{color:var(--text);text-underline-offset:4px}
+.build-gallery-foot a:hover{color:var(--brass)}
+/* A concise executive resume keeps career proof in view without a long blank timeline. */
+.portfolio-experience{position:relative;z-index:2;padding:clamp(80px,8.5vw,120px) var(--pad);border-top:1px solid var(--line);background:rgba(6,10,20,.84)}
+.portfolio-experience-head,.portfolio-proof,.portfolio-roles,.portfolio-credentials{max-width:1460px;margin-inline:auto}
+.portfolio-experience-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px}
+.portfolio-proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:clamp(32px,4vw,54px)}
+.portfolio-proof>div{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 20px;border-top:1px solid rgba(238,242,248,.24);background:rgba(14,22,40,.35)}
+.portfolio-proof strong{font-weight:850;font-variation-settings:'wdth' 125;font-size:clamp(34px,4vw,66px);line-height:1;color:var(--brass);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.portfolio-proof span{max-width:230px;color:var(--soft);font-size:14px;line-height:1.42}
+.portfolio-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.portfolio-roles article{padding:clamp(22px,2vw,32px);border:1px solid var(--line);border-radius:14px;background:rgba(14,22,40,.64)}
+.portfolio-roles article>span{display:block;margin-bottom:16px;font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--brass)}
+.portfolio-roles h3{margin:0 0 11px;color:var(--text);font-size:clamp(20px,2vw,27px);font-weight:800;line-height:1.12;text-transform:uppercase}
+.portfolio-roles p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.portfolio-credentials{display:flex;justify-content:space-between;align-items:center;gap:22px 40px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.portfolio-credentials p{margin:0;max-width:850px;color:var(--soft);font-size:15px;line-height:1.55}
+.portfolio-credentials strong{color:var(--text)}
+.portfolio-credentials a{flex:0 0 auto;color:var(--text);font-size:14px;text-underline-offset:4px}
+@media (max-width:1020px){
+  .build-gallery-head,.portfolio-experience-head{align-items:start}
+  .portfolio-roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portfolio-proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:800px){
+  .build-gallery,.portfolio-experience{padding-block:76px}
+  .build-gallery-head,.portfolio-experience-head{display:block}
+  .build-gallery-head>p,.portfolio-experience-head>p{margin-top:22px;max-width:600px}
+  .build-reel-rows{gap:15px;margin-block:32px 24px}
+  .build-reel-lane{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(238,242,248,.25) transparent;scroll-padding-inline:var(--pad)}
+  .build-reel-track,.build-reel-lane.reverse .build-reel-track{animation:none;will-change:auto}
+  .build-reel-set{padding-inline:var(--pad);padding-right:0;gap:14px}
+  .build-reel-set[aria-hidden="true"]{display:none}
+  .build-reel-card{scroll-snap-align:start;flex-basis:min(72vw,320px);width:min(72vw,320px)}
+  .build-gallery-foot{gap:12px}
+}
+@media (max-width:600px){
+  .build-gallery-head h2,.portfolio-experience-head h2{font-size:clamp(38px,10.5vw,58px)}
+  .portfolio-proof{gap:10px;margin-block:30px}
+  .portfolio-proof>div{padding:18px 12px}
+  .portfolio-proof strong{font-size:clamp(27px,7.8vw,43px)}
+  .portfolio-proof span{font-size:12px}
+  .portfolio-roles{grid-template-columns:1fr;gap:12px}
+  .portfolio-roles article{padding:23px}
+  .portfolio-credentials{display:block}
+  .portfolio-credentials a{display:inline-block;margin-top:15px}
+  .build-reel-copy{min-height:112px}
+}
+@media (prefers-reduced-motion:reduce){
+  .build-reel-lane{overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+  .build-reel-track,.build-reel-lane.reverse .build-reel-track{animation:none;will-change:auto}
+  .build-reel-set[aria-hidden="true"]{display:none}
+  .build-reel-card,.build-reel-shot img{transition:none}
+}

@@ -9,6 +9,7 @@ const DESC =
   "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },

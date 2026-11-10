@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The home page renders the original uploaded site verbatim from src/site/ (CSS, body HTML, scripts as raw imports) to keep it pixel-identical.
+- Generate sitemap URLs from explicit staticData.sitemap route decisions using the versioned helper and server handler, so new public pages follow routing without maintaining a separate URL list; omit lastmod without authoritative page-specific dates.

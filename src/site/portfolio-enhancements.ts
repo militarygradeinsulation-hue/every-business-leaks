@@ -116,16 +116,58 @@ function renderExperience(): string {
   </section>`;
 }
 
+const sectionLinks = [
+  ["The leak", "#leak"],
+  ["The fix", "#fix"],
+  ["Work", "#work"],
+  ["Builds", "#build-gallery"],
+  ["Reports", "#reports"],
+  ["Experience", "#experience"],
+  ["About", "#about"],
+] as const;
+
+/**
+ * Rebuild only the navigation header, reusing the source brand and booking link.
+ * Native anchor links work without JavaScript, and both menus point to real IDs.
+ */
+function renderNavigation(original: string): string {
+  const currentHeader = original.match(/<header class="nav">[\s\S]*?<\/header>/)?.[0];
+  if (!currentHeader) return original;
+
+  const brand = currentHeader.match(/<a class="mark"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  const booking = currentHeader.match(/<a class="navcta"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  if (!brand || !booking) return original;
+
+  const items = sectionLinks
+    .map(([label, hash]) => `<a href="${hash}">${label}</a>`)
+    .join("");
+
+  const header = `<header class="nav">
+    ${brand}
+    <nav class="desktop-nav" aria-label="Primary navigation">${items}</nav>
+    <div class="nav-actions">
+      ${booking}
+      <details class="mobile-nav">
+        <summary aria-label="Open site menu">
+          <span class="nav-open-icon" aria-hidden="true">☰</span>
+          <span class="nav-close-icon" aria-hidden="true">×</span>
+        </summary>
+        <nav aria-label="Mobile navigation">${items}</nav>
+      </details>
+    </div>
+  </header>`;
+
+  return original.replace(currentHeader, header);
+}
+
 /** Compose the page on both server and client so the original HTML stays intact. */
 export function enhancePortfolioPage(original: string, builds: PortfolioBuild[]): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
     return original;
   }
-  return original
+  return renderNavigation(original)
     .replace("67 live products. Drag through a few that find leaks and fix them.",
       "Six featured builds. Then explore the full project library below.")
-    .replace('href="#about">About</a></nav>',
-      'href="#experience">Experience</a><a href="#about">About</a></nav>')
     .replace('<section class="cases"', `${renderBuildGallery(builds)}\n  <section class="cases"`)
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
 }

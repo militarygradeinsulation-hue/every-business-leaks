@@ -150,7 +150,7 @@ describe("Golden Report book shelf in existing Work section", () => {
   });
 
   it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
-    expect(shelf?.textContent).toContain("modeled exposure estimates");
+    expect(shelf?.textContent).toContain("modeled exposure estimates");\n    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);\n    expect(doc.querySelectorAll(".golden-book-item")).toHaveLength(8);
     expect(shelf?.textContent).toContain("not the original PDF layout");
     expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);

@@ -157,3 +157,15 @@ describe("Golden Report book shelf in existing Work section", () => {
     expect(doc.getElementById("rvModal")).not.toBeNull();
   });
 });
+
+
+describe("Native report PDF downloads", () => {
+  it("uses a browser blob URL instead of a preview-only download integration", () => {
+    expect(reportViewer).toContain("new Blob(");
+    expect(reportViewer).toContain("URL.createObjectURL(blob)");
+    expect(reportViewer).toContain("a.download=current.fname");
+    expect(reportViewer).toContain("dl.hidden=false");
+    expect(reportViewer).not.toContain("window.claude");
+    expect(reportViewer).not.toContain("downloads.save");
+  });
+});

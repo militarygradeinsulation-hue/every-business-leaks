@@ -3,20 +3,24 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import rawBody from "@/site/body.html?raw";
 import catalog from "@/site/build-catalog.json";
+import v4Simulator from "@/site/jt-v4-simulator.html?raw";
+import v4Chrome from "@/site/jt-v4-chrome.html?raw";
+import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
+import reportViewer from "@/site/jt-report-viewer.js.txt?raw";
 import siteCss from "@/site/site.css.txt?raw";
 import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 
 // Vitest stubs .css imports as empty even with ?raw, so read the stylesheet from disk.
 const css = readFileSync(resolve(process.cwd(), "src/site/portfolio.css"), "utf8");
 
-const enhancedBody = enhancePortfolioPage(rawBody, catalog);
+const enhancedBody = enhancePortfolioPage(rawBody, catalog, v4Simulator, v4Chrome);
 const doc = new DOMParser().parseFromString(enhancedBody, "text/html");
 
 describe("Working top navigation", () => {
   const header = doc.querySelector("header.nav");
   const desktop = Array.from(header?.querySelectorAll<HTMLAnchorElement>(".desktop-nav a") ?? []);
   const mobile = Array.from(header?.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a") ?? []);
-  const expected = ["leak", "fix", "work", "build-gallery", "reports", "experience", "about"];
+  const expected = ["leak", "fix", "sim", "work", "build-gallery", "reports", "experience", "about"];
   
   it("shows a link to every section in both menus", () => {
     const desktopTargets = desktop.map(link => link.hash.slice(1));
@@ -52,7 +56,7 @@ describe("Portfolio experience and build reel", () => {
   });
 
   it("keeps the featured work, report gallery, experience and contact section in order", () => {
-    const sections = ["work", "build-gallery", "reports", "experience", "about", "book"];
+    const sections = ["sim", "work", "build-gallery", "reports", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a,b) => a-b)).toEqual(positions);
@@ -74,5 +78,46 @@ describe("Portfolio experience and build reel", () => {
   it("preserves external link safety on carousel cards", () => {
     const cards = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".build-reel-card"));
     expect(cards.every(card => card.target === "_blank" && card.rel.includes("noopener"))).toBe(true);
+  });
+});
+
+describe("V4 enhancements integrated without losing the portfolio", () => {
+  it("includes the simulator and all four inputs", () => {
+    const sim = doc.querySelector<HTMLElement>("#sim");
+    expect(sim).toBeTruthy();
+    expect(sim?.querySelectorAll('input[type="range"]')).toHaveLength(4);
+    for (const id of ["sLeads","sJob","sReply","sFollow","simN","simD","simC"]) {
+      expect(doc.getElementById(id), id).not.toBeNull();
+    }
+    expect(sim?.textContent).toContain("illustrative model");
+    expect(sim?.querySelector('a[href*="cal.com/"]')).toBeTruthy();
+  });
+
+  it("retains the scroll HUD, intro counter and cursor elements", () => {
+    for (const id of ["gl","introN","hudBar","hudRail","hudPts","hudLeaks","hudZ","cur","curD"]) {
+      expect(doc.getElementById(id), id).not.toBeNull();
+      expect(doc.querySelectorAll("#" + id)).toHaveLength(1);
+    }
+    expect(doc.querySelectorAll("#hudRail i")).toHaveLength(5);
+  });
+
+  it("preserves the build gallery, reports, modal and contact actions", () => {
+    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
+    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.getElementById("rvModal")).not.toBeNull();
+    expect(doc.querySelectorAll('a[href^="mailto:"]').length).toBeGreaterThan(0);
+    expect(reportViewer).toContain("data-pdf");
+  });
+
+  it("provides the v4 interaction features and fallback path", () => {
+    const v4Css = readFileSync(resolve(process.cwd(), "src/site/jt-v4-effects.css"), "utf8");
+    expect(v4Effects).toContain("function decode(");
+    expect(v4Effects).toContain("WebGLRenderer");
+    expect(v4Effects).toContain("function model()");
+    expect(v4Effects).toContain("WebGL disabled after render error");
+    expect(v4Css).toContain("@media (prefers-reduced-motion:reduce)");
+    expect(v4Css).toContain("max-width:800px");
+    expect(reportViewer).not.toContain("WebGLRenderer");
   });
 });

@@ -119,6 +119,7 @@ function renderExperience(): string {
 const sectionLinks = [
   ["The leak", "#leak"],
   ["The fix", "#fix"],
+  ["Simulator", "#sim"],
   ["Work", "#work"],
   ["Builds", "#build-gallery"],
   ["Reports", "#reports"],
@@ -161,11 +162,14 @@ function renderNavigation(original: string): string {
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */
-export function enhancePortfolioPage(original: string, builds: PortfolioBuild[]): string {
+export function enhancePortfolioPage(original: string, builds: PortfolioBuild[], simulator: string, chrome: string): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
     return original;
   }
   return renderNavigation(original)
+    .replace('<span>JOSEPH TONEY</span></div>', '<span>JOSEPH TONEY</span><b id="introN">000</b></div>')
+    .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
+    .replace('<section class="work"', `${simulator}\n  <section class="work"`)
     .replace("67 live products. Drag through a few that find leaks and fix them.",
       "Six featured builds. Then explore the full project library below.")
     .replace('<section class="cases"', `${renderBuildGallery(builds)}\n  <section class="cases"`)

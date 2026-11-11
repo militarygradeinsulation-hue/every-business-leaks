@@ -1,0 +1,21 @@
+<section class="sim" id="sim" data-state="3" data-x="0" aria-labelledby="sim-h">
+    <div class="sim-head">
+      <h2 class="big" id="sim-h"><span class="l"><span>Run your</span></span><span class="l"><span class="red">own leak.</span></span></h2>
+      <p class="lede">Set four numbers. Watch your leads fall through reply, follow-up, and close. The red ones are money you already paid to get.</p>
+    </div>
+    <div class="sim-grid">
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sLeads">New leads each month <output id="oLeads">60</output></label><input id="sLeads" type="range" min="10" max="400" step="5" value="60"></div>
+        <div class="sim-row"><label for="sJob">Average job value <output id="oJob">$8,000</output></label><input id="sJob" type="range" min="1000" max="50000" step="500" value="8000"></div>
+        <div class="sim-row"><label for="sReply">Time to first reply <output id="oReply">4 hours</output></label><input id="sReply" type="range" min="0" max="8" step="1" value="5"></div>
+        <div class="sim-row"><label for="sFollow">Follow-ups before you stop <output id="oFollow">1</output></label><input id="sFollow" type="range" min="0" max="8" step="1" value="1"></div>
+        <div class="sim-out" aria-live="polite">
+          <div class="n" id="simN">$0</div>
+          <p class="k">leaking each year. That is <b id="simD">0</b> lost deals each month.</p>
+          <p class="sim-note">This is an illustrative model, not a measurement of your business. It assumes a 25% close rate, a reach rate that drops as replies get slower, and recovery that rises with each follow-up. A diagnostic call replaces these assumptions with your real numbers.</p>
+        </div>
+        <div class="btns"><a class="btn btn-red" target="_blank" rel="noopener" href="https://cal.com/aetheristechnology/dean-network-meeting">Get my real number</a></div>
+      </div>
+      <div class="sim-stage"><canvas id="simC" role="img" aria-label="Animated funnel. Leads fall through three gates: reply, follow-up, and close. Red points leave the funnel as lost revenue. Brass points collect at the bottom as won deals."></canvas></div>
+    </div>
+  </section>

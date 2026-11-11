@@ -61,7 +61,7 @@ describe("Portfolio experience and build reel", () => {
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a,b) => a-b)).toEqual(positions);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
-    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(8);
     expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(6);
     expect(doc.querySelector('#experience .portfolio-proof')?.textContent).toContain("957");
   });
@@ -98,13 +98,13 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
       expect(doc.getElementById(id), id).not.toBeNull();
       expect(doc.querySelectorAll("#" + id)).toHaveLength(1);
     }
-    expect(doc.querySelectorAll("#hudRail i")).toHaveLength(5);
+    expect(doc.querySelectorAll("#hudRail i")).toHaveLength(8);
   });
 
   it("preserves the build gallery, reports, modal and contact actions", () => {
     expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
-    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(8);
     expect(doc.getElementById("rvModal")).not.toBeNull();
     expect(doc.querySelectorAll('a[href^="mailto:"]').length).toBeGreaterThan(0);
     expect(reportViewer).toContain("data-pdf");
@@ -123,14 +123,15 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
 });
 
 describe("Golden Report book shelf in existing Work section", () => {
-  const shelf = doc.querySelector<HTMLElement>("#golden-report-books");
+  const shelf = doc.querySelector<HTMLElement>("#reports");
   const slugs = ["shamrock-companies", "tcc-rocks", "1795-group"];
 
-  it("displays three accessible professional report covers in Work", () => {
+  it("displays all eight accessible report covers together", () => {
     expect(shelf).not.toBeNull();
-    expect(doc.querySelector("#work")?.contains(shelf)).toBe(true);
-    expect(shelf?.querySelectorAll(".golden-book-item")).toHaveLength(3);
-    expect(shelf?.querySelectorAll(".golden-book-visual img")).toHaveLength(3);
+    expect(doc.querySelector("#work")?.contains(shelf)).toBe(false);
+    expect(doc.querySelectorAll(".golden-book-shelf")).toHaveLength(1);
+    expect(shelf?.querySelectorAll(".golden-book-item")).toHaveLength(8);
+    expect(shelf?.querySelectorAll(".golden-book-visual img")).toHaveLength(8);
     expect(shelf?.querySelector("h2")?.textContent).toContain("Golden");
   });
 
@@ -151,11 +152,11 @@ describe("Golden Report book shelf in existing Work section", () => {
 
   it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
     expect(shelf?.textContent).toContain("modeled exposure estimates");
-    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(8);
     expect(doc.querySelectorAll(".golden-book-item")).toHaveLength(8);
     expect(shelf?.textContent).toContain("not the original PDF layout");
     expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
-    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(8);
     expect(doc.getElementById("rvModal")).not.toBeNull();
   });
 });
@@ -177,7 +178,7 @@ describe("Unified Golden Report book presentation", () => {
     const workBooks = Array.from(doc.querySelectorAll<HTMLElement>("#work .golden-book-item"));
     const archiveBooks = Array.from(doc.querySelectorAll<HTMLElement>("#reports .golden-book-item"));
     expect(workBooks).toHaveLength(3);
-    expect(archiveBooks).toHaveLength(5);
+    expect(archiveBooks).toHaveLength(8);
     const all = [...workBooks, ...archiveBooks];
     expect(all).toHaveLength(8);
     expect(new Set(all.map(x => x.querySelector("img")?.getAttribute("src"))).size).toBe(8);

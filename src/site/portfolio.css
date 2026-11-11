@@ -146,3 +146,20 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:760px){.golden-book-heading{display:block}.golden-book-heading>p{margin-top:18px}.golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}.golden-book-info{margin-top:18px}.golden-book-info p{min-height:0}}
 @media(max-width:540px){.golden-book-shelf{margin-top:54px;padding-top:44px}.golden-book-grid{grid-template-columns:1fr;gap:36px}.golden-book-visual{max-width:min(80%,320px)}.golden-book-info{width:min(100%,340px)}.golden-book-exposure strong{font-size:27px}.golden-book-heading h2{font-size:clamp(41px,11vw,58px)}}
 @media(prefers-reduced-motion:reduce){.golden-book-visual{transform:none;transition:none}.golden-book-link:hover .golden-book-visual,.golden-book-link:focus-visible .golden-book-visual{transform:none}}
+
+/* Android tablet resilience: no full-screen intro or GPU-dependent reveal. */
+.intro{animation:none!important;display:none!important}
+.portfolio-lite #gl{display:none!important}
+.portfolio-lite .scene,.portfolio-lite .work-head,.portfolio-lite .cases,.portfolio-lite .about,.portfolio-lite .cta,.portfolio-lite .sim{opacity:1!important;visibility:visible!important;transform:none!important}
+.portfolio-lite .copy,.portfolio-lite .big .l,.portfolio-lite .lede,.portfolio-lite .hero-meta,.portfolio-lite .drips,.portfolio-lite .swap{transform:none!important;will-change:auto!important}
+.portfolio-lite .cur,.portfolio-lite .cur-dot,.portfolio-lite .hud{display:none!important}
+@media (pointer:coarse) and (min-width:600px){
+  .golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .golden-book-visual{max-width:min(100%,320px);transform:none}
+  .golden-book-link:hover .golden-book-visual{transform:none}
+  .build-reel-lane{overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x}
+  .build-reel-track,.build-reel-lane.reverse .build-reel-track{animation:none!important}
+  .build-reel-set[aria-hidden="true"]{display:none}
+  .sim-stage{min-height:340px}
+}
+@media (pointer:coarse){.nav a,.mobile-nav summary,.golden-book-read{min-height:44px}}

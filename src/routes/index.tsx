@@ -70,30 +70,46 @@ function Index() {
   useEffect(() => {
     if (ran) return;
     ran = true;
-    document.body.classList.add("no-js");
-    // Keep a readable fallback if a companion project screenshot is unavailable.
+    const root = document.documentElement;
+    const android = /Android/i.test(navigator.userAgent);
+    const touchTablet = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) >= 600;
+    const constrained = android || touchTablet || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (constrained) root.classList.add("portfolio-lite");
+
+    // Never make the content or report viewer wait for the animation library.
+    document.body.classList.remove("no-js");
+    const intro = document.querySelector<HTMLElement>(".intro");
+    if (intro) {
+      intro.setAttribute("aria-hidden", "true");
+      intro.style.display = "none";
+    }
     document.querySelectorAll<HTMLImageElement>(".build-reel-shot img").forEach((image) => {
       const hideMissingImage = () => { image.hidden = true; };
       if (image.complete && image.naturalWidth === 0) hideMissingImage();
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
-    const run = () => {
-      // The effects and the existing report viewer are independent. A GPU
-      // problem must never stop visitors from opening the portfolio reports.
+    try { new Function(reportViewer)(); } catch (error) {
+      console.error("Portfolio report viewer failed", error);
+    }
+    if (constrained) return; // Android/tablets: skip expensive GPU shaders and remote Three.js.
+    const runEffects = () => {
       try { new Function(v4Effects)(); } catch (error) {
-        // Do not trap visitors in a hidden custom cursor or unrevealed content.
-        document.documentElement.classList.remove("has-cur");
+        root.classList.remove("has-cur");
         document.body.classList.remove("fx");
         console.error("Portfolio animation failed", error);
       }
-      try { new Function(reportViewer)(); } catch (error) { console.error("Portfolio report viewer failed", error); }
     };
-    if ((window as unknown as { THREE?: unknown }).THREE) return run();
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-    s.onload = run;
-    s.onerror = run;
-    document.head.appendChild(s);
+    if ((window as unknown as { THREE?: unknown }).THREE) {
+      runEffects();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    script.async = true;
+    script.onload = runEffects;
+    script.onerror = () => console.warn("Portfolio 3D unavailable; static view remains usable");
+    document.head.appendChild(script);
+    return () => { script.onload = null; script.onerror = null; };
   }, []);
   return (
     <>

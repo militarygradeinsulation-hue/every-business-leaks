@@ -161,6 +161,54 @@ function renderNavigation(original: string): string {
   return original.replace(currentHeader, header);
 }
 
+type GoldenReport = {
+  slug: string;
+  company: string;
+  subject: string;
+  area: string;
+  range: string;
+  pages: number;
+  findings: string;
+};
+
+const goldenReports: GoldenReport[] = [
+  { slug: "shamrock-companies", company: "Shamrock Companies", subject: "Tim Berry", area: "Marketing / Services", range: "$1.51M – $2.12M", pages: 79, findings: "Service presentation, messaging, and conversion friction" },
+  { slug: "tcc-rocks", company: "TCC", subject: "Retail operations", area: "Wireless Retail", range: "$371K – $626K", pages: 74, findings: "Duplicated promotions, visibility, and conversion paths" },
+  { slug: "1795-group", company: "1795 Group", subject: "Tim Jordan", area: "Consulting / Professional Services", range: "$375K – $791K", pages: 66, findings: "Unclear service offer, lead capture, and performance tracking" },
+];
+
+function renderGoldenReportBooks(): string {
+  const cards = goldenReports.map((report, index) => `
+    <article class="golden-book-item">
+      <a class="golden-book-link" href="/reports/${report.slug}.html" aria-label="Read the ${report.company} forensic audit report online">
+        <span class="golden-book-visual">
+          <img src="/covers/${report.slug}.svg" alt="Aetheris Forensic Audit Report cover for ${report.company}" width="800" height="1200" loading="lazy">
+        </span>
+      </a>
+      <div class="golden-book-info">
+        <span class="golden-book-index">FORENSIC REPORT / ${String(index + 1).padStart(2, "0")} · ${report.area}</span>
+        <h3>${report.company}</h3>
+        <p>${report.findings}.</p>
+        <div class="golden-book-exposure"><span>Modeled annual exposure</span><strong>${report.range}</strong></div>
+        <a class="golden-book-read" href="/reports/${report.slug}.html">Read the report <span aria-hidden="true">↗</span></a>
+        <span class="golden-book-pages">${report.pages} pages · Text archive</span>
+      </div>
+    </article>`).join("\n");
+
+  return `
+    <div class="golden-book-shelf" id="golden-report-books" aria-labelledby="golden-report-books-title">
+      <div class="golden-book-heading">
+        <div>
+          <p class="golden-book-kicker">SELECTED WORK / AETHERIS BUSINESS FORENSICS</p>
+          <h2 id="golden-report-books-title">The Golden <span>Reports.</span></h2>
+        </div>
+        <p>Three real forensic investigations, presented as an executive collection. Open any volume to read its archived findings.</p>
+      </div>
+      <div class="golden-book-grid">${cards}</div>
+      <p class="golden-book-notice">The figures are modeled exposure estimates, not confirmed losses or recovered revenue. Online editions provide extracted report text, not the original PDF layout.</p>
+    </div>`;
+}
+
 /** Compose the page on both server and client so the original HTML stays intact. */
 export function enhancePortfolioPage(original: string, builds: PortfolioBuild[], simulator: string, chrome: string): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
@@ -172,6 +220,7 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('<section class="work"', `${simulator}\n  <section class="work"`)
     .replace("67 live products. Drag through a few that find leaks and fix them.",
       "Six featured builds. Then explore the full project library below.")
+    .replace('<div class="work-foot">', `${renderGoldenReportBooks()}\n    <div class="work-foot">`)
     .replace('<section class="cases"', `${renderBuildGallery(builds)}\n  <section class="cases"`)
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
 }

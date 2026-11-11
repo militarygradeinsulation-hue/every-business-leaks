@@ -82,3 +82,35 @@
   .build-reel-set[aria-hidden="true"]{display:none}
   .build-reel-card,.build-reel-shot img{transition:none}
 }
+
+/* Navigation stays above all sections; original header z-index was below page panels. */
+html{scroll-behavior:smooth;scroll-padding-top:clamp(90px,8vw,122px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
+.nav{z-index:80;isolation:isolate;mix-blend-mode:normal;background:linear-gradient(180deg,rgba(6,10,20,.97),rgba(6,10,20,.82) 75%,rgba(6,10,20,.65));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(238,242,248,.08)}
+.nav .desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.65vw,25px);flex-wrap:nowrap}
+.nav .desktop-nav a{white-space:nowrap;font-size:clamp(11px,1vw,14px);padding:10px 0;line-height:1.3}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav .mark{white-space:nowrap;flex-shrink:0;font-size:clamp(12px,1vw,15px)}
+.nav .desktop-nav a:hover,.nav .desktop-nav a:focus-visible{color:var(--brass)}
+.nav .navcta{white-space:nowrap}
+.mobile-nav{display:none}
+@media(max-width:1180px){
+ .nav .desktop-nav{display:none}
+ .mobile-nav{display:block;position:relative}
+ .mobile-nav summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid rgba(238,242,248,.35);color:#fff;font-size:24px;cursor:pointer;list-style:none;line-height:1}
+ .mobile-nav summary::-webkit-details-marker{display:none}
+ .mobile-nav .nav-close-icon{display:none}
+ .mobile-nav[open] .nav-open-icon{display:none}
+ .mobile-nav[open] .nav-close-icon{display:block}
+ .mobile-nav nav{position:absolute;right:0;top:calc(100% + 16px);width:min(300px,calc(100vw - 40px));display:flex;flex-direction:column;gap:0;padding:10px;border:1px solid rgba(238,242,248,.2);border-radius:16px;background:#0d1424;box-shadow:0 24px 60px rgba(0,0,0,.6);max-height:min(70svh,520px);overflow-y:auto}
+ .mobile-nav nav a{display:block;padding:12px 15px;color:#fff;font-size:15px;text-decoration:none;border-radius:9px;white-space:nowrap;opacity:1}
+ .mobile-nav nav a:hover,.mobile-nav nav a:focus-visible{background:rgba(238,242,248,.12);color:var(--brass)}
+}
+@media(max-width:480px){
+ .nav{gap:8px}
+ .nav .mark{font-size:12px;letter-spacing:.07em}
+ .nav-actions{gap:7px}
+ .nav .navcta{min-height:40px;padding:0 11px;font-size:12px}
+ .mobile-nav summary{width:40px;height:40px}
+}

@@ -12,6 +12,27 @@ const css = readFileSync(resolve(process.cwd(), "src/site/portfolio.css"), "utf8
 const enhancedBody = enhancePortfolioPage(rawBody, catalog);
 const doc = new DOMParser().parseFromString(enhancedBody, "text/html");
 
+describe("Working top navigation", () => {
+  const header = doc.querySelector("header.nav");
+  const desktop = Array.from(header?.querySelectorAll<HTMLAnchorElement>(".desktop-nav a") ?? []);
+  const mobile = Array.from(header?.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a") ?? []);
+  const expected = ["leak", "fix", "work", "build-gallery", "reports", "experience", "about"];
+  
+  it("shows a link to every section in both menus", () => {
+    const desktopTargets = desktop.map(link => link.hash.slice(1));
+    const mobileTargets = mobile.map(link => link.hash.slice(1));
+    expect(desktopTargets).toEqual(expected);
+    expect(mobileTargets).toEqual(expected);
+    expect(desktopTargets.every(id => doc.getElementById(id))).toBe(true);
+    expect(header?.querySelector("details.mobile-nav > summary")).toBeTruthy();
+  });
+
+  it("preserves the top and booking links", () => {
+    expect(header?.querySelector<HTMLAnchorElement>(".mark")?.hash).toBe("#top");
+    expect(header?.querySelector<HTMLAnchorElement>(".navcta")?.href).toContain("cal.com/aetheristechnology/");
+  });
+});
+
 describe("Portfolio experience and build reel", () => {
   it("imports all 67 distinct linked builds", () => {
     expect(catalog).toHaveLength(67);

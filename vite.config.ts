@@ -29,11 +29,15 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        // Package managers may nest an entities v7 copy that breaks SSR; pin every
-        // entities import to the hoisted v4.5.0.
-        "entities/lib/decode.js": path.resolve(configDir, "node_modules/entities/lib/decode.js"),
-        "entities/lib/encode.js": path.resolve(configDir, "node_modules/entities/lib/encode.js"),
-        entities: path.resolve(configDir, "node_modules/entities"),
+        // Support both legacy React Email paths and modern HTML parser subpaths.
+        // Map subpaths before the root alias so they resolve to real ESM files.
+        "entities/lib/decode.js": path.resolve(configDir, "node_modules/entities/lib/esm/decode.js"),
+        "entities/lib/encode.js": path.resolve(configDir, "node_modules/entities/lib/esm/encode.js"),
+        "entities/lib/escape.js": path.resolve(configDir, "node_modules/entities/lib/esm/escape.js"),
+        "entities/decode": path.resolve(configDir, "node_modules/entities/lib/esm/decode.js"),
+        "entities/encode": path.resolve(configDir, "node_modules/entities/lib/esm/encode.js"),
+        "entities/escape": path.resolve(configDir, "node_modules/entities/lib/esm/escape.js"),
+        entities: path.resolve(configDir, "node_modules/entities/lib/esm/index.js"),
       },
     },
   },

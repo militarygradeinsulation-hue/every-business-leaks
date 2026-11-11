@@ -114,3 +114,35 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
  .nav .navcta{min-height:40px;padding:0 11px;font-size:12px}
  .mobile-nav summary{width:40px;height:40px}
 }
+
+
+/* Golden Reports: editorial book covers embedded in the existing Work section. */
+.golden-book-shelf{margin:clamp(54px,6vw,90px) var(--pad) clamp(32px,5vw,64px);border-top:1px solid rgba(226,190,113,.28);padding-top:clamp(48px,6vw,74px)}
+.golden-book-heading{display:flex;justify-content:space-between;align-items:end;gap:22px 52px;max-width:1500px;margin:0 auto clamp(32px,4vw,56px)}
+.golden-book-kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e6bd68;font-weight:750;margin:0 0 20px}
+.golden-book-heading h2{margin:0;font-size:clamp(42px,6.4vw,90px);font-weight:850;font-variation-settings:'wdth' 125;line-height:.97;letter-spacing:-.04em;text-transform:uppercase;color:var(--text)}
+.golden-book-heading h2 span{color:#e6bd68}
+.golden-book-heading>p{margin:0;max-width:390px;color:var(--soft);font-size:clamp(15px,1.35vw,18px);line-height:1.5}
+.golden-book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);max-width:1500px;margin-inline:auto;align-items:start}
+.golden-book-item{min-width:0;display:flex;flex-direction:column;gap:0}
+.golden-book-link{display:block;text-decoration:none;perspective:1000px;outline-offset:7px}
+.golden-book-visual{position:relative;display:block;max-width:min(100%,330px);margin-inline:auto;aspect-ratio:2/3;filter:drop-shadow(-10px 14px 25px rgba(0,0,0,.5));transform:rotateY(-4deg);transition:transform .45s cubic-bezier(.2,.8,.1,1),filter .45s}
+.golden-book-visual::before{content:"";position:absolute;left:-8px;top:3px;bottom:3px;width:11px;background:linear-gradient(90deg,#3e2912,#d1a963 46%,#47331c);transform:skewY(-7deg);z-index:1;border-radius:2px 0 0 2px}
+.golden-book-visual img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid rgba(236,196,112,.65);border-radius:2px 5px 5px 2px;box-shadow:inset 5px 0 10px rgba(0,0,0,.4)}
+.golden-book-link:hover .golden-book-visual,.golden-book-link:focus-visible .golden-book-visual{transform:rotateY(0deg) translateY(-9px);filter:drop-shadow(-12px 24px 32px rgba(0,0,0,.65))}
+.golden-book-info{width:min(100%,360px);margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(238,242,248,.16);display:flex;flex-direction:column;align-items:flex-start}
+.golden-book-index{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#e6bd68}
+.golden-book-info h3{font-size:clamp(23px,2.3vw,33px);font-weight:800;line-height:1.1;margin:10px 0 7px;text-transform:uppercase;color:var(--text)}
+.golden-book-info p{margin:0;color:var(--soft);font-size:14px;line-height:1.48;min-height:44px}
+.golden-book-exposure{margin:20px 0 18px;display:flex;flex-direction:column;gap:6px}
+.golden-book-exposure span{font-size:11px;color:var(--mute);letter-spacing:.11em;text-transform:uppercase}
+.golden-book-exposure strong{font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;color:#e6bd68;line-height:1.15;font-variant-numeric:tabular-nums}
+.golden-book-read{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid rgba(230,189,104,.6);padding:12px 16px;border-radius:6px;color:var(--text);font-size:14px;font-weight:750;text-decoration:none;transition:background .2s,border-color .2s}
+.golden-book-read:hover,.golden-book-read:focus-visible{background:rgba(230,189,104,.14);border-color:#e6bd68}
+.golden-book-read span{color:#e6bd68}
+.golden-book-pages{margin-top:12px;color:var(--mute);font-size:12px}
+.golden-book-notice{max-width:1500px;margin:28px auto 0;color:var(--mute);font-size:12px;line-height:1.5}
+@media(max-width:950px){.golden-book-grid{gap:20px}.golden-book-info h3{font-size:23px}.golden-book-exposure strong{font-size:clamp(20px,2.5vw,26px)}}
+@media(max-width:760px){.golden-book-heading{display:block}.golden-book-heading>p{margin-top:18px}.golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}.golden-book-info{margin-top:18px}.golden-book-info p{min-height:0}}
+@media(max-width:540px){.golden-book-shelf{margin-top:54px;padding-top:44px}.golden-book-grid{grid-template-columns:1fr;gap:36px}.golden-book-visual{max-width:min(80%,320px)}.golden-book-info{width:min(100%,340px)}.golden-book-exposure strong{font-size:27px}.golden-book-heading h2{font-size:clamp(41px,11vw,58px)}}
+@media(prefers-reduced-motion:reduce){.golden-book-visual{transform:none;transition:none}.golden-book-link:hover .golden-book-visual,.golden-book-link:focus-visible .golden-book-visual{transform:none}}

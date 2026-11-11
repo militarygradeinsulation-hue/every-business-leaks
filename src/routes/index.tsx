@@ -39,6 +39,31 @@ let ran = false;
 
 function Index() {
   useEffect(() => {
+    const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+    if (!menu) return;
+    const close = () => { menu.open = false; };
+    const onClick = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest(".mobile-nav nav a")) close();
+      else if (menu.open && event.target instanceof Node && !menu.contains(event.target)) close();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu.open) {
+        close();
+        menu.querySelector<HTMLElement>("summary")?.focus();
+      }
+    };
+    const onHashChange = () => close();
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
+  useEffect(() => {
     if (ran) return;
     ran = true;
     document.body.classList.add("no-js");

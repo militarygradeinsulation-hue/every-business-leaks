@@ -41,7 +41,7 @@
     }catch(e){}
   }
   document.querySelectorAll('[data-pdf]').forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); var h=a.querySelector('h3').textContent; open(a.dataset.pdf, h, h.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-aetheris-forensic-report.pdf'); });
+    a.addEventListener('click', function(e){ e.preventDefault(); var heading=a.closest('.golden-book-item, .case')?.querySelector('h3') || a.querySelector('h3'); var h=heading?heading.textContent.trim():'Golden Report'; open(a.dataset.pdf, h, h.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-aetheris-forensic-report.pdf'); });
   });
   closeB.addEventListener('click', close);
   modal.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });

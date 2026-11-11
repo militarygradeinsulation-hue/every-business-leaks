@@ -61,7 +61,7 @@ describe("Portfolio experience and build reel", () => {
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a,b) => a-b)).toEqual(positions);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
-    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(6);
     expect(doc.querySelector('#experience .portfolio-proof')?.textContent).toContain("957");
   });
@@ -104,7 +104,7 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
   it("preserves the build gallery, reports, modal and contact actions", () => {
     expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
-    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
     expect(doc.querySelectorAll('a[href^="mailto:"]').length).toBeGreaterThan(0);
     expect(reportViewer).toContain("data-pdf");
@@ -153,7 +153,7 @@ describe("Golden Report book shelf in existing Work section", () => {
     expect(shelf?.textContent).toContain("modeled exposure estimates");
     expect(shelf?.textContent).toContain("not the original PDF layout");
     expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
-    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
   });
 });
@@ -167,5 +167,33 @@ describe("Native report PDF downloads", () => {
     expect(reportViewer).toContain("dl.hidden=false");
     expect(reportViewer).not.toContain("window.claude");
     expect(reportViewer).not.toContain("downloads.save");
+  });
+});
+
+describe("Unified Golden Report book presentation", () => {
+  it("uses one consistent book component in Work and Reports", () => {
+    const workBooks = Array.from(doc.querySelectorAll<HTMLElement>("#work .golden-book-item"));
+    const archiveBooks = Array.from(doc.querySelectorAll<HTMLElement>("#reports .golden-book-item"));
+    expect(workBooks).toHaveLength(3);
+    expect(archiveBooks).toHaveLength(5);
+    const all = [...workBooks, ...archiveBooks];
+    expect(all).toHaveLength(8);
+    expect(new Set(all.map(x => x.querySelector("img")?.getAttribute("src"))).size).toBe(8);
+    for (const book of all) {
+      expect(book.querySelector(".golden-book-visual img")).not.toBeNull();
+      expect(book.querySelector(".golden-book-index")?.textContent).toContain("GOLDEN REPORT");
+      expect(book.querySelector(".golden-book-exposure strong")).not.toBeNull();
+      expect(book.querySelector(".golden-book-read")).not.toBeNull();
+      const cover = book.querySelector("img")?.getAttribute("src") ?? "";
+      expect(cover).toMatch(/^\/covers\/[a-z0-9-]+\.svg$/);
+      expect(readFileSync(resolve(process.cwd(), "public" + cover), "utf8")).toContain("<svg");
+    }
+  });
+
+  it("preserves the original PDFs and the existing viewer on archive covers and links", () => {
+    const books = Array.from(doc.querySelectorAll<HTMLElement>("#reports .golden-book-item"));
+    expect(books.every(b => b.querySelectorAll("a[data-pdf]").length === 2)).toBe(true);
+    expect(books.every(b => b.querySelector(".golden-book-read")?.getAttribute("href")?.startsWith("/_blob/"))).toBe(true);
+    expect(reportViewer).toContain(".golden-book-item, .case");
   });
 });

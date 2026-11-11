@@ -200,3 +200,17 @@ describe("Unified Golden Report book presentation", () => {
     expect(reportViewer).toContain(".golden-book-item, .case");
   });
 });
+
+describe("Android tablet startup safeguards", () => {
+  it("does not let the intro overlay block the page", () => {
+    expect(css).toContain(".intro{animation:none!important;display:none!important}");
+  });
+  it("has a static Android tablet layout without WebGL dependency", () => {
+    const route = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(route).toContain('const android = /Android/i.test(navigator.userAgent)');
+    expect(route).toContain('if (constrained) return;');
+    expect(route.indexOf("new Function(reportViewer)")).toBeLessThan(route.indexOf("if (constrained) return;"));
+    expect(css).toContain("@media (pointer:coarse) and (min-width:600px)");
+    expect(css).toContain(".portfolio-lite #gl{display:none!important}");
+  });
+});

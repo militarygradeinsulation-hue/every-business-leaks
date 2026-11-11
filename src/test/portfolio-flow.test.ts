@@ -121,3 +121,39 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
     expect(reportViewer).not.toContain("WebGLRenderer");
   });
 });
+
+describe("Golden Report book shelf in existing Work section", () => {
+  const shelf = doc.querySelector<HTMLElement>("#golden-report-books");
+  const slugs = ["shamrock-companies", "tcc-rocks", "1795-group"];
+
+  it("displays three accessible professional report covers in Work", () => {
+    expect(shelf).not.toBeNull();
+    expect(doc.querySelector("#work")?.contains(shelf)).toBe(true);
+    expect(shelf?.querySelectorAll(".golden-book-item")).toHaveLength(3);
+    expect(shelf?.querySelectorAll(".golden-book-visual img")).toHaveLength(3);
+    expect(shelf?.querySelector("h2")?.textContent).toContain("Golden");
+  });
+
+  it("links each cover and read action to the matching report archive", () => {
+    const books = Array.from(shelf?.querySelectorAll<HTMLElement>(".golden-book-item") ?? []);
+    for (let i = 0; i < slugs.length; i++) {
+      const item = books[i];
+      expect(item.querySelector<HTMLImageElement>("img")?.getAttribute("src")).toBe("/covers/" + slugs[i] + ".svg");
+      expect(item.querySelector<HTMLAnchorElement>(".golden-book-link")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".html");
+      expect(item.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".html");
+      expect(readFileSync(resolve(process.cwd(), "public/covers/" + slugs[i] + ".svg"), "utf8")).toContain("<svg");
+      const archive = readFileSync(resolve(process.cwd(), "public/reports/" + slugs[i] + ".html"), "utf8");
+      expect(archive).toContain("Read the evidence.");
+      expect(archive).toContain("Report archive / extracted edition");
+      expect(archive).toContain("Page 1 of");
+    }
+  });
+
+  it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
+    expect(shelf?.textContent).toContain("modeled exposure estimates");
+    expect(shelf?.textContent).toContain("not the original PDF layout");
+    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll("#reports .case")).toHaveLength(5);
+    expect(doc.getElementById("rvModal")).not.toBeNull();
+  });
+});

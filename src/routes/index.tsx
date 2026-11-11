@@ -80,7 +80,12 @@ function Index() {
     const run = () => {
       // The effects and the existing report viewer are independent. A GPU
       // problem must never stop visitors from opening the portfolio reports.
-      try { new Function(v4Effects)(); } catch (error) { console.error("Portfolio animation failed", error); }
+      try { new Function(v4Effects)(); } catch (error) {
+        // Do not trap visitors in a hidden custom cursor or unrevealed content.
+        document.documentElement.classList.remove("has-cur");
+        document.body.classList.remove("fx");
+        console.error("Portfolio animation failed", error);
+      }
       try { new Function(reportViewer)(); } catch (error) { console.error("Portfolio report viewer failed", error); }
     };
     if ((window as unknown as { THREE?: unknown }).THREE) return run();

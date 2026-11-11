@@ -225,18 +225,17 @@ function GoldenReportBook(report: GoldenReport, index: number): string {
 function renderGoldenReportBooks(reports: GoldenReport[], heading: boolean): string {
   const cards = reports.map((report) => GoldenReportBook(report, goldenReports.indexOf(report))).join("\\n");
   if (!heading) return `<div class="golden-book-grid">${cards}</div>`;
-  return `<div class="golden-book-shelf" id="golden-report-books" aria-labelledby="golden-report-books-title">
-    <div class="golden-book-heading"><div><p class="golden-book-kicker">SELECTED WORK / AETHERIS BUSINESS FORENSICS</p><h2 id="golden-report-books-title">The Golden <span>Reports.</span></h2></div><p>Three forensic investigations, presented as an executive collection. Open a volume to read its archived findings.</p></div>
+  return `<div class="golden-book-shelf" id="reports" aria-labelledby="golden-report-books-title">
+    <div class="golden-book-heading"><div><p class="golden-book-kicker">SELECTED WORK / AETHERIS BUSINESS FORENSICS</p><h2 id="golden-report-books-title">The Golden <span>Reports.</span></h2></div><p>Eight forensic investigations in one collection. Open a volume to examine the findings.</p></div>
     <div class="golden-book-grid">${cards}</div>
     <p class="golden-book-notice">Figures are modeled exposure estimates, not confirmed losses or recovered revenue. Online editions provide extracted report text, not the original PDF layout.</p>
   </div>`;
 }
 
 function unifyGoldenReportAreas(html: string): string {
-  // Keep the original section and modal machinery, but replace its mixed legacy cards.
-  return html.replace(/(<section class="cases" id="reports"[\s\S]*?<div class="cgrid">)[\s\S]*?(<\/div>\s*<\/section>)/,
-    (_match, start: string, end: string) => start.replace('<div class="cgrid">', '') +
-      renderGoldenReportBooks(goldenReports.slice(3), false) + end.replace(/^<\/div>/, ''));
+  // Replace the entire legacy report section with one complete, consistent book gallery.
+  return html.replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/,
+    `<section class="cases golden-reports-section" aria-label="Golden Reports">${renderGoldenReportBooks(goldenReports, true)}</section>`);
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */

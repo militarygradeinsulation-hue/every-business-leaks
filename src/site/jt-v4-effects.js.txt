@@ -68,10 +68,10 @@
     root.classList.add('has-cur');
     addEventListener('pointermove', function(e){ px=e.clientX; py=e.clientY; curD.style.transform='translate('+px+'px,'+py+'px)'; }, {passive:true});
     document.addEventListener('pointerover', function(e){
-      var t=e.target.closest ? e.target.closest('.card, .case, .pframe.ad a, a, button, input') : null;
+      var t=e.target.closest ? e.target.closest('.card, .build-reel-card, .case, .pframe.ad a, a, button, input') : null;
       cur.classList.remove('hot','link');
       if (!t) return;
-      if (t.matches('.card')){ curT.textContent='VISIT'; cur.classList.add('hot'); }
+      if (t.matches('.card, .build-reel-card')){ curT.textContent='VISIT'; cur.classList.add('hot'); }
       else if (t.matches('.case')){ curT.textContent='READ'; cur.classList.add('hot'); }
       else if (t.matches('.pframe.ad a')){ curT.textContent='OPEN'; cur.classList.add('hot'); }
       else cur.classList.add('link');
@@ -108,12 +108,12 @@
     if (!window.THREE) return;
     var canvas = document.getElementById('gl'), renderer;
     try { renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:false, alpha:false, powerPreference:'high-performance'}); } catch(err){ return; }
-    var PR = Math.min(devicePixelRatio||1, mobile?1.5:1.75);
+    var PR = Math.min(devicePixelRatio||1, mobile?1.25:1.5);
     renderer.setPixelRatio(PR); renderer.setClearColor(0x060A14, 1); renderer.autoClear = true;
     var scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x060A14, 0.045);
     var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
 
-    var N = mobile ? 7000 : 14000, leakCount = 0;
+    var N = mobile ? 3500 : 9000, leakCount = 0;
     var P = [0,1,2,3,4].map(function(){ return new Float32Array(N*3); });
     var rnd = new Float32Array(N), leak = new Float32Array(N), GA = Math.PI*(3-Math.sqrt(5));
     function gauss(){ return (Math.random()+Math.random()+Math.random()-1.5)/1.5; }
@@ -195,7 +195,7 @@
     group.add(new THREE.LineSegments(lg, lineMat));
 
     // deep star field for parallax
-    var SN = mobile?900:2200, sv = new Float32Array(SN*3);
+    var SN = mobile?450:1300, sv = new Float32Array(SN*3);
     for (i=0;i<SN;i++){ v3.set(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(14+Math.random()*34); sv[i*3]=v3.x; sv[i*3+1]=v3.y; sv[i*3+2]=v3.z-8; }
     var sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sv,3));
     var stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0x9DB6E8, size:.07, sizeAttenuation:true, transparent:true, opacity:.75, depthTest:false, blending:THREE.AdditiveBlending, fog:false}));
@@ -275,7 +275,8 @@
   /* ================= leak simulator ================= */
   var SIM = (function(){
     var c = document.getElementById('simC'); if (!c) return null;
-    var ctx = c.getContext('2d'), W=0, H=0, dpr=1, parts=[], heap=[], HC=22, acc=0, visible=false;
+    var ctx = c.getContext('2d'); if (!ctx) return null;
+    var W=0, H=0, dpr=1, parts=[], heap=[], HC=22, acc=0, visible=false;
     var REPLY=[5,15,30,60,120,240,480,1440,2880], RL=['5 minutes','15 minutes','30 minutes','1 hour','2 hours','4 hours','8 hours','1 day','2 days'];
     var el = function(id){ return document.getElementById(id); };
     var sL=el('sLeads'), sJ=el('sJob'), sR=el('sReply'), sF=el('sFollow'), outN=el('simN'), outD=el('simD');
@@ -359,6 +360,7 @@
   var last = performance.now(), lastTick = -1;
   function loop(now){
     var dt = Math.min((now-last)/1000, .1); last = now;
+    if (document.hidden && !reduce){ requestAnimationFrame(loop); return; }
     var dy = scrollY-lastY; lastY = scrollY; vel = clamp(dy/60,-1.5,1.5); sVel += (vel-sVel)*.12;
     mx += ((pointerSeen?tmx:0)-mx)*.06; my += ((pointerSeen?tmy:0)-my)*.06;
     if (!reduce){
@@ -369,7 +371,8 @@
       for (var i=0;i<pars.length;i++){ var p=pars[i], r=p.el.getBoundingClientRect(); if (r.bottom<-200||r.top>vh+200) continue; if (p.el.matches(':hover')) continue;
         var off=((r.top+r.height/2)-vh/2)/vh; p.el.style.translate='0 '+(off*p.k).toFixed(1)+'px'; }
     }
-    var spNow = GL ? GL(now, target()) : target().s;
+    var spNow = target().s;
+    if (GL){ try { spNow = GL(now, target()); } catch (error) { console.warn('Portfolio WebGL disabled after render error', error); GL = null; } }
     var doc = document.documentElement.scrollHeight - innerHeight; hudBar.style.transform='scaleX('+(doc>0?scrollY/doc:0)+')';
     var tick = Math.round(clamp(spNow,0,4)); if (tick!==lastTick){ lastTick=tick; hudTicks.forEach(function(el,i){ el.classList.toggle('on', i===tick); }); }
     if (SIM) SIM(dt);

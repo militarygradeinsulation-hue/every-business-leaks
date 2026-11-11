@@ -189,7 +189,7 @@ const goldenReports: GoldenReport[] = [
 function reportCover(report: GoldenReport): string {
   if (report.cover) return report.cover;
   const title = escapeHtml(report.company);
-  const words = title.split(/\\s+/);
+  const words = title.split(/\s+/);
   const lines: string[] = [];
   let current = "";
   for (const word of words) {
@@ -234,9 +234,9 @@ function renderGoldenReportBooks(reports: GoldenReport[], heading: boolean): str
 
 function unifyGoldenReportAreas(html: string): string {
   // Keep the original section and modal machinery, but replace its mixed legacy cards.
-  return html.replace(/(<section class="cases" id="reports"[\\s\\S]*?<div class="cgrid">)[\\s\\S]*?(<\\/div>\\s*<\\/section>)/,
+  return html.replace(/(<section class="cases" id="reports"[\s\S]*?<div class="cgrid">)[\s\S]*?(<\/div>\s*<\/section>)/,
     (_match, start: string, end: string) => start.replace('<div class="cgrid">', '') +
-      renderGoldenReportBooks(goldenReports.slice(3), false) + end.replace(/^<\\/div>/, ''));
+      renderGoldenReportBooks(goldenReports.slice(3), false) + end.replace(/^<\/div>/, ''));
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */
@@ -251,6 +251,6 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace("67 live products. Drag through a few that find leaks and fix them.",
       "Six featured builds. Then explore the full project library below.")
     .replace('<div class="work-foot">', `${renderGoldenReportBooks(goldenReports.slice(0, 3), true)}\n    <div class="work-foot">`)
-    .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}`)
-    .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
+    .replace('<section class="cases"', `${renderBuildGallery(builds)}\n  <section class="cases"`)
+    .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`));
 }

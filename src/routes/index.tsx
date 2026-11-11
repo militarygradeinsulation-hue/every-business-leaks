@@ -2,15 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
+import v4Css from "@/site/jt-v4-effects.css?raw";
 import rawBody from "@/site/body.html?raw";
+import v4Simulator from "@/site/jt-v4-simulator.html?raw";
+import v4Chrome from "@/site/jt-v4-chrome.html?raw";
 import buildCatalog from "@/site/build-catalog.json";
 import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
-import scripts from "@/site/scripts.js.txt?raw";
+import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
+import reportViewer from "@/site/jt-report-viewer.js.txt?raw";
 
 const TITLE = "Joseph Toney | Every business leaks.";
 const DESC =
   "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
-const body = enhancePortfolioPage(rawBody, buildCatalog);
+const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -73,7 +77,12 @@ function Index() {
       if (image.complete && image.naturalWidth === 0) hideMissingImage();
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
-    const run = () => new Function(scripts)();
+    const run = () => {
+      // The effects and the existing report viewer are independent. A GPU
+      // problem must never stop visitors from opening the portfolio reports.
+      try { new Function(v4Effects)(); } catch (error) { console.error("Portfolio animation failed", error); }
+      try { new Function(reportViewer)(); } catch (error) { console.error("Portfolio report viewer failed", error); }
+    };
     if ((window as unknown as { THREE?: unknown }).THREE) return run();
     const s = document.createElement("script");
     s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
@@ -83,7 +92,7 @@ function Index() {
   }, []);
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: css + "\n" + portfolioCss }} />
+      <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <div dangerouslySetInnerHTML={{ __html: body }} />
     </>
   );

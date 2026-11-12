@@ -58,7 +58,7 @@ describe("Golden Report 3D CoverFlow from second supplied component", () => {
     expect(html).toContain('aria-roledescription="carousel"');
     expect(html).toContain("Previous Golden Report");
     expect(html).toContain("Next Golden Report");
-    expect(html).toContain('href="/reports/shamrock-companies.html"');
+    expect(html).toContain('href="/reports/shamrock-companies.pdf"');
     expect(html).toContain('src="/covers/shamrock-companies.svg"');
     expect(html).not.toContain("BUTTER CHICKEN");
   });

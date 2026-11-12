@@ -201,7 +201,10 @@ type GoldenReport = {
  * militarygradeinsulation-hue/mindsteal/public/golden-reports.
  * Cards open those exact files, not recreated text/HTML editions.
  */
-const ORIGINAL_PDFS = "https://businessforensics.tech/golden-reports/";
+// Original, complete PDF and cover assets from the published Mindprint app.
+// The old businessforensics.tech hostname currently serves a different site
+// and does not reliably expose these assets. Do not use generated /reports PDFs.
+const ORIGINAL_PDFS = "https://mindsteal.lovable.app/golden-reports/";
 export const goldenReports: GoldenReport[] = [
   { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: ORIGINAL_PDFS + "stay-dry-roofing.pdf", cover: ORIGINAL_PDFS + "stay-dry-roofing-cover.jpg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
   { slug: "degrandis-consulting", company: "Degrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: ORIGINAL_PDFS + "joe-degrandis.pdf", cover: ORIGINAL_PDFS + "joe-degrandis-cover.jpg", area: "Professional Services", findings: "13 priced leaks · Grade F", group: "archive" },

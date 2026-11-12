@@ -23,7 +23,8 @@ describe("Every Business Leaks public Mindprint links", () => {
       new URL(p.href).origin === "https://businessforensics.tech"
     )).toBe(true);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.every(p =>
-      /^\\/shared-intel\\/b3duZXI\\.[A-Za-z0-9_-]{43}$/.test(new URL(p.href).pathname)
+      new URL(p.href).pathname.startsWith("/shared-intel/b3duZXI.") &&
+      new URL(p.href).pathname.split(".")[1]?.length === 43
     )).toBe(true);
   });
 

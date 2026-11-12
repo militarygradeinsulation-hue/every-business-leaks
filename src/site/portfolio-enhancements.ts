@@ -108,6 +108,83 @@ function renderMindprintWork(): string {
   </section>`;
 }
 
+
+type ServicePackage = {
+  step: string;
+  name: string;
+  service: string;
+  price: string;
+  description: string;
+  result: string;
+};
+
+const servicePackages: ServicePackage[] = [
+  {
+    step: "01",
+    name: "Find It.",
+    service: "Business Forensic Assessment",
+    price: "$2,500–$7,500",
+    description: "We investigate where your business loses time, money, and opportunities. You get the evidence, an estimate of the impact, and a clear plan.",
+    result: "Evidence + action plan",
+  },
+  {
+    step: "02",
+    name: "Fix It.",
+    service: "Proof-of-Value Pilot",
+    price: "$10,000–$25,000",
+    description: "We build one working solution, test it in your business, and measure what changes before you make a larger commitment.",
+    result: "One working, tested solution",
+  },
+  {
+    step: "03",
+    name: "Scale It.",
+    service: "Full Implementation",
+    price: "$25,000–$75,000+",
+    description: "We expand proven solutions, connect your systems, improve workflows, and prepare your team to use what we build.",
+    result: "Connected systems + team handoff",
+  },
+];
+
+/** Three CEO choices, followed by one optional support plan and a free proof CTA. */
+function renderServicesPricing(): string {
+  const cards = servicePackages.map((item) => [
+    '<article class="service-choice">',
+    '<div class="service-choice-top"><span class="service-choice-step">' + escapeHtml(item.step) + ' / ' + escapeHtml(item.name) + '</span><span class="service-choice-arrow" aria-hidden="true">↗</span></div>',
+    '<h3>' + escapeHtml(item.name) + '</h3>',
+    '<p class="service-choice-name">' + escapeHtml(item.service) + '</p>',
+    '<p class="service-choice-price">' + escapeHtml(item.price) + '</p>',
+    '<p class="service-choice-description">' + escapeHtml(item.description) + '</p>',
+    '<p class="service-choice-result">' + escapeHtml(item.result) + '</p>',
+    '</article>',
+  ].join("")).join("\n");
+  return [
+    '<section class="service-pricing" id="pricing" aria-labelledby="pricing-h">',
+    '<div class="service-pricing-shell">',
+    '<div class="service-pricing-head">',
+    '<p class="portfolio-kicker">AETHERIS / SERVICES & PRICING</p>',
+    '<h2 id="pricing-h">Find It. <span>Fix It.</span> Scale It.</h2>',
+    '<p>Every business leaks money. We find where, show you the evidence, and build the fix. <strong>You choose what happens next.</strong></p>',
+    '</div>',
+    '<div class="service-choice-grid" aria-label="Three ways to work with Aetheris">' + cards + '</div>',
+    '<div class="service-support">',
+    '<div><span class="service-support-label">OPTIONAL / ONGOING SUPPORT</span><h3>Keep It Running.</h3><p>Ongoing Intelligence &amp; Optimization</p><p class="service-support-detail">Monitoring, support, maintenance, and continuous improvements.</p></div>',
+    '<p class="service-support-price">$1,500–$5,000<span>/month</span></p>',
+    '</div>',
+    '<div class="service-proof">',
+    '<div>',
+    '<span class="service-proof-kicker">START WITH PROOF / FREE</span>',
+    '<h3>Show me my business.</h3>',
+    "<p>I'll show you what I've found about your business. You verify it. If you're not impressed, we stop there.</p>",
+    '<strong>No pitch. Just proof.</strong>',
+    '</div>',
+    '<a class="service-proof-cta" href="https://cal.com/aetheristechnology/dean-network-meeting" target="_blank" rel="noopener noreferrer">Show Me My Business <span aria-hidden="true">↗</span></a>',
+    '</div>',
+    '<p class="service-pricing-terms">Prices depend on scope. You can start with any option. Savings are estimates, not guarantees. Software, API use, third-party fees, and work outside the agreed scope are quoted separately.</p>',
+    '</div>',
+    '</section>',
+  ].join("\n");
+}
+
 function renderExperience(): string {
   return `<section class="portfolio-experience" id="experience" aria-labelledby="portfolio-experience-title">
     <div class="portfolio-experience-head">
@@ -144,6 +221,7 @@ const sectionLinks = [
   ["Work", "#work"],
   ["Builds", "#build-gallery"],
   ["Reports", "#reports"],
+  ["Pricing", "#pricing"],
   ["Experience", "#experience"],
   ["About", "#about"],
 ] as const;
@@ -264,7 +342,7 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
     .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, `${simulator}\n${renderMindprintWork()}`)
-    .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}`)
+    .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}\n${renderServicesPricing()}`)
     .replace('href="#work">See the work</a>', 'href="#reports">See the evidence</a>')
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
 }

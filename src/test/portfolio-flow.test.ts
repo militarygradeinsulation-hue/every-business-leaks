@@ -25,7 +25,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
-    const expected = ["leak", "fix", "sim", "work", "build-gallery", "reports", "experience", "about"];
+    const expected = ["leak", "fix", "sim", "work", "build-gallery", "reports", "pricing", "experience", "about"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
     const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
       .filter(link => !link.classList.contains("nav-portal-mobile"));
@@ -192,10 +192,40 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["sim", "work", "build-gallery", "reports", "experience", "about", "book"];
+    const sections = ["sim", "work", "build-gallery", "reports", "pricing", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(6);
+  });
+});
+
+describe("Business Forensics services and pricing", () => {
+  it("offers three CEO choices and optional monthly support", () => {
+    const section = doc.querySelector<HTMLElement>("#pricing");
+    expect(section).not.toBeNull();
+    expect(section?.querySelector("h2")?.textContent).toContain("Find It.");
+    expect(section?.querySelectorAll(".service-choice")).toHaveLength(3);
+    expect([...section!.querySelectorAll(".service-choice")].map(card => card.querySelector("h3")?.textContent)).toEqual(["Find It.", "Fix It.", "Scale It."]);
+    expect([...section!.querySelectorAll(".service-choice-price")].map(item => item.textContent)).toEqual(["$2,500–$7,500", "$10,000–$25,000", "$25,000–$75,000+"]);
+    expect(section?.textContent).toContain("Business Forensic Assessment");
+    expect(section?.textContent).toContain("Proof-of-Value Pilot");
+    expect(section?.textContent).toContain("Full Implementation");
+    expect(section?.querySelector(".service-support-price")?.textContent).toContain("$1,500–$5,000");
+    expect(section?.textContent).toContain("Ongoing Intelligence & Optimization");
+    expect(section?.textContent).toContain("not guarantees");
+  });
+
+  it("keeps the free CTA connected to the existing booking and preserves every animated gallery", () => {
+    const cta = doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta");
+    expect(cta?.getAttribute("href")).toBe(doc.querySelector<HTMLAnchorElement>(".navcta")?.getAttribute("href"));
+    expect(cta?.textContent).toContain("Show Me My Business");
+    expect(cta?.getAttribute("target")).toBe("_blank");
+    expect(doc.querySelector("#gl")).not.toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
+    expect(css).toContain(".service-pricing");
+    expect(css).toContain("@media(max-width:700px)");
   });
 });

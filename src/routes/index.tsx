@@ -18,7 +18,7 @@ import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
 
 const TITLE = "Aetheris Technology | Every business leaks.";
 const DESC =
-  "Business forensics, original Golden Report PDFs, and public Mindprint examples. Find what is costing your company time, leads, and revenue.";
+  "Aetheris Technology: business forensics, original Golden Report PDFs, and four complete saved Mindprint Intel Reports. Discover the evidence behind the patterns.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new

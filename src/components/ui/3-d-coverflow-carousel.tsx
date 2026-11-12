@@ -56,6 +56,11 @@ export function CoverFlowCarousel({
   const touchStartX = useRef(0);
   const rootRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  useEffect(() => {
+    // Preserve reduced-motion preference until the visitor chooses Play motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setMotionEnabled(false);
+  }, []);
   const total = items.length;
   const activeReport = items[currentIndex];
 
@@ -72,8 +77,7 @@ export function CoverFlowCarousel({
   };
 
   useEffect(() => {
-    if (!autoplay || !inView || total <= 1 ||
-        (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (!autoplay || !motionEnabled || !inView || total <= 1) return;
     // Hover/focus previously stopped motion permanently. Keep the books rotating
     // while they are visible, and pause briefly only after intentional interaction.
     const interval = window.setInterval(() => {
@@ -81,7 +85,7 @@ export function CoverFlowCarousel({
       nextSlide();
     }, autoplayDelay);
     return () => window.clearInterval(interval);
-  }, [autoplay, autoplayDelay, nextSlide, total, inView]);
+  }, [autoplay, autoplayDelay, nextSlide, total, inView, motionEnabled]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -125,7 +129,7 @@ export function CoverFlowCarousel({
       aria-roledescription="carousel"
       aria-label={sectionLabel || "Golden Report carousel"}
       onKeyDown={handleKeyDown}
-      className={`relative w-full flex items-center justify-center overflow-hidden select-none ${className}`}
+      className={`relative w-full flex items-center justify-center overflow-hidden select-none ${motionEnabled ? "golden-motion-on" : ""} ${className}`}
       style={{
         backgroundColor: "#080f1c",
         minHeight: "clamp(570px, 61vw, 750px)",
@@ -144,7 +148,16 @@ export function CoverFlowCarousel({
         }
         .golden-active-book img { animation: golden-book-pulse 3.6s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) { .golden-active-book img { animation: none; } }
+        .golden-motion-on .golden-active-book img { animation: golden-book-pulse 3.6s ease-in-out infinite !important; }
       `}</style>
+      <button type="button" aria-pressed={motionEnabled}
+        onClick={() => setMotionEnabled(v => !v)}
+        style={{ position: "absolute", zIndex: 80, top: 20, right: 22,
+          border: "1px solid rgba(230,189,104,.8)", background: "rgba(8,16,28,.91)",
+          color: "#ffe1ad", padding: "8px 12px", borderRadius: 6,
+          fontSize: 12, fontWeight: 800, cursor: "pointer" }}>
+        {motionEnabled ? "Pause motion" : "Play book animation"}
+      </button>
       {/* Background Ambience */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <img

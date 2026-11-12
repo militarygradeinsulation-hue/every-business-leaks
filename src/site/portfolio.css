@@ -146,3 +146,6 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:760px){.golden-book-heading{display:block}.golden-book-heading>p{margin-top:18px}.golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}.golden-book-info{margin-top:18px}.golden-book-info p{min-height:0}}
 @media(max-width:540px){.golden-book-shelf{margin-top:54px;padding-top:44px}.golden-book-grid{grid-template-columns:1fr;gap:36px}.golden-book-visual{max-width:min(80%,320px)}.golden-book-info{width:min(100%,340px)}.golden-book-exposure strong{font-size:27px}.golden-book-heading h2{font-size:clamp(41px,11vw,58px)}}
 @media(prefers-reduced-motion:reduce){.golden-book-visual{transform:none;transition:none}.golden-book-link:hover .golden-book-visual,.golden-book-link:focus-visible .golden-book-visual{transform:none}}
+
+/* Explicitly distinguish the saved report that has not passed review. */
+.golden-book-verification{display:inline-flex;align-items:center;align-self:flex-start;margin:12px 0 0!important;padding:5px 9px;border:1px solid rgba(230,189,104,.65);background:rgba(230,189,104,.12);border-radius:5px;color:#e6bd68!important;font-size:12px!important;font-weight:700;min-height:0!important}

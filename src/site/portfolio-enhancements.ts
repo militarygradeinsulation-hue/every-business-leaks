@@ -173,6 +173,8 @@ type GoldenReport = {
   findings: string;
   group: "featured" | "archive";
   pdf?: string;
+  editionLabel?: string;
+  needsReview?: boolean;
 };
 
 /** Single verified source for every portfolio Golden Report. */
@@ -180,11 +182,11 @@ export const goldenReports: GoldenReport[] = [
   { slug: "shamrock-companies", company: "Shamrock Companies", subject: "Tim Berry", exposure: "$1.51M – $2.12M", pages: 79, href: "/reports/shamrock-companies.html", cover: "/covers/shamrock-companies.svg", area: "Marketing / Services", findings: "Service presentation, messaging, and conversion friction", group: "featured" },
   { slug: "tcc-rocks", company: "TCC", subject: "Retail Operations", exposure: "$371K – $626K", pages: 74, href: "/reports/tcc-rocks.html", cover: "/covers/tcc-rocks.svg", area: "Wireless Retail", findings: "Duplicated promotions, visibility, and conversion paths", group: "featured" },
   { slug: "1795-group", company: "1795 Group", subject: "Tim Jordan", exposure: "$375K – $791K", pages: 66, href: "/reports/1795-group.html", cover: "/covers/1795-group.svg", area: "Consulting / Professional Services", findings: "Service clarity, lead capture, and performance tracking", group: "featured" },
-  { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: "/_blob/fd6ee1880889a7e24bacf21130af2038", pdf: "/_blob/fd6ee1880889a7e24bacf21130af2038", cover: "/covers/stay-dry-roofing.svg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
-  { slug: "degrandis-consulting", company: "DeGrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: "/_blob/c8a0533e78fcadbec836bff7fa77a778", pdf: "/_blob/c8a0533e78fcadbec836bff7fa77a778", cover: "/covers/degrandis-consulting.svg", area: "Consulting", findings: "13 priced leaks · Grade F", group: "archive" },
-  { slug: "gpd-group", company: "GPD Group", subject: "Prepared for Joe Ciuni", exposure: "$333K – $437K", pages: 24, href: "/_blob/f1bb7c985222a9e8dcb9ee0e55cb09c4", pdf: "/_blob/f1bb7c985222a9e8dcb9ee0e55cb09c4", cover: "/covers/gpd-group.svg", area: "Architecture / Engineering", findings: "12 priced leaks · Grade C", group: "archive" },
-  { slug: "hamida-architects", company: "Hamida Architects", subject: "Architecture", exposure: "$218K – $354K", pages: 71, href: "/_blob/e5c04edd7abe61cacb7cef3e8c6ce04d", pdf: "/_blob/e5c04edd7abe61cacb7cef3e8c6ce04d", cover: "/covers/hamida-architects.svg", area: "Architecture", findings: "Complete forensic file", group: "archive" },
-  { slug: "purpose-and-glow", company: "Purpose & Glow Career Solutions", subject: "Contact page scan", exposure: "$213K – $329K", pages: 20, href: "/_blob/d0fedb6a3d7489248ccbb0ac885759eb", pdf: "/_blob/d0fedb6a3d7489248ccbb0ac885759eb", cover: "/covers/purpose-and-glow.svg", area: "Career Services", findings: "Grade F · Findings marked unverified", group: "archive" },
+  { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: "/reports/stay-dry-roofing.html", cover: "/covers/stay-dry-roofing.svg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
+  { slug: "degrandis-consulting", company: "DeGrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: "/reports/degrandis-consulting.html", cover: "/covers/degrandis-consulting.svg", area: "Consulting", findings: "13 priced leaks · Grade F", group: "archive" },
+  { slug: "gpd-group", company: "GPD Group", subject: "Prepared for Joe Ciuni", exposure: "$333K – $437K", pages: 24, href: "/reports/gpd-group.html", cover: "/covers/gpd-group.svg", area: "Architecture / Engineering", findings: "12 priced leaks · Grade C", group: "archive" },
+  { slug: "hamida-architects", company: "Hamida Architects", subject: "Architecture", exposure: "$218K – $354K", pages: 71, href: "/reports/hamida-architects.html", cover: "/covers/hamida-architects.svg", area: "Architecture", findings: "Complete forensic file", group: "archive" },
+  { slug: "purpose-and-glow", company: "Purpose & Glow Career Solutions", subject: "Contact page scan", exposure: "$213K – $329K", pages: 14, editionLabel: "14 chapters · Unverified draft", needsReview: true, href: "/reports/purpose-and-glow.html", cover: "/covers/purpose-and-glow.svg", area: "Career Services", findings: "Grade F · Findings marked unverified", group: "archive" },
 ];
 
 /** One book component for Work and Reports. A PDF report retains the existing viewer hook. */
@@ -202,9 +204,10 @@ export function GoldenReportBook(report: GoldenReport, index: number): string {
       <span class="golden-book-index">GOLDEN REPORT / ${String(index + 1).padStart(2, "0")} · ${escapeHtml(report.area)}</span>
       <h3>${escapeHtml(report.company)}</h3>
       <p>${escapeHtml(report.subject)}</p>
+      ${report.needsReview ? '<p class="golden-book-verification">Unverified · Needs review</p>' : ""}
       <div class="golden-book-exposure"><span>Modeled annual exposure</span><strong>${escapeHtml(report.exposure)}</strong></div>
       <a class="golden-book-read" href="${href}"${pdf}>Read the report <span aria-hidden="true">↗</span></a>
-      <span class="golden-book-pages">${report.pages} pages${report.pdf ? " · PDF archive" : " · Text archive"}</span>
+      <span class="golden-book-pages">${escapeHtml(report.editionLabel ?? `${report.pages} pages · Online text edition`)}</span>
     </div>
   </article>`;
 }
@@ -230,10 +233,10 @@ function renderArchivedGoldenReports(): string {
   return `<section class="cases" id="reports" aria-labelledby="cases-h">
     <div class="sec">
       <h2 class="big" id="cases-h"><span class="l"><span>Read the</span></span><span class="l"><span class="red">evidence.</span></span></h2>
-      <p class="lede">Five additional Aetheris forensic files. Every report uses the same book-cover system, with its original source link preserved.</p>
+      <p class="lede">Five additional Aetheris forensic records. Each book opens a readable, source-based online edition, without the broken temporary PDF links.</p>
     </div>
     ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "archive"), goldenReports.filter(report => report.group === "featured").length)}
-    <p class="golden-book-notice">Annual figures are estimates, not verified losses. Some original file links may be unavailable outside their source environment.</p>
+    <p class="golden-book-notice">Annual figures are modeled estimates, not verified losses. These online editions preserve extracted text or saved report findings. Original PDF artwork is not reproduced.</p>
   </section>`;
 }
 

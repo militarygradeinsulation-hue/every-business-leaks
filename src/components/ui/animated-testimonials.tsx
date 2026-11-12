@@ -109,33 +109,42 @@ export function AnimatedTestimonials({
                 transition={{ duration: reduceMotion ? 0.12 : 0.48, ease: "easeInOut" }}
                 className="absolute inset-0"
               >
-                <Portrait
-                  key={selected.src}
-                  src={selected.src}
-                  fallbackSrc={selected.fallbackSrc}
-                  name={selected.name}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
-                  <span className="rounded-md border border-white/25 bg-black/60 px-3 py-2 font-case text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
-                    Mindprint / Public example
-                  </span>
-                  <span className="font-case text-sm tabular-nums text-white/80">
-                    {String(currentIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-                  </span>
-                </div>
+                <a
+                  href={selected.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={"Open " + selected.name + " public Mindprint report"}
+                  className="group/portrait relative block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#e0303c]"
+                >
+                  <Portrait
+                    key={selected.src}
+                    src={selected.src}
+                    fallbackSrc={selected.fallbackSrc}
+                    name={selected.name}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+                    <span className="rounded-md border border-white/25 bg-black/60 px-3 py-2 font-case text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
+                      Mindprint / Open actual example
+                    </span>
+                    <span className="font-case text-sm tabular-nums text-white/80">
+                      {String(currentIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                    </span>
+                  </div>
+                </a>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Choose a Mindprint example">
+          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Open an actual Mindprint report">
             {testimonials.map((person, index) => (
-              <button
+              <a
                 key={person.name}
-                type="button"
-                aria-label={"Show " + person.name + " Mindprint example"}
-                aria-pressed={index === currentIndex}
-                onClick={() => setActive(index)}
+                href={person.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"Open " + person.name + " public Mindprint report"}
+                aria-current={index === currentIndex ? "true" : undefined}
                 className={cn(
                   "group relative aspect-[4/3] min-w-0 overflow-hidden rounded-xl border bg-[#15171b] text-white transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0303c]",
                   index === currentIndex ? "border-[#e0303c] ring-1 ring-[#e0303c]/70" : "border-white/15 opacity-65 hover:border-white/50 hover:opacity-100",
@@ -146,7 +155,7 @@ export function AnimatedTestimonials({
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-1 pb-1.5 pt-4 text-center font-case text-[9px] font-semibold leading-3 text-white sm:text-[10px]">
                   {person.name.split(" ")[0]}
                 </span>
-              </button>
+              </a>
             ))}
           </div>
           <p className="mt-3 text-center font-case text-[10px] text-white/45">
@@ -190,7 +199,7 @@ export function AnimatedTestimonials({
                   rel="noopener noreferrer"
                   className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#e0303c]/70 bg-white/[0.04] px-5 py-3 font-case text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e0303c]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0303c]"
                 >
-                  Open the public Mindprint report <ArrowUpRight size={17} aria-hidden="true" />
+                  Open the actual Mindprint example <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               )}
             </motion.div>

@@ -21,7 +21,7 @@ function PortfolioPortal() {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: "radial-gradient(ellipse at 60% 18%,rgba(224,48,60,.15),transparent 48%),radial-gradient(ellipse at 15% 90%,rgba(34,82,137,.2),transparent 52%)" }} />
       <header className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-b border-[#ffffff24] px-6 py-7 sm:px-12">
         <a className="text-sm font-black tracking-[.24em] text-[#e0303c] no-underline sm:text-base" href="/">AETHERIS TECHNOLOGY</a>
-        <a className="rounded-md border border-[#ffffff44] px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:border-[#e0303c] hover:text-[#e0303c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0303c]" href="/">← Back to portfolio</a>
+        <a className="inline-flex min-h-11 items-center rounded-md border border-[#ffffff44] px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:border-[#e0303c] hover:text-[#e0303c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0303c]" href="/" aria-label="Back to Business Leaks website home">← Back to Business Leaks Home</a>
       </header>
       <section className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-16 sm:px-12 sm:pt-24" aria-labelledby="portal-heading">
         <span className="text-xs font-bold uppercase tracking-[.3em] text-[#e0303c]">Connected Aetheris access</span>

@@ -376,6 +376,7 @@ export default function CurvedLensCarousel({
         const entry = tex[i]
         if (!entry) continue
         const d = offsetOf(i, pos, n)
+        if (entry.failed && Math.abs(d) < 0.45) { setNoGL(true); return }
         const x = d * step
         if (Math.abs(x) > W * 0.5 + step * 1.5) continue
         const order = Math.abs(d)

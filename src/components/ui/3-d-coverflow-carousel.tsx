@@ -497,6 +497,32 @@ export function CoverFlowCarousel({
           <ChevronRightIcon />
         </button>
 
+        {/* Direct PDF download stays visible even while the books rotate. */}
+        {items[currentIndex]?.ctaUrl?.endsWith(".pdf") && (
+          <a
+            href={items[currentIndex].ctaUrl}
+            download={items[currentIndex].ctaUrl.split("/").pop() || "aetheris-golden-report.pdf"}
+            aria-label={`Download ${items[currentIndex].titleLine1} Golden Report PDF`}
+            onClick={() => pauseAfterInteraction()}
+            style={{
+              position: "relative",
+              zIndex: 45,
+              alignSelf: "center",
+              marginBottom: "12px",
+              color: "#ffe0ad",
+              fontSize: "13px",
+              fontWeight: 800,
+              letterSpacing: "0.035em",
+              textDecoration: "underline",
+              textUnderlineOffset: "5px",
+              borderRadius: "5px",
+              padding: "7px 12px",
+              background: "rgba(9,16,29,.86)",
+            }}
+          >
+            Download current report PDF
+          </a>
+        )}
         {/* Pagination Dots */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", zIndex: 30 }}>
           {items.map((_, idx) => (

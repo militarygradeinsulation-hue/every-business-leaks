@@ -147,13 +147,14 @@ function renderNavigation(original: string): string {
     ${brand}
     <nav class="desktop-nav" aria-label="Primary navigation">${items}</nav>
     <div class="nav-actions">
+      <a class="nav-portal" href="/portal">Portal Login</a>
       ${booking}
       <details class="mobile-nav">
         <summary aria-label="Open site menu">
           <span class="nav-open-icon" aria-hidden="true">☰</span>
           <span class="nav-close-icon" aria-hidden="true">×</span>
         </summary>
-        <nav aria-label="Mobile navigation">${items}</nav>
+        <nav aria-label="Mobile navigation">${items}<a class="nav-portal-mobile" href="/portal">Portal Login</a></nav>
       </details>
     </div>
   </header>`;

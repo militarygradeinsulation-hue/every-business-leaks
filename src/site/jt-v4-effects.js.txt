@@ -139,6 +139,8 @@
     catch(err){ document.body.classList.add('aetheris-bg-fallback'); console.warn('Aetheris background WebGL unavailable', err); return; }
     document.body.classList.remove('aetheris-bg-fallback');
     resourceCleanup.push(function(){ renderer.dispose(); if(renderer.forceContextLoss)renderer.forceContextLoss(); });
+    // If shader/setup logic fails, retain scroll parallax and HUD animations.
+    try {
     var PR = Math.min(devicePixelRatio||1, mobile?1.25:1.5);
     renderer.setPixelRatio(PR); renderer.setClearColor(0x060A14, 1); renderer.autoClear = true;
     var scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x060A14, 0.045);
@@ -301,6 +303,11 @@
       } else { renderer.setRenderTarget(null); renderer.render(scene,camera); }
       return sp;
     };
+    } catch (error) {
+      GL = null;
+      document.body.classList.add('aetheris-bg-fallback');
+      console.warn('Aetheris background shader setup failed; keeping parallax active', error);
+    }
   })();
 
   /* ================= leak simulator ================= */

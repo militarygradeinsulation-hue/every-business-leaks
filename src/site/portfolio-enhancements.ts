@@ -165,6 +165,7 @@ function renderServicesPricing(): string {
     '<h2 id="pricing-h">Find It. <span>Fix It.</span> Scale It.</h2>',
     '<p>Every business leaks money. We find where, show you the evidence, and build the fix. <strong>You choose what happens next.</strong></p>',
     '</div>',
+    '<div id="pricing-tiles-mount" class="pricing-tiles-mount" aria-label="Interactive 3D pricing tiles"></div>',
     '<div class="service-choice-grid" aria-label="Three ways to work with Aetheris">' + cards + '</div>',
     '<div class="service-support">',
     '<div><span class="service-support-label">OPTIONAL / ONGOING SUPPORT</span><h3>Keep It Running.</h3><p>Ongoing Intelligence &amp; Optimization</p><p class="service-support-detail">Monitoring, support, maintenance, and continuous improvements.</p></div>',

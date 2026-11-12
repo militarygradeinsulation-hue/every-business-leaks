@@ -6,6 +6,7 @@ import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
 import { buildSlides, reportSlides } from "@/site/portfolio-carousel-data";
 import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
+import { ServicePricingTiles } from "@/components/service-pricing-tiles";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
 import v4Css from "@/site/jt-v4-effects.css?raw";
@@ -29,7 +30,7 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { builds: HTMLElement; archive: HTMLElement; people: HTMLElement };
+type PortfolioMounts = { builds: HTMLElement; archive: HTMLElement; people: HTMLElement; pricing: HTMLElement | null };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -89,8 +90,9 @@ function Index() {
     const builds = document.getElementById("systems-motion-carousel");
     const archive = document.getElementById("golden-archive-flow");
     const people = document.getElementById("mindprint-examples-mount");
+    const pricing = document.getElementById("pricing-tiles-mount");
     if (builds && archive && people) {
-      setMounts({ builds, archive, people });
+      setMounts({ builds, archive, people, pricing });
     }
   }, []);
 
@@ -180,6 +182,10 @@ function Index() {
           autoplayDelay={3600}
         />,
         mounts.archive,
+      )}
+      {mounts?.pricing && createPortal(
+        <ServicePricingTiles />,
+        mounts.pricing,
       )}
     </>
   );

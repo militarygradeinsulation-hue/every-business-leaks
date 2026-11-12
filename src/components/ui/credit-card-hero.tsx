@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * The banking mockup is replaced by business-intelligence microcards.
  * The top-level tile keeps the same mouse-driven spring/3D treatment.
  */
-export interface CreditCardHeroProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CreditCardHeroProps extends Omit<React.HTMLAttributes<HTMLDivElement>, keyof MotionProps> {
   headline: string;
   subtext: string;
   cta: string;

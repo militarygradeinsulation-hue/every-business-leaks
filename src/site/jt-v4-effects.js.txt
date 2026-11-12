@@ -80,6 +80,9 @@
   }
   document.querySelectorAll('.card').forEach(function(c){ tilt(c,14,10,20); });
   document.querySelectorAll('.case').forEach(function(c){ tilt(c,10,8,14); });
+  // Preserve pointer depth on the live Mindprint and Golden Report fallback
+  // cards after the old featured Work/cards markup was replaced.
+  document.querySelectorAll('.mindprint-fallback-card, .golden-book-item').forEach(function(c){ tilt(c,9,6,10); });
   var ad = document.querySelector('.pframe.ad'); if (ad) tilt(ad,6,4,0);
 
   /* ---------- magnetic buttons ---------- */

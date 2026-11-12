@@ -98,3 +98,34 @@ html.has-cur .cur,html.has-cur .cur-dot{visibility:visible}
  .cur,.cur-dot{display:none!important}
  .sim-stage{min-height:clamp(320px,75vw,460px)}
 }
+
+
+/* Restored atmospheric layer. Original WebGL particles remain the primary
+   background. This layer keeps moving when a GPU/context is unavailable. */
+.aetheris-atmosphere{
+  position:fixed;inset:-24%;z-index:0;pointer-events:none;opacity:.26;
+  background:
+    radial-gradient(ellipse at 32% 44%,rgba(221,116,63,.24),transparent 35%),
+    radial-gradient(ellipse at 72% 30%,rgba(81,143,242,.23),transparent 38%),
+    radial-gradient(ellipse at 51% 82%,rgba(204,160,91,.12),transparent 45%);
+  filter:blur(12px);
+  animation:aetheris-atmosphere-drift 23s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+body.aetheris-bg-fallback .aetheris-atmosphere{opacity:.78;filter:blur(7px)}
+@keyframes aetheris-atmosphere-drift{
+  0%{transform:translate3d(-4%,-2%,0) scale(1) rotate(-2deg)}
+  50%{transform:translate3d(3%,1%,0) scale(1.09) rotate(1deg)}
+  100%{transform:translate3d(-1%,4%,0) scale(1.04) rotate(3deg)}
+}
+body.aetheris-bg-fallback #gl{background:radial-gradient(ellipse at 60% 40%,#13264b,#060a14 72%)}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  /* Keep subtle scroll-based depth on touch devices. Mouse tilt remains off. */
+  .fx .scene .copy{
+    transform:translate3d(0,calc(var(--vel,0) * -4px),0)!important;
+    will-change:transform;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .aetheris-atmosphere{animation:none!important;transform:none!important;opacity:.18}
+}

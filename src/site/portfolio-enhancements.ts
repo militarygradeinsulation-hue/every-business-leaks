@@ -1,3 +1,5 @@
+import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
+
 /**
  * Portfolio additions based on the companion Joseph Toney resume and build catalog.
  * Keep this content separate from the original large imported HTML file.
@@ -87,6 +89,25 @@ function renderBuildGallery(builds: PortfolioBuild[]): string {
   </section>`;
 }
 
+function renderMindprintWork(): string {
+  const cards = MINDPRINT_PORTFOLIO_EXAMPLES.map(person =>
+    `<a class="mindprint-fallback-card" href="${escapeHtml(person.href)}" target="_blank" rel="noopener noreferrer">
+      <img src="${escapeHtml(person.src)}" alt="${escapeHtml(person.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <span><strong>${escapeHtml(person.name)}</strong><small>${escapeHtml(person.category)}</small></span>
+    </a>`
+  ).join("\n");
+  return `<section class="work mindprint-work" id="work" data-state="3" data-x="0" aria-labelledby="work-h">
+    <div class="work-head scene-lite">
+      <p class="mindprint-kicker">MINDPRINT / THE PEOPLE BEHIND THE BUSINESS</p>
+      <h2 class="big" id="work-h"><span class="l"><span>Walk in</span></span><span class="l"><span class="red">knowing.</span></span></h2>
+      <p class="lede">Explore four actual public Mindprint examples. Select a face, read the evidence, and open the original public report.</p>
+    </div>
+    <div id="mindprint-examples-mount" class="mindprint-examples-mount" aria-label="Interactive public Mindprint examples"></div>
+    <div class="mindprint-work-fallback" aria-label="Four public Mindprint examples">${cards}</div>
+    <p class="mindprint-disclaimer">Illustrative public-source research. These are not testimonials, endorsements, or private psychological profiles.</p>
+  </section>`;
+}
+
 function renderExperience(): string {
   return `<section class="portfolio-experience" id="experience" aria-labelledby="portfolio-experience-title">
     <div class="portfolio-experience-head">
@@ -135,9 +156,9 @@ function renderNavigation(original: string): string {
   const currentHeader = original.match(/<header class="nav">[\s\S]*?<\/header>/)?.[0];
   if (!currentHeader) return original;
 
-  const brand = currentHeader.match(/<a class="mark"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  const brand = '<a class="mark" href="#top" aria-label="Aetheris Technology home">AETHERIS TECHNOLOGY</a>';
   const booking = currentHeader.match(/<a class="navcta"[^>]*>[\s\S]*?<\/a>/)?.[0];
-  if (!brand || !booking) return original;
+  if (!booking) return original;
 
   const items = sectionLinks
     .map(([label, hash]) => `<a href="${hash}">${label}</a>`)
@@ -169,52 +190,42 @@ type GoldenReport = {
   exposure: string;
   pages: number;
   href: string;
-  onlineHref: string;
-  pdfPages: number;
   cover: string;
   area: string;
   findings: string;
   group: "featured" | "archive";
-  pdf?: string;
-  editionLabel?: string;
-  needsReview?: boolean;
 };
 
-/** Single verified source for every portfolio Golden Report. */
+/**
+ * Only PDFs confirmed in the source Mindprint repository:
+ * militarygradeinsulation-hue/mindsteal/public/golden-reports.
+ * Cards open those exact files, not recreated text/HTML editions.
+ */
+const ORIGINAL_PDFS = "https://businessforensics.tech/golden-reports/";
 export const goldenReports: GoldenReport[] = [
-  { slug: "shamrock-companies", company: "Shamrock Companies", subject: "Tim Berry", exposure: "$1.51M – $2.12M", pages: 79, href: "/reports/shamrock-companies.pdf", onlineHref: "/reports/shamrock-companies.html", pdfPages: 109, cover: "/covers/shamrock-companies.svg", area: "Marketing / Services", findings: "Service presentation, messaging, and conversion friction", group: "featured" },
-  { slug: "tcc-rocks", company: "TCC", subject: "Retail Operations", exposure: "$371K – $626K", pages: 74, href: "/reports/tcc-rocks.pdf", onlineHref: "/reports/tcc-rocks.html", pdfPages: 104, cover: "/covers/tcc-rocks.svg", area: "Wireless Retail", findings: "Duplicated promotions, visibility, and conversion paths", group: "featured" },
-  { slug: "1795-group", company: "1795 Group", subject: "Tim Jordan", exposure: "$375K – $791K", pages: 66, href: "/reports/1795-group.pdf", onlineHref: "/reports/1795-group.html", pdfPages: 93, cover: "/covers/1795-group.svg", area: "Consulting / Professional Services", findings: "Service clarity, lead capture, and performance tracking", group: "featured" },
-  { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: "/reports/stay-dry-roofing.pdf", onlineHref: "/reports/stay-dry-roofing.html", pdfPages: 39, cover: "/covers/stay-dry-roofing.svg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
-  { slug: "degrandis-consulting", company: "DeGrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: "/reports/degrandis-consulting.pdf", onlineHref: "/reports/degrandis-consulting.html", pdfPages: 41, cover: "/covers/degrandis-consulting.svg", area: "Consulting", findings: "13 priced leaks · Grade F", group: "archive" },
-  { slug: "gpd-group", company: "GPD Group", subject: "Prepared for Joe Ciuni", exposure: "$333K – $437K", pages: 24, href: "/reports/gpd-group.pdf", onlineHref: "/reports/gpd-group.html", pdfPages: 44, cover: "/covers/gpd-group.svg", area: "Architecture / Engineering", findings: "12 priced leaks · Grade C", group: "archive" },
-  { slug: "hamida-architects", company: "Hamida Architects", subject: "Architecture", exposure: "$218K – $354K", pages: 71, href: "/reports/hamida-architects.pdf", onlineHref: "/reports/hamida-architects.html", pdfPages: 95, cover: "/covers/hamida-architects.svg", area: "Architecture", findings: "Complete forensic file", group: "archive" },
-  { slug: "purpose-and-glow", company: "Purpose & Glow Career Solutions", subject: "Contact page scan", exposure: "$213K – $329K", pages: 14, editionLabel: "14 chapters · Unverified draft", needsReview: true, href: "/reports/purpose-and-glow.pdf", onlineHref: "/reports/purpose-and-glow.html", pdfPages: 28, cover: "/covers/purpose-and-glow.svg", area: "Career Services", findings: "Grade F · Findings marked unverified", group: "archive" },
+  { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: ORIGINAL_PDFS + "stay-dry-roofing.pdf", cover: ORIGINAL_PDFS + "stay-dry-roofing-cover.jpg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
+  { slug: "degrandis-consulting", company: "Degrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: ORIGINAL_PDFS + "joe-degrandis.pdf", cover: ORIGINAL_PDFS + "joe-degrandis-cover.jpg", area: "Professional Services", findings: "13 priced leaks · Grade F", group: "archive" },
+  { slug: "gpd-group", company: "GPD Group", subject: "Prepared for Joe Ciuni", exposure: "$333K – $437K", pages: 24, href: ORIGINAL_PDFS + "joe-ciuni.pdf", cover: ORIGINAL_PDFS + "joe-ciuni-cover.jpg", area: "Architecture / Engineering", findings: "12 priced leaks · Grade C", group: "archive" },
+  { slug: "hamida-architects", company: "Hamida Architects", subject: "Architecture", exposure: "$218K – $354K", pages: 71, href: ORIGINAL_PDFS + "hamida-architects.pdf", cover: ORIGINAL_PDFS + "hamida-architects-cover.jpg", area: "Architecture", findings: "Complete forensic file", group: "archive" },
 ];
 
-/** One book component for Work and Reports. A PDF report retains the existing viewer hook. */
+/** Direct browser-native PDF links with the actual original report covers. */
 export function GoldenReportBook(report: GoldenReport, index: number): string {
   const href = escapeHtml(report.href);
-  const pdf = "";
   return `<article class="golden-book-item">
-    <a class="golden-book-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF of the ${escapeHtml(report.company)} Golden Report">
+    <a class="golden-book-link" href="${href}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="Open original ${escapeHtml(report.pages.toString())}-page PDF for ${escapeHtml(report.company)}">
       <span class="golden-book-visual">
-        <img src="${escapeHtml(report.cover)}" alt="Golden Report book cover for ${escapeHtml(report.company)}" width="800" height="1200" loading="lazy">
+        <img src="${escapeHtml(report.cover)}" alt="Original Golden Report cover for ${escapeHtml(report.company)}" width="595" height="842" loading="lazy">
       </span>
       <span class="golden-book-title-for-viewer" hidden><h3>${escapeHtml(report.company)}</h3></span>
     </a>
     <div class="golden-book-info">
-      <span class="golden-book-index">GOLDEN REPORT / ${String(index + 1).padStart(2, "0")} · ${escapeHtml(report.area)}</span>
+      <span class="golden-book-index">ORIGINAL GOLDEN REPORT / ${String(index + 1).padStart(2, "0")} · ${escapeHtml(report.area)}</span>
       <h3>${escapeHtml(report.company)}</h3>
       <p>${escapeHtml(report.subject)}</p>
-      ${report.needsReview ? '<p class="golden-book-verification">Unverified · Needs review</p>' : ""}
       <div class="golden-book-exposure"><span>Modeled annual exposure</span><strong>${escapeHtml(report.exposure)}</strong></div>
-      <a class="golden-book-read" href="${href}" target="_blank" rel="noopener noreferrer">Open Report PDF <span aria-hidden="true">↗</span></a>
-      <div class="golden-report-actions">
-        <a class="golden-book-download" href="${href}" download="${escapeHtml(report.slug)}.pdf">Download PDF</a>
-        <a class="golden-book-online" href="${escapeHtml(report.onlineHref)}">Read online</a>
-      </div>
-      <span class="golden-book-pages">${report.needsReview ? "Unverified draft · " : ""}${report.pages} source ${report.needsReview ? "chapters" : "pages"} · ${report.pdfPages}-page PDF text edition</span>
+      <a class="golden-book-read" href="${href}" target="_blank" rel="noopener noreferrer" type="application/pdf">Open original PDF <span aria-hidden="true">↗</span></a>
+      <span class="golden-book-pages">${report.pages} pages · Original PDF</span>
     </div>
   </article>`;
 }
@@ -223,33 +234,17 @@ function renderGoldenReportGrid(reports: GoldenReport[], offset: number): string
   return `<div class="golden-book-grid">${reports.map((report, i) => GoldenReportBook(report, offset + i)).join("\n")}</div>`;
 }
 
-function renderGoldenReportBooks(): string {
-  return `<div class="golden-book-shelf" id="golden-report-books" aria-labelledby="golden-report-books-title">
-    <div class="golden-book-heading">
-      <div><p class="golden-book-kicker">SELECTED WORK / AETHERIS BUSINESS FORENSICS</p>
-        <h2 id="golden-report-books-title">The Golden <span>Reports.</span></h2>
-      </div>
-      <p>Three forensic investigations shown in the full-size 3D book collection. Select a cover to read the report.</p>
-    </div>
-    <div id="golden-featured-flow" class="portfolio-report-flow-mount" aria-label="Featured Golden Report book carousel"></div>
-    <div class="golden-report-fallback" aria-label="Featured Golden Reports">
-      ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "featured"), 0)}
-    </div>
-    <p class="golden-book-notice">Financial figures are modeled exposure estimates, not confirmed losses. Downloadable PDFs contain source-based text editions; original PDF graphics and page layouts are not reproduced.</p>
-  </div>`;
-}
-
 function renderArchivedGoldenReports(): string {
   return `<section class="cases" id="reports" aria-labelledby="cases-h">
     <div class="sec">
-      <h2 class="big" id="cases-h"><span class="l"><span>Read the</span></span><span class="l"><span class="red">evidence.</span></span></h2>
-      <p class="lede">Five additional Golden Reports in a full-size 3D book collection. Select a cover to read the source-based report.</p>
+      <h2 class="big" id="cases-h"><span class="l"><span>Original</span></span><span class="l"><span class="red">Golden Reports.</span></span></h2>
+      <p class="lede">Four complete original PDFs from Mindprint, with their original cover art. Select a cover to open the actual document.</p>
     </div>
-    <div id="golden-archive-flow" class="portfolio-report-flow-mount" aria-label="Golden Report archive carousel"></div>
-    <div class="golden-report-fallback" aria-label="Archived Golden Reports">
-      ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "archive"), goldenReports.filter(report => report.group === "featured").length)}
+    <div id="golden-archive-flow" class="portfolio-report-flow-mount" aria-label="Original Golden Report PDF carousel"></div>
+    <div class="golden-report-fallback" aria-label="Four original Golden Report PDFs">
+      ${renderGoldenReportGrid(goldenReports, 0)}
     </div>
-    <p class="golden-book-notice">Annual figures are modeled estimates, not verified losses. Each cover opens a downloadable PDF text edition with the source findings; original PDF artwork is not reproduced.</p>
+    <p class="golden-book-notice">Modeled annual financial exposure is an estimate, not independently verified loss or recovered revenue. Every link opens the original PDF, not an HTML reconstruction.</p>
   </section>`;
 }
 
@@ -261,10 +256,7 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
   return renderNavigation(original)
     .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
-    .replace('<section class="work"', `${simulator}\n  <section class="work"`)
-    .replace("67 live products. Drag through a few that find leaks and fix them.",
-      "Six featured builds. Then explore the full project library below.")
-    .replace('<div class="work-foot">', `${renderGoldenReportBooks()}\n    <div class="work-foot">`)
+    .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, `${simulator}\n${renderMindprintWork()}`)
     .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}`)
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
 }

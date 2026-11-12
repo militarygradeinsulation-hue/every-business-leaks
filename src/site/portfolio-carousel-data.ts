@@ -16,11 +16,11 @@ export const buildSlides: LensSlide[] = sortForPresentation(builds).map((build, 
 
 export const reportSlides = (group: "featured" | "archive"): CarouselItem[] =>
   goldenReports.filter(report => report.group === group).map(report => ({
-    tag: report.needsReview ? "UNVERIFIED DRAFT" : "AETHERIS / GOLDEN REPORT",
+    tag: "AETHERIS / ORIGINAL GOLDEN REPORT",
     titleLine1: report.company,
-    titleLine2: report.needsReview ? "Needs review" : report.area,
-    desc: `${report.needsReview ? "Unverified modeled" : "Modeled"} exposure: ${report.exposure} per year. ${report.findings}.`,
+    titleLine2: report.area,
+    desc: `Modeled exposure: ${report.exposure} per year. ${report.findings}. Complete original PDF.`,
     img: report.cover,
-    ctaText: "Read the report",
+    ctaText: "Open original PDF",
     ctaUrl: report.href,
   }));

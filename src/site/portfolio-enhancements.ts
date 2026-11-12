@@ -91,16 +91,16 @@ function renderBuildGallery(builds: PortfolioBuild[]): string {
 
 function renderMindprintWork(): string {
   const cards = MINDPRINT_PORTFOLIO_EXAMPLES.map(person =>
-    `<a class="mindprint-fallback-card" href="${escapeHtml(person.href)}" target="_blank" rel="noopener noreferrer">
+    `<a class="mindprint-fallback-card" href="${escapeHtml(person.portfolioHref)}" aria-label="View ${escapeHtml(person.name)} full live Mindprint Intel Report">
       <img src="${escapeHtml(person.src)}" alt="${escapeHtml(person.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-      <span><strong>${escapeHtml(person.name)}</strong><small>${escapeHtml(person.category)}</small></span>
+      <span><strong>${escapeHtml(person.name)}</strong><small>View full live Mindprint ↗</small></span>
     </a>`
   ).join("\n");
   return `<section class="work mindprint-work" id="work" data-state="3" data-x="0" aria-labelledby="work-h">
     <div class="work-head scene-lite">
       <p class="mindprint-kicker">MINDPRINT / THE PEOPLE BEHIND THE BUSINESS</p>
       <h2 class="big" id="work-h"><span class="l"><span>Walk in</span></span><span class="l"><span class="red">knowing.</span></span></h2>
-      <p class="lede">Four complete, previously saved Mindprint Intel Reports. Select any face to open the original full report, with Quick, Full and Intel views, source evidence and citations. These are not summaries or newly generated scans.</p>
+      <p class="lede">Four complete, previously saved Mindprint Intel Reports. Select any face to open the entire live report inside this portfolio, with Quick, Full and Intel views, evidence and sources. No summaries or new scans.</p>
     </div>
     <div id="mindprint-examples-mount" class="mindprint-examples-mount" aria-label="Open the four original Mindprint Intel Reports"></div>
     <div class="mindprint-work-fallback" aria-label="Four complete Mindprint Intel Reports">${cards}</div>

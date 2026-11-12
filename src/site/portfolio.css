@@ -235,3 +235,43 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 /* Provenance stays visible beneath each modeled financial figure. */
 #reports .golden-book-evidence{color:var(--soft);font-size:12px;line-height:1.55;margin:0 0 8px;min-height:0}
 #reports .golden-book-download{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Aetheris CEO pricing choices; existing site animations remain untouched. */
+.service-pricing{position:relative;z-index:2;isolation:isolate;padding:clamp(88px,9vw,148px) var(--pad);background:radial-gradient(ellipse at 72% 12%,rgba(196,64,67,.15),transparent 38%),linear-gradient(150deg,rgba(8,15,28,.97),rgba(10,14,26,.98));border-top:1px solid rgba(238,242,248,.16)}
+.service-pricing-shell{max-width:1460px;margin:0 auto}
+.service-pricing-head{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:clamp(32px,4vw,58px)}
+.service-pricing-head .portfolio-kicker{margin-bottom:21px;color:#f07880}
+.service-pricing-head h2{margin:0;color:#fff;font-weight:850;font-variation-settings:'wdth' 125;font-size:clamp(44px,7.6vw,112px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.service-pricing-head h2 span{color:#eb565f}
+.service-pricing-head>p:last-child{max-width:810px;margin:27px 0 0;color:#bdc9da;font-size:clamp(16px,1.55vw,20px);line-height:1.5}
+.service-pricing-head strong{color:#fff;font-weight:750}
+.service-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.service-choice{position:relative;display:flex;flex-direction:column;min-width:0;min-height:395px;padding:clamp(25px,2.7vw,39px);border:1px solid rgba(238,242,248,.16);border-radius:20px;background:linear-gradient(160deg,rgba(32,43,64,.74),rgba(10,17,30,.88));box-shadow:0 14px 42px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.8,.1,1),border-color .25s,background .25s}
+.service-choice:hover{transform:translateY(-5px);border-color:rgba(240,100,111,.74);background:linear-gradient(160deg,rgba(43,50,72,.88),rgba(13,20,35,.94))}
+.service-choice-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px;color:#f07880}
+.service-choice-step{font:750 11px/1.4 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.service-choice-arrow{font-size:23px;font-weight:400;line-height:1;opacity:.75}
+.service-choice h3{margin:0 0 9px;color:#fff;font-size:clamp(33px,3.5vw,53px);line-height:1;font-weight:850;letter-spacing:-.04em;text-transform:uppercase}
+.service-choice-name{margin:0;color:#d5dce7;font-size:15px;line-height:1.4;font-weight:650}
+.service-choice-price{margin:27px 0 22px;color:#fff;font-size:clamp(28px,2.9vw,40px);line-height:1.12;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.service-choice-description{margin:0 0 24px;color:#b8c4d6;font-size:15px;line-height:1.6;flex:1}
+.service-choice-result{margin:auto 0 0;padding-top:17px;border-top:1px solid rgba(238,242,248,.15);color:#f3a0a5;font:750 12px/1.5 var(--f);letter-spacing:.035em}
+.service-support{display:flex;align-items:center;justify-content:space-between;gap:18px 44px;margin-top:22px;padding:clamp(25px,3vw,38px);border:1px solid rgba(238,242,248,.18);border-radius:18px;background:rgba(24,35,52,.62)}
+.service-support-label,.service-proof-kicker{display:block;color:#ee7a82;font:750 11px/1.5 ui-monospace,monospace;letter-spacing:.17em}
+.service-support h3{margin:10px 0 5px;color:#fff;font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:850}
+.service-support p{margin:0;color:#d4deeb;font-size:15px;line-height:1.5}
+.service-support .service-support-detail{margin-top:10px;color:#aebcd1;font-size:14px}
+.service-support .service-support-price{color:#fff;font-weight:850;font-size:clamp(26px,3.5vw,43px);line-height:1.05;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.service-support-price span{display:block;margin-top:7px;font-weight:650;font-size:14px;letter-spacing:0;text-align:right;color:#bbc7d8}
+.service-proof{display:flex;align-items:center;justify-content:space-between;gap:24px 52px;margin-top:clamp(22px,3vw,36px);padding:clamp(28px,4vw,51px);border:1px solid rgba(239,111,118,.45);border-radius:22px;background:radial-gradient(circle at 0 0,rgba(211,52,64,.19),transparent 65%),rgba(13,21,35,.78)}
+.service-proof h3{margin:9px 0 12px;color:#fff;text-transform:uppercase;font-size:clamp(27px,3.2vw,46px);line-height:1.06;font-weight:850;letter-spacing:-.035em}
+.service-proof p{max-width:700px;margin:0;color:#c7d2df;font-size:clamp(15px,1.4vw,18px);line-height:1.55}
+.service-proof strong{display:block;margin-top:16px;color:#fff;font-size:14px}
+.service-proof-cta{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:56px;max-width:100%;padding:14px 25px;border-radius:999px;background:#ca4147;border:1px solid #d8515a;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;transition:transform .25s,background .25s}
+.service-proof-cta:hover,.service-proof-cta:focus-visible{background:#e6545e;transform:translateY(-2px);color:#fff}
+.service-proof-cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.service-pricing-terms{margin:22px 3px 0;max-width:1100px;font-size:12px;line-height:1.65;color:#9faec2}
+@media(max-width:1100px){.service-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-choice:last-child{grid-column:1/-1;min-height:0}.service-choice:last-child .service-choice-description{max-width:650px}.service-proof{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.service-pricing{padding:82px 19px}.service-pricing-head h2{font-size:clamp(43px,12vw,74px)}.service-choice-grid{grid-template-columns:1fr}.service-choice,.service-choice:last-child{grid-column:auto;min-height:0;padding:26px}.service-choice-price{white-space:normal}.service-support{align-items:flex-start;flex-direction:column}.service-support-price span{text-align:left}.service-proof{padding:28px 23px}.service-proof-cta{width:100%}}
+@media(prefers-reduced-motion:reduce){.service-choice,.service-proof-cta{transition:none}.service-choice:hover,.service-proof-cta:hover{transform:none}}

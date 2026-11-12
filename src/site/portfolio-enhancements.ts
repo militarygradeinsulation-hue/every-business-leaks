@@ -249,7 +249,6 @@ function renderArchivedGoldenReports(): string {
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */
-/** Compose the page on both server and client so the original HTML stays intact. */
 export function enhancePortfolioPage(original: string, builds: PortfolioBuild[], simulator: string, chrome: string): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
     return original;

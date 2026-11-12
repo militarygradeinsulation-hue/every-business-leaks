@@ -48,7 +48,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 });
 
-describe("Work now displays real Mindprint examples", () => {
+describe("Work opens original saved full Mindprint Intel Reports", () => {
   it("replaces the entire Built and Running section, including its large copied screenshots", () => {
     const work = doc.querySelector<HTMLElement>("#work");
     expect(work).not.toBeNull();
@@ -62,15 +62,15 @@ describe("Work now displays real Mindprint examples", () => {
     expect(work?.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
   });
 
-  it("uses the original four Mindprint faces and public report URLs, never stock testimonials", () => {
+  it("uses original saved Intel Report share links rather than editorial sample profiles", () => {
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.name)).toEqual([
       "Alex Hormozi", "Codie Sanchez", "Gary Vaynerchuk", "Justin Welsh",
     ]);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.href)).toEqual([
-      "https://mindsteal.lovable.app/examples/alex-hormozi",
-      "https://mindsteal.lovable.app/examples/codie-sanchez",
-      "https://mindsteal.lovable.app/examples/gary-vaynerchuk",
-      "https://mindsteal.lovable.app/examples/justin-welsh",
+      "https://businessforensics.tech/shared-intel/b3duZXI.XOkkyYu5Cuw3_sdeX6zAMiN3vD7uWP3X8q6Dh6pA1-M",
+      "https://businessforensics.tech/shared-intel/b3duZXI._SWaQWj6_udrvjQG5Z-fpobIX-Ef-jB6kCtQHjscD8g",
+      "https://businessforensics.tech/shared-intel/b3duZXI.49YOAHG-6GHVsh7KBf6DkQn7XIr9OXyupzN34WjkAbI",
+      "https://businessforensics.tech/shared-intel/b3duZXI.PAT1Ereym5t2C_35SnyhGT-yQU49QJnF4L8AL5q55OI",
     ]);
     const cards = [...doc.querySelectorAll<HTMLAnchorElement>(".mindprint-fallback-card")];
     cards.forEach((card, i) => {
@@ -80,7 +80,7 @@ describe("Work now displays real Mindprint examples", () => {
       expect(card.rel).toContain("noopener");
       expect(card.querySelector("img")?.getAttribute("src")).toBe(person.src);
       expect(person.fallbackSrc).toMatch(/^https:\/\//);
-      expect(new URL(person.href).pathname).toBe("/examples/" + person.name.toLowerCase().replace(/\s+/g, "-"));
+      expect(new URL(person.href).pathname).toMatch(/^\/shared-intel\/b3duZXI\.[A-Za-z0-9_-]{43}$/);
     });
     const animated = file("src/components/ui/animated-testimonials.tsx");
     expect(animated).toContain("AnimatePresence");

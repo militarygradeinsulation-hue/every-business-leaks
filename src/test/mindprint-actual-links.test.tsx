@@ -12,15 +12,19 @@ import simulator from "@/site/jt-v4-simulator.html?raw";
 import chrome from "@/site/jt-v4-chrome.html?raw";
 
 describe("Every Business Leaks public Mindprint links", () => {
-  it("shows four stable, actual Mindprint example destinations", () => {
+  it("opens four original owner-approved full saved Intel Reports", () => {
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(p => new URL(p.href).pathname)).toEqual([
-      "/examples/alex-hormozi",
-      "/examples/codie-sanchez",
-      "/examples/gary-vaynerchuk",
-      "/examples/justin-welsh",
+      "/shared-intel/b3duZXI.XOkkyYu5Cuw3_sdeX6zAMiN3vD7uWP3X8q6Dh6pA1-M",
+      "/shared-intel/b3duZXI._SWaQWj6_udrvjQG5Z-fpobIX-Ef-jB6kCtQHjscD8g",
+      "/shared-intel/b3duZXI.49YOAHG-6GHVsh7KBf6DkQn7XIr9OXyupzN34WjkAbI",
+      "/shared-intel/b3duZXI.PAT1Ereym5t2C_35SnyhGT-yQU49QJnF4L8AL5q55OI",
     ]);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.every(p =>
-      new URL(p.href).origin === "https://mindsteal.lovable.app"
+      new URL(p.href).origin === "https://businessforensics.tech"
+    )).toBe(true);
+    expect(MINDPRINT_PORTFOLIO_EXAMPLES.every(p =>
+      new URL(p.href).pathname.startsWith("/shared-intel/b3duZXI.") &&
+      new URL(p.href).pathname.split(".")[1]?.length === 43
     )).toBe(true);
   });
 
@@ -29,7 +33,7 @@ describe("Every Business Leaks public Mindprint links", () => {
       testimonials: MINDPRINT_PORTFOLIO_EXAMPLES, autoplay: false,
     }));
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/examples/"]')];
+    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/shared-intel/"]')];
     expect(exampleLinks).toHaveLength(6); // main portrait, four thumbnails, and CTA
     const selected = MINDPRINT_PORTFOLIO_EXAMPLES[0]!;
     expect(exampleLinks.filter(link => link.href === selected.href)).toHaveLength(3);
@@ -38,9 +42,14 @@ describe("Every Business Leaks public Mindprint links", () => {
     }
     expect(exampleLinks.every(link => link.target === "_blank")).toBe(true);
     expect(exampleLinks.every(link => link.rel.includes("noopener"))).toBe(true);
-    expect(doc.querySelector('a[aria-label="Open Alex Hormozi public Mindprint report"]')).not.toBeNull();
+    expect(doc.querySelector('a[aria-label="Open Alex Hormozi complete original Mindprint Intel Report"]')).not.toBeNull();
     expect(doc.querySelectorAll('button[aria-label^="Previous Mindprint"],button[aria-label^="Next Mindprint"]').length).toBe(2);
     expect(doc.querySelectorAll('button[aria-label^="Show "]')).toHaveLength(0);
+    expect(html).toContain("Open complete Mindprint");
+    expect(html).toContain("Complete saved Intel Report");
+    expect(html).toContain("Quick, Full, and Intel");
+    expect(html).not.toContain("What this example shows");
+    expect(html).not.toContain("Open the actual Mindprint example");
   });
 
   it("keeps four direct links in the no-JavaScript fallback gallery", () => {

@@ -31,13 +31,15 @@ describe("Working top navigation", () => {
     expect(header?.querySelector("details.mobile-nav > summary")).toBeTruthy();
   });
 
-  it("preserves the top and booking links", () => {
+  it("preserves top and booking links and adds the authenticated portal gateway", () => {
     expect(header?.querySelector<HTMLAnchorElement>(".mark")?.hash).toBe("#top");
     expect(header?.querySelector<HTMLAnchorElement>(".navcta")?.href).toContain("cal.com/aetheristechnology/");
+    expect(header?.querySelector<HTMLAnchorElement>(".nav-portal")?.getAttribute("href")).toBe("/portal");
+    expect(header?.querySelector<HTMLAnchorElement>(".nav-portal-mobile")?.getAttribute("href")).toBe("/portal");
   });
 });
 
-describe("Portfolio experience and build reel", () => {
+describe("Portfolio experience and curved build lens", () => {
   it("imports all 67 distinct linked builds", () => {
     expect(catalog).toHaveLength(67);
     expect(new Set(catalog.map(build => build.url)).size).toBe(67);
@@ -47,12 +49,12 @@ describe("Portfolio experience and build reel", () => {
     )).toBe(true);
   });
 
-  it("renders each build in one accessible primary card and one hidden scrolling copy", () => {
-    expect(doc.querySelectorAll(".build-reel-card")).toHaveLength(134);
-    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
-    expect(doc.querySelectorAll('.build-reel-set[aria-hidden="true"] .build-reel-card')).toHaveLength(67);
-    expect(doc.querySelectorAll('.build-reel-set[aria-hidden="true"] .build-reel-card:not([tabindex="-1"])')).toHaveLength(0);
-    expect(doc.querySelectorAll(".build-reel-lane")).toHaveLength(2);
+  it("mounts the supplied 3D carousel and retains all 67 clickable build links as a fallback index", () => {
+    expect(doc.querySelectorAll(".build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll(".build-reel-lane")).toHaveLength(0);
+    expect(doc.getElementById("systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector(".build-library-details > summary")?.textContent).toContain("67");
+    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
   });
 
   it("keeps the featured work, report gallery, experience and contact section in order", () => {
@@ -102,7 +104,7 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
   });
 
   it("preserves the build gallery, reports, modal and contact actions", () => {
-    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
@@ -130,6 +132,8 @@ describe("Golden Report book shelf in existing Work section", () => {
     expect(shelf).not.toBeNull();
     expect(doc.querySelector("#work")?.contains(shelf)).toBe(true);
     expect(shelf?.querySelectorAll(".golden-book-item")).toHaveLength(3);
+    expect(doc.getElementById("golden-featured-flow")).not.toBeNull();
+    expect(doc.getElementById("golden-archive-flow")).not.toBeNull();
     expect(shelf?.querySelectorAll(".golden-book-visual img")).toHaveLength(3);
     expect(shelf?.querySelector("h2")?.textContent).toContain("Golden");
   });
@@ -152,7 +156,7 @@ describe("Golden Report book shelf in existing Work section", () => {
   it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
     expect(shelf?.textContent).toContain("modeled exposure estimates");
     expect(shelf?.textContent).toContain("not the original PDF layout");
-    expect(doc.querySelectorAll(".build-reel-set:not([aria-hidden]) .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
   });

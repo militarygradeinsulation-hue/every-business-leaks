@@ -53,6 +53,8 @@ export function CoverFlowCarousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const touchStartX = useRef(0);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
   const total = items.length;
 
   const nextSlide = useCallback(() => {
@@ -64,23 +66,30 @@ export function CoverFlowCarousel({
   }, [total]);
 
   const goToSlide = (idx: number) => {
-    setCurrentIndex(idx % total);
+    setCurrentIndex((idx + total) % total);
   };
 
   useEffect(() => {
-    if (!autoplay || isHovered || total <= 1) return;
+    if (!autoplay || !inView || isHovered || total <= 1 ||
+        (typeof document !== "undefined" && document.hidden) ||
+        (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const interval = setInterval(nextSlide, autoplayDelay);
     return () => clearInterval(interval);
-  }, [autoplay, autoplayDelay, isHovered, nextSlide, total]);
+  }, [autoplay, autoplayDelay, isHovered, nextSlide, total, inView]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prevSlide();
-      if (e.key === "ArrowRight") nextSlide();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [nextSlide, prevSlide]);
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)));
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  // Key events belong to this carousel, never the full document.
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -98,9 +107,17 @@ export function CoverFlowCarousel({
 
   return (
     <section
-      className={`relative w-full min-h-[760px] flex items-center justify-center overflow-hidden py-12 select-none ${className}`}
+      ref={rootRef}
+      tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={sectionLabel || "Golden Report carousel"}
+      onKeyDown={handleKeyDown}
+      className={`relative w-full flex items-center justify-center overflow-hidden select-none ${className}`}
       style={{
-        backgroundColor: "#0c0a09",
+        backgroundColor: "#080f1c",
+        minHeight: "clamp(570px, 61vw, 750px)",
+        padding: "clamp(24px,3vw,38px) 0",
         color: "#ffffff",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
@@ -154,8 +171,13 @@ export function CoverFlowCarousel({
 
         {/* 3D Coverflow Stage */}
         <div
-          className="relative w-full h-[520px] flex justify-center items-center mb-8"
-          style={{ perspective: "1400px" }}
+          className="relative w-full flex justify-center items-center mb-4"
+          style={{
+            perspective: "1400px",
+            height: "clamp(350px, 44vw, 520px)",
+            "--flow-near": "clamp(145px, 22vw, 285px)",
+            "--flow-far": "clamp(245px, 43vw, 510px)",
+          } as React.CSSProperties}
         >
           {items.map((item, idx) => {
             const offset = (idx - currentIndex + total) % total;
@@ -173,22 +195,22 @@ export function CoverFlowCarousel({
               zIndex = 30;
               filter = "brightness(1)";
             } else if (offset === 1) {
-              transform = "translateX(285px) scale(0.84) rotateY(-24deg)";
+              transform = "translateX(var(--flow-near)) scale(0.84) rotateY(-24deg)";
               opacity = 0.65;
               zIndex = 20;
               filter = "brightness(0.75)";
-            } else if (offset === 2) {
-              transform = "translateX(510px) scale(0.68) rotateY(-38deg)";
+            } else if (offset === 2 && total > 4) {
+              transform = "translateX(var(--flow-far)) scale(0.68) rotateY(-38deg)";
               opacity = 0.38;
               zIndex = 10;
               filter = "brightness(0.55) blur(1px)";
             } else if (offset === total - 1) {
-              transform = "translateX(-285px) scale(0.84) rotateY(24deg)";
+              transform = "translateX(calc(-1 * var(--flow-near))) scale(0.84) rotateY(24deg)";
               opacity = 0.65;
               zIndex = 20;
               filter = "brightness(0.75)";
-            } else if (offset === total - 2) {
-              transform = "translateX(-510px) scale(0.68) rotateY(38deg)";
+            } else if (offset === total - 2 && total > 4) {
+              transform = "translateX(calc(-1 * var(--flow-far))) scale(0.68) rotateY(38deg)";
               opacity = 0.38;
               zIndex = 10;
               filter = "brightness(0.55) blur(1px)";
@@ -198,13 +220,18 @@ export function CoverFlowCarousel({
               <div
                 key={idx}
                 onClick={() => !isCenter && goToSlide(idx)}
+                role={!isCenter && opacity > 0 ? "button" : undefined}
+                tabIndex={!isCenter && opacity > 0 ? 0 : -1}
+                onKeyDown={(event) => {
+                  if (!isCenter && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); goToSlide(idx); }
+                }}
                 style={{
                   position: "absolute",
-                  width: "330px",
-                  height: "500px",
+                  width: "clamp(215px, 29vw, 330px)",
+                  height: "clamp(345px, 44vw, 500px)",
                   borderRadius: "18px",
                   overflow: "hidden",
-                  backgroundColor: "#171311",
+                  backgroundColor: "#101c2c",
                   border: "1px solid rgba(255, 255, 255, 0.12)",
                   transform,
                   opacity,
@@ -216,6 +243,7 @@ export function CoverFlowCarousel({
                     ? "0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(197,168,128,0.25)"
                     : "0 15px 35px rgba(0,0,0,0.5)",
                   cursor: isCenter ? "default" : "pointer",
+                  pointerEvents: opacity === 0 ? "none" : "auto",
                 }}
               >
                 {/* Photo */}
@@ -348,6 +376,8 @@ export function CoverFlowCarousel({
 
                     <a
                       href={item.ctaUrl || "#"}
+                      target={item.ctaUrl?.startsWith("/reports/") ? "_self" : "_blank"}
+                      rel="noopener noreferrer"
                       onClick={(e) => {
                         if (onCtaClick) {
                           e.preventDefault();
@@ -385,7 +415,7 @@ export function CoverFlowCarousel({
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          aria-label="Previous dish"
+          aria-label="Previous Golden Report"
           style={{
             position: "absolute",
             left: "24px",
@@ -412,7 +442,7 @@ export function CoverFlowCarousel({
 
         <button
           onClick={nextSlide}
-          aria-label="Next dish"
+          aria-label="Next Golden Report"
           style={{
             position: "absolute",
             right: "24px",

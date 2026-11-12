@@ -17,7 +17,7 @@ const css = file("src/site/portfolio.css");
 describe("Correct Every Business Leaks website branding", () => {
   it("replaces both visible Joseph Toney brand labels with Aetheris", () => {
     expect(doc.querySelector(".nav .mark")?.textContent?.trim()).toBe("AETHERIS TECHNOLOGY");
-    expect(doc.querySelector(".intro span")?.textContent?.trim()).toBe("AETHERIS");
+    expect(doc.querySelector(".intro span")?.textContent?.trim()).toBe("AETHERIS TECHNOLOGY");
     expect(doc.querySelector("#top .who b")?.textContent?.trim()).toBe("Aetheris Technology");
     expect(doc.querySelector("footer")?.textContent).toContain("© 2026 Aetheris Technology");
     expect(doc.querySelector("footer")?.textContent).not.toContain("© 2026 Joseph Toney");
@@ -34,8 +34,12 @@ describe("Correct Every Business Leaks website branding", () => {
     for (const id of expected) expect(doc.getElementById(id), id).not.toBeNull();
     expect(doc.querySelector<HTMLAnchorElement>(".nav-portal")?.getAttribute("href")).toBe("/portal");
     expect(doc.querySelector<HTMLAnchorElement>(".nav-portal-mobile")?.getAttribute("href")).toBe("/portal");
-    expect(css).toContain("background:rgba(173,31,44,.92)");
-    expect(css).toContain("border-color:#f47078");
+    const finalPortalRule = [...css.matchAll(/\.nav \.nav-portal\{([^}]+)\}/g)].at(-1)?.[1];
+    expect(finalPortalRule).toContain("background:#c44043");
+    expect(finalPortalRule).toContain("color:#fff");
+    expect(finalPortalRule).toContain("border-radius:9999px");
+    expect(finalPortalRule).toContain("font-weight:800");
+    expect(css).not.toContain("#f26a31");
     const portal = file("src/routes/portal.tsx");
     expect(portal).toContain('text-[#e0303c]');
     expect(portal).toContain('bg-[#e0303c]');
@@ -61,6 +65,12 @@ describe("Work now displays real Mindprint examples", () => {
   it("uses the original four Mindprint faces and public report URLs, never stock testimonials", () => {
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.name)).toEqual([
       "Alex Hormozi", "Codie Sanchez", "Gary Vaynerchuk", "Justin Welsh",
+    ]);
+    expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.href)).toEqual([
+      "https://forensicai.technology/shared-intel/b3duZXI.jhiOZDY_REMQPDIcMTohDrLb8sYqyrlEkdO97QVUis4",
+      "https://forensicai.technology/shared-intel/b3duZXI.jF6v6muEFdi6QvYEkLuUuuCWpWnVuzr_jp75fCrv66Y",
+      "https://forensicai.technology/shared-intel/b3duZXI.hOC7Q9v3TjG1pUgbN6MEFluXeNNR7xxnYoNiUWwLkro",
+      "https://forensicai.technology/shared-intel/b3duZXI.eBFjMFQ0Dq6fwDo0SopxogIOZQ5C8sCnhFvP1pA0y4M",
     ]);
     const cards = [...doc.querySelectorAll<HTMLAnchorElement>(".mindprint-fallback-card")];
     cards.forEach((card, i) => {

@@ -9,7 +9,7 @@ describe("Official contact destinations", () => {
     ["telephone", "tel:+13173762110"],
     ["email", "mailto:aetheris.technology@outlook.com"],
     ["business website", "https://BusinessForensics.tech"],
-    ["portfolio", "https://josephtoneymsbaibm.com"],
+    ["business home", "https://aetheris.technology/"],
     ["LinkedIn", "https://linkedin.com/in/thejosephtoney"],
   ];
 

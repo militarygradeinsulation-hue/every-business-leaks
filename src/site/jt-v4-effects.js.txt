@@ -1,9 +1,19 @@
 /* Original Aetheris portfolio V4 visual effects, preserved and made lifecycle-safe. */
-(function(){
+return (function(){
   // Prevent old effects from drawing to detached canvases on SPA navigation.
   var previous = window.__aetherisV4;
   if (previous && typeof previous.stop === 'function') previous.stop();
   var active = true, eventCleanup = [], observerCleanup = [], resourceCleanup = [];
+  // Cancel queued work as well as listeners when React leaves this page.
+  var frames = new Set(), timers = new Set();
+  function requestAnimationFrame(callback){
+    var id = window.requestAnimationFrame(function(now){ frames.delete(id); if (active) callback(now); });
+    frames.add(id); return id;
+  }
+  function setTimeout(callback, delay){
+    var id = window.setTimeout(function(){ timers.delete(id); if (active) callback(); }, delay);
+    timers.add(id); return id;
+  }
   function on(target, type, handler, options) {
     if (!target) return;
     target.addEventListener(type, handler, options);
@@ -13,11 +23,14 @@
     stop: function(){
       if (!active) return;
       active = false;
+      frames.forEach(function(id){ window.cancelAnimationFrame(id); });
+      timers.forEach(function(id){ window.clearTimeout(id); });
       eventCleanup.forEach(function(fn){ try { fn(); } catch(e){} });
       observerCleanup.forEach(function(ob){ try { ob.disconnect(); } catch(e){} });
       resourceCleanup.forEach(function(fn){ try { fn(); } catch(e){} });
       document.documentElement.classList.remove('has-cur');
       document.body.classList.remove('fx');
+      ['--mx', '--my', '--vel'].forEach(function(key){ document.documentElement.style.removeProperty(key); });
     }
   };
   var root = document.documentElement;
@@ -265,6 +278,14 @@
         var W=w*PR, H=h*PR, div = mobile?3:2; rtS=mkRT(W,H); rtA=mkRT(W/div,H/div); rtB=mkRT(W/div,H/div); finMat.uniforms.res.value.set(W,H); }
     }
     resize(); on(window,'resize', resize);
+    resourceCleanup.push(function(){
+      [scene, qScene].forEach(function(s){ s.traverse(function(object){
+        if (object.geometry) object.geometry.dispose();
+        if (object.material) object.material.dispose();
+      }); });
+      blurMat.dispose(); finMat.dispose();
+      [rtS, rtA, rtB].forEach(function(rt){ if (rt) rt.dispose(); });
+    });
 
     var CAM = [[0,0,9, 0,0],[0,-1.3,8.3, 0,-1.0],[0,.25,4.9, 0,0],[0,1.9,8.2, 0,-.1],[0,0,9.4, 0,0]];
     var sp=0, sxp=0.9, t0=performance.now(), intro0=t0+900, look=new THREE.Vector3();
@@ -424,4 +445,5 @@
   }
   if (reduce){ loop(performance.now()); on(window,'scroll', function(){ loop(performance.now()); }, {passive:true}); }
   else requestAnimationFrame(loop);
+  return window.__aetherisV4.stop;
 })();

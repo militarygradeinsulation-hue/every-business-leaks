@@ -231,3 +231,7 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:750px){.mindprint-work-fallback{grid-template-columns:repeat(2,minmax(0,1fr))}.mindprint-work{padding-inline:20px}}
 @media(max-width:390px){.mindprint-work-fallback{grid-template-columns:1fr 1fr;gap:9px}}
 @media(prefers-reduced-motion:reduce){.mindprint-fallback-card{transition:none}}
+
+/* Provenance stays visible beneath each modeled financial figure. */
+#reports .golden-book-evidence{color:var(--soft);font-size:12px;line-height:1.55;margin:0 0 8px;min-height:0}
+#reports .golden-book-download{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:3px}

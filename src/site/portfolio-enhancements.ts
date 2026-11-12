@@ -201,10 +201,10 @@ type GoldenReport = {
  * militarygradeinsulation-hue/mindsteal/public/golden-reports.
  * Cards open those exact files, not recreated text/HTML editions.
  */
-// Original, complete PDF and cover assets from the published Mindprint app.
-// The old businessforensics.tech hostname currently serves a different site
-// and does not reliably expose these assets. Do not use generated /reports PDFs.
-const ORIGINAL_PDFS = "https://mindsteal.lovable.app/golden-reports/";
+// Byte-identical original PDFs and covers are archived in this site at /public/golden-reports/.
+// Serve them from the same origin to avoid dependencies on third-party hosting.
+// Source identity does not imply independent verification of financial claims.
+const ORIGINAL_PDFS = "/golden-reports/";
 export const goldenReports: GoldenReport[] = [
   { slug: "stay-dry-roofing", company: "Stay Dry Roofing", subject: "Residential and commercial roofing", exposure: "$865K – $1.86M", pages: 21, href: ORIGINAL_PDFS + "stay-dry-roofing.pdf", cover: ORIGINAL_PDFS + "stay-dry-roofing-cover.jpg", area: "Roofing", findings: "12 priced leaks · Grade B", group: "archive" },
   { slug: "degrandis-consulting", company: "Degrandis Consulting", subject: "Prepared for Joe Degrandis", exposure: "$378K – $469K", pages: 22, href: ORIGINAL_PDFS + "joe-degrandis.pdf", cover: ORIGINAL_PDFS + "joe-degrandis-cover.jpg", area: "Professional Services", findings: "13 priced leaks · Grade F", group: "archive" },
@@ -226,8 +226,12 @@ export function GoldenReportBook(report: GoldenReport, index: number): string {
       <span class="golden-book-index">ORIGINAL GOLDEN REPORT / ${String(index + 1).padStart(2, "0")} · ${escapeHtml(report.area)}</span>
       <h3>${escapeHtml(report.company)}</h3>
       <p>${escapeHtml(report.subject)}</p>
-      <div class="golden-book-exposure"><span>Modeled annual exposure</span><strong>${escapeHtml(report.exposure)}</strong></div>
-      <a class="golden-book-read" href="${href}" target="_blank" rel="noopener noreferrer" type="application/pdf">Open original PDF <span aria-hidden="true">↗</span></a>
+      <div class="golden-book-exposure"><span>Modeled annual exposure · not verified loss</span><strong>${escapeHtml(report.exposure)}</strong></div>
+      <p class="golden-book-evidence">Source: original saved PDF. The financial figures are estimates, not audited losses or verified savings.</p>
+      <div class="golden-report-actions">
+        <a class="golden-book-read" href="${href}" target="_blank" rel="noopener noreferrer" type="application/pdf">Open original PDF <span aria-hidden="true">↗</span></a>
+        <a class="golden-book-download" href="${href}" download="${escapeHtml(report.slug)}-golden-report.pdf" type="application/pdf">Download PDF ↓</a>
+      </div>
       <span class="golden-book-pages">${report.pages} pages · Original PDF</span>
     </div>
   </article>`;
@@ -241,13 +245,13 @@ function renderArchivedGoldenReports(): string {
   return `<section class="cases" id="reports" aria-labelledby="cases-h">
     <div class="sec">
       <h2 class="big" id="cases-h"><span class="l"><span>Original</span></span><span class="l"><span class="red">Golden Reports.</span></span></h2>
-      <p class="lede">Four complete original PDFs from Mindprint, with their original cover art. Select a cover to open the actual document.</p>
+      <p class="lede">Four original Mindprint PDFs, saved on this site with their original covers. Open a report to review its evidence and assumptions.</p>
     </div>
     <div id="golden-archive-flow" class="portfolio-report-flow-mount" aria-label="Original Golden Report PDF carousel"></div>
     <div class="golden-report-fallback" aria-label="Four original Golden Report PDFs">
       ${renderGoldenReportGrid(goldenReports, 0)}
     </div>
-    <p class="golden-book-notice">Modeled annual financial exposure is an estimate, not independently verified loss or recovered revenue. Every link opens the original PDF, not an HTML reconstruction.</p>
+    <p class="golden-book-notice">Every annual exposure figure is a model estimate, not an independently verified loss or confirmed recovery. These original source PDFs are preserved without edits. Read the evidence and assumptions before relying on a figure.</p>
   </section>`;
 }
 
@@ -261,5 +265,6 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
     .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, `${simulator}\n${renderMindprintWork()}`)
     .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}`)
+    .replace('href="#work">See the work</a>', 'href="#reports">See the evidence</a>')
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`);
 }

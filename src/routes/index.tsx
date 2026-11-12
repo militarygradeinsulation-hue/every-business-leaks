@@ -146,7 +146,7 @@ function Index() {
       {mounts && createPortal(
         <CoverFlowCarousel
           items={archivedReports}
-          sectionLabel="GOLDEN REPORT ARCHIVE"
+          sectionLabel="ORIGINAL GOLDEN REPORTS"
           autoplayDelay={3600}
         />,
         mounts.archive,

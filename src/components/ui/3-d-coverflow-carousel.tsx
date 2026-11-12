@@ -51,7 +51,8 @@ export function CoverFlowCarousel({
   onCtaClick,
 }: CoverFlowCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const pauseUntil = useRef(0);
+  const pauseAfterInteraction = useCallback(() => { pauseUntil.current = Date.now() + 2400; }, []);
   const touchStartX = useRef(0);
   const rootRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -70,34 +71,44 @@ export function CoverFlowCarousel({
   };
 
   useEffect(() => {
-    if (!autoplay || !inView || isHovered || total <= 1 ||
-        (typeof document !== "undefined" && document.hidden) ||
+    if (!autoplay || !inView || total <= 1 ||
         (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    const interval = setInterval(() => { if (!document.hidden) nextSlide(); }, autoplayDelay);
-    return () => clearInterval(interval);
-  }, [autoplay, autoplayDelay, isHovered, nextSlide, total, inView]);
+    // Hover/focus previously stopped motion permanently. Keep the books rotating
+    // while they are visible, and pause briefly only after intentional interaction.
+    const interval = window.setInterval(() => {
+      if (document.hidden || Date.now() < pauseUntil.current) return;
+      nextSlide();
+    }, autoplayDelay);
+    return () => window.clearInterval(interval);
+  }, [autoplay, autoplayDelay, nextSlide, total, inView]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)));
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), { threshold: 0.05 });
     observer.observe(root);
     return () => observer.disconnect();
   }, []);
 
   // Key events belong to this carousel, never the full document.
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
-    if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); pauseAfterInteraction(); prevSlide(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); pauseAfterInteraction(); nextSlide(); }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? 0;
+    pauseAfterInteraction();
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     const diff = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
     if (Math.abs(diff) > 45) {
+      pauseAfterInteraction();
       if (diff < 0) nextSlide();
       else prevSlide();
     }
@@ -121,13 +132,18 @@ export function CoverFlowCarousel({
         color: "#ffffff",
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsHovered(false); }}
+      // Hover and focus intentionally do not stop automatic coverflow movement.
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      <style>{`
+        @keyframes golden-book-pulse {
+          0%, 100% { filter: drop-shadow(0 12px 30px rgba(225,180,95,.10)); }
+          50% { filter: drop-shadow(0 18px 44px rgba(225,180,95,.30)); }
+        }
+        .golden-active-book img { animation: golden-book-pulse 3.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .golden-active-book img { animation: none; } }
+      `}</style>
       {/* Background Ambience */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <img
@@ -221,7 +237,9 @@ export function CoverFlowCarousel({
             return (
               <div
                 key={idx}
+                className={isCenter ? "golden-active-book" : "golden-side-book"}
                 onClick={(event) => {
+                  pauseAfterInteraction();
                   if (event.target instanceof Element && event.target.closest("a")) return;
                   if (isCenter && item.ctaUrl) window.location.assign(item.ctaUrl);
                   else if (!isCenter) goToSlide(idx);
@@ -232,6 +250,7 @@ export function CoverFlowCarousel({
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
+                    pauseAfterInteraction();
                     if (isCenter && item.ctaUrl) window.location.assign(item.ctaUrl);
                     else if (!isCenter) goToSlide(idx);
                   }
@@ -253,7 +272,7 @@ export function CoverFlowCarousel({
                   boxShadow: isCenter
                     ? "0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(197,168,128,0.25)"
                     : "0 15px 35px rgba(0,0,0,0.5)",
-                  cursor: isCenter ? "default" : "pointer",
+                  cursor: "pointer",
                   pointerEvents: opacity === 0 ? "none" : "auto",
                 }}
               >
@@ -276,7 +295,7 @@ export function CoverFlowCarousel({
                     position: "absolute",
                     inset: 0,
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.68) 60%, rgba(0,0,0,0.96) 100%)",
+                      "linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.0) 36%, rgba(0,0,0,0.24) 66%, rgba(0,0,0,0.85) 100%)",
                     pointerEvents: "none",
                     zIndex: 10,
                   }}
@@ -425,7 +444,7 @@ export function CoverFlowCarousel({
 
         {/* Navigation Arrows */}
         <button
-          onClick={prevSlide}
+          onClick={() => { pauseAfterInteraction(); prevSlide(); }}
           aria-label="Previous Golden Report"
           style={{
             position: "absolute",
@@ -452,7 +471,7 @@ export function CoverFlowCarousel({
         </button>
 
         <button
-          onClick={nextSlide}
+          onClick={() => { pauseAfterInteraction(); nextSlide(); }}
           aria-label="Next Golden Report"
           style={{
             position: "absolute",
@@ -483,7 +502,7 @@ export function CoverFlowCarousel({
           {items.map((_, idx) => (
             <button
               key={idx}
-              onClick={() => goToSlide(idx)}
+              onClick={() => { pauseAfterInteraction(); goToSlide(idx); }}
               aria-label={`Go to slide ${idx + 1}`}
               style={{
                 height: "8px",

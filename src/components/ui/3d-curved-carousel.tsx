@@ -156,9 +156,13 @@ const EXTRA_CSS = `
 .clc-visit{display:inline-flex;align-items:center;gap:10px;pointer-events:auto;margin-top:18px;padding:9px 15px;border:1px solid rgba(230,189,104,.75);border-radius:7px;background:rgba(8,15,27,.92);text-decoration:none;color:#f1c779;font-size:13px;font-weight:750;letter-spacing:.05em;text-shadow:none}
 .clc-visit:hover,.clc-visit:focus-visible{background:#203352;color:#fff;outline-offset:4px}
 .clc-ctl{z-index:3}
-.clc-fallback-stage{position:absolute;inset:16% 0 26%;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none}
-.clc-fallback-stage img.clc-fallback{position:static;max-width:min(65%,400px);max-height:100%;width:auto;height:auto;aspect-ratio:auto;transform:none;object-fit:contain;border:1px solid rgba(230,189,104,.3);box-shadow:0 20px 50px rgba(0,0,0,.7)}
-@media(max-width:640px){.clc-root{min-height:460px}.clc-copy{bottom:95px;max-width:calc(100% - 40px)}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-cap{font-size:12px}.clc-top{font-size:10px}.clc-visit{margin-top:10px}.clc-fallback-stage{inset:16% 0 39%}}
+.clc-fallback-stage{position:absolute;inset:12% 0 28%;display:block;perspective:1000px;z-index:1;touch-action:pan-y}
+.clc-fb-card{position:absolute;left:50%;top:50%;display:block;width:clamp(170px,24vw,320px);aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(230,189,104,.45);border-radius:12px;background:linear-gradient(135deg,#17263d,#07101d);box-shadow:0 20px 55px rgba(0,0,0,.65);transition:transform .6s cubic-bezier(.22,.8,.2,1),opacity .45s;color:#f1e6d0;text-decoration:none}
+.clc-fb-card img{width:100%;height:100%;object-fit:cover}
+.clc-fb-card img[hidden]{display:none}
+.clc-fb-card span{position:absolute;bottom:0;left:0;right:0;padding:20px 12px 13px;background:linear-gradient(transparent,rgba(5,9,17,.96));font-size:clamp(11px,1.2vw,16px);font-weight:800;text-align:center;text-transform:uppercase}
+.clc-fb-card:focus-visible{outline:3px solid #e6bd68;outline-offset:4px}
+@media(max-width:640px){.clc-root{min-height:460px}.clc-copy{bottom:95px;max-width:calc(100% - 40px)}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-cap{font-size:12px}.clc-top{font-size:10px}.clc-visit{margin-top:10px}.clc-fallback-stage{inset:13% 0 46%}.clc-fb-card{width:clamp(170px,48vw,240px)}}
 @media(prefers-reduced-motion:reduce){.clc-root *{scroll-behavior:auto}}
 `
 
@@ -248,6 +252,7 @@ export default function CurvedLensCarousel({
   const [noGL, setNoGL] = React.useState(false)
   const api = React.useRef({ go: (_d: number) => {} })
   const onChangeRef = React.useRef(onChange)
+  const touchStartRef = React.useRef(0)
   onChangeRef.current = onChange
 
   React.useEffect(() => {
@@ -500,6 +505,28 @@ export default function CurvedLensCarousel({
     }
   }, [n, slides, bend, noGL])
 
+  React.useEffect(() => {
+    if (n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const root = rootRef.current
+    if (!root) return
+    let visible = !("IntersectionObserver" in window)
+    const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting) }) : null
+    observer?.observe(root)
+    const timer = window.setInterval(() => {
+      if (!visible || document.hidden || root.matches(":hover") || root.contains(document.activeElement)) return
+      if (noGL) {
+        setIndex((previous) => {
+          const next = wrap(previous + 1, n)
+          onChangeRef.current?.(next)
+          return next
+        })
+      } else {
+        api.current.go(1)
+      }
+    }, 6700)
+    return () => { window.clearInterval(timer); observer?.disconnect() }
+  }, [n, noGL])
+
   const fallbackGo = (delta: number) => {
     setIndex((previous) => {
       const next = wrap(previous + delta, n)
@@ -525,8 +552,32 @@ export default function CurvedLensCarousel({
       <style>{CSS + EXTRA_CSS}</style>
       <div className="clc-glow" aria-hidden="true" />
       <canvas ref={canvasRef} className="clc-canvas" aria-hidden="true" />
-      {noGL ? <div className="clc-fallback-stage">
-        <img className="clc-fallback" src={slide.image} alt={slide.alt ?? slide.title} />
+      {noGL ? <div className="clc-fallback-stage"
+        onTouchStart={(event) => { touchStartRef.current = event.touches[0]?.clientX ?? 0 }}
+        onTouchEnd={(event) => {
+          const delta = (event.changedTouches[0]?.clientX ?? touchStartRef.current) - touchStartRef.current
+          if (Math.abs(delta) > 40) fallbackGo(delta > 0 ? -1 : 1)
+        }}>
+        {[-2, -1, 0, 1, 2].map(offset => {
+          const next = slides[wrap(index + offset, n)]
+          if (!next) return null
+          const scale = 1 - Math.abs(offset) * 0.16
+          return <a key={wrap(index + offset, n)}
+            href={next.href ?? "#build-gallery"}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={offset === 0 ? `Open ${next.title}` : `Select ${next.title}`}
+            onClick={offset === 0 ? undefined : (event) => { event.preventDefault(); fallbackGo(offset) }}
+            className="clc-fb-card"
+            style={{
+              zIndex: 4 - Math.abs(offset),
+              transform: `translate(-50%,-50%) translateX(${offset * 17}vw) rotateY(${-offset * 20}deg) scale(${scale})`,
+              opacity: Math.abs(offset) === 2 ? 0.52 : Math.abs(offset) === 1 ? 0.8 : 1,
+            }}>
+            <img src={next.image} alt={next.alt ?? next.title} loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
+            <span>{next.title}</span>
+          </a>
+        })}
       </div> : null}
       <div className="clc-grain" aria-hidden="true" />
       <div className="clc-top">

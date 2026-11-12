@@ -54,8 +54,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-let ran = false;
-
 function Index() {
   const [mounts, setMounts] = useState<PortfolioMounts | null>(null);
 
@@ -94,8 +92,8 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    if (ran) return;
-    ran = true;
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
     document.body.classList.add("no-js");
     // Keep a readable fallback if a companion project screenshot is unavailable.
     document.querySelectorAll<HTMLImageElement>(".build-reel-shot img").forEach((image) => {
@@ -104,21 +102,24 @@ function Index() {
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
     const run = () => {
+      if (disposed) return;
       // The page animation is optional. Original report PDFs are ordinary
       // browser links and do not require the old generated-report viewer.
-      try { new Function(v4Effects)(); } catch (error) {
+      try { cleanup = new Function(v4Effects)(); } catch (error) {
         // Do not trap visitors in a hidden custom cursor or unrevealed content.
         document.documentElement.classList.remove("has-cur");
         document.body.classList.remove("fx");
         console.error("Portfolio animation failed", error);
       }
     };
-    if ((window as unknown as { THREE?: unknown }).THREE) return run();
+    const stop = () => { disposed = true; cleanup?.(); document.body.classList.remove("no-js"); };
+    if ((window as unknown as { THREE?: unknown }).THREE) { run(); return stop; }
     const s = document.createElement("script");
     s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
     s.onload = run;
     s.onerror = run;
     document.head.appendChild(s);
+    return () => { s.onload = null; s.onerror = null; s.remove(); stop(); };
   }, []);
   return (
     <>

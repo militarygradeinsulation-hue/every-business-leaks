@@ -73,6 +73,28 @@ describe("Curved Systems in Motion autoplay", () => {
   });
 });
 
+describe("Visitor-controlled carousel motion", () => {
+  it("can pause and resume the Golden Report coverflow", () => {
+    render(<CoverFlowCarousel items={reportSlides("featured")} sectionLabel="GOLDEN REPORTS" />);
+    const pause = screen.getByRole("button", { name: "Pause motion" });
+    fireEvent.click(pause);
+    expect(screen.getByRole("button", { name: "Play book animation" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Play book animation" }));
+    expect(screen.getByRole("button", { name: "Pause motion" })).toBeTruthy();
+  });
+
+  it("offers a 3D motion toggle for the Systems in Motion builds", () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    const slides = [
+      { title: "First", image: "https://example.test/a.jpg", href: "https://example.test/a" },
+      { title: "Second", image: "https://example.test/b.jpg", href: "https://example.test/b" },
+    ];
+    render(<CurvedLensCarousel slides={slides} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));
+    expect(screen.getByRole("button", { name: "Play 3D motion" })).toBeTruthy();
+  });
+});
+
 describe("Carousel portal mounts survive parent rerenders", () => {
   it("uses a memoized static HTML host instead of replacing the carousel mount points", () => {
     const routeCode = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");

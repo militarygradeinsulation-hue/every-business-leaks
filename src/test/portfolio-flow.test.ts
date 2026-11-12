@@ -150,8 +150,8 @@ describe("Golden Report book shelf in existing Work section", () => {
     for (let i = 0; i < slugs.length; i++) {
       const item = books[i];
       expect(item.querySelector<HTMLImageElement>("img")?.getAttribute("src")).toBe("/covers/" + slugs[i] + ".svg");
-      expect(item.querySelector<HTMLAnchorElement>(".golden-book-link")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".html");
-      expect(item.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".html");
+      expect(item.querySelector<HTMLAnchorElement>(".golden-book-link")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".pdf");
+      expect(item.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe("/reports/" + slugs[i] + ".pdf");
       expect(readFileSync(resolve(process.cwd(), "public/covers/" + slugs[i] + ".svg"), "utf8")).toContain("<svg");
       const archive = readFileSync(resolve(process.cwd(), "public/reports/" + slugs[i] + ".html"), "utf8");
       expect(archive).toContain("Read the evidence.");
@@ -162,7 +162,7 @@ describe("Golden Report book shelf in existing Work section", () => {
 
   it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
     expect(shelf?.textContent).toContain("modeled exposure estimates");
-    expect(shelf?.textContent).toContain("not the original PDF layout");
+    expect(shelf?.textContent).toContain("original PDF graphics and page layouts are not reproduced");
     expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
@@ -206,11 +206,11 @@ describe("Unified Golden Report book presentation", () => {
     const expected = ["stay-dry-roofing", "degrandis-consulting", "gpd-group", "hamida-architects", "purpose-and-glow"];
     expect(books).toHaveLength(expected.length);
     for (const [index, book] of books.entries()) {
-      const href = "/reports/" + expected[index] + ".html";
+      const href = "/reports/" + expected[index] + ".pdf";
       expect(book.querySelector<HTMLAnchorElement>(".golden-book-link")?.getAttribute("href")).toBe(href);
       expect(book.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe(href);
       expect(book.querySelectorAll("a[data-pdf]")).toHaveLength(0);
-      const archive = readFileSync(resolve(process.cwd(), "public" + href), "utf8");
+      const archive = readFileSync(resolve(process.cwd(), "public/reports/" + expected[index] + ".html"), "utf8");
       expect(archive).toContain("<!doctype html>");
       expect(archive).toContain("</html>");
       expect(archive).toContain("Print / Save PDF");
@@ -241,6 +241,32 @@ describe("Unified Golden Report book presentation", () => {
     expect(archive).toContain("Unverified working draft");
     expect(archive).toContain("not the original final PDF");
     expect(doc.querySelector("#reports .golden-book-verification")?.textContent).toContain("Unverified");
+  });
+});
+
+describe("Downloadable Golden Report PDF editions", () => {
+  it("serves eight real PDF binaries instead of text-only page links", () => {
+    const slugs = ["shamrock-companies","tcc-rocks","1795-group","stay-dry-roofing",
+      "degrandis-consulting","gpd-group","hamida-architects","purpose-and-glow"];
+    const books = Array.from(doc.querySelectorAll<HTMLElement>(".golden-book-item"));
+    expect(books).toHaveLength(8);
+    for (const slug of slugs) {
+      const item = books.find(b => b.querySelector<HTMLImageElement>("img")?.getAttribute("src") === "/covers/" + slug + ".svg");
+      expect(item).toBeTruthy();
+      expect(item?.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe("/reports/" + slug + ".pdf");
+      expect(item?.querySelector<HTMLAnchorElement>(".golden-book-download")?.getAttribute("download")).toBe(slug + ".pdf");
+      expect(item?.querySelector<HTMLAnchorElement>(".golden-book-online")?.getAttribute("href")).toBe("/reports/" + slug + ".html");
+      const pdf = readFileSync(resolve(process.cwd(), "public/reports/" + slug + ".pdf"));
+      expect(pdf.length).toBeGreaterThan(2000);
+      expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+      expect(pdf.subarray(-12).toString("ascii")).toContain("%%EOF");
+    }
+  });
+
+  it("uses Aetheris Technology as the visible brand and a contrasting portal action", () => {
+    expect(doc.querySelector(".nav .mark")?.textContent).toBe("AETHERIS TECHNOLOGY");
+    expect(doc.querySelector(".hero .who b")?.textContent).toBe("Aetheris Technology");
+    expect(css).toContain(".nav .nav-portal{background:#f26a31");
   });
 });
 

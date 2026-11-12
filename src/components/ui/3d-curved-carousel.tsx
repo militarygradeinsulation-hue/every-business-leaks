@@ -165,6 +165,8 @@ const EXTRA_CSS = `
 @keyframes clc-image-drift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .clc-glow{animation:clc-glow-drift 7s ease-in-out infinite alternate}
 @keyframes clc-glow-drift{from{opacity:.5;transform:translateX(-3%)}to{opacity:1;transform:translateX(3%)}}
+.clc-canvas{animation:clc-canvas-idle 5s ease-in-out infinite;transform-origin:center}
+@keyframes clc-canvas-idle{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
 .clc-fb-card:focus-visible{outline:3px solid #e6bd68;outline-offset:4px}
 @media(max-width:640px){.clc-root{min-height:460px}.clc-copy{bottom:95px;max-width:calc(100% - 40px)}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-cap{font-size:12px}.clc-top{font-size:10px}.clc-visit{margin-top:10px}.clc-fallback-stage{inset:13% 0 46%}.clc-fb-card{width:clamp(170px,48vw,240px)}}
 @media(prefers-reduced-motion:reduce){.clc-root *{scroll-behavior:auto;animation:none!important}}

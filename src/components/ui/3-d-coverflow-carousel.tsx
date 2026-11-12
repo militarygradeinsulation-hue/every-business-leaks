@@ -57,6 +57,7 @@ export function CoverFlowCarousel({
   const rootRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const total = items.length;
+  const activeReport = items[currentIndex];
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % total);
@@ -498,11 +499,11 @@ export function CoverFlowCarousel({
         </button>
 
         {/* Direct PDF download stays visible even while the books rotate. */}
-        {items[currentIndex]?.ctaUrl?.endsWith(".pdf") && (
+        {activeReport?.ctaUrl?.endsWith(".pdf") && (
           <a
-            href={items[currentIndex].ctaUrl}
-            download={items[currentIndex].ctaUrl.split("/").pop() || "aetheris-golden-report.pdf"}
-            aria-label={`Download ${items[currentIndex].titleLine1} Golden Report PDF`}
+            href={activeReport.ctaUrl}
+            download={activeReport.ctaUrl.split("/").pop() || "aetheris-golden-report.pdf"}
+            aria-label={`Download ${activeReport.titleLine1} Golden Report PDF`}
             onClick={() => pauseAfterInteraction()}
             style={{
               position: "relative",

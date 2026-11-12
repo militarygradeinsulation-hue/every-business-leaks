@@ -167,6 +167,10 @@ const EXTRA_CSS = `
 @keyframes clc-glow-drift{from{opacity:.5;transform:translateX(-3%)}to{opacity:1;transform:translateX(3%)}}
 .clc-canvas{animation:clc-canvas-idle 5s ease-in-out infinite;transform-origin:center}
 @keyframes clc-canvas-idle{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+.clc-motion-control{position:absolute;top:72px;right:clamp(14px,3vw,35px);z-index:10;border:1px solid rgba(230,189,104,.65);border-radius:6px;background:rgba(5,13,25,.88);color:#f5d697;padding:8px 12px;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.clc-motion-control:hover,.clc-motion-control:focus-visible{background:#273850;outline:2px solid #e6bd68;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.clc-motion-on .clc-canvas{animation:clc-canvas-idle 5s ease-in-out infinite!important}}
+
 .clc-fb-card:focus-visible{outline:3px solid #e6bd68;outline-offset:4px}
 @media(max-width:640px){.clc-root{min-height:460px}.clc-copy{bottom:95px;max-width:calc(100% - 40px)}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-cap{font-size:12px}.clc-top{font-size:10px}.clc-visit{margin-top:10px}.clc-fallback-stage{inset:13% 0 46%}.clc-fb-card{width:clamp(170px,48vw,240px)}}
 @media(prefers-reduced-motion:reduce){.clc-root *{scroll-behavior:auto;animation:none!important}}
@@ -256,6 +260,11 @@ export default function CurvedLensCarousel({
   const [index, setIndex] = React.useState(0)
   const [shown, setShown] = React.useState(false)
   const [noGL, setNoGL] = React.useState(false)
+  const [motionEnabled, setMotionEnabled] = React.useState(true)
+  React.useEffect(() => {
+    // Respect reduced-motion preferences unless the visitor explicitly opts in.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setMotionEnabled(false)
+  }, [])
   const api = React.useRef({ go: (_d: number) => {} })
   const onChangeRef = React.useRef(onChange)
   const touchStartRef = React.useRef(0)
@@ -311,7 +320,7 @@ export default function CurvedLensCarousel({
     // Stage size, measured on resize only; the frame loop reads these numbers.
     let W = 1, H = 1, dpr = 1, cw = 1, ch = 1, gap = 1
     let pos = 0, vel = 0, target = 0
-    let intro = reduced.matches ? 1 : 0
+    let intro = motionEnabled ? 0 : 1
     let introStart = -1
     let dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, flick = 0
     let raf = 0, last = 0, visible = true, current = 0
@@ -375,7 +384,7 @@ export default function CurvedLensCarousel({
       gl.uniform2f(u.uRes ?? null, W, H)
       gl.uniform2f(u.uSize ?? null, cw, ch)
       gl.uniform1f(u.uBend ?? null, bend)
-      gl.uniform1f(u.uVel ?? null, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
+      gl.uniform1f(u.uVel ?? null, motionEnabled ? Math.max(-1, Math.min(1, vel * 0.12)) : 0)
       gl.uniform1f(u.uLift ?? null, W < 640 ? 0.3 : 0.15)
       const step = cw + gap
       for (let i = 0; i < n; i++) {
@@ -408,7 +417,7 @@ export default function CurvedLensCarousel({
         if (intro >= 1.5) intro = 1
       }
       if (!dragging) {
-        if (reduced.matches) {
+        if (!motionEnabled) {
           pos = target
           vel = 0
         } else [pos, vel] = springStep(pos, vel, target, dt)
@@ -420,7 +429,7 @@ export default function CurvedLensCarousel({
         onChangeRef.current?.(idx)
       }
       draw()
-      const settled = !dragging && Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.001 && (intro >= 1 || reduced.matches)
+      const settled = !dragging && Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.001 && (intro >= 1 || !motionEnabled)
       if (settled) {
         pos = target
         draw()
@@ -515,10 +524,10 @@ export default function CurvedLensCarousel({
       gl.deleteBuffer(buf)
       gl.deleteProgram(prog)
     }
-  }, [n, slides, bend, noGL])
+  }, [n, slides, bend, noGL, motionEnabled])
 
   React.useEffect(() => {
-    if (n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (n < 2 || !motionEnabled) return
     const root = rootRef.current
     if (!root) return
     // Autoplay whenever the gallery is onscreen, even if the visitor's pointer
@@ -541,7 +550,7 @@ export default function CurvedLensCarousel({
       }
     }, 3300)
     return () => { window.clearInterval(timer); observer?.disconnect() }
-  }, [n, noGL])
+  }, [n, noGL, motionEnabled])
 
   const fallbackGo = (delta: number) => {
     setIndex((previous) => {
@@ -557,7 +566,7 @@ export default function CurvedLensCarousel({
   return (
     <div
       ref={rootRef}
-      className={"clc-root" + (className ? " " + className : "")}
+      className={"clc-root" + (motionEnabled ? " clc-motion-on" : "") + (className ? " " + className : "")}
       style={vars}
       tabIndex={0}
       role="region"
@@ -600,6 +609,10 @@ export default function CurvedLensCarousel({
         <b>{label}</b>
         <span>Drag to wander</span>
       </div>
+      <button type="button" className="clc-motion-control" aria-pressed={motionEnabled}
+        onClick={() => setMotionEnabled(v => !v)}>
+        {motionEnabled ? "Pause motion" : "Play 3D motion"}
+      </button>
       <Copy key={index} slide={slide} shown={shown} />
       <div className="clc-ctl">
         <span className="clc-count">

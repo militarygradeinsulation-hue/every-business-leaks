@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * customer quote or endorsement.
  */
 export type Testimonial = {
-  quote: string;
+  quote?: string;
   name: string;
   designation: string;
   src: string;
@@ -113,7 +113,7 @@ export function AnimatedTestimonials({
                   href={selected.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={"Open " + selected.name + " public Mindprint report"}
+                  aria-label={"Open " + selected.name + " complete original Mindprint Intel Report"}
                   className="group/portrait relative block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#e0303c]"
                 >
                   <Portrait
@@ -125,7 +125,7 @@ export function AnimatedTestimonials({
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                   <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
                     <span className="rounded-md border border-white/25 bg-black/60 px-3 py-2 font-case text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
-                      Mindprint / Open actual example
+                      MINDPRINT / OPEN FULL REPORT
                     </span>
                     <span className="font-case text-sm tabular-nums text-white/80">
                       {String(currentIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
@@ -136,14 +136,14 @@ export function AnimatedTestimonials({
             </AnimatePresence>
           </div>
 
-          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Open an actual Mindprint report">
+          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Open the original complete Mindprint Intel Reports">
             {testimonials.map((person, index) => (
               <a
                 key={person.name}
                 href={person.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={"Open " + person.name + " public Mindprint report"}
+                aria-label={"Open " + person.name + " complete original Mindprint Intel Report"}
                 aria-current={index === currentIndex ? "true" : undefined}
                 className={cn(
                   "group relative aspect-[4/3] min-w-0 overflow-hidden rounded-xl border bg-[#15171b] text-white transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0303c]",
@@ -186,12 +186,14 @@ export function AnimatedTestimonials({
                 {selected.designation}
               </p>
               <div className="my-7 h-px w-full bg-gradient-to-r from-[#e0303c]/70 via-white/15 to-transparent" />
-              <p className="mb-2 font-case text-[10px] uppercase tracking-[0.18em] text-white/50">
-                What this example shows
-              </p>
-              <p className="min-h-[95px] max-w-xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-                {selected.quote}
-              </p>
+              <div className="max-w-xl rounded-xl border border-[#e0303c]/50 bg-[#e0303c]/[0.06] px-5 py-5">
+                <p className="font-case text-[11px] font-bold uppercase tracking-[0.18em] text-[#f68c87]">
+                  Complete saved Intel Report
+                </p>
+                <p className="mt-3 text-sm leading-7 text-white/85 sm:text-base">
+                  Open the original Mindprint. Read the full Quick, Full, and Intel reports with their evidence and sources. This is not an excerpt or a newly generated example.
+                </p>
+              </div>
               {selected.href && (
                 <a
                   href={selected.href}
@@ -199,7 +201,7 @@ export function AnimatedTestimonials({
                   rel="noopener noreferrer"
                   className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#e0303c]/70 bg-white/[0.04] px-5 py-3 font-case text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e0303c]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0303c]"
                 >
-                  Open the actual Mindprint example <ArrowUpRight size={17} aria-hidden="true" />
+                  Open complete Mindprint <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               )}
             </motion.div>

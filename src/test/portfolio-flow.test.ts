@@ -190,10 +190,45 @@ describe("Unified Golden Report book presentation", () => {
     }
   });
 
-  it("preserves the original PDFs and the existing viewer on archive covers and links", () => {
+  it("opens every archive from a real local HTML source instead of a temporary blob", () => {
     const books = Array.from(doc.querySelectorAll<HTMLElement>("#reports .golden-book-item"));
-    expect(books.every(b => b.querySelectorAll("a[data-pdf]").length === 2)).toBe(true);
-    expect(books.every(b => b.querySelector(".golden-book-read")?.getAttribute("href")?.startsWith("/_blob/"))).toBe(true);
+    const expected = ["stay-dry-roofing", "degrandis-consulting", "gpd-group", "hamida-architects", "purpose-and-glow"];
+    expect(books).toHaveLength(expected.length);
+    for (const [index, book] of books.entries()) {
+      const href = "/reports/" + expected[index] + ".html";
+      expect(book.querySelector<HTMLAnchorElement>(".golden-book-link")?.getAttribute("href")).toBe(href);
+      expect(book.querySelector<HTMLAnchorElement>(".golden-book-read")?.getAttribute("href")).toBe(href);
+      expect(book.querySelectorAll("a[data-pdf]")).toHaveLength(0);
+      const archive = readFileSync(resolve(process.cwd(), "public" + href), "utf8");
+      expect(archive).toContain("<!doctype html>");
+      expect(archive).toContain("</html>");
+      expect(archive).toContain("Print / Save PDF");
+      const rawText = readFileSync(resolve(process.cwd(), "public/reports/" + expected[index] + ".txt"), "utf8");
+      expect(rawText.length).toBeGreaterThan(1000);
+    }
+    expect(enhancedBody).not.toContain("/_blob/");
     expect(reportViewer).toContain(".golden-book-item, .case");
+  });
+
+  it("restores all 4 verified PDF sources in exact page order", () => {
+    const verified: Array<[string, number]> = [
+      ["stay-dry-roofing", 21], ["degrandis-consulting", 22],
+      ["gpd-group", 24], ["hamida-architects", 71],
+    ];
+    for (const [slug, count] of verified) {
+      const archive = readFileSync(resolve(process.cwd(), "public/reports/" + slug + ".html"), "utf8");
+      expect((archive.match(/class="report-page"/g) ?? [])).toHaveLength(count);
+      expect(archive).toContain("Page 1 of " + count);
+      expect(archive).toContain("Page " + count + " of " + count);
+      expect(archive).toContain("extracted text");
+    }
+  });
+
+  it("labels the unmatched Purpose and Glow report as an unverified draft", () => {
+    const archive = readFileSync(resolve(process.cwd(), "public/reports/purpose-and-glow.html"), "utf8");
+    expect((archive.match(/class="report-page"/g) ?? [])).toHaveLength(14);
+    expect(archive).toContain("Unverified working draft");
+    expect(archive).toContain("not the original final PDF");
+    expect(doc.querySelector("#reports .golden-book-verification")?.textContent).toContain("Unverified");
   });
 });

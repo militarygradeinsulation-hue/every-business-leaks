@@ -27,7 +27,7 @@ const priorityBuilds = [
   "ContentGap Analyzer", "CreatorSignal", "MCP Console",
 ];
 
-function sortForPresentation(builds: PortfolioBuild[]): PortfolioBuild[] {
+export function sortForPresentation(builds: PortfolioBuild[]): PortfolioBuild[] {
   const rank = new Map(priorityBuilds.map((name, index) => [name, index]));
   return builds.map((build, index) => ({ build, index }))
     .sort((a, b) => (rank.get(a.build.title) ?? 1000) - (rank.get(b.build.title) ?? 1000) || a.index - b.index)
@@ -65,24 +65,24 @@ function buildLane(builds: PortfolioBuild[], label: string, reverse: boolean, st
 
 function renderBuildGallery(builds: PortfolioBuild[]): string {
   const ordered = sortForPresentation(builds);
-  const rows: [PortfolioBuild[], PortfolioBuild[]] = [
-    ordered.filter((_, index) => index % 2 === 0),
-    ordered.filter((_, index) => index % 2 === 1),
-  ];
+  // Keep every working build link in semantic HTML for accessibility and
+  // no-JavaScript browsers. The React WebGL carousel mounts above this list.
+  const cards = ordered.map((build, index) => buildTile(build, index + 1, false)).join("\n");
   return `<section class="build-gallery" id="build-gallery" aria-labelledby="build-gallery-title">
     <header class="build-gallery-head">
-      <div><p class="portfolio-kicker">THE BUILD LIBRARY / ${builds.length} PROJECTS</p>
+      <div><p class="portfolio-kicker">THE BUILD LIBRARY / ${builds.length} REAL SYSTEMS</p>
         <h2 id="build-gallery-title">Systems <span>in motion.</span></h2>
       </div>
-      <p>AI tools. Business operations. Revenue systems. Field software. Creative platforms. Each project links to its own build.</p>
+      <p>Explore real builds in a curved 3D gallery. Drag or use arrows to move through the systems. Open a build to see the live product.</p>
     </header>
-    <div class="build-reel-rows">
-      ${buildLane(rows[0], "Build library, first row", false, 1)}
-      ${buildLane(rows[1], "Build library, second row", true, rows[0].length + 1)}
-    </div>
+    <div id="systems-motion-carousel" class="portfolio-carousel-mount" aria-label="Interactive portfolio projects"></div>
+    <details class="build-library-details">
+      <summary>Browse every build · ${builds.length} projects</summary>
+      <div class="build-library-grid">${cards}</div>
+    </details>
     <div class="build-gallery-foot">
-      <span>Move over a build to pause. On mobile, swipe through the projects.</span>
-      <a href="https://huggable-images-hub.lovable.app/" target="_blank" rel="noopener noreferrer">View the full build library ↗</a>
+      <span>Drag, flick, or use arrow keys. The full linked library is available above.</span>
+      <a href="https://huggable-images-hub.lovable.app/" target="_blank" rel="noopener noreferrer">View the original build library ↗</a>
     </div>
   </section>`;
 }
@@ -224,7 +224,10 @@ function renderGoldenReportBooks(): string {
       </div>
       <p>Three forensic investigations, presented as an executive collection. Open any volume to read its archived findings.</p>
     </div>
-    ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "featured"), 0)}
+    <div id="golden-featured-flow" class="portfolio-report-flow-mount" aria-label="Featured Golden Report book carousel"></div>
+    <details class="golden-report-index"><summary>Browse all three featured reports</summary>
+      ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "featured"), 0)}
+    </details>
     <p class="golden-book-notice">Financial figures are modeled exposure estimates, not confirmed losses or recovered revenue. Online editions provide extracted report text rather than the original PDF layouts.</p>
   </div>`;
 }
@@ -235,7 +238,10 @@ function renderArchivedGoldenReports(): string {
       <h2 class="big" id="cases-h"><span class="l"><span>Read the</span></span><span class="l"><span class="red">evidence.</span></span></h2>
       <p class="lede">Five additional Aetheris forensic records. Each book opens a readable, source-based online edition, without the broken temporary PDF links.</p>
     </div>
-    ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "archive"), goldenReports.filter(report => report.group === "featured").length)}
+    <div id="golden-archive-flow" class="portfolio-report-flow-mount" aria-label="Golden Report archive carousel"></div>
+    <details class="golden-report-index"><summary>Browse all five archived reports</summary>
+      ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "archive"), goldenReports.filter(report => report.group === "featured").length)}
+    </details>
     <p class="golden-book-notice">Annual figures are modeled estimates, not verified losses. These online editions preserve extracted text or saved report findings. Original PDF artwork is not reproduced.</p>
   </section>`;
 }

@@ -158,19 +158,38 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 .portfolio-report-flow-mount:empty{display:none}
 .portfolio-report-flow-mount>section{font-family:var(--f),system-ui,sans-serif!important}
 .portfolio-report-flow-mount>section img{display:block}
-.build-library-details,.golden-report-index{max-width:1500px;margin:20px auto 24px;border:1px solid rgba(230,189,104,.24);border-radius:9px;background:rgba(12,21,37,.7)}
-.build-library-details{margin-inline:var(--pad)}
-.build-library-details>summary,.golden-report-index>summary{padding:17px 22px;cursor:pointer;color:var(--text);font-size:14px;font-weight:800;letter-spacing:.03em;outline-offset:4px}
-.build-library-details>summary:hover,.golden-report-index>summary:hover,.build-library-details>summary:focus-visible,.golden-report-index>summary:focus-visible{color:#e6bd68}
-.build-library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 20px 22px}
-.build-library-grid .build-reel-card{width:100%;min-width:0;flex-basis:auto}
-.build-library-grid .build-reel-copy{min-height:100px}
-.golden-report-index .golden-book-grid{padding:0 clamp(18px,3vw,28px) 32px}
+/* The two uploaded 3D components are the primary displays.
+   Fallback links are always visible without JavaScript, never in dropdowns. */
+.build-library-fallback{max-width:1550px;margin:22px auto 30px;padding:0 var(--pad)}
+.build-library-fallback-note{color:var(--soft);font-size:14px;margin:0 0 16px}
+.build-library-fallback-track{display:flex;gap:15px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 0 18px;scrollbar-color:rgba(230,189,104,.55) transparent;scrollbar-width:thin}
+.build-library-fallback-track .build-reel-card{flex:0 0 clamp(235px,28vw,330px);width:clamp(235px,28vw,330px);scroll-snap-align:start}
+.build-library-fallback-track .build-reel-copy{min-height:105px}
+.golden-report-fallback{max-width:1500px;margin:26px auto}
+.golden-report-fallback .golden-book-grid{padding:0 clamp(12px,2.3vw,26px) 20px}
+.portfolio-carousel-mount:not(:empty) + .build-library-fallback,
+.portfolio-report-flow-mount:not(:empty) + .golden-report-fallback{display:none}
+.portfolio-carousel-mount:not(:empty){display:block;min-height:clamp(490px,54vw,690px)}
+.portfolio-report-flow-mount:not(:empty){display:block;min-height:clamp(600px,64vw,785px)}
+.portfolio-report-flow-mount>section{width:100%;max-width:none}
+.portfolio-report-flow-mount>section img{display:block}
+@media(max-width:800px){
+  .build-library-fallback{padding-inline:12px}
+  .portfolio-report-flow-mount:not(:empty){min-height:615px}
+  .golden-report-fallback .golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .build-library-fallback{margin:14px auto 24px}
+  .build-library-fallback-track .build-reel-card{flex-basis:min(78vw,320px);width:min(78vw,320px)}
+  .portfolio-report-flow-mount:not(:empty){min-height:640px}
+  .golden-report-fallback .golden-book-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.build-library-fallback-track{scroll-behavior:auto}}
 .nav .nav-portal{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:40px;padding:7px 13px;text-decoration:none;color:#e6bd68;font-size:12px;font-weight:800;letter-spacing:.04em;border:1px solid rgba(230,189,104,.6);border-radius:7px;background:rgba(7,14,27,.78);transition:background .2s,border-color .2s}
 .nav .nav-portal:hover,.nav .nav-portal:focus-visible{background:rgba(230,189,104,.14);border-color:#e6bd68;color:#fff}
 .nav .mobile-nav .nav-portal-mobile{display:none}
 @media(min-width:1181px) and (max-width:1440px){.nav .desktop-nav{gap:clamp(9px,1.2vw,17px)}.nav-actions{gap:8px}.nav .nav-portal{padding-inline:9px;font-size:11px}}
-@media(max-width:1050px){.build-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:800px){.portfolio-carousel-mount{padding-inline:12px}.build-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-report-flow-mount{border-radius:10px}.golden-report-index .golden-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.nav .nav-portal{display:none}.nav .mobile-nav .nav-portal-mobile{display:block;color:#e6bd68!important;font-weight:800;border-top:1px solid rgba(230,189,104,.3);margin-top:5px}.portfolio-carousel-mount{padding:0 7px;margin-top:24px}.build-library-details{margin:14px 13px 23px}.build-library-grid{grid-template-columns:1fr;padding:0 13px 18px}.build-library-grid .build-reel-card{max-width:410px;margin:auto}.portfolio-report-flow-mount{margin-block:24px}.golden-report-index .golden-book-grid{grid-template-columns:1fr}}
+@media(max-width:1050px){.build-library-fallback-track .build-reel-card{flex-basis:280px;width:280px}}
+@media(max-width:800px){.portfolio-carousel-mount{padding-inline:12px}.portfolio-report-flow-mount{border-radius:10px}}
+@media(max-width:640px){.nav .nav-portal{display:none}.nav .mobile-nav .nav-portal-mobile{display:block;color:#e6bd68!important;font-weight:800;border-top:1px solid rgba(230,189,104,.3);margin-top:5px}.portfolio-carousel-mount{padding:0 7px;margin-top:24px}.portfolio-report-flow-mount{margin-block:24px}}
 @media(prefers-reduced-motion:reduce){.portfolio-carousel-mount *,.portfolio-report-flow-mount *{scroll-behavior:auto}}

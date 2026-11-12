@@ -76,12 +76,12 @@ function renderBuildGallery(builds: PortfolioBuild[]): string {
       <p>Explore real builds in a curved 3D gallery. Drag or use arrows to move through the systems. Open a build to see the live product.</p>
     </header>
     <div id="systems-motion-carousel" class="portfolio-carousel-mount" aria-label="Interactive portfolio projects"></div>
-    <details class="build-library-details">
-      <summary>Browse every build · ${builds.length} projects</summary>
-      <div class="build-library-grid">${cards}</div>
-    </details>
+    <div class="build-library-fallback" aria-label="Systems gallery fallback: all ${builds.length} builds">
+      <p class="build-library-fallback-note">Explore the builds. Swipe sideways to see all ${builds.length} systems.</p>
+      <div class="build-library-fallback-track">${cards}</div>
+    </div>
     <div class="build-gallery-foot">
-      <span>Drag, flick, or use arrow keys. The full linked library is available above.</span>
+      <span>Drag, flick, or use the arrows to explore ${builds.length} systems. Select Open this build to see a live project.</span>
       <a href="https://huggable-images-hub.lovable.app/" target="_blank" rel="noopener noreferrer">View the original build library ↗</a>
     </div>
   </section>`;
@@ -223,12 +223,12 @@ function renderGoldenReportBooks(): string {
       <div><p class="golden-book-kicker">SELECTED WORK / AETHERIS BUSINESS FORENSICS</p>
         <h2 id="golden-report-books-title">The Golden <span>Reports.</span></h2>
       </div>
-      <p>Three forensic investigations, presented as an executive collection. Open any volume to read its archived findings.</p>
+      <p>Three forensic investigations shown in the full-size 3D book collection. Select a cover to read the report.</p>
     </div>
     <div id="golden-featured-flow" class="portfolio-report-flow-mount" aria-label="Featured Golden Report book carousel"></div>
-    <details class="golden-report-index"><summary>Browse all three featured reports</summary>
+    <div class="golden-report-fallback" aria-label="Featured Golden Reports">
       ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "featured"), 0)}
-    </details>
+    </div>
     <p class="golden-book-notice">Financial figures are modeled exposure estimates, not confirmed losses or recovered revenue. Online editions provide extracted report text rather than the original PDF layouts.</p>
   </div>`;
 }
@@ -237,12 +237,12 @@ function renderArchivedGoldenReports(): string {
   return `<section class="cases" id="reports" aria-labelledby="cases-h">
     <div class="sec">
       <h2 class="big" id="cases-h"><span class="l"><span>Read the</span></span><span class="l"><span class="red">evidence.</span></span></h2>
-      <p class="lede">Five additional Aetheris forensic records. Each book opens a readable, source-based online edition, without the broken temporary PDF links.</p>
+      <p class="lede">Five additional Golden Reports in a full-size 3D book collection. Select a cover to read the source-based report.</p>
     </div>
     <div id="golden-archive-flow" class="portfolio-report-flow-mount" aria-label="Golden Report archive carousel"></div>
-    <details class="golden-report-index"><summary>Browse all five archived reports</summary>
+    <div class="golden-report-fallback" aria-label="Archived Golden Reports">
       ${renderGoldenReportGrid(goldenReports.filter(report => report.group === "archive"), goldenReports.filter(report => report.group === "featured").length)}
-    </details>
+    </div>
     <p class="golden-book-notice">Annual figures are modeled estimates, not verified losses. These online editions preserve extracted text or saved report findings. Original PDF artwork is not reproduced.</p>
   </section>`;
 }

@@ -49,12 +49,15 @@ describe("Portfolio experience and curved build lens", () => {
     )).toBe(true);
   });
 
-  it("mounts the supplied 3D carousel and retains all 67 clickable build links as a fallback index", () => {
+  it("shows the uploaded 3D system carousel without a collapsed dropdown and preserves all 67 links", () => {
     expect(doc.querySelectorAll(".build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll(".build-reel-lane")).toHaveLength(0);
     expect(doc.getElementById("systems-motion-carousel")).not.toBeNull();
-    expect(doc.querySelector(".build-library-details > summary")?.textContent).toContain("67");
-    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelector(".build-library-fallback-note")?.textContent).toContain("67");
+    expect(doc.querySelector(".build-library-fallback")).not.toBeNull();
+    expect(doc.querySelector(".build-library-details")).toBeNull();
+    expect(doc.querySelectorAll("#build-gallery details")).toHaveLength(0);
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
   });
 
   it("keeps the featured work, report gallery, experience and contact section in order", () => {
@@ -104,7 +107,7 @@ describe("V4 enhancements integrated without losing the portfolio", () => {
   });
 
   it("preserves the build gallery, reports, modal and contact actions", () => {
-    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#work .card")).toHaveLength(6);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
@@ -134,6 +137,10 @@ describe("Golden Report book shelf in existing Work section", () => {
     expect(shelf?.querySelectorAll(".golden-book-item")).toHaveLength(3);
     expect(doc.getElementById("golden-featured-flow")).not.toBeNull();
     expect(doc.getElementById("golden-archive-flow")).not.toBeNull();
+    expect(doc.querySelectorAll(".golden-report-fallback")).toHaveLength(2);
+    expect(doc.querySelectorAll("details.golden-report-index")).toHaveLength(0);
+    expect(doc.querySelectorAll("#golden-report-books details")).toHaveLength(0);
+    expect(doc.querySelectorAll("#reports details")).toHaveLength(0);
     expect(shelf?.querySelectorAll(".golden-book-visual img")).toHaveLength(3);
     expect(shelf?.querySelector("h2")?.textContent).toContain("Golden");
   });
@@ -156,7 +163,7 @@ describe("Golden Report book shelf in existing Work section", () => {
   it("keeps modeled exposure clearly identified and the existing report viewer intact", () => {
     expect(shelf?.textContent).toContain("modeled exposure estimates");
     expect(shelf?.textContent).toContain("not the original PDF layout");
-    expect(doc.querySelectorAll(".build-library-grid .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
     expect(doc.querySelectorAll("#reports .golden-book-item")).toHaveLength(5);
     expect(doc.getElementById("rvModal")).not.toBeNull();
   });
@@ -234,5 +241,27 @@ describe("Unified Golden Report book presentation", () => {
     expect(archive).toContain("Unverified working draft");
     expect(archive).toContain("not the original final PDF");
     expect(doc.querySelector("#reports .golden-book-verification")?.textContent).toContain("Unverified");
+  });
+});
+
+describe("Uploaded 3D carousels are full-size primary displays", () => {
+  it("never requires opening a dropdown for the systems or Golden Reports", () => {
+    for (const id of ["build-gallery", "golden-report-books", "reports"]) {
+      expect(doc.getElementById(id)).not.toBeNull();
+      expect(doc.querySelectorAll(`#${id} details`)).toHaveLength(0);
+    }
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelectorAll("#work .golden-report-fallback .golden-book-item")).toHaveLength(3);
+    expect(doc.querySelectorAll("#reports .golden-report-fallback .golden-book-item")).toHaveLength(5);
+  });
+
+  it("shows the real 3D carousels when mounted, and normal linked covers as no-JS fallback", () => {
+    expect(css).toContain(".portfolio-carousel-mount:not(:empty) + .build-library-fallback");
+    expect(css).toContain(".portfolio-report-flow-mount:not(:empty) + .golden-report-fallback");
+    expect(css).not.toContain(".golden-report-index");
+    expect(css).not.toContain(".build-library-details");
+    expect(doc.querySelector("#systems-motion-carousel + .build-library-fallback")).not.toBeNull();
+    expect(doc.querySelector("#golden-featured-flow + .golden-report-fallback")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow + .golden-report-fallback")).not.toBeNull();
   });
 });

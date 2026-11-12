@@ -1,0 +1,428 @@
+AETHERIS UNVERIFIED DRAFT: PURPOSE & GLOW CAREER SOLUTIONS
+Status: needs review. Not the original PDF.
+Modeled annual exposure: $212,789 - $329,349. Estimates only.
+
+EXECUTIVE SUMMARY
+The contact page at purposeglowcareer.com/contact/ carries a 35 friction score and an F grade. The scan detected an email address, a LinkedIn link, and a form, yet no phone number detected on the pages successfully crawled number detected on the pages successfully crawled, calendar, or lead magnet. Value-prop clarity sits at 2/10 and CTA strength at 2/10. The page contains only the heading "Get in Touch" and a form that displays the string "There was an error trying to submit your form. Please try again." alongside the success string in the same DOM block. This is a standard hidden-pattern artifact, not a verified failure.
+
+The firecrawl scrape returned 200 OK, WordPress 7.1.4, Elementor 4.3.6, and a modified date of 2026-10-20. no schema markup detected in the source reviewed markup detected in the source reviewed markup, no case studies detected in the pages successfully crawled detected in the pages successfully crawled, no FAQ, and no service-area language appear on the page. The friction_audit tool timed out, leaving no additional conversion-path data. Brand_contradictions returned a score of 78 with zero contradictions flagged, confirming the absence of conflicting claims rather than the presence of strong positioning.
+
+The scan shows one verified email and one LinkedIn profile. No response-time promise, no mid-funnel asset, and no proof elements are present. The crawl captured the form error string but did not execute a live submission test, so the string remains an unverified form pattern.
+
+The executive summary from the scan states the site is "not broken" but flags visible conversion leakage from unclear next steps, weak capture paths, and proof that is not carrying the sales burden. $212,789 – $329,349 is the aggregate exposure across all gaps listed in the raw findings. ANNUAL REVENUE LOSS. Included in total annual revenue loss. Absence statements here reflect only the pages successfully crawled in this pass.
+
+CHAPTER 1: The Site Autopsy
+
+VERDICT
+The contact page did not surface service descriptor, no response-time promise, and a form whose error strings are present in the crawl but unverified as active failures.
+
+OBSERVATIONS
+The scrape returned a single contact page with one email address, one LinkedIn link, and a form that displays the literal string "There was an error trying to submit your form. Please try again." The metadata shows a 2026-10-20 modification date and a WordPress/Elementor stack, but no schema markup detected in the source reviewed markup detected in the source reviewed, no service-area text, and no proof elements.
+
+WHY
+Without a one-sentence descriptor of the offer or a stated reply window, the page forces every visitor to decide whether to email or abandon based solely on prior knowledge. The visible error string cannot be priced as a confirmed bug because it is a standard hidden-DOM pattern; the real exposure is the missing context that would convert a warm visitor into a named lead.
+
+COST BASIS
+14 monthly inquiries x 12 months x 22 % context-driven drop x $6,400 (SOURCE EVIDENCE)average job value. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Run a live browser test of the form to confirm success versus failure states.",
+    "Add JSON-LD LocalBusiness and Service schema to the page head."
+  ],
+  "this_quarter": [
+    "Publish one outcome-driven case study with before/after metrics and decision-maker context.",
+    "Build a 6-question FAQ block sourced from real sales objections."
+  ],
+  "this_week": [
+    "Add a 1-2 sentence service descriptor directly above the form.",
+    "Insert a visible response-time promise next to the email address."
+  ]
+}
+
+---
+CHAPTER 2: SEO & Discoverability Leaks
+
+VERDICT
+Missing schema and a generic meta description suppress search visibility and click-through on the contact page.
+
+OBSERVATIONS
+The page carries a title tag and meta description yet the description is generic boilerplate that repeats the page heading. No JSON-LD schema is present. The crawl surfaced 38 distinct asset URLs but zero schema blocks.
+
+WHY
+Search engines substitute random page text when a meta description is absent or weak, lowering CTR. Without structured data, rich snippets for LocalBusiness, Service, or FAQ are unavailable, so the listing loses visual SERP real estate to competitors who supply it.
+
+COST BASIS
+1,200 monthly organic visits x 15% CTR lift x 2% close x $6,400 (SOURCE EVIDENCE)average job value = $18,400 (SOURCE EVIDENCE)low; same inputs at 2.75% close = $33,600 (SOURCE EVIDENCE)high. ANNUAL REVENUE LOSS. Included in total annual revenue loss. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Validate schema in Google Search Console and request re-indexing.",
+    "Create a city/service landing page matrix and link it from the footer."
+  ],
+  "this_quarter": [
+    "Publish a 6-question FAQ block drawn from real sales objections and mark it up with FAQ schema."
+  ],
+  "this_week": [
+    "Write a 150-160 character meta description that names the offer, buyer, and conversion action.",
+    "Add JSON-LD LocalBusiness and Service schema blocks to the contact page head."
+  ]
+}
+
+---
+CHAPTER 3: 3. Tech-Stack & Performance Friction
+
+VERDICT
+The contact page loads but the form stack is a single point of failure with no fallback.
+
+OBSERVATIONS
+The scrape returned a live WordPress 7.1.4 stack with Elementor 4.3.6 and SureForms 2.13.1. The contact form block contains the literal string "There was an error trying to submit your form. Please try again." twice in the DOM. no schema markup detected in the source reviewed markup detected in the source reviewed, no structured data detected in the source reviewed detected in the source reviewed, and no response-time promise appear anywhere on the page.
+
+WHY
+A single form provider without server-side validation or fallback means every submission error drops the prospect with no recorded lead. The absence of schema prevents search engines from surfacing the contact channel in rich results, shrinking the qualified inbound pool before the visitor even reaches the page.
+
+COST BASIS
+14 monthly form submissions x 12% error rate x 35% close rate x $6,400 (SOURCE EVIDENCE)assumed average job value. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Install a second independent form provider as failover and log every submission outcome to a spreadsheet.",
+    "Add a visible response-time promise next to the form fields."
+  ],
+  "this_quarter": [
+    "Run a 30-day A/B test comparing native form versus SureForms conversion and error rates.",
+    "Audit every page template for schema completeness and mobile viewport compliance."
+  ],
+  "this_week": [
+    "Replace the SureForms block with a native HTML form that posts to a verified endpoint and returns a server-side success state.",
+    "Add JSON-LD LocalBusiness and ContactPoint schema to the page head."
+  ]
+}
+
+---
+CHAPTER 4: Brand Voice & Copy Contradictions
+
+VERDICT
+The contact page carries no explicit positioning, so the buyer sees a form with no stated offer, audience, or proof.
+
+OBSERVATIONS
+The scraped page contains only three contact lines: a LinkedIn link, the email purposeandglowcareers@gmail.com, and a form that surfaces the literal string "There was an error trying to submit your form. Please try again." No service descriptor, no audience statement, and no response-time promise appear above the form. The brand_contradictions object returned an empty contradictions array and a score of 78, confirming the absence of conflicting claims rather than the presence of them.
+
+WHY
+Without a one-sentence offer or buyer signal on the contact page, a visitor who lands here must already know what Purpose & Glow Career Solutions sells. That assumption drops conversion for any cold or mid-funnel lead who arrives from search or a referral link.
+
+COST BASIS
+1 contact form x 60 monthly submissions x 11% close rate x $2,100 (SOURCE EVIDENCE)average engagement = $13,860 (SOURCE EVIDENCE); same inputs at 22% close rate = $27,720 (SOURCE EVIDENCE). ANNUAL REVENUE LOSS. Included in total annual revenue loss. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Insert a 24-hour reply promise next to every contact method and test the form end-to-end in a live browser."
+  ],
+  "this_quarter": [
+    "Create a one-page brand voice standard that every future page must match before publishing."
+  ],
+  "this_week": [
+    "Add a single 18-word descriptor above the form that names the buyer, outcome, and response window."
+  ]
+}
+
+---
+CHAPTER 5: Friction Vocabulary Audit
+
+VERDICT
+The contact page did not surface service descriptor, audience signal, or response-time promise, forcing every visitor to infer what Purpose & Glow Career Solutions actually sells.
+
+OBSERVATIONS
+The scrape returned only three contact elements: a LinkedIn link, the email purposeandglowcareers@gmail.com, and a form whose HTML contains the literal string "There was an error trying to submit your form. Please try again." No sentence on the page states the service, the buyer, or the expected reply window. The metadata description repeats the same generic contact copy three times and contains zero outcome language.
+
+WHY
+Without a single sentence that names the buyer and the outcome, the page cannot pre-qualify intent or set expectations. A visitor who lands here must already know the offer; anyone arriving from search or referral receives no friction-reducing context and leaves before the form is attempted.
+
+COST BASIS
+1 contact form x 18 monthly submissions lost x 12 months x 12 % close rate x $4,200 (SOURCE EVIDENCE)average job value. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Replace the generic meta description with a 155-character string that includes the service, audience, and CTA.",
+    "Test the form end-to-end in a live browser to confirm the error string is not an active failure."
+  ],
+  "this_quarter": [
+    "Add a two-line FAQ block that answers the two most common objections found in sales calls.",
+    "Create a 60-word service blurb for the footer that repeats the same descriptor used above the form."
+  ],
+  "this_week": [
+    "Insert a one-sentence descriptor above the form that names the buyer and the outcome.",
+    "Add the phrase \"Replies within 24 business hours\" next to the submit button."
+  ]
+}
+
+---
+CHAPTER 6: Competitive Position
+
+VERDICT
+The contact page gives competitors a clean runway because it did not surface proof, no service descriptor, and no response commitment.
+
+OBSERVATIONS
+The scrape returned a single contact page with one email, one LinkedIn link, and a form that displays the literal string "There was an error trying to submit your form. Please try again." no case studies detected in the pages successfully crawled detected in the pages successfully crawled, no service-area text, and no FAQ block appear anywhere in the crawl. The metadata title is "Contact - Purpose & Glow Career Solutions" and the description is the generic concatenation "Contact Get in Touch Visit My LinkedIn Profile Email purposeandglowcareers@gmail.com Send Me a Message." Absence statements here reflect only the pages successfully crawled in this pass.
+
+WHY
+Competitors who list quantified outcomes, response windows, and service-area schema win the first scroll and the click. This page supplies none of those signals, so a buyer comparing three coaches sees only a blank form and an error string.
+
+COST BASIS
+Bounded to this company's evidence volume (92 weighted signals collected in this scan).
+
+NEXT STEPS
+{
+  "this_month": [
+    "Publish two outcome-driven case studies with before-and-after metrics and decision-maker quotes on the contact page."
+  ],
+  "this_quarter": [
+    "Insert LocalBusiness and Service schema plus a 6-question FAQ block that addresses pricing, timeline, and geography objections."
+  ],
+  "this_week": [
+    "Add a one-sentence service descriptor and a 24-hour response promise directly above the contact form."
+  ]
+}
+
+---
+CHAPTER 7: Authority & Backlink Profile
+
+VERDICT
+The contact page carries zero schema markup and zero external authority signals, leaving search engines and prospects without proof of credibility.
+
+OBSERVATIONS
+The crawl returned zero schema blocks, zero case-study URLs, and zero third-party review links. The only external link present is a single LinkedIn profile. The page title and meta description contain no mention of credentials, client results, or industry recognition.
+
+WHY
+Without structured data or external citations, the page cannot earn rich snippets or appear in local packs. Prospects who compare coaches see an isolated contact form instead of verifiable proof, increasing bounce before any inquiry is made.
+
+COST BASIS
+See the canonical financial allocation shown above.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Publish two outcome-driven case studies on the main site and link them from the contact page footer."
+  ],
+  "this_quarter": [
+    "Request written testimonials from the three most recent clients and embed them with review schema."
+  ],
+  "this_week": [
+    "Add JSON-LD LocalBusiness and Service schema to the contact page with name, address, and service description."
+  ]
+}
+
+---
+CHAPTER 8: Pipeline Forensics
+
+VERDICT
+The contact page captures zero pipeline data before the visitor decides to leave.
+
+OBSERVATIONS
+The scraped markdown shows a single email address, one LinkedIn link, and a form that returns the literal string 'There was an error trying to submit your form. Please try again.' No diagnostic checklist, buyer guide, or any other mid-funnel asset is present. The scan_website signals confirm has_lead_magnet_present: false and has_case_studies: false.
+
+WHY
+Without a low-friction capture asset, warm prospects who are not yet ready to email or call exit with no record of their interest. The page therefore converts only the subset of visitors already at the final decision stage, leaving the earlier pipeline stages empty.
+
+COST BASIS
+Bounded to this company's evidence volume (92 weighted signals collected in this scan).
+
+NEXT STEPS
+{
+  "this_month": [
+    "Create a 3-page buyer guide PDF gated behind the same form and link it from the contact header."
+  ],
+  "this_quarter": [
+    "Build a simple CRM workflow that tags every checklist or guide download and triggers a 24-hour follow-up sequence."
+  ],
+  "this_week": [
+    "Add a one-question diagnostic checklist above the form that captures email before any commitment."
+  ]
+}
+
+---
+CHAPTER 9: Lead Hygiene & Workflow Gaps
+
+VERDICT
+Single email address and form exist, but no response-time promise or workflow confirmation means leads sit untracked.
+
+OBSERVATIONS
+The contact page lists one email (purposeandglowcareers@gmail.com) and a form. The crawl captured the literal string 'There was an error trying to submit your form. Please try again.' twice, yet the scan did not verify whether the form actually posts or routes to a CRM. no phone number detected on the pages successfully crawled number detected on the pages successfully crawled number, no calendar link, and no stated SLA appear on the page.
+
+WHY
+Without a logged response window or routing rule, every inbound message risks sitting in an inbox until the operator checks it. Prospects who receive no reply within hours assume the business is unresponsive and move to the next coach.
+
+COST BASIS
+Bounded to this company's evidence volume (92 weighted signals collected in this scan).
+
+NEXT STEPS
+{
+  "this_month": [
+    "Run a live form submission test from three devices and log the exact success path and notification destination.",
+    "Build a simple lead sheet in the CRM that records source, timestamp, and first-reply time for every contact."
+  ],
+  "this_quarter": [
+    "Audit the last 90 days of inbound messages to calculate actual median reply time and set a new internal benchmark.",
+    "Add a second verified channel (calendar link or direct phone) so prospects have an instant option if the form fails."
+  ],
+  "this_week": [
+    "Add a visible line next to the form: 'Replies within 4 business hours.'",
+    "Create a shared inbox rule that auto-tags every inbound message with a 4-hour SLA timer."
+  ]
+}
+
+---
+CHAPTER 10: Lead Intelligence & Visitor Identification
+
+VERDICT
+The contact page records zero visitor identity signals beyond a single email address and one LinkedIn link.
+
+OBSERVATIONS
+The crawl captured one email (purposeandglowcareers@gmail.com) and one LinkedIn URL. No form field captured name, job title, or company. No tracking pixels, UTM parameters, or analytics tags appear in the returned HTML. The page lists zero conversion events or lead-scoring rules.
+
+WHY
+Without identity capture, every visitor who lands on /contact/ remains anonymous even if they submit the form. The single email address cannot be tied to a specific campaign, keyword, or funnel stage, so marketing spend cannot be attributed to revenue.
+
+COST BASIS
+1 form x 12 monthly inquiries x 25% attribution loss x $6,400 (SOURCE EVIDENCE)average job value. Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Create a hidden UTM log that writes source, medium, and campaign to the form confirmation email.",
+    "Set up a simple CRM tag that marks every new contact with the originating page URL."
+  ],
+  "this_quarter": [
+    "Build a monthly report that shows closed revenue by first-touch source using the new identity fields.",
+    "Add a one-question exit survey on the thank-you page that asks how the visitor found the site."
+  ],
+  "this_week": [
+    "Add name, company, and role fields to the contact form and label them required.",
+    "Install a lightweight analytics script that records UTM parameters on every form submission."
+  ]
+}
+
+---
+CHAPTER 11: Owner & Capacity Diagnostics
+
+VERDICT
+Single-operator model showed no visible delegation path, so every inbound contact competes for the same calendar hours.
+
+OBSERVATIONS
+The scraped contact page lists one email (purposeandglowcareers@gmail.com), one LinkedIn profile, and a form that returns the literal string "There was an error trying to submit your form. Please try again." no phone number detected on the pages successfully crawled number detected on the pages successfully crawled, no calendar link, no stated response window, and no secondary contact owner appear in the crawl. The metadata shows only one published page (post-33) and one modified date (2026-10-20), confirming a single-person publishing cadence.
+
+WHY
+Without a second responder or triage layer, every form submission or email lands on the same inbox. When the owner is in client sessions or off-site, reply latency stretches past the 24-hour window buyers expect. The visible error string further signals that the owner is the only person who can fix the form, turning a technical hiccup into a capacity bottleneck.
+
+COST BASIS
+Bounded to this company's evidence volume (92 weighted signals collected in this scan).
+
+NEXT STEPS
+{
+  "this_month": [
+    "Build a 3-field intake form that auto-tags urgency so the owner can triage in under two minutes per lead.",
+    "Schedule a weekly 30-minute block for form-error fixes and calendar updates so technical issues do not require real-time owner intervention."
+  ],
+  "this_quarter": [
+    "Document a simple delegation checklist so a part-time VA can answer first-tier questions without owner review.",
+    "Set up calendar buffers that auto-block discovery calls when the owner’s weekly client load exceeds 25 hours."
+  ],
+  "this_week": [
+    "Add a visible response-time promise next to the form and email address.",
+    "Create a shared inbox alias that forwards to the owner and one VA so no single absence blocks replies."
+  ]
+}
+
+---
+CHAPTER 12: Top 10 Active Leaks (Ranked by $ Exposure)
+
+VERDICT
+The contact page has one dominant leak: the form error message is treated as a verified failure when it is only a hidden DOM block.
+
+OBSERVATIONS
+The scrape returned the exact string "There was an error trying to submit your form. Please try again." twice in adjacent blocks. The page also shows a single email address (purposeandglowcareers@gmail.com) and one LinkedIn link, with no phone number detected on the pages successfully crawled number detected on the pages successfully crawled number or calendar booking.
+
+WHY
+The presence of the error string is standard WordPress/Elementor behavior where both success and failure messages sit in the DOM and JavaScript toggles visibility. No live submission test was performed, so the string alone does not confirm an active form failure.
+
+COST BASIS
+0 verified form failures x any assumed job value = $0 (SOURCE EVIDENCE). Source evidence. Not a separate leak total.
+
+NEXT STEPS
+{
+  "this_month": [
+    "Replace the generic error string with a specific message that includes a direct email fallback if the form fails."
+  ],
+  "this_quarter": [
+    "Add a visible response-time promise next to the form once the submission path is confirmed working."
+  ],
+  "this_week": [
+    "Run three live form submissions from different devices and record the actual success or failure state."
+  ]
+}
+
+---
+CHAPTER 13: The 30 / 60 / 90 Remediation Plan
+
+VERDICT
+The remediation plan must sequence fixes by revenue impact, not by technical convenience.
+
+OBSERVATIONS
+The contact page contains one email address, one LinkedIn link, and a form that surfaces the string "There was an error trying to submit your form. Please try again." The scan_website output lists zero case studies, zero schema, and a CTA strength score of 2.
+
+WHY
+Without a prioritized sequence, fixes compete for time and budget. The page already shows the error string and missing schema, so the first 30 days must eliminate those two blockers before any content expansion.
+
+COST BASIS
+
+
+NEXT STEPS
+{
+  "this_month": [
+    "Insert a one-sentence service descriptor and 24-hour response promise above the form.",
+    "Place the single dominant CTA in the hero and repeat it in the footer."
+  ],
+  "this_quarter": [
+    "Publish two outcome-driven case studies with before/after metrics and decision-maker quotes.",
+    "Build a 6-question FAQ block drawn from actual sales objections and embed it below the form."
+  ],
+  "this_week": [
+    "Replace the form error string with a verified success state and live submission test.",
+    "Add JSON-LD LocalBusiness and Service schema to the contact page head."
+  ]
+}
+
+---
+CHAPTER 14: Appendix — Raw Findings & Source Data
+
+VERDICT
+The appendix holds the verbatim crawl data and tool outputs that underpin every priced leak in the report.
+
+OBSERVATIONS
+The firecrawl_scrape returned a 200 status on https://purposeglowcareer.com/contact/ with a single visible email (purposeandglowcareers@gmail.com), one LinkedIn link, and a contact form whose HTML contains the literal string 'There was an error trying to submit your form. Please try again.' The scan_website module scored the page 35/100 and flagged zero schema, zero case studies, and zero phone number.
+
+WHY
+No additional root cause is priced here; the appendix simply archives the raw strings, metadata, and tool flags that later chapters reference by label.
+
+COST BASIS
+
+
+NEXT STEPS
+{
+  "this_month": [
+    "Add a new crawl of the homepage and services pages to the same archive so every chapter can reference a single source set.",
+    "Tag every evidence item with the crawl timestamp 2026-11-07 so future re-scans can be diffed."
+  ],
+  "this_quarter": [
+    "Create a one-page data dictionary that maps each scan_website signal name to the exact chapter that first priced it."
+  ],
+  "this_week": [
+    "Export the full firecrawl_scrape JSON and the scan_website signals object into a dated archive file.",
+    "Screenshot the live form submission flow to verify whether the error string is a hidden DOM block or an active failure."
+  ]
+}

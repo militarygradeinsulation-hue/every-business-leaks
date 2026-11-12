@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import CurvedLensCarousel from "@/components/ui/3d-curved-carousel";
+import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
+import { buildSlides, reportSlides } from "@/site/portfolio-carousel-data";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
 import v4Css from "@/site/jt-v4-effects.css?raw";
@@ -15,6 +19,10 @@ const TITLE = "Joseph Toney | Every business leaks.";
 const DESC =
   "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
+const featuredReports = reportSlides("featured");
+const archivedReports = reportSlides("archive");
+
+type PortfolioMounts = { builds: HTMLElement; featured: HTMLElement; archive: HTMLElement };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -42,6 +50,17 @@ export const Route = createFileRoute("/")({
 let ran = false;
 
 function Index() {
+  const [mounts, setMounts] = useState<PortfolioMounts | null>(null);
+
+  useEffect(() => {
+    const builds = document.getElementById("systems-motion-carousel");
+    const featured = document.getElementById("golden-featured-flow");
+    const archive = document.getElementById("golden-archive-flow");
+    if (builds && featured && archive) {
+      setMounts({ builds, featured, archive });
+    }
+  }, []);
+
   useEffect(() => {
     const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
     if (!menu) return;
@@ -99,6 +118,33 @@ function Index() {
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <div dangerouslySetInnerHTML={{ __html: body }} />
+      {mounts && createPortal(
+        <CurvedLensCarousel
+          slides={buildSlides}
+          label="SYSTEMS IN MOTION / 67 REAL BUILDS"
+          background="#08101d"
+          ink="#f0eee9"
+          height="clamp(480px, 55vw, 660px)"
+          bend={0.5}
+        />,
+        mounts.builds,
+      )}
+      {mounts && createPortal(
+        <CoverFlowCarousel
+          items={featuredReports}
+          sectionLabel="SELECTED GOLDEN REPORTS"
+          autoplayDelay={5200}
+        />,
+        mounts.featured,
+      )}
+      {mounts && createPortal(
+        <CoverFlowCarousel
+          items={archivedReports}
+          sectionLabel="GOLDEN REPORT ARCHIVE"
+          autoplayDelay={5600}
+        />,
+        mounts.archive,
+      )}
     </>
   );
 }

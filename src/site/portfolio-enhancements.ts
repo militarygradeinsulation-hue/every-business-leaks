@@ -188,7 +188,7 @@ function renderServicesPricing(): string {
 
 /** A concise proof card lets the visitor inspect real source material first. */
 function renderProofPreview(): string {
-  const example = goldenReports[0];
+  const example = goldenReports[0]!;
   return `<section class="proof-preview" id="proof" aria-labelledby="proof-h">
     <div class="proof-preview-shell">
       <div class="proof-preview-copy">

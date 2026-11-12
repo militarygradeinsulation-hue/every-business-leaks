@@ -73,7 +73,7 @@ export function CoverFlowCarousel({
     if (!autoplay || !inView || isHovered || total <= 1 ||
         (typeof document !== "undefined" && document.hidden) ||
         (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    const interval = setInterval(nextSlide, autoplayDelay);
+    const interval = setInterval(() => { if (!document.hidden) nextSlide(); }, autoplayDelay);
     return () => clearInterval(interval);
   }, [autoplay, autoplayDelay, isHovered, nextSlide, total, inView]);
 
@@ -92,11 +92,11 @@ export function CoverFlowCarousel({
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartX.current = e.touches[0]?.clientX ?? 0;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    const diff = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
     if (Math.abs(diff) > 45) {
       if (diff < 0) nextSlide();
       else prevSlide();
@@ -123,6 +123,8 @@ export function CoverFlowCarousel({
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsHovered(false); }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -219,11 +221,20 @@ export function CoverFlowCarousel({
             return (
               <div
                 key={idx}
-                onClick={() => !isCenter && goToSlide(idx)}
-                role={!isCenter && opacity > 0 ? "button" : undefined}
-                tabIndex={!isCenter && opacity > 0 ? 0 : -1}
+                onClick={(event) => {
+                  if (event.target instanceof Element && event.target.closest("a")) return;
+                  if (isCenter && item.ctaUrl) window.location.assign(item.ctaUrl);
+                  else if (!isCenter) goToSlide(idx);
+                }}
+                role={opacity > 0 ? "button" : undefined}
+                aria-label={isCenter ? `Open ${item.titleLine1} report` : `Select ${item.titleLine1} report`}
+                tabIndex={opacity > 0 ? 0 : -1}
                 onKeyDown={(event) => {
-                  if (!isCenter && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); goToSlide(idx); }
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    if (isCenter && item.ctaUrl) window.location.assign(item.ctaUrl);
+                    else if (!isCenter) goToSlide(idx);
+                  }
                 }}
                 style={{
                   position: "absolute",

@@ -63,7 +63,7 @@ export function springStep(pos: number, vel: number, target: number, dt: number,
 
 /** Card size in px for a stage of w × h: portrait cards, smaller share of a wide stage. */
 export function cardSize(w: number, h: number): [number, number] {
-  const cw = Math.min(w < 640 ? w * 0.56 : w * 0.22, h * 0.34)
+  const cw = Math.min(w < 640 ? w * 0.68 : w * 0.3, h * (w < 640 ? 0.48 : 0.56))
   return [Math.round(cw), Math.round(cw * 1.25)]
 }
 
@@ -309,10 +309,10 @@ export default function CurvedLensCarousel({
       const center = Math.round(pos)
       for (let i = 0; i < n; i++) {
         const entry = tex[i]
-        if (!entry || entry.requested || Math.abs(offsetOf(i, center, n)) > 3) continue
+        if (!entry || !slides[i] || entry.requested || Math.abs(offsetOf(i, center, n)) > 3) continue
         entry.requested = true
         const img = new Image()
-        if (!slides[i].image.startsWith("data:")) img.crossOrigin = "anonymous"
+        if (!slides[i]!.image.startsWith("data:")) img.crossOrigin = "anonymous"
         img.decoding = "async"
         img.onload = () => {
           if (disposed) return
@@ -340,7 +340,7 @@ export default function CurvedLensCarousel({
           entry.failed = true
           if (wrap(Math.round(pos), n) === i) setNoGL(true)
         }
-        img.src = slides[i].image
+        img.src = slides[i]!.image
         if (entry.failed && wrap(center, n) === i) setNoGL(true)
       }
     }
@@ -361,25 +361,27 @@ export default function CurvedLensCarousel({
       requestNearby()
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform2f(u.uRes, W, H)
-      gl.uniform2f(u.uSize, cw, ch)
-      gl.uniform1f(u.uBend, bend)
-      gl.uniform1f(u.uVel, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
-      gl.uniform1f(u.uLift, W < 640 ? 0.3 : 0.15)
+      gl.uniform2f(u.uRes ?? null, W, H)
+      gl.uniform2f(u.uSize ?? null, cw, ch)
+      gl.uniform1f(u.uBend ?? null, bend)
+      gl.uniform1f(u.uVel ?? null, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
+      gl.uniform1f(u.uLift ?? null, W < 640 ? 0.3 : 0.15)
       const step = cw + gap
       for (let i = 0; i < n; i++) {
+        const entry = tex[i]
+        if (!entry) continue
         const d = offsetOf(i, pos, n)
         const x = d * step
         if (Math.abs(x) > W * 0.5 + step * 1.5) continue
         const order = Math.abs(d)
         const t = Math.max(0, Math.min(1, (intro - order * 0.12) / 0.6))
         const e = 1 - Math.pow(1 - t, 3)
-        gl.bindTexture(gl.TEXTURE_2D, tex[i].t)
-        gl.uniform1f(u.uX, x)
-        gl.uniform1f(u.uIntro, e)
-        gl.uniform1f(u.uAspect, tex[i].aspect)
-        gl.uniform1f(u.uReady, tex[i].ready ? 1 : 0)
-        gl.uniform1f(u.uShift, Math.max(-0.05, Math.min(0.05, -d * 0.035)))
+        gl.bindTexture(gl.TEXTURE_2D, entry.t)
+        gl.uniform1f(u.uX ?? null, x)
+        gl.uniform1f(u.uIntro ?? null, e)
+        gl.uniform1f(u.uAspect ?? null, entry.aspect)
+        gl.uniform1f(u.uReady ?? null, entry.ready ? 1 : 0)
+        gl.uniform1f(u.uShift ?? null, Math.max(-0.05, Math.min(0.05, -d * 0.035)))
         gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 2)
       }
     }

@@ -74,6 +74,8 @@ describe("Original Golden Report PDFs in the 3D gallery", () => {
     expect(html).toContain('class="golden-coverflow-controls"');
     expect(html).toContain('golden-coverflow-book:not(.golden-active-book)');
     expect(html).toContain("Open original report PDF");
+    expect(html).toContain("Download current original report PDF");
+    expect(html).toContain("download=");
     expect(html).toContain("/covers/stay-dry-roofing.svg");
 
     expect(html).not.toContain('href="/reports/');

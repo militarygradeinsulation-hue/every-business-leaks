@@ -146,7 +146,7 @@ describe("Only original Golden Report PDFs can be opened", () => {
       const links = [...card.querySelectorAll<HTMLAnchorElement>("a")];
       expect(links).toHaveLength(3);
       for (const link of links.slice(0, 2)) {
-        expect(link.href).toBe(report.href);
+        expect(link.getAttribute("href")).toBe(report.href);
         expect(link.target).toBe("_blank");
         expect(link.rel).toContain("noopener");
         expect(link.getAttribute("type")).toBe("application/pdf");
@@ -167,6 +167,7 @@ describe("Only original Golden Report PDFs can be opened", () => {
     expect(doc.querySelector("#reports")?.textContent).not.toContain("Unverified draft");
     expect(doc.querySelector("#reports")?.textContent).toContain("original PDF");
     expect(doc.querySelector("#reports")?.textContent).toContain("Modeled");
+    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#reports");
     expect(doc.querySelector("#golden-archive-flow + .golden-report-fallback")).not.toBeNull();
   });
 });

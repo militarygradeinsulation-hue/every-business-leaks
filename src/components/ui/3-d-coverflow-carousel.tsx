@@ -203,7 +203,7 @@ export function CoverFlowCarousel({
             right: auto !important; transform: none !important;
             width: 46px !important; height: 46px !important;
           }
-          .golden-coverflow-download { display: none !important; }
+          .golden-coverflow-download { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 12px !important; }
         }
         @media (prefers-reduced-motion: reduce) {
           .golden-active-book img { animation: none !important; }
@@ -588,10 +588,9 @@ export function CoverFlowCarousel({
           <a
             className="golden-coverflow-download"
             href={activeReport?.ctaUrl ?? "#reports"}
-            target="_blank"
-            rel="noopener noreferrer"
-            type="application/pdf" 
-            aria-label={`Open original ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
+            download={(activeReport?.titleLine1 ?? "aetheris").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-golden-report.pdf"}
+            type="application/pdf"
+            aria-label={`Download original ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
             onClick={() => pauseAfterInteraction()}
             style={{
               position: "relative",
@@ -609,7 +608,7 @@ export function CoverFlowCarousel({
               background: "rgba(9,16,29,.86)",
             }}
           >
-            Open current original report PDF
+            Download current original report PDF
           </a>
         )}
         {/* Pagination Dots */}

@@ -19,11 +19,11 @@ export const reportSlides = (group: "featured" | "archive"): CarouselItem[] =>
     tag: "AETHERIS / ORIGINAL GOLDEN REPORT",
     titleLine1: report.company,
     titleLine2: report.area,
-    desc: `Modeled exposure: ${report.exposure} per year. ${report.findings}. Complete original PDF.`,
+    desc: `Estimated annual exposure: ${report.exposure}. Not a verified financial loss. ${report.findings}. Read the source PDF.`,
     img: report.cover,
     // A local, explicitly labeled archive cover is a safe visual fallback if
     // the original hosted JPG cannot load. PDF links still use source originals.
     fallbackImg: "/covers/" + report.slug + ".svg",
-    ctaText: "Open original PDF",
+    ctaText: "Open original report PDF",
     ctaUrl: report.href,
   }));

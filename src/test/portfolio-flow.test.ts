@@ -126,15 +126,15 @@ describe("Only original Golden Report PDFs can be opened", () => {
   it("points at the four original verified PDF files and matching original cover art", () => {
     expect(goldenReports).toHaveLength(4);
     expect(goldenReports.map(report => report.pages)).toEqual([21, 22, 24, 71]);
-    expect(goldenReports.map(report => new URL(report.href).pathname)).toEqual(
+    expect(goldenReports.map(report => new URL(report.href, "https://site.example").pathname)).toEqual(
       pdfPaths.map(path => "/golden-reports/" + path),
     );
-    expect(goldenReports.map(report => new URL(report.cover).pathname)).toEqual(
+    expect(goldenReports.map(report => new URL(report.cover, "https://site.example").pathname)).toEqual(
       coverPaths.map(path => "/golden-reports/" + path),
     );
     expect(goldenReports.every(report =>
-      new URL(report.href).origin === "https://mindsteal.lovable.app" &&
-      new URL(report.cover).origin === "https://mindsteal.lovable.app"
+      report.href.startsWith("/golden-reports/") &&
+      report.cover.startsWith("/golden-reports/")
     )).toBe(true);
   });
 
@@ -144,15 +144,17 @@ describe("Only original Golden Report PDFs can be opened", () => {
     for (const [index, card] of cards.entries()) {
       const report = goldenReports[index]!;
       const links = [...card.querySelectorAll<HTMLAnchorElement>("a")];
-      expect(links).toHaveLength(2);
-      for (const link of links) {
-        expect(link.href).toBe(report.href);
+      expect(links).toHaveLength(3);
+      for (const link of links.slice(0, 2)) {
+        expect(link.getAttribute("href")).toBe(report.href);
         expect(link.target).toBe("_blank");
         expect(link.rel).toContain("noopener");
         expect(link.getAttribute("type")).toBe("application/pdf");
         expect(link.hasAttribute("data-pdf")).toBe(false);
       }
-      expect(card.querySelector("img")?.src).toBe(report.cover);
+      expect(card.querySelector("img")?.getAttribute("src")).toBe(report.cover);
+      expect(card.querySelector<HTMLAnchorElement>(".golden-book-download")?.getAttribute("download")).toBe(`${report.slug}-golden-report.pdf`);
+      expect(card.textContent).toContain("not audited");
       expect(card.textContent).toContain("Original PDF");
     }
     expect(doc.querySelectorAll('#reports a[href^="/reports/"]')).toHaveLength(0);
@@ -165,6 +167,7 @@ describe("Only original Golden Report PDFs can be opened", () => {
     expect(doc.querySelector("#reports")?.textContent).not.toContain("Unverified draft");
     expect(doc.querySelector("#reports")?.textContent).toContain("original PDF");
     expect(doc.querySelector("#reports")?.textContent).toContain("Modeled");
+    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#reports");
     expect(doc.querySelector("#golden-archive-flow + .golden-report-fallback")).not.toBeNull();
   });
 });

@@ -273,3 +273,34 @@ describe("CEO-first website flow without removing visual effects", () => {
     expect(doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta")?.href).toBe(doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.href);
   });
 });
+
+
+describe("Clear business problems instead of unexplained internal metrics", () => {
+  it("shows three familiar problems and keeps the animated count-up elements", () => {
+    const leak = doc.querySelector<HTMLElement>("#leak");
+    const cards = [...leak!.querySelectorAll<HTMLElement>(".drip")];
+    expect(cards).toHaveLength(3);
+    expect(cards.map(card => card.querySelector("strong")?.textContent)).toEqual([
+      "Missed sales.", "Wasted time.", "Lost profit.",
+    ]);
+    expect(cards.map(card => card.querySelector("b")?.getAttribute("data-count"))).toEqual(["1", "2", "3"]);
+    expect(cards.every(card => card.textContent?.includes("A customer") || card.textContent?.includes("Your team") || card.textContent?.includes("Delays"))).toBe(true);
+    expect(leak?.textContent).not.toContain("957");
+    expect(leak?.textContent).not.toContain("157 workflows");
+    expect(leak?.textContent).not.toContain("rendering");
+    expect(css).toContain(".leak-types .drip b::before");
+  });
+
+  it("explains the old-versus-new choice without unexplained 22-to-3 figures", () => {
+    const fix = doc.querySelector<HTMLElement>("#fix .swap");
+    expect(fix?.classList.contains("swap-clear")).toBe(true);
+    expect(fix?.querySelector(".from")?.textContent).toBe("GUESS");
+    expect(fix?.querySelector(".to")?.textContent).toBe("KNOW");
+    expect(fix?.querySelector("small")?.textContent).toContain("seeing the cause");
+    expect(fix?.getAttribute("aria-label")).toContain("knowing what to fix");
+    expect(fix?.textContent).not.toContain("business days per rendering");
+    expect(css).toContain(".swap-clear");
+    expect(v4Effects).toContain("['.drip',-18]");
+    expect(v4Effects).toContain("['.swap',-26]");
+  });
+});

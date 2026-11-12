@@ -383,6 +383,6 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('I follow the work itself: every handoff, record, and reply. Evidence before opinion, the ground truth before any tool. Twenty years of jobsites, enterprise accounts, and a deployment to Iraq taught me where to look.', 'I check the records, follow the work, and identify the cause. You see the evidence before we discuss a solution.')
     .replace('Fifteen minutes. You describe the work that keeps stalling. I tell you where I’d look first and what fixing it is likely worth. No software pitch.', 'Show me the part of your business that is not working. I will explain what the available evidence suggests and where I would look first. No software pitch.')
     .replace('<li><b>You send one line.</b> What keeps breaking.</li><li><b>We talk 15 minutes.</b> I trace the cause.</li><li><b>You leave with a first fix.</b> Hire me or not.</li>', '<li><b>Tell me the problem.</b> One sentence is enough.</li><li><b>Review the evidence.</b> We identify what needs a closer look.</li><li><b>Choose what comes next.</b> Stop there or explore a solution.</li>')
-    .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>957</b><span>duplicate CRM records found in a process review</span>');
+    .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>3</b><span>clear ways to work with Aetheris</span>');
   return executiveSectionOrder(composed);
 }

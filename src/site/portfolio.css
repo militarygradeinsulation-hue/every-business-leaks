@@ -198,3 +198,12 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 .nav .nav-portal{background:#f26a31;color:#08111f;border-color:#ffb28a;font-weight:850;box-shadow:0 2px 17px rgba(242,106,49,.27)}
 .nav .nav-portal:hover,.nav .nav-portal:focus-visible{background:#ff925c;color:#07101d;border-color:#ffd5b7;box-shadow:0 4px 22px rgba(242,106,49,.39)}
 @media(max-width:640px){.nav .mobile-nav .nav-portal-mobile{background:#f26a31;color:#08111f!important;text-align:center;border:1px solid #ffb28a;border-radius:8px;margin:8px 2px 3px}}
+
+/* PDF report actions: visible download access under every cover. */
+.golden-report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;margin-top:13px}
+.golden-report-actions a{font-size:13px;font-weight:750;text-underline-offset:4px;white-space:nowrap}
+.golden-book-download{color:#f6a070}
+.golden-book-online{color:#e6bd68}
+.golden-report-actions a:hover,.golden-report-actions a:focus-visible{color:#fff}
+@media(max-width:1320px){.nav .desktop-nav{display:none}.nav .mobile-nav{display:block}}
+@media(max-width:480px){.nav .mark{max-width:min(46vw,175px);overflow-wrap:normal;white-space:normal;line-height:1.13;font-size:12px;letter-spacing:.055em}}

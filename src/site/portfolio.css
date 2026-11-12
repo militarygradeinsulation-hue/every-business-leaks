@@ -299,3 +299,21 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:850px){.proof-preview-shell{grid-template-columns:1fr;gap:36px}.proof-preview-report{width:min(100%,300px);justify-self:start}}
 @media(max-width:540px){.proof-preview{padding:75px 20px}.proof-preview-copy h2{font-size:clamp(40px,11vw,60px)}.proof-preview-copy>p:not(.portfolio-kicker){margin-top:18px}.proof-preview-link{width:100%;justify-content:center}.proof-preview-report{justify-self:center}}
 @media(prefers-reduced-motion:reduce){.proof-preview-report,.proof-preview-link{transition:none}.proof-preview-report:hover,.proof-preview-link:hover{transform:none}}
+
+
+/* Plain-English leak categories. Keep the original animated counters and parallax. */
+.leak-types .drip{min-width:170px}
+.leak-types .drip b::before{content:"0"}
+.leak-types .drip span{max-width:230px;line-height:1.55;color:var(--soft)}
+.leak-types .drip span strong{display:block;margin-bottom:5px;color:#fff;font-size:clamp(15px,1.4vw,18px);line-height:1.3;font-weight:800}
+.swap-clear{align-items:center;gap:clamp(12px,2.5vw,35px);letter-spacing:-.045em}
+.swap-clear .from,.swap-clear .to{font-size:clamp(48px,8.3vw,140px);line-height:1;white-space:nowrap}
+.swap-clear small{max-width:345px;font-size:clamp(16px,1.6vw,20px);line-height:1.48;letter-spacing:0}
+@media(max-width:650px){
+  .leak-types{gap:28px 20px}
+  .leak-types .drip{flex:1 1 100%;min-width:0}
+  .leak-types .drip span{max-width:34ch}
+  .swap-clear{gap:12px;align-items:baseline}
+  .swap-clear .from,.swap-clear .to{font-size:clamp(42px,12vw,66px)}
+  .swap-clear small{flex:1 1 100%;max-width:32ch;margin-top:10px}
+}

@@ -15,9 +15,9 @@ import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
 import reportViewer from "@/site/jt-report-viewer.js.txt?raw";
 
-const TITLE = "Joseph Toney | Every business leaks.";
+const TITLE = "Aetheris Technology | Every Business Leaks";
 const DESC =
-  "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
+  "Aetheris Technology investigates where businesses lose time, leads, and revenue and builds systems that stop the leaks.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new

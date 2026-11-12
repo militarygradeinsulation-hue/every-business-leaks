@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
  * Adapted for the Every Business Leaks TanStack/React + shadcn project.
  * Vite uses standard img, not next/image. Lucide is already installed.
  *
- * "quote" is a public-research example description, never a fabricated
- * customer quote or endorsement.
+ * The Mindprint showcase opens four original owner-approved Intel Reports.
+ * Portraits, thumbnails and actions are real full-report links, not previews.
  */
 export type Testimonial = {
   quote?: string;

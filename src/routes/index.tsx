@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import CurvedLensCarousel from "@/components/ui/3d-curved-carousel";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
@@ -19,6 +19,13 @@ const TITLE = "Joseph Toney | Every business leaks.";
 const DESC =
   "Joseph Toney finds where established businesses lose time, leads, and revenue, then builds the systems that stop it.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
+
+// IMPORTANT: Keep the original HTML host mounted. Creating a new
+// dangerouslySetInnerHTML payload on every carousel state update can replace
+// its children, detaching the portal targets and making both animations vanish.
+const PortfolioHtml = memo(function PortfolioHtml() {
+  return <div dangerouslySetInnerHTML={{ __html: body }} />;
+});
 const featuredReports = reportSlides("featured");
 const archivedReports = reportSlides("archive");
 
@@ -117,7 +124,7 @@ function Index() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
-      <div dangerouslySetInnerHTML={{ __html: body }} />
+      <PortfolioHtml />
       {mounts && createPortal(
         <CurvedLensCarousel
           slides={buildSlides}
@@ -133,7 +140,7 @@ function Index() {
         <CoverFlowCarousel
           items={featuredReports}
           sectionLabel="SELECTED GOLDEN REPORTS"
-          autoplayDelay={5200}
+          autoplayDelay={3200}
         />,
         mounts.featured,
       )}
@@ -141,7 +148,7 @@ function Index() {
         <CoverFlowCarousel
           items={archivedReports}
           sectionLabel="GOLDEN REPORT ARCHIVE"
-          autoplayDelay={5600}
+          autoplayDelay={3600}
         />,
         mounts.archive,
       )}

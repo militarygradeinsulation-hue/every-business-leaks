@@ -161,9 +161,15 @@ const EXTRA_CSS = `
 .clc-fb-card img{width:100%;height:100%;object-fit:cover}
 .clc-fb-card img[hidden]{display:none}
 .clc-fb-card span{position:absolute;bottom:0;left:0;right:0;padding:20px 12px 13px;background:linear-gradient(transparent,rgba(5,9,17,.96));font-size:clamp(11px,1.2vw,16px);font-weight:800;text-align:center;text-transform:uppercase}
+.clc-fb-card img{animation:clc-image-drift 4s ease-in-out infinite alternate}
+@keyframes clc-image-drift{from{transform:scale(1)}to{transform:scale(1.07)}}
+.clc-glow{animation:clc-glow-drift 7s ease-in-out infinite alternate}
+@keyframes clc-glow-drift{from{opacity:.5;transform:translateX(-3%)}to{opacity:1;transform:translateX(3%)}}
+.clc-canvas{animation:clc-canvas-idle 5s ease-in-out infinite;transform-origin:center}
+@keyframes clc-canvas-idle{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
 .clc-fb-card:focus-visible{outline:3px solid #e6bd68;outline-offset:4px}
 @media(max-width:640px){.clc-root{min-height:460px}.clc-copy{bottom:95px;max-width:calc(100% - 40px)}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-cap{font-size:12px}.clc-top{font-size:10px}.clc-visit{margin-top:10px}.clc-fallback-stage{inset:13% 0 46%}.clc-fb-card{width:clamp(170px,48vw,240px)}}
-@media(prefers-reduced-motion:reduce){.clc-root *{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.clc-root *{scroll-behavior:auto;animation:none!important}}
 `
 
 type GLState = {
@@ -480,20 +486,25 @@ export default function CurvedLensCarousel({
       resize(r.width, r.height)
     })
     ro.observe(root)
-    const io = new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting
-      if (visible) {
-        setShown(true)
-        kick()
-      }
-    })
-    io.observe(root)
+    // Safari/embedded browser fallback: do not leave the WebGL carousel inert
+    // if intersection observers are unavailable.
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver((entries) => {
+          visible = Boolean(entries[0]?.isIntersecting)
+          if (visible) {
+            setShown(true)
+            kick()
+          }
+        }, { threshold: 0.05 })
+      : null
+    if (io) io.observe(root)
+    else { visible = true; setShown(true); kick() }
 
     return () => {
       disposed = true
       cancelAnimationFrame(raf)
       ro.disconnect()
-      io.disconnect()
+      io?.disconnect()
       canvas.removeEventListener("pointerdown", onDown)
       canvas.removeEventListener("pointermove", onMove)
       canvas.removeEventListener("pointerup", onUp)
@@ -510,11 +521,15 @@ export default function CurvedLensCarousel({
     if (n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const root = rootRef.current
     if (!root) return
+    // Autoplay whenever the gallery is onscreen, even if the visitor's pointer
+    // rests over it. Hover/focus previously stopped movement indefinitely.
     let visible = !("IntersectionObserver" in window)
-    const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting) }) : null
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting) }, { threshold: 0.05 })
+      : null
     observer?.observe(root)
     const timer = window.setInterval(() => {
-      if (!visible || document.hidden || root.matches(":hover") || root.contains(document.activeElement)) return
+      if (!visible || document.hidden) return
       if (noGL) {
         setIndex((previous) => {
           const next = wrap(previous + 1, n)
@@ -524,7 +539,7 @@ export default function CurvedLensCarousel({
       } else {
         api.current.go(1)
       }
-    }, 6700)
+    }, 3300)
     return () => { window.clearInterval(timer); observer?.disconnect() }
   }, [n, noGL])
 

@@ -342,6 +342,7 @@ export function CoverFlowCarousel({
                 <img
                   className="golden-coverflow-cover"
                   src={item.img}
+                  data-fallback-src={item.fallbackImg}
                   alt={`Original Golden Report cover for ${item.titleLine1}`}
                   loading="lazy"
                   onError={(event) => {
@@ -590,7 +591,7 @@ export function CoverFlowCarousel({
             target="_blank"
             rel="noopener noreferrer"
             type="application/pdf" 
-            aria-label={`Download ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
+            aria-label={`Open original ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
             onClick={() => pauseAfterInteraction()}
             style={{
               position: "relative",

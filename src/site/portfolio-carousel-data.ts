@@ -21,6 +21,6 @@ export const reportSlides = (group: "featured" | "archive"): CarouselItem[] =>
     titleLine2: report.needsReview ? "Needs review" : report.area,
     desc: `${report.needsReview ? "Unverified modeled" : "Modeled"} exposure: ${report.exposure} per year. ${report.findings}.`,
     img: report.cover,
-    ctaText: "Read the report",
+    ctaText: "Open Report PDF",
     ctaUrl: report.href,
   }));

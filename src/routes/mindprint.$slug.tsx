@@ -4,7 +4,7 @@ import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
 
 /**
  * Each page embeds the real published, read-only /shared-intel/:token route.
- * The frame does not render a snippet, substitute an /examples/ page, query
+ * The frame does not render a snippet, substitute a sample profile, query
  * the owner's private vault directly, or run any new scans.
  *
  * The original full-window link remains prominent in case a browser denies

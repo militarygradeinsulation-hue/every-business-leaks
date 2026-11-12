@@ -23,7 +23,7 @@ afterEach(() => {
 
 describe("Visible Golden Report 3D motion", () => {
   it("continues rotating when hovered or focused, instead of freezing", async () => {
-    const items = reportSlides("featured");
+    const items = reportSlides("archive");
     const { container } = render(
       <CoverFlowCarousel items={items} sectionLabel="GOLDEN REPORTS" autoplayDelay={500} />,
     );
@@ -39,7 +39,7 @@ describe("Visible Golden Report 3D motion", () => {
   });
 
   it("lets a visitor manually change books and briefly holds the selected book", async () => {
-    const items = reportSlides("featured");
+    const items = reportSlides("archive");
     const { container } = render(<CoverFlowCarousel items={items} sectionLabel="GOLDEN REPORTS" autoplayDelay={500} />);
     const cover = () => container.querySelector<HTMLImageElement>(".golden-active-book img")?.getAttribute("src");
     fireEvent.click(screen.getByRole("button", { name: "Next Golden Report" }));
@@ -79,7 +79,9 @@ describe("Carousel portal mounts survive parent rerenders", () => {
     expect(routeCode).toContain("const PortfolioHtml = memo(");
     expect(routeCode).toContain("<PortfolioHtml />");
     expect(routeCode).toContain("createPortal(");
-    expect(routeCode).toContain("autoplayDelay={3200}");
+    expect(routeCode).toContain("testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}");
+    expect(routeCode).toContain("mounts.people");
     expect(routeCode).toContain("autoplayDelay={3600}");
+    expect(routeCode).not.toContain("featuredReports");
   });
 });

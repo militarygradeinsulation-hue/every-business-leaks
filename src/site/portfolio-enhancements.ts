@@ -253,7 +253,7 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     return original;
   }
   return renderNavigation(original)
-    .replace('<span>JOSEPH TONEY</span></div>', '<span>JOSEPH TONEY</span><b id="introN">000</b></div>')
+    .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
     .replace('<section class="work"', `${simulator}\n  <section class="work"`)
     .replace("67 live products. Drag through a few that find leaks and fix them.",

@@ -501,9 +501,9 @@ export function CoverFlowCarousel({
         {/* Direct PDF download stays visible even while the books rotate. */}
         {activeReport?.ctaUrl?.endsWith(".pdf") && (
           <a
-            href={activeReport.ctaUrl}
-            download={activeReport.ctaUrl.split("/").pop() || "aetheris-golden-report.pdf"}
-            aria-label={`Download ${activeReport.titleLine1} Golden Report PDF`}
+            href={activeReport?.ctaUrl ?? "#reports"}
+            download={activeReport?.ctaUrl?.split("/").pop() || "aetheris-golden-report.pdf"}
+            aria-label={`Download ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
             onClick={() => pauseAfterInteraction()}
             style={{
               position: "relative",

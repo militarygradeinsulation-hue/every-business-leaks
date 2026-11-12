@@ -25,7 +25,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
-    const expected = ["leak", "fix", "sim", "work", "build-gallery", "reports", "pricing", "experience", "about"];
+    const expected = ["leak", "proof", "pricing", "reports", "work", "build-gallery", "about"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
     const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
       .filter(link => !link.classList.contains("nav-portal-mobile"));
@@ -192,11 +192,11 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["sim", "work", "build-gallery", "reports", "pricing", "experience", "about", "book"];
+    const sections = ["top", "leak", "find", "fix", "proof", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-    expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(6);
+    expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(3);
   });
 });
 
@@ -227,5 +227,49 @@ describe("Business Forensics services and pricing", () => {
     expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
     expect(css).toContain(".service-pricing");
     expect(css).toContain("@media(max-width:700px)");
+  });
+});
+
+describe("CEO-first website flow without removing visual effects", () => {
+  it("shows evidence and service choices before the deep galleries", () => {
+    const ids = ["top", "leak", "find", "fix", "proof", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
+    const actual = Array.from(doc.querySelectorAll("main > section[id]"))
+      .map(el => el.id);
+    expect(actual).toEqual(ids);
+    const proof = doc.querySelector<HTMLElement>("#proof");
+    expect(proof?.querySelector("h2")?.textContent).toContain("See the evidence.");
+    expect(proof?.textContent).toContain("not verified losses");
+    expect(proof?.querySelector<HTMLAnchorElement>(".proof-preview-link")?.getAttribute("href")).toBe("/golden-reports/stay-dry-roofing.pdf");
+    expect(proof?.querySelector<HTMLImageElement>(".proof-preview-report img")?.getAttribute("src")).toBe("/golden-reports/stay-dry-roofing-cover.jpg");
+    expect(doc.querySelector<HTMLAnchorElement>("#top .btn-line")?.getAttribute("href")).toBe("#proof");
+    expect(doc.querySelector<HTMLAnchorElement>("#top .btn-red")?.textContent).toBe("Show Me My Business");
+    expect(doc.querySelector("#top .who")?.textContent).toContain("show you the evidence");
+  });
+
+  it("keeps original scroll scenes, moving marquee, sources, and four Mindprint faces", () => {
+    expect(doc.querySelectorAll(".scene.tall")).toHaveLength(3);
+    expect(doc.querySelectorAll(".marq-item")).toHaveLength(12);
+    expect(doc.querySelector(".marq")?.textContent).not.toContain("Top 10%");
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
+    expect(doc.querySelectorAll(".golden-book-item")).toHaveLength(4);
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
+    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
+    expect(doc.querySelector("#simC")).not.toBeNull();
+    expect(doc.querySelector("#gl")).not.toBeNull();
+    expect(css).toContain(".proof-preview");
+  });
+
+  it("keeps prices, calls to action, and about information accessible", () => {
+    const pricing = doc.querySelector<HTMLElement>("#pricing");
+    expect(pricing?.querySelectorAll(".service-choice")).toHaveLength(3);
+    expect(pricing?.textContent).toContain("$2,500–$7,500");
+    expect(pricing?.textContent).toContain("$10,000–$25,000");
+    expect(pricing?.textContent).toContain("$25,000–$75,000+");
+    expect(pricing?.textContent).toContain("$1,500–$5,000");
+    expect(doc.querySelector("#experience .portfolio-roles")?.querySelectorAll("article")).toHaveLength(3);
+    expect(doc.querySelector("#about .facts")).not.toBeNull();
+    expect(doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.textContent).toBe("Show Me My Business");
+    expect(doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta")?.href).toBe(doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.href);
   });
 });

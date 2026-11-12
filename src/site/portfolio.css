@@ -275,3 +275,27 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:1100px){.service-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-choice:last-child{grid-column:1/-1;min-height:0}.service-choice:last-child .service-choice-description{max-width:650px}.service-proof{align-items:flex-start;flex-direction:column}}
 @media(max-width:700px){.service-pricing{padding:82px 19px}.service-pricing-head h2{font-size:clamp(43px,12vw,74px)}.service-choice-grid{grid-template-columns:1fr}.service-choice,.service-choice:last-child{grid-column:auto;min-height:0;padding:26px}.service-choice-price{white-space:normal}.service-support{align-items:flex-start;flex-direction:column}.service-support-price span{text-align:left}.service-proof{padding:28px 23px}.service-proof-cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.service-choice,.service-proof-cta{transition:none}.service-choice:hover,.service-proof-cta:hover{transform:none}}
+
+
+/* Proof first: one real case before pricing, with existing animation systems untouched. */
+.proof-preview{position:relative;z-index:2;padding:clamp(72px,8vw,112px) var(--pad);border-top:1px solid rgba(238,242,248,.17);background:linear-gradient(145deg,rgba(9,15,27,.98),rgba(17,26,44,.94))}
+.proof-preview-shell{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(265px,.7fr);gap:clamp(36px,7vw,115px);align-items:center;max-width:1400px;margin:0 auto}
+.proof-preview-copy .portfolio-kicker{color:#f18d92}
+.proof-preview-copy h2{margin:0;color:#f7f8fb;font-size:clamp(44px,6.1vw,92px);line-height:.97;letter-spacing:-.045em;font-weight:850;font-variation-settings:'wdth' 125;text-transform:uppercase;text-wrap:balance}
+.proof-preview-copy h2 span{color:#e55b66}
+.proof-preview-copy>p:not(.portfolio-kicker){max-width:660px;margin:25px 0 0;color:#ccd6e5;font-size:clamp(16px,1.5vw,20px);line-height:1.52}
+.proof-preview-copy .proof-preview-note{font-size:15px!important;color:#aab8ca!important;margin-top:17px!important}
+.proof-preview-link{display:inline-flex;align-items:center;gap:16px;margin-top:30px;min-height:48px;padding:13px 23px;color:#fff;background:#c44043;border-radius:9999px;border:1px solid #db6d73;text-decoration:none;font-size:14px;font-weight:750;transition:background .25s,transform .25s}
+.proof-preview-link:hover,.proof-preview-link:focus-visible{background:#e0525a;color:#fff;transform:translateY(-2px)}
+.proof-preview-link:focus-visible,.proof-preview-report:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.proof-preview-report{justify-self:center;display:flex;flex-direction:column;gap:13px;width:min(100%,345px);min-width:0;color:#fff;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.1,1)}
+.proof-preview-report:hover{transform:translateY(-6px)}
+.proof-preview-report img{display:block;width:100%;height:auto;aspect-ratio:595/842;object-fit:cover;border:1px solid rgba(226,190,113,.45);border-radius:9px;box-shadow:0 25px 65px rgba(0,0,0,.47)}
+.proof-preview-report>span{display:flex;flex-direction:column;gap:2px;padding-inline:5px}
+.proof-preview-report strong{font-size:16px;font-weight:800;text-transform:uppercase}
+.proof-preview-report small{font-size:12px;line-height:1.45;color:#c1cbda}
+.portfolio-experience .portfolio-roles{margin-top:clamp(34px,4vw,54px)}
+/* Pricing appears directly after a source example, not below the product catalog. */
+@media(max-width:850px){.proof-preview-shell{grid-template-columns:1fr;gap:36px}.proof-preview-report{width:min(100%,300px);justify-self:start}}
+@media(max-width:540px){.proof-preview{padding:75px 20px}.proof-preview-copy h2{font-size:clamp(40px,11vw,60px)}.proof-preview-copy>p:not(.portfolio-kicker){margin-top:18px}.proof-preview-link{width:100%;justify-content:center}.proof-preview-report{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.proof-preview-report,.proof-preview-link{transition:none}.proof-preview-report:hover,.proof-preview-link:hover{transform:none}}

@@ -100,11 +100,11 @@ function renderMindprintWork(): string {
     <div class="work-head scene-lite">
       <p class="mindprint-kicker">MINDPRINT / THE PEOPLE BEHIND THE BUSINESS</p>
       <h2 class="big" id="work-h"><span class="l"><span>Walk in</span></span><span class="l"><span class="red">knowing.</span></span></h2>
-      <p class="lede">Explore four public Mindprint examples. Tap any face to open that person's actual Mindprint page. Use the arrows to switch the featured person.</p>
+      <p class="lede">Four complete, previously saved Mindprint Intel Reports. Select any face to open the original full report, with Quick, Full and Intel views, source evidence and citations. These are not summaries or newly generated scans.</p>
     </div>
-    <div id="mindprint-examples-mount" class="mindprint-examples-mount" aria-label="Interactive public Mindprint examples"></div>
-    <div class="mindprint-work-fallback" aria-label="Four public Mindprint examples">${cards}</div>
-    <p class="mindprint-disclaimer">Illustrative public-source research. These are not testimonials, endorsements, or private psychological profiles.</p>
+    <div id="mindprint-examples-mount" class="mindprint-examples-mount" aria-label="Open the four original Mindprint Intel Reports"></div>
+    <div class="mindprint-work-fallback" aria-label="Four complete Mindprint Intel Reports">${cards}</div>
+    <p class="mindprint-disclaimer">Original owner-approved public Intel Reports. Open each report to review its own evidence, source coverage, and limitations. These are not endorsements.</p>
   </section>`;
 }
 

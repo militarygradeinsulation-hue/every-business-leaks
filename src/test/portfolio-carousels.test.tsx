@@ -49,8 +49,13 @@ describe("Original Golden Report PDFs in the 3D gallery", () => {
     expect(slides.map(slide => new URL(slide.ctaUrl!).pathname)).toEqual(
       names.map(name => "/golden-reports/" + name + ".pdf"),
     );
-    expect(slides.every(slide => new URL(slide.ctaUrl!).origin === "https://businessforensics.tech")).toBe(true);
-    expect(slides.every(slide => slide.img.startsWith("https://businessforensics.tech/golden-reports/"))).toBe(true);
+    expect(slides.every(slide => new URL(slide.ctaUrl!).origin === "https://mindsteal.lovable.app")).toBe(true);
+    expect(slides.every(slide => slide.img.startsWith("https://mindsteal.lovable.app/golden-reports/"))).toBe(true);
+    expect(slides.map(slide => slide.fallbackImg)).toEqual(
+      ["stay-dry-roofing", "degrandis-consulting", "gpd-group", "hamida-architects"]
+        .map(slug => "/covers/" + slug + ".svg"),
+    );
+    expect(slides.every(slide => slide.ctaUrl?.endsWith(".pdf"))).toBe(true);
     expect(slides.every(slide => slide.tag === "AETHERIS / ORIGINAL GOLDEN REPORT")).toBe(true);
   });
 
@@ -63,8 +68,14 @@ describe("Original Golden Report PDFs in the 3D gallery", () => {
     expect(html).toContain('aria-roledescription="carousel"');
     expect(html).toContain("Previous Golden Report");
     expect(html).toContain("Next Golden Report");
-    expect(html).toContain('href="https://businessforensics.tech/golden-reports/stay-dry-roofing.pdf"');
+    expect(html).toContain('href="https://mindsteal.lovable.app/golden-reports/stay-dry-roofing.pdf"');
     expect(html).toContain("stay-dry-roofing-cover.jpg");
+    expect(html).toContain('class="golden-mobile-info"');
+    expect(html).toContain('class="golden-coverflow-controls"');
+    expect(html).toContain('golden-coverflow-book:not(.golden-active-book)');
+    expect(html).toContain("Open original report PDF");
+    expect(html).toContain("/covers/stay-dry-roofing.svg");
+
     expect(html).not.toContain('href="/reports/');
     expect(html).not.toContain("UNVERIFIED DRAFT");
   });

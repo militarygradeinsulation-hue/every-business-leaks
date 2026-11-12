@@ -67,10 +67,10 @@ describe("Work now displays real Mindprint examples", () => {
       "Alex Hormozi", "Codie Sanchez", "Gary Vaynerchuk", "Justin Welsh",
     ]);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.href)).toEqual([
-      "https://forensicai.technology/shared-intel/b3duZXI.jhiOZDY_REMQPDIcMTohDrLb8sYqyrlEkdO97QVUis4",
-      "https://forensicai.technology/shared-intel/b3duZXI.jF6v6muEFdi6QvYEkLuUuuCWpWnVuzr_jp75fCrv66Y",
-      "https://forensicai.technology/shared-intel/b3duZXI.hOC7Q9v3TjG1pUgbN6MEFluXeNNR7xxnYoNiUWwLkro",
-      "https://forensicai.technology/shared-intel/b3duZXI.eBFjMFQ0Dq6fwDo0SopxogIOZQ5C8sCnhFvP1pA0y4M",
+      "https://mindsteal.lovable.app/examples/alex-hormozi",
+      "https://mindsteal.lovable.app/examples/codie-sanchez",
+      "https://mindsteal.lovable.app/examples/gary-vaynerchuk",
+      "https://mindsteal.lovable.app/examples/justin-welsh",
     ]);
     const cards = [...doc.querySelectorAll<HTMLAnchorElement>(".mindprint-fallback-card")];
     cards.forEach((card, i) => {
@@ -80,7 +80,7 @@ describe("Work now displays real Mindprint examples", () => {
       expect(card.rel).toContain("noopener");
       expect(card.querySelector("img")?.getAttribute("src")).toBe(person.src);
       expect(person.fallbackSrc).toMatch(/^https:\/\//);
-      expect(new URL(person.href).pathname).toMatch(/^\/shared-intel\/b3duZXI\./);
+      expect(new URL(person.href).pathname).toBe("/examples/" + person.name.toLowerCase().replace(/\s+/g, "-"));
     });
     const animated = file("src/components/ui/animated-testimonials.tsx");
     expect(animated).toContain("AnimatePresence");
@@ -125,8 +125,8 @@ describe("Only original Golden Report PDFs can be opened", () => {
       coverPaths.map(path => "/golden-reports/" + path),
     );
     expect(goldenReports.every(report =>
-      new URL(report.href).origin === "https://businessforensics.tech" &&
-      new URL(report.cover).origin === "https://businessforensics.tech"
+      new URL(report.href).origin === "https://mindsteal.lovable.app" &&
+      new URL(report.cover).origin === "https://mindsteal.lovable.app"
     )).toBe(true);
   });
 

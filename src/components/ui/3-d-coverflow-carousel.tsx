@@ -27,6 +27,7 @@ export interface CarouselItem {
   titleLine2?: string;
   desc?: string;
   img: string;
+  fallbackImg?: string;
   ctaText?: string;
   ctaUrl?: string;
 }
@@ -65,10 +66,12 @@ export function CoverFlowCarousel({
   const activeReport = items[currentIndex];
 
   const nextSlide = useCallback(() => {
+    if (total <= 1) return;
     setCurrentIndex((prev) => (prev + 1) % total);
   }, [total]);
 
   const prevSlide = useCallback(() => {
+    if (total <= 1) return;
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
@@ -129,7 +132,7 @@ export function CoverFlowCarousel({
       aria-roledescription="carousel"
       aria-label={sectionLabel || "Golden Report carousel"}
       onKeyDown={handleKeyDown}
-      className={`relative w-full flex items-center justify-center overflow-hidden select-none ${motionEnabled ? "golden-motion-on" : ""} ${className}`}
+      className={`golden-report-coverflow relative w-full flex items-center justify-center overflow-hidden select-none ${motionEnabled ? "golden-motion-on" : ""} ${className}`}
       style={{
         backgroundColor: "#080f1c",
         minHeight: "clamp(570px, 61vw, 750px)",
@@ -149,6 +152,62 @@ export function CoverFlowCarousel({
         .golden-active-book img { animation: golden-book-pulse 3.6s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) { .golden-active-book img { animation: none; } }
         .golden-motion-on .golden-active-book img { animation: golden-book-pulse 3.6s ease-in-out infinite !important; }
+        /* On narrow screens, the book is a single readable document cover.
+           The adjacent desktop 3D planes and all overlay copy are removed. */
+        .golden-mobile-info { display: none; }
+        .golden-coverflow-controls { position: absolute; inset: 0; pointer-events: none; }
+        .golden-coverflow-controls > button { pointer-events: auto; }
+        @media (max-width: 639px) {
+          .golden-report-coverflow { padding: 55px 0 24px !important; min-height: 0 !important; }
+          .golden-coverflow-body { padding-inline: 16px !important; }
+          .golden-coverflow-header { margin: 0 0 18px !important; max-width: 100%; text-align: center; }
+          .golden-coverflow-header h3 { font-size: 10px !important; letter-spacing: .18em !important; line-height: 1.65; }
+          .golden-coverflow-header > span { width: 18px !important; flex-shrink: 0; }
+          .golden-coverflow-stage { height: clamp(350px, 112vw, 455px) !important; margin-bottom: 12px !important; }
+          .golden-coverflow-book:not(.golden-active-book) { display: none !important; }
+          .golden-coverflow-book.golden-active-book {
+            width: min(76vw, 310px) !important;
+            height: clamp(330px, 106vw, 445px) !important;
+            max-height: calc(100% - 12px) !important;
+            transform: none !important; opacity: 1 !important;
+            filter: none !important; border-radius: 12px !important;
+            background-color: #0c1422 !important;
+            border-color: rgba(229,188,114,.53) !important;
+          }
+          .golden-coverflow-cover { object-fit: contain !important; }
+          .golden-coverflow-overlay,
+          .golden-coverflow-vignette { display: none !important; }
+          .golden-mobile-info {
+            display: flex; flex-direction: column; align-items: center;
+            width: 100%; max-width: 390px; padding: 16px 14px 6px;
+            margin: 0 auto 8px; text-align: center; color: #fff;
+          }
+          .golden-mobile-info > span { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #e6bd68; }
+          .golden-mobile-info > h4 { font-size: clamp(20px, 6vw, 27px); line-height: 1.16; font-weight: 800; margin: 10px 0 0; color: #fff; overflow-wrap: anywhere; }
+          .golden-mobile-info > p { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.84); margin: 12px 0 16px; max-width: 36ch; }
+          .golden-mobile-info > a {
+            display: inline-flex; justify-content: center; align-items: center;
+            border-radius: 999px; min-height: 48px; width: 100%; max-width: 310px;
+            background: linear-gradient(135deg, #f0cf98, #c99e62);
+            color: #101013; font-size: 12px; font-weight: 900; letter-spacing: .075em;
+            text-decoration: none; padding: 12px 18px;
+          }
+          .golden-mobile-info > a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+          .golden-coverflow-controls {
+            position: relative; inset: auto; display: flex;
+            justify-content: center; gap: 22px; margin: 12px 0 22px;
+            width: 100%; pointer-events: auto;
+          }
+          .golden-coverflow-controls > button {
+            position: static !important; top: auto !important; left: auto !important;
+            right: auto !important; transform: none !important;
+            width: 46px !important; height: 46px !important;
+          }
+          .golden-coverflow-download { display: none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .golden-active-book img { animation: none !important; }
+        }
       `}</style>
       <button type="button" aria-pressed={motionEnabled}
         onClick={() => setMotionEnabled(v => !v)}
@@ -160,18 +219,7 @@ export function CoverFlowCarousel({
       </button>
       {/* Background Ambience */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <img
-          src={items[currentIndex]?.img}
-          alt="ambience background"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "brightness(0.22) blur(32px)",
-            transform: "scale(1.15)",
-            transition: "opacity 1000ms ease, filter 1000ms ease",
-          }}
-        />
+        {/* Ambient gradients do not depend on a remote image loading. */}
         <div
           className="absolute inset-0"
           style={{
@@ -180,10 +228,10 @@ export function CoverFlowCarousel({
         />
       </div>
 
-      <div className="relative w-full max-w-6xl mx-auto px-4 z-10 flex flex-col items-center">
+      <div className="golden-coverflow-body relative w-full max-w-6xl mx-auto px-4 z-10 flex flex-col items-center">
         {/* Eyebrow */}
         {sectionLabel && (
-          <div className="flex items-center gap-3 mb-8">
+          <div className="golden-coverflow-header flex items-center gap-3 mb-8">
             <span style={{ width: "36px", height: "1px", background: "linear-gradient(90deg, transparent, #c5a880)" }} />
             <h3
               style={{
@@ -203,7 +251,7 @@ export function CoverFlowCarousel({
 
         {/* 3D Coverflow Stage */}
         <div
-          className="relative w-full flex justify-center items-center mb-4"
+          className="golden-coverflow-stage relative w-full flex justify-center items-center mb-4"
           style={{
             perspective: "1400px",
             height: "clamp(350px, 44vw, 520px)",
@@ -251,7 +299,7 @@ export function CoverFlowCarousel({
             return (
               <div
                 key={idx}
-                className={isCenter ? "golden-active-book" : "golden-side-book"}
+                className={`golden-coverflow-book ${isCenter ? "golden-active-book" : "golden-side-book"}`}
                 onClick={(event) => {
                   pauseAfterInteraction();
                   if (event.target instanceof Element && event.target.closest("a")) return;
@@ -292,8 +340,18 @@ export function CoverFlowCarousel({
               >
                 {/* Photo */}
                 <img
+                  className="golden-coverflow-cover"
                   src={item.img}
-                  alt={item.titleLine1}
+                  data-fallback-src={item.fallbackImg}
+                  alt={`Original Golden Report cover for ${item.titleLine1}`}
+                  loading="lazy"
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (item.fallbackImg && image.dataset.fallback !== "true") {
+                      image.dataset.fallback = "true";
+                      image.src = item.fallbackImg;
+                    }
+                  }}
                   style={{
                     position: "absolute",
                     inset: 0,
@@ -305,6 +363,7 @@ export function CoverFlowCarousel({
 
                 {/* Dark Vignette Overlay */}
                 <div
+                  className="golden-coverflow-vignette"
                   style={{
                     position: "absolute",
                     inset: 0,
@@ -317,6 +376,7 @@ export function CoverFlowCarousel({
 
                 {/* Content Overlay */}
                 <div
+                  className="golden-coverflow-overlay"
                   style={{
                     position: "relative",
                     width: "100%",
@@ -456,7 +516,18 @@ export function CoverFlowCarousel({
           })}
         </div>
 
+        {/* On phones, put arrows below the single visible book. */}
+        <div className="golden-mobile-info" aria-live="polite" aria-atomic="true">
+          <span>{String(currentIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · Original Golden Report</span>
+          <h4>{activeReport?.titleLine1}</h4>
+          <p>{activeReport?.desc}</p>
+          {activeReport?.ctaUrl && <a href={activeReport.ctaUrl} target="_blank" rel="noopener noreferrer" type="application/pdf"
+            onClick={() => pauseAfterInteraction()}>
+            Open original report PDF <ArrowRightIcon />
+          </a>}
+        </div>
         {/* Navigation Arrows */}
+        <div className="golden-coverflow-controls">
         <button
           onClick={() => { pauseAfterInteraction(); prevSlide(); }}
           aria-label="Previous Golden Report"
@@ -511,12 +582,16 @@ export function CoverFlowCarousel({
           <ChevronRightIcon />
         </button>
 
+        </div>
         {/* Direct PDF download stays visible even while the books rotate. */}
         {activeReport?.ctaUrl?.endsWith(".pdf") && (
           <a
+            className="golden-coverflow-download"
             href={activeReport?.ctaUrl ?? "#reports"}
-            download={activeReport?.ctaUrl?.split("/").pop() || "aetheris-golden-report.pdf"}
-            aria-label={`Download ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
+            target="_blank"
+            rel="noopener noreferrer"
+            type="application/pdf" 
+            aria-label={`Open original ${activeReport?.titleLine1 ?? "Aetheris"} Golden Report PDF`}
             onClick={() => pauseAfterInteraction()}
             style={{
               position: "relative",
@@ -534,7 +609,7 @@ export function CoverFlowCarousel({
               background: "rgba(9,16,29,.86)",
             }}
           >
-            Download current report PDF
+            Open current original report PDF
           </a>
         )}
         {/* Pagination Dots */}

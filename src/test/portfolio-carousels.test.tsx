@@ -37,30 +37,36 @@ describe("Curved systems gallery from first supplied component", () => {
   });
 });
 
-describe("Golden Report 3D CoverFlow from second supplied component", () => {
-  it("uses eight real covers and the same canonical source report links", () => {
-    const slides = [...reportSlides("featured"), ...reportSlides("archive")];
-    expect(reportSlides("featured")).toHaveLength(3);
-    expect(reportSlides("archive")).toHaveLength(5);
-    expect(slides).toHaveLength(8);
+describe("Original Golden Report PDFs in the 3D gallery", () => {
+  it("uses four authentic PDFs and original covers from the Mindprint library", () => {
+    const slides = reportSlides("archive");
+    expect(reportSlides("featured")).toHaveLength(0);
+    expect(slides).toHaveLength(4);
+    expect(goldenReports).toHaveLength(4);
     expect(slides.map(slide => slide.img)).toEqual(goldenReports.map(report => report.cover));
     expect(slides.map(slide => slide.ctaUrl)).toEqual(goldenReports.map(report => report.href));
-    expect(slides.every(slide => slide.ctaUrl?.startsWith("/reports/"))).toBe(true);
-    expect(slides.some(slide => slide.tag === "UNVERIFIED DRAFT")).toBe(true);
+    const names = ["stay-dry-roofing", "joe-degrandis", "joe-ciuni", "hamida-architects"];
+    expect(slides.map(slide => new URL(slide.ctaUrl!).pathname)).toEqual(
+      names.map(name => "/golden-reports/" + name + ".pdf"),
+    );
+    expect(slides.every(slide => new URL(slide.ctaUrl!).origin === "https://businessforensics.tech")).toBe(true);
+    expect(slides.every(slide => slide.img.startsWith("https://businessforensics.tech/golden-reports/"))).toBe(true);
+    expect(slides.every(slide => slide.tag === "AETHERIS / ORIGINAL GOLDEN REPORT")).toBe(true);
   });
 
-  it("renders book imagery, report action and scoped carousel controls", () => {
+  it("renders actual PDF links and interactive carousel controls", () => {
     const html = renderToStaticMarkup(createElement(CoverFlowCarousel, {
-      items: reportSlides("featured"),
-      sectionLabel: "SELECTED GOLDEN REPORTS",
+      items: reportSlides("archive"),
+      sectionLabel: "ORIGINAL GOLDEN REPORTS",
       autoplay: false,
     }));
     expect(html).toContain('aria-roledescription="carousel"');
     expect(html).toContain("Previous Golden Report");
     expect(html).toContain("Next Golden Report");
-    expect(html).toContain('href="/reports/shamrock-companies.html"');
-    expect(html).toContain('src="/covers/shamrock-companies.svg"');
-    expect(html).not.toContain("BUTTER CHICKEN");
+    expect(html).toContain('href="https://businessforensics.tech/golden-reports/stay-dry-roofing.pdf"');
+    expect(html).toContain("stay-dry-roofing-cover.jpg");
+    expect(html).not.toContain('href="/reports/');
+    expect(html).not.toContain("UNVERIFIED DRAFT");
   });
 });
 

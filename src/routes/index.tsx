@@ -4,6 +4,8 @@ import { createPortal } from "react-dom";
 import CurvedLensCarousel from "@/components/ui/3d-curved-carousel";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
 import { buildSlides, reportSlides } from "@/site/portfolio-carousel-data";
+import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
+import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
 import v4Css from "@/site/jt-v4-effects.css?raw";
@@ -13,11 +15,10 @@ import v4Chrome from "@/site/jt-v4-chrome.html?raw";
 import buildCatalog from "@/site/build-catalog.json";
 import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
-import reportViewer from "@/site/jt-report-viewer.js.txt?raw";
 
-const TITLE = "Aetheris Technology | Every Business Leaks";
+const TITLE = "Aetheris Technology | Every business leaks.";
 const DESC =
-  "Aetheris Technology investigates where businesses lose time, leads, and revenue and builds systems that stop the leaks.";
+  "Business forensics, original Golden Report PDFs, and public Mindprint examples. Find what is costing your company time, leads, and revenue.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new
@@ -26,10 +27,9 @@ const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 const PortfolioHtml = memo(function PortfolioHtml() {
   return <div dangerouslySetInnerHTML={{ __html: body }} />;
 });
-const featuredReports = reportSlides("featured");
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { builds: HTMLElement; featured: HTMLElement; archive: HTMLElement };
+type PortfolioMounts = { builds: HTMLElement; archive: HTMLElement; people: HTMLElement };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -61,10 +61,10 @@ function Index() {
 
   useEffect(() => {
     const builds = document.getElementById("systems-motion-carousel");
-    const featured = document.getElementById("golden-featured-flow");
     const archive = document.getElementById("golden-archive-flow");
-    if (builds && featured && archive) {
-      setMounts({ builds, featured, archive });
+    const people = document.getElementById("mindprint-examples-mount");
+    if (builds && archive && people) {
+      setMounts({ builds, archive, people });
     }
   }, []);
 
@@ -104,15 +104,14 @@ function Index() {
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
     const run = () => {
-      // The effects and the existing report viewer are independent. A GPU
-      // problem must never stop visitors from opening the portfolio reports.
+      // The page animation is optional. Original report PDFs are ordinary
+      // browser links and do not require the old generated-report viewer.
       try { new Function(v4Effects)(); } catch (error) {
         // Do not trap visitors in a hidden custom cursor or unrevealed content.
         document.documentElement.classList.remove("has-cur");
         document.body.classList.remove("fx");
         console.error("Portfolio animation failed", error);
       }
-      try { new Function(reportViewer)(); } catch (error) { console.error("Portfolio report viewer failed", error); }
     };
     if ((window as unknown as { THREE?: unknown }).THREE) return run();
     const s = document.createElement("script");
@@ -137,17 +136,17 @@ function Index() {
         mounts.builds,
       )}
       {mounts && createPortal(
-        <CoverFlowCarousel
-          items={featuredReports}
-          sectionLabel="SELECTED GOLDEN REPORTS"
-          autoplayDelay={3200}
+        <AnimatedTestimonials
+          testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}
+          autoplay
+          className="mindprint-portfolio-carousel"
         />,
-        mounts.featured,
+        mounts.people,
       )}
       {mounts && createPortal(
         <CoverFlowCarousel
           items={archivedReports}
-          sectionLabel="GOLDEN REPORT ARCHIVE"
+          sectionLabel="ORIGINAL GOLDEN REPORTS"
           autoplayDelay={3600}
         />,
         mounts.archive,

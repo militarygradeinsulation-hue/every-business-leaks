@@ -21,6 +21,9 @@ export const reportSlides = (group: "featured" | "archive"): CarouselItem[] =>
     titleLine2: report.area,
     desc: `Modeled exposure: ${report.exposure} per year. ${report.findings}. Complete original PDF.`,
     img: report.cover,
+    // A local, explicitly labeled archive cover is a safe visual fallback if
+    // the original hosted JPG cannot load. PDF links still use source originals.
+    fallbackImg: "/covers/" + report.slug + ".svg",
     ctaText: "Open original PDF",
     ctaUrl: report.href,
   }));

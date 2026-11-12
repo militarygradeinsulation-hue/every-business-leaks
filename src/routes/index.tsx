@@ -54,7 +54,33 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-let ran = false;
+type AetherisEffectsWindow = Window & {
+  THREE?: unknown;
+  __aetherisV4?: { stop: () => void };
+};
+
+// Three.js r128 is bundled in public/vendor, not loaded from a remote CDN.
+// Cache the initialization promise so concurrent React mounts share one load.
+let threeReady: Promise<void> | null = null;
+function ensureBackgroundRuntime(): Promise<void> {
+  const w = window as AetherisEffectsWindow;
+  if (w.THREE) return Promise.resolve();
+  if (!threeReady) {
+    threeReady = new Promise<void>((resolve) => {
+      const script = document.createElement("script");
+      script.src = "/vendor/three-r128.min.js";
+      script.async = true;
+      script.dataset.aetherisThree = "local";
+      script.onload = () => resolve();
+      script.onerror = () => {
+        console.warn("Local Three.js could not load; using atmospheric background fallback");
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return threeReady;
+}
 
 function Index() {
   const [mounts, setMounts] = useState<PortfolioMounts | null>(null);
@@ -94,31 +120,35 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    if (ran) return;
-    ran = true;
+    let mounted = true;
     document.body.classList.add("no-js");
-    // Keep a readable fallback if a companion project screenshot is unavailable.
+
+    // Do not let a broken screenshot stop the background or parallax runtime.
     document.querySelectorAll<HTMLImageElement>(".build-reel-shot img").forEach((image) => {
       const hideMissingImage = () => { image.hidden = true; };
       if (image.complete && image.naturalWidth === 0) hideMissingImage();
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
+
     const run = () => {
-      // The page animation is optional. Original report PDFs are ordinary
-      // browser links and do not require the old generated-report viewer.
-      try { new Function(v4Effects)(); } catch (error) {
-        // Do not trap visitors in a hidden custom cursor or unrevealed content.
+      if (!mounted) return;
+      try {
+        new Function(v4Effects)();
+      } catch (error) {
+        // Preserve visible text and a moving CSS background on unsupported GPUs.
+        document.body.classList.remove("no-js", "fx");
+        document.body.classList.add("aetheris-bg-fallback");
         document.documentElement.classList.remove("has-cur");
-        document.body.classList.remove("fx");
-        console.error("Portfolio animation failed", error);
+        console.error("Aetheris V4 animation initialization failed", error);
       }
     };
-    if ((window as unknown as { THREE?: unknown }).THREE) return run();
-    const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-    s.onload = run;
-    s.onerror = run;
-    document.head.appendChild(s);
+
+    void ensureBackgroundRuntime().then(run);
+    return () => {
+      mounted = false;
+      (window as AetherisEffectsWindow).__aetherisV4?.stop?.();
+      document.body.classList.remove("no-js", "aetheris-bg-fallback");
+    };
   }, []);
   return (
     <>

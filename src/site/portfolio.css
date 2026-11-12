@@ -193,3 +193,8 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:800px){.portfolio-carousel-mount{padding-inline:12px}.portfolio-report-flow-mount{border-radius:10px}}
 @media(max-width:640px){.nav .nav-portal{display:none}.nav .mobile-nav .nav-portal-mobile{display:block;color:#e6bd68!important;font-weight:800;border-top:1px solid rgba(230,189,104,.3);margin-top:5px}.portfolio-carousel-mount{padding:0 7px;margin-top:24px}.portfolio-report-flow-mount{margin-block:24px}}
 @media(prefers-reduced-motion:reduce){.portfolio-carousel-mount *,.portfolio-report-flow-mount *{scroll-behavior:auto}}
+
+/* High-contrast branded portal action, distinct from standard navigation. */
+.nav .nav-portal{background:#f26a31;color:#08111f;border-color:#ffb28a;font-weight:850;box-shadow:0 2px 17px rgba(242,106,49,.27)}
+.nav .nav-portal:hover,.nav .nav-portal:focus-visible{background:#ff925c;color:#07101d;border-color:#ffd5b7;box-shadow:0 4px 22px rgba(242,106,49,.39)}
+@media(max-width:640px){.nav .mobile-nav .nav-portal-mobile{background:#f26a31;color:#08111f!important;text-align:center;border:1px solid #ffb28a;border-radius:8px;margin:8px 2px 3px}}

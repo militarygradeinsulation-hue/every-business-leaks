@@ -125,8 +125,8 @@ describe("Only original Golden Report PDFs can be opened", () => {
       coverPaths.map(path => "/golden-reports/" + path),
     );
     expect(goldenReports.every(report =>
-      new URL(report.href).origin === "https://businessforensics.tech" &&
-      new URL(report.cover).origin === "https://businessforensics.tech"
+      new URL(report.href).origin === "https://mindsteal.lovable.app" &&
+      new URL(report.cover).origin === "https://mindsteal.lovable.app"
     )).toBe(true);
   });
 

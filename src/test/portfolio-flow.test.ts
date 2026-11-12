@@ -80,7 +80,7 @@ describe("Work now displays real Mindprint examples", () => {
       expect(card.rel).toContain("noopener");
       expect(card.querySelector("img")?.getAttribute("src")).toBe(person.src);
       expect(person.fallbackSrc).toMatch(/^https:\/\//);
-      expect(new URL(person.href).pathname).toBe("/examples/" + person.name.toLowerCase().replace(/\\s+/g, "-"));
+      expect(new URL(person.href).pathname).toBe("/examples/" + person.name.toLowerCase().replace(/\s+/g, "-"));
     });
     const animated = file("src/components/ui/animated-testimonials.tsx");
     expect(animated).toContain("AnimatePresence");

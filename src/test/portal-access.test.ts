@@ -73,4 +73,54 @@ describe("Private portal gate", () => {
     expect(response?.headers.get("Set-Cookie")).toBeNull();
     expect(await response?.text()).not.toContain("forensicai.technology");
   });
+  it("issues, verifies, and revokes a server-backed session for a four digit PIN", async () => {
+    const activeSessions = new Set<string>();
+    const requests: string[] = [];
+    const fake = vi.fn(async (_input: unknown, options: { body: string }) => {
+      const body = JSON.parse(options.body) as { action: string; pin?: string; tokenHash: string };
+      requests.push(body.action);
+      let ok = false;
+      if (body.action === "issue" && body.pin === "1234") {
+        activeSessions.add(body.tokenHash);
+        ok = true;
+      } else if (body.action === "verify") ok = activeSessions.has(body.tokenHash);
+      else if (body.action === "revoke") ok = activeSessions.delete(body.tokenHash);
+      return Response.json({ ok });
+    });
+    vi.stubGlobal("fetch", fake);
+    try {
+      const accepted = await handlePortalRequest(submit("1234", "test-pin-login"), {});
+      expect(accepted?.status).toBe(303);
+      const cookie = accepted!.headers.get("Set-Cookie")!;
+      expect(cookie).toContain("HttpOnly");
+      expect(cookie).toContain("SameSite=Strict");
+      expect(cookie).not.toContain("1234");
+      const cookieValue = cookie.split(";")[0]!;
+      const opened = await handlePortalRequest(new Request(host + "/portal", { headers: { cookie: cookieValue } }), {});
+      expect(await opened?.text()).toContain("Forensic AI");
+      const signedOut = await handlePortalRequest(new Request(host + "/portal/logout", {
+        method: "POST", headers: { origin: host, cookie: cookieValue },
+      }), {});
+      expect(signedOut?.status).toBe(303);
+      const old = await handlePortalRequest(new Request(host + "/portal", { headers: { cookie: cookieValue } }), {});
+      expect(await old?.text()).toContain("Access code");
+      expect(requests).toEqual(["issue", "verify", "revoke", "verify"]);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("crypto", webcrypto);
+    }
+  });
+
+  it("never grants portal access when the PIN service cannot verify a code", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ok: false })));
+    try {
+      const denied = await handlePortalRequest(submit("1234", "test-pin-denied"), {});
+      expect(denied?.status).toBe(401);
+      expect(denied?.headers.get("Set-Cookie")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("crypto", webcrypto);
+    }
+  });
+
 });

@@ -1,44 +1,42 @@
-# Private portal access configuration
+# Portal login is activated without Lovable secrets
 
-The public website stays open. Only `/portal` is behind an access-code gate.
+The **Every Business Leaks** portal uses a high-entropy, one-time-provisioned shared access code. The site stores **only its SHA-256 verifier** in the GitHub code. The actual credential was given privately to the site owner and must never be published in the repository.
 
-## Required private server environment variables
+## Usage
 
-Set both variables in the **server environment** of the Every Business Leaks project:
+1. Open https://businessforensics.tech/portal or the site's /portal route.
+2. Enter the private access code provided to the owner.
+3. The code unlocks the five quick links. Each external service still has its own separate login.
+4. The site remembers authorization in a Secure, HttpOnly, SameSite=Strict cookie with an eight-hour expiration.
+5. Choose **Lock this portal** to clear the cookie.
 
-- `PORTAL_ACCESS_CODE`: a unique, random code with **at least 12 characters**. Share only with authorized users.
-- `PORTAL_SESSION_SECRET`: a separate random signing secret with **at least 32 characters**.
+The server compares the submitted code to the SHA-256 verifier. The portal is not a public client-side code comparison.
 
-Do not put either secret in GitHub, a `VITE_` variable, public source code, the browser, or shared documentation.
+## Security and limitations
 
-The linked applications remain independent: the website access code unlocks only the private directory. Each destination still enforces its own login.
+- This is a **shared code for a link directory**, not a replacement for individual user accounts or SSO. Do not put confidential documents behind this shared gate.
+- The provisioned code has at least 192 bits of random entropy; a public one-way SHA-256 verifier is not realistically reversible.
+- When no server-side session secret exists, the secure HttpOnly cookie carries the access credential as a bearer value. The server checks it on each request and rejects cookies older than eight hours. Protect the device, never disclose the code, and use HTTPS.
+- Changing the verifier in the server-only source module revokes existing shared access credentials. Rotate immediately if the code is exposed.
+- A basic in-memory rate limiter protects each active runtime instance. Enable hosting-level rate limiting on POST /portal for stronger protection.
+- All portal responses have no-store, noindex, restrictive CSP, and frame protections.
+- External apps linked from this directory enforce their own login rules.
 
-## Behavior
+## Optional upgrade to separately managed secrets
 
-- Without both secrets, `/portal` **fails closed (HTTP 503)**. No quick links are shown.
-- The user enters the access code in a password field. The server verifies it.
-- Successful entry creates an eight-hour HMAC-signed, Secure, HttpOnly, SameSite=Strict cookie.
-- Invalid codes are rejected. Five failed attempts trigger a 15-minute, **per-worker** cooldown.
-- There is a visible **Lock this portal** option and the cookie expires automatically.
-- Portal pages are sent with no-store, noindex, CSP, frame and content-type protections.
-- Access codes are not stored in browser storage or sent to linked sites.
-- Session revocation: change `PORTAL_SESSION_SECRET` to invalidate existing sessions.
+The server also supports these private environment variables if later supplied through supported hosting controls:
 
-## Additional production security
+- `PORTAL_ACCESS_CODE` (12+ characters)
+- `PORTAL_SESSION_SECRET` (32+ high-entropy characters)
 
-The in-memory login-attempt cooldown is not shared across server instances or deployments. For stronger protection, enable platform-wide / Cloudflare edge rate limiting on POST `/portal`. Consider a formal identity provider or individual user accounts for production-grade access control. Do not use a short numeric PIN.
+With both variables configured, that code uses a HMAC-signed session without storing the credential in a cookie. The provisioned fallback code remains active until its hash is removed or rotated.
 
-## Deployment
+Never put actual secrets in `VITE_*` variables, the browser, or public GitHub files.
 
-1. Merge code in GitHub.
-2. Configure both private environment variables in the website's production hosting/project settings. This cannot be performed through the currently connected Lovable API.
-3. Publish the synced GitHub build through Lovable's publish operation only (no AI-building prompt).
-4. Test: unauthenticated GET `/portal` shows the code form, bad code is denied, correct code shows all five options, logout removes access.
-5. Confirm both new external destinations work and retain their own login protections.
+## Quick links
 
-## Quick access links
-
+- Owner / Admin
+- Rep / Partner
+- Client Account
 - Aetheris Command: https://aetheriscommand.lovable.app/command
 - Forensic AI: https://forensicai.technology
-
-Also kept: owner/admin, team/partner, and client account login options.

@@ -41,8 +41,9 @@ describe("Correct Every Business Leaks website branding", () => {
     expect(finalPortalRule).toContain("font-weight:800");
     expect(css).not.toContain("#f26a31");
     const portal = file("src/routes/portal.tsx");
-    expect(portal).toContain('text-[#e0303c]');
-    expect(portal).toContain('bg-[#e0303c]');
+    expect(portal).toContain('Access code required.');
+    expect(portal).toContain('bg-[#07101d]');
+    expect(portal).toContain('href="/portal"');
     expect(portal).not.toContain("#e6bd68");
     expect(portal).not.toContain("JOSEPH TONEY");
   });

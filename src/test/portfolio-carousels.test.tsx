@@ -84,15 +84,20 @@ describe("Original Golden Report PDFs in the 3D gallery", () => {
 });
 
 describe("Portfolio portal entry stays on the original Aetheris backend", () => {
-  it("points to the three real login entry routes, with no credentials in the portfolio", () => {
-    expect(PORTAL_LINKS).toHaveLength(3);
-    expect(PORTAL_LINKS.map(link => new URL(link.href).pathname)).toEqual([
+  it("keeps the three Aetheris logins and adds two quick access destinations", () => {
+    expect(PORTAL_LINKS).toHaveLength(5);
+    expect(PORTAL_LINKS.slice(0, 3).map(link => new URL(link.href).pathname)).toEqual([
       "/admin/login", "/portal", "/login",
     ]);
+    expect(PORTAL_LINKS.slice(3).map(link => link.href)).toEqual([
+      "https://aetheriscommand.lovable.app/command",
+      "https://forensicai.technology",
+    ]);
     for (const link of PORTAL_LINKS) {
-      expect(new URL(link.href).origin).toBe(AETHERIS_ORIGIN);
       expect(link.href).not.toMatch(/token=|access_token=|password=/i);
     }
+    expect(PORTAL_LINKS.slice(0, 3).every(link => new URL(link.href).origin === AETHERIS_ORIGIN)).toBe(true);
+    expect(PORTAL_LINKS.filter(link => link.kind === "quick")).toHaveLength(2);
     expect(PORTAL_LINKS[2]?.href).toContain("returnTo=%2Fmy-subscription");
   });
 });

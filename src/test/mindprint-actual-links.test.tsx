@@ -65,8 +65,10 @@ describe("Every Business Leaks public Mindprint links", () => {
 
   it("makes the Business Leaks portal home link unambiguous", () => {
     const portal = readFileSync(resolve(process.cwd(), "src/routes/portal.tsx"), "utf8");
-    expect(portal).toContain('href="/" aria-label="Back to Business Leaks website home"');
-    expect(portal).toContain("Back to Business Leaks Home");
+    expect(portal).toContain('href="/"');
+    expect(portal).toContain("Back to Business Leaks");
+    expect(portal).toContain("Access code required.");
+    expect(portal).not.toContain("PORTAL_LINKS");
     expect(portal).not.toContain("Back to portfolio");
   });
 });

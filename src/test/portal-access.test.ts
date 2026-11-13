@@ -24,10 +24,21 @@ beforeAll(() => vi.stubGlobal("crypto", webcrypto));
 afterAll(() => vi.unstubAllGlobals());
 
 describe("Private portal gate", () => {
-  it("keeps unconfigured access closed", async () => {
+  it("shows the code-entry form without requiring hosting environment secrets", async () => {
     const response = await handlePortalRequest(new Request(host + "/portal"), {});
-    expect(response?.status).toBe(503);
-    expect(await response?.text()).toContain("not configured");
+    expect(response?.status).toBe(200);
+    const page = await response?.text();
+    expect(page).toContain('type="password"');
+    expect(page).toContain("Unlock Portal");
+    expect(page).not.toContain("not configured");
+    expect(page).not.toContain("forensicai.technology");
+  });
+
+  it("rejects invalid offline codes and does not issue a session", async () => {
+    const response = await handlePortalRequest(submit("incorrect-portal-access-phrase", "offline-invalid"), {});
+    expect(response?.status).toBe(401);
+    expect(response?.headers.get("Set-Cookie")).toBeNull();
+    expect(await response?.text()).not.toContain("aetheriscommand.lovable.app");
   });
 
   it("does not reveal destination links before the code is supplied", async () => {

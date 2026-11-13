@@ -4,6 +4,9 @@
  */
 import { PORTAL_LINKS } from "./portalLinks";
 
+// SHA-256 of a cryptographically random 192-bit access credential. The credential
+// itself is never stored in GitHub or exposed to client JavaScript.
+const ACTIVATION_CODE_SHA256 = "60ebbafdab2f150d61bef3a1747e12578876c4f878669916bfc4379fd6ab93de";
 const COOKIE = "__Host-aetheris_portal";
 const LIFE = 8 * 60 * 60;
 const LIMIT = 5;
@@ -14,9 +17,12 @@ function envValue(env: unknown, key: "PORTAL_ACCESS_CODE" | "PORTAL_SESSION_SECR
   const found = env && typeof env === "object" ? (env as Record<string, unknown>)[key] : undefined;
   return (typeof found === "string" ? found : process.env[key] ?? "").trim();
 }
-function ready(env: unknown): boolean {
+function privateSecretsReady(env: unknown): boolean {
   return envValue(env, "PORTAL_ACCESS_CODE").length >= 12 &&
     envValue(env, "PORTAL_SESSION_SECRET").length >= 32;
+}
+function ready(env: unknown): boolean {
+  return privateSecretsReady(env) || /^[a-f0-9]{64}$/.test(ACTIVATION_CODE_SHA256);
 }
 function bytes(s: string): Uint8Array<ArrayBuffer> { return new TextEncoder().encode(s); }
 function hex(a: Uint8Array): string { return [...a].map(b => b.toString(16).padStart(2, "0")).join(""); }
@@ -27,6 +33,11 @@ function constantEqual(a: Uint8Array, b: Uint8Array): boolean {
 }
 async function digest(value: string): Promise<Uint8Array> {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes(value)));
+}
+/** The checked-in verifier is safe against offline guessing because the code has 192 random bits. */
+async function matchesActivationCode(candidate: string): Promise<boolean> {
+  if (!/^[A-Za-z0-9_-]{20,128}$/.test(candidate)) return false;
+  return constantEqual(bytes(hex(await digest(candidate))), bytes(ACTIVATION_CODE_SHA256));
 }
 async function hmac(value: string, env: unknown): Promise<string> {
   const key = await crypto.subtle.importKey("raw", bytes(envValue(env, "PORTAL_SESSION_SECRET")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -40,6 +51,19 @@ async function sessionIsValid(request: Request, env: unknown): Promise<boolean> 
   const token = request.headers.get("cookie")?.split(";").map(v => v.trim())
     .find(v => v.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1);
   if (!token) return false;
+  // Offline activation mode: the strong credential itself is an HttpOnly bearer
+  // cookie. It is verified on every request without a public signing key or DB.
+  // The browser expires the cookie after eight hours; the server also checks
+  // its issue time. Rotating the verifier revokes all existing cookies.
+  if (token.startsWith("v2.")) {
+    const parts = token.split(".");
+    if (parts.length !== 3 || !parts[1] || !parts[2]) return false;
+    const issued = Number(parts[1]);
+    const now = Math.floor(Date.now() / 1000);
+    if (!Number.isSafeInteger(issued) || issued > now + 60 || issued <= now - LIFE) return false;
+    return matchesActivationCode(parts[2]);
+  }
+  if (!privateSecretsReady(env)) return false;
   const parts = token.split(".");
   if (parts.length !== 4 || parts[0] !== "v1") return false;
   const [, issuedText, nonce, mac] = parts;
@@ -136,10 +160,16 @@ export async function handlePortalRequest(request: Request, env: unknown): Promi
   const data = await request.formData().catch(() => null);
   const supplied = data?.get("code");
   const input = typeof supplied === "string" && supplied.length <= 128 ? supplied : "";
-  if (!constantEqual(await digest(input), await digest(envValue(env, "PORTAL_ACCESS_CODE")))) {
+  const matchesConfiguredCode = privateSecretsReady(env) &&
+    constantEqual(await digest(input), await digest(envValue(env, "PORTAL_ACCESS_CODE")));
+  const matchesOfflineCode = await matchesActivationCode(input);
+  if (!matchesConfiguredCode && !matchesOfflineCode) {
     recordFailure(request);
     return html(gate("That code was not accepted."), 401);
   }
   failures.delete(request.headers.get("cf-connecting-ip") ?? "unknown");
-  return redirect(sessionCookie(await createSession(env), LIFE));
+  const token = matchesConfiguredCode
+    ? await createSession(env)
+    : "v2." + Math.floor(Date.now() / 1000) + "." + input;
+  return redirect(sessionCookie(token, LIFE));
 }

@@ -135,10 +135,10 @@ button:hover,.action:hover{background:#e14f5c}a:focus-visible,button:focus-visib
 }
 function gate(message = "", disabled = false): string {
   return frame("Private Portal", `<main><div class="tag">PRIVATE PORTAL / CODE REQUIRED</div><h1>Private tools.<br><span>One access code.</span></h1>
-<p>Enter the access code to see the Aetheris portal links.</p><div class="gate">
+<p>Enter your four-digit PIN or longer access code to see the Aetheris portal links.</p><div class="gate">
 ${message ? '<p class="error" role="alert">' + esc(message) + '</p>' : ""}
 ${disabled ? '<p class="error" role="alert">This portal is not configured. Contact the site owner.</p>' :
-'<form method="post" action="/portal"><label for="code">Access code</label><input id="code" type="password" name="code" minlength="12" maxlength="128" autocomplete="off" required autofocus><button type="submit">Unlock Portal</button></form>'}
+'<form method="post" action="/portal"><label for="code">PIN or access code</label><input id="code" type="password" name="code" minlength="4" maxlength="128" autocomplete="off" required autofocus><button type="submit">Unlock Portal</button></form>'}
 </div></main>`);
 }
 function directory(): string {

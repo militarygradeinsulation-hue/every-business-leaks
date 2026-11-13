@@ -7,6 +7,7 @@ import { PORTAL_LINKS } from "./portalLinks";
 // SHA-256 of a cryptographically random 192-bit access credential. The credential
 // itself is never stored in GitHub or exposed to client JavaScript.
 const ACTIVATION_CODE_SHA256 = "60ebbafdab2f150d61bef3a1747e12578876c4f878669916bfc4379fd6ab93de";
+const PIN_API = "https://xcjvcmdehyybyhkwnnhs.supabase.co/functions/v1/bfl-portal-pin";
 const COOKIE = "__Host-aetheris_portal";
 const LIFE = 8 * 60 * 60;
 const LIMIT = 5;
@@ -47,10 +48,39 @@ async function createSession(env: unknown): Promise<string> {
   const payload = "v1." + Math.floor(Date.now() / 1000) + "." + crypto.randomUUID();
   return payload + "." + await hmac(payload, env);
 }
+/** The PIN itself and the Supabase service-role key are never in the website bundle. */
+async function pinService(action: "issue" | "verify" | "revoke", tokenHash: string, pin?: string, source?: string): Promise<boolean> {
+  try {
+    const r = await fetch(PIN_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ action, tokenHash, ...(pin === undefined ? {} : { pin }), ...(source === undefined ? {} : { source }) }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) return false;
+    const result = await r.json() as { ok?: boolean };
+    return result.ok === true;
+  } catch { return false; }
+}
+function pinCookieValue(request: Request): string | undefined {
+  const token = request.headers.get("cookie")?.split(";").map(v => v.trim())
+    .find(v => v.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1);
+  if (!token?.startsWith("v3.")) return undefined;
+  const value = token.slice(3);
+  return /^[0-9a-f]{64}$/.test(value) ? value : undefined;
+}
+async function revokePinSession(request: Request): Promise<void> {
+  const token = pinCookieValue(request);
+  if (token) await pinService("revoke", hex(await digest(token)));
+}
 async function sessionIsValid(request: Request, env: unknown): Promise<boolean> {
   const token = request.headers.get("cookie")?.split(";").map(v => v.trim())
     .find(v => v.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1);
   if (!token) return false;
+  if (token.startsWith("v3.")) {
+    const value = pinCookieValue(request);
+    return value ? pinService("verify", hex(await digest(value))) : false;
+  }
   // Offline activation mode: the strong credential itself is an HttpOnly bearer
   // cookie. It is verified on every request without a public signing key or DB.
   // The browser expires the cookie after eight hours; the server also checks
@@ -149,17 +179,35 @@ export async function handlePortalRequest(request: Request, env: unknown): Promi
   if (request.method === "HEAD") return new Response(null, { status: ready(env) ? 200 : 503, headers: headers() });
   if (!ready(env)) return html(gate("", true), 503); // Fail closed, never show links without secrets.
   if (request.method === "GET") {
-    if (pathname === "/portal/logout") return redirect(sessionCookie("", 0));
+    if (pathname === "/portal/logout") {
+      await revokePinSession(request);
+      return redirect(sessionCookie("", 0));
+    }
     return html(await sessionIsValid(request, env) ? directory() : gate());
   }
   if (request.method !== "POST") return html(gate("Unsupported request."), 405);
   if (!sameOrigin(request)) return html(gate("Request not accepted."), 403);
-  if (pathname === "/portal/logout") return redirect(sessionCookie("", 0));
+  if (pathname === "/portal/logout") {
+    await revokePinSession(request);
+    return redirect(sessionCookie("", 0));
+  }
   if (denied(request)) return html(gate("Too many attempts. Try again later."), 429);
   if (Number(request.headers.get("content-length") ?? 0) > 2048) return html(gate("Code not accepted."), 413);
   const data = await request.formData().catch(() => null);
   const supplied = data?.get("code");
   const input = typeof supplied === "string" && supplied.length <= 128 ? supplied : "";
+  if (/^[0-9]{4}$/.test(input)) {
+    const session = hex(crypto.getRandomValues(new Uint8Array(32)));
+    const sessionHash = hex(await digest(session));
+    const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? "unknown";
+    const source = hex(await digest(ip));
+    if (await pinService("issue", sessionHash, input, source)) {
+      failures.delete(request.headers.get("cf-connecting-ip") ?? "unknown");
+      return redirect(sessionCookie("v3." + session, LIFE));
+    }
+    recordFailure(request);
+    return html(gate("That code was not accepted. Try again later if attempts are limited."), 401);
+  }
   const matchesConfiguredCode = privateSecretsReady(env) &&
     constantEqual(await digest(input), await digest(envValue(env, "PORTAL_ACCESS_CODE")));
   const matchesOfflineCode = await matchesActivationCode(input);

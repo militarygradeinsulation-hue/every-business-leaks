@@ -1,3 +1,32 @@
+# Short PIN unlock
+
+The website now supports a four-digit PIN checked **only by the server** using the
+Aetheris Supabase project's private database. The PIN is not committed to
+GitHub or bundled into the public website.
+
+- PIN is stored as a salted bcrypt hash in `bfl_private.portal_pin`.
+- A Supabase Edge Function `bfl-portal-pin` verifies login requests and
+  checks private sessions. It holds the Supabase service-role credential only
+  in the Supabase runtime.
+- Per-source and global login attempt limits are enforced in PostgreSQL.
+- A successful PIN grants a random 256-bit session token. The browser receives
+  an 8-hour Secure, HttpOnly, SameSite=Strict cookie.
+- The database stores **only SHA-256 hashes** of the random session tokens.
+- Logging out revokes the database session.
+- If the database or verification endpoint fails, PIN login remains locked.
+- The original longer access code remains available as a separate backup.
+
+The code gate protects only the **portal's five quick links**. The external
+applications require their own separate logins. A four-digit PIN is unsuitable
+for confidential business documents or private client data. Consider individual
+accounts or SSO if the portal grows beyond link access.
+
+The verification service is deployed to Supabase project
+`xcjvcmdehyybyhkwnnhs` and called from `src/lib/portal-access.server.ts`.
+No client-side JavaScript or VITE secrets are used to verify the PIN.
+
+---
+
 # Portal login is activated without Lovable secrets
 
 The **Every Business Leaks** portal uses a high-entropy, one-time-provisioned shared access code. The site stores **only its SHA-256 verifier** in the GitHub code. The actual credential was given privately to the site owner and must never be published in the repository.

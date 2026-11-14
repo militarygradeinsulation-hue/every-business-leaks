@@ -366,6 +366,40 @@ function renderArchivedGoldenReports(): string {
   </section>`;
 }
 
+
+const LOVABLE_PARTNER_REFERRAL = "https://lovable.dev/?partner_ref=499V5382";
+
+/** The supplied partner artwork is kept intact; only its surrounding layout is styled. */
+function renderLovablePartnerSpotlight(): string {
+  const href = LOVABLE_PARTNER_REFERRAL;
+  const linkProps = 'href="' + href + '" target="_blank" rel="sponsored noopener noreferrer"';
+  return `<aside class="lovable-partner-spotlight" aria-labelledby="lovable-partner-title">
+    <div class="lovable-partner-inner">
+      <div class="lovable-partner-copy">
+        <p class="lovable-partner-kicker">AETHERIS TECHNOLOGY / LOVABLE PARTNER 2026</p>
+        <a class="lovable-partner-badge" ${linkProps} aria-label="View the Lovable partner referral offer">
+          <img src="/partner/lovable-certified-partner.webp" width="450" height="152" alt="Lovable Certified Partner 2026" decoding="async" fetchpriority="high">
+        </a>
+        <h2 id="lovable-partner-title">Build something.<span> Start with 10 bonus credits.</span></h2>
+        <p>New to Lovable? Use my partner link for 10 bonus credits. Ask about the other benefits available through Aetheris.</p>
+        <a class="lovable-partner-cta" ${linkProps}>Get 10 free credits <span aria-hidden="true">↗</span></a>
+        <p class="lovable-partner-terms">Partner referral link. Bonus credits apply to eligible new users under Lovable's current terms. Other partner benefits may vary.</p>
+      </div>
+      <div class="lovable-partner-art">
+        <a class="lovable-partner-announcement" ${linkProps} aria-label="Open Lovable with the Aetheris partner referral">
+          <img src="/partner/lovable-aetheris-announcement.webp" width="360" height="360" alt="Lovable Expert 2026 announcement with the Aetheris Technology logo" loading="eager" decoding="async">
+        </a>
+        <div class="lovable-partner-qr-wrap">
+          <a class="lovable-partner-qr-link" ${linkProps} aria-label="Open the referral link shown in the QR code">
+            <img src="/partner/lovable-referral-qr.svg" width="220" height="220" alt="Scannable QR code for the Aetheris Lovable referral" loading="eager" decoding="async">
+          </a>
+          <p>Scan to use my link.</p>
+        </div>
+      </div>
+    </div>
+  </aside>`;
+}
+
 /** Compose the page on both server and client so the original HTML stays intact. */
 export function enhancePortfolioPage(original: string, builds: PortfolioBuild[], simulator: string, chrome: string): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
@@ -385,5 +419,5 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('Fifteen minutes. You describe the work that keeps stalling. I tell you where I’d look first and what fixing it is likely worth. No software pitch.', 'Show me the part of your business that is not working. I will explain what the available evidence suggests and where I would look first. No software pitch.')
     .replace('<li><b>You send one line.</b> What keeps breaking.</li><li><b>We talk 15 minutes.</b> I trace the cause.</li><li><b>You leave with a first fix.</b> Hire me or not.</li>', '<li><b>Tell me the problem.</b> One sentence is enough.</li><li><b>Review the evidence.</b> We identify what needs a closer look.</li><li><b>Choose what comes next.</b> Stop there or explore a solution.</li>')
     .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>3</b><span>clear ways to work with Aetheris</span>');
-  return executiveSectionOrder(composed);
+  return executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()));
 }

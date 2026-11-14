@@ -367,36 +367,21 @@ function renderArchivedGoldenReports(): string {
 }
 
 
-const LOVABLE_PARTNER_REFERRAL = "https://lovable.dev/?partner_ref=499V5382";
+const LOVABLE_PROFILE_URL = "https://lovable.dev/@theonlyarchitect";
 
-/** The supplied partner artwork is kept intact; only its surrounding layout is styled. */
+/** One linked banner replaces the previous collection of Lovable images. */
 function renderLovablePartnerSpotlight(): string {
-  const href = LOVABLE_PARTNER_REFERRAL;
-  const linkProps = 'href="' + href + '" target="_blank" rel="sponsored noopener noreferrer"';
-  return `<aside class="lovable-partner-spotlight" aria-labelledby="lovable-partner-title">
-    <div class="lovable-partner-inner">
-      <div class="lovable-partner-copy">
-        <p class="lovable-partner-kicker">AETHERIS TECHNOLOGY / LOVABLE PARTNER 2026</p>
-        <a class="lovable-partner-badge" ${linkProps} aria-label="View the Lovable partner referral offer">
-          <img src="/partner/lovable-certified-partner.webp" width="450" height="152" alt="Lovable Certified Partner 2026" decoding="async" fetchpriority="high">
-        </a>
-        <h2 id="lovable-partner-title">Build something.<span> Start with 10 bonus credits.</span></h2>
-        <p>New to Lovable? Use my partner link for 10 bonus credits. Ask about the other benefits available through Aetheris.</p>
-        <a class="lovable-partner-cta" ${linkProps}>Get 10 free credits <span aria-hidden="true">↗</span></a>
-        <p class="lovable-partner-terms">Partner referral link. Bonus credits apply to eligible new users under Lovable's current terms. Other partner benefits may vary.</p>
-      </div>
-      <div class="lovable-partner-art">
-        <a class="lovable-partner-announcement" ${linkProps} aria-label="Open Lovable with the Aetheris partner referral">
-          <img src="/partner/lovable-aetheris-announcement.webp" width="360" height="360" alt="Lovable Expert 2026 announcement with the Aetheris Technology logo" loading="eager" decoding="async">
-        </a>
-        <div class="lovable-partner-qr-wrap">
-          <a class="lovable-partner-qr-link" ${linkProps} aria-label="Open the referral link shown in the QR code">
-            <img src="/partner/lovable-referral-qr.svg" width="220" height="220" alt="Scannable QR code for the Aetheris Lovable referral" loading="eager" decoding="async">
-          </a>
-          <p>Scan to use my link.</p>
-        </div>
-      </div>
-    </div>
+  const href = LOVABLE_PROFILE_URL;
+  const linkProps = 'href="' + href + '" target="_blank" rel="noopener noreferrer"';
+  return `<aside class="lovable-partner-spotlight" aria-label="Lovable Expert Partner 2026">
+    <a class="lovable-partner-banner" ${linkProps} aria-label="Hire Aetheris Technology: view our Lovable Expert Partner 2026 profile">
+      <img src="/partner/lovable-expert-aetheris-banner.svg" width="2508" height="627" alt="Lovable Expert Partner ’26. Hire Aetheris Technology. QR code opens the Aetheris Lovable profile." loading="eager" decoding="async" fetchpriority="high">
+    </a>
+    <a class="lovable-partner-mobile" ${linkProps} aria-label="Hire Aetheris Technology: view the Lovable profile">
+      <span class="lovable-mobile-heading"><span>Lovable <b>Expert</b></span><strong>Partner ’26</strong></span>
+      <span class="lovable-mobile-hire">Hire Aetheris Technology</span>
+      <img src="/partner/lovable-profile-qr.svg" width="160" height="160" alt="QR code for the Aetheris Technology Lovable profile" loading="eager" decoding="async">
+    </a>
   </aside>`;
 }
 

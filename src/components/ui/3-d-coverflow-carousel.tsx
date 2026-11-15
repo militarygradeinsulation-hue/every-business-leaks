@@ -347,8 +347,8 @@ export function CoverFlowCarousel({
                   loading="lazy"
                   onError={(event) => {
                     const image = event.currentTarget;
-                    if (item.fallbackImg && image.dataset.fallback !== "true") {
-                      image.dataset.fallback = "true";
+                    if (item.fallbackImg && image.dataset["fallback"] !== "true") {
+                      image.dataset["fallback"] = "true";
                       image.src = item.fallbackImg;
                     }
                   }}

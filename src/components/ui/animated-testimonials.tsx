@@ -29,7 +29,7 @@ function Portrait({
   src, fallbackSrc, name, decorative = false, className,
 }: {
   src: string;
-  fallbackSrc?: string;
+  fallbackSrc?: string | undefined;
   name: string;
   decorative?: boolean;
   className?: string;

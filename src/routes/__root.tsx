@@ -82,6 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8" },
       { title: "Aetheris Technology | Every Business Leaks" },
       { name: "description", content: "Aetheris Business Forensics: find where time, leads, and revenue slip away." },
       { name: "author", content: "Lovable" },

@@ -71,7 +71,7 @@ function ensureBackgroundRuntime(): Promise<void> {
       const script = document.createElement("script");
       script.src = "/vendor/three-r128.min.js";
       script.async = true;
-      script.dataset.aetherisThree = "local";
+      script.dataset["aetherisThree"] = "local";
       script.onload = () => resolve();
       script.onerror = () => {
         console.warn("Local Three.js could not load; using atmospheric background fallback");

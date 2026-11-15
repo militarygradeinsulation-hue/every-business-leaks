@@ -11,8 +11,8 @@ describe("Public sitemap", () => {
   });
 
   it("uses the public domain and omits invented modification dates", () => {
-    const xml = sitemapXML("https://josephtoneymsbaibm.com", [{ path: "/" }]);
-    expect(xml).toContain("<loc>https://josephtoneymsbaibm.com/</loc>");
+    const xml = sitemapXML("https://businessforensics.tech", [{ path: "/" }]);
+    expect(xml).toContain("<loc>https://businessforensics.tech/</loc>");
     expect(xml).not.toContain("<lastmod>");
   });
 

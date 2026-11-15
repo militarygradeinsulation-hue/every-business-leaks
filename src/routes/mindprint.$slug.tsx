@@ -11,10 +11,15 @@ import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
  * third-party framing. Authorization remains on the Mindprint server.
  */
 export const Route = createFileRoute("/mindprint/$slug")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Original Mindprint Intel Report | Aetheris Technology" },
       { name: "description", content: "Open an existing full Mindprint Intel Report with its source evidence and report sections." },
+      { property: "og:title", content: "Original Mindprint Intel Report | Aetheris Technology" },
+      { property: "og:description", content: "Open an existing full Mindprint Intel Report with its source evidence and report sections." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow, noarchive" },
       { name: "referrer", content: "no-referrer" },
     ],

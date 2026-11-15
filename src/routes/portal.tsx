@@ -11,6 +11,10 @@ export const Route = createFileRoute("/portal")({
     meta: [
       { title: "Private Portal | Aetheris Technology" },
       { name: "description", content: "Private Aetheris portal. An access code is required." },
+      { property: "og:title", content: "Private Portal | Aetheris Technology" },
+      { property: "og:description", content: "Private Aetheris portal. An access code is required." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

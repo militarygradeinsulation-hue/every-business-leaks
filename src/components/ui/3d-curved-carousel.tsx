@@ -311,7 +311,7 @@ export default function CurvedLensCarousel({
       const t = gl.createTexture() as WebGLTexture
       gl.bindTexture(gl.TEXTURE_2D, t)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([28, 35, 48, 255]))
-      for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
+      for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const)
         gl.texParameteri(gl.TEXTURE_2D, p, v)
       return { t, aspect: 0.8, ready: false, requested: false, failed: false }
     })
@@ -329,10 +329,11 @@ export default function CurvedLensCarousel({
       const center = Math.round(pos)
       for (let i = 0; i < n; i++) {
         const entry = tex[i]
-        if (!entry || !slides[i] || entry.requested || Math.abs(offsetOf(i, center, n)) > 3) continue
+        const slide = slides[i]
+        if (!entry || !slide || entry.requested || Math.abs(offsetOf(i, center, n)) > 3) continue
         entry.requested = true
         const img = new Image()
-        if (!slides[i]!.image.startsWith("data:")) img.crossOrigin = "anonymous"
+        if (!slide.image.startsWith("data:")) img.crossOrigin = "anonymous"
         img.decoding = "async"
         img.onload = () => {
           if (disposed) return
@@ -360,7 +361,7 @@ export default function CurvedLensCarousel({
           entry.failed = true
           if (wrap(Math.round(pos), n) === i) setNoGL(true)
         }
-        img.src = slides[i]!.image
+        img.src = slide.image
         if (entry.failed && wrap(center, n) === i) setNoGL(true)
       }
     }
@@ -381,11 +382,11 @@ export default function CurvedLensCarousel({
       requestNearby()
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform2f(u.uRes ?? null, W, H)
-      gl.uniform2f(u.uSize ?? null, cw, ch)
-      gl.uniform1f(u.uBend ?? null, bend)
-      gl.uniform1f(u.uVel ?? null, motionEnabled ? Math.max(-1, Math.min(1, vel * 0.12)) : 0)
-      gl.uniform1f(u.uLift ?? null, W < 640 ? 0.3 : 0.15)
+      gl.uniform2f(u["uRes"] ?? null, W, H)
+      gl.uniform2f(u["uSize"] ?? null, cw, ch)
+      gl.uniform1f(u["uBend"] ?? null, bend)
+      gl.uniform1f(u["uVel"] ?? null, motionEnabled ? Math.max(-1, Math.min(1, vel * 0.12)) : 0)
+      gl.uniform1f(u["uLift"] ?? null, W < 640 ? 0.3 : 0.15)
       const step = cw + gap
       for (let i = 0; i < n; i++) {
         const entry = tex[i]
@@ -398,11 +399,11 @@ export default function CurvedLensCarousel({
         const t = Math.max(0, Math.min(1, (intro - order * 0.12) / 0.6))
         const e = 1 - Math.pow(1 - t, 3)
         gl.bindTexture(gl.TEXTURE_2D, entry.t)
-        gl.uniform1f(u.uX ?? null, x)
-        gl.uniform1f(u.uIntro ?? null, e)
-        gl.uniform1f(u.uAspect ?? null, entry.aspect)
-        gl.uniform1f(u.uReady ?? null, entry.ready ? 1 : 0)
-        gl.uniform1f(u.uShift ?? null, Math.max(-0.05, Math.min(0.05, -d * 0.035)))
+        gl.uniform1f(u["uX"] ?? null, x)
+        gl.uniform1f(u["uIntro"] ?? null, e)
+        gl.uniform1f(u["uAspect"] ?? null, entry.aspect)
+        gl.uniform1f(u["uReady"] ?? null, entry.ready ? 1 : 0)
+        gl.uniform1f(u["uShift"] ?? null, Math.max(-0.05, Math.min(0.05, -d * 0.035)))
         gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 2)
       }
     }
@@ -491,7 +492,8 @@ export default function CurvedLensCarousel({
     reduced.addEventListener("change", onMotion)
 
     const ro = new ResizeObserver((entries) => {
-      const r = entries[0].contentRect
+      const r = entries[0]?.contentRect
+      if (!r) return
       resize(r.width, r.height)
     })
     ro.observe(root)

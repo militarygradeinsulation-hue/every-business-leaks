@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://josephtoneymsbaibm.com/sitemap.xml
+Sitemap: https://businessforensics.tech/sitemap.xml

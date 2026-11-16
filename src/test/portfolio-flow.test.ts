@@ -25,7 +25,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
-    const expected = ["leak", "proof", "pricing", "reports", "work", "build-gallery", "about"];
+    const expected = ["leak", "proof", "deliverables", "pricing", "reports", "work", "about"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
     const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
       .filter(link => !link.classList.contains("nav-portal-mobile"));
@@ -101,11 +101,13 @@ describe("Work opens original saved full Mindprint Intel Reports", () => {
     expect(workspaceIsSafe()).toBe(true);
   });
 
-  it("preserves the 67 product build catalog as its own separate section", () => {
+  it("removes the Active Builds gallery from the homepage while retaining source data", () => {
     expect(catalog).toHaveLength(67);
     expect(new Set(catalog.map(build => build.url)).size).toBe(67);
-    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
-    expect(doc.getElementById("systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#build-gallery")).toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
+    expect(doc.querySelector(".build-library-fallback")).toBeNull();
+    expect(file("src/routes/index.tsx")).not.toContain("mounts.builds");
   });
 });
 
@@ -168,7 +170,7 @@ describe("Only original Golden Report PDFs can be opened", () => {
     expect(doc.querySelector("#reports")?.textContent).not.toContain("Unverified draft");
     expect(doc.querySelector("#reports")?.textContent).toContain("original PDF");
     expect(doc.querySelector("#reports")?.textContent).toContain("Modeled");
-    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#reports");
+    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#proof");
     expect(doc.querySelector("#golden-archive-flow + .golden-report-fallback")).not.toBeNull();
   });
 });
@@ -193,7 +195,7 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["top", "leak", "find", "fix", "proof", "questions", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
+    const sections = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "work", "sim", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -217,13 +219,13 @@ describe("Business Forensics services and pricing", () => {
     expect(section?.textContent).toContain("not guarantees");
   });
 
-  it("keeps the free CTA connected to the existing booking and preserves every animated gallery", () => {
+  it("keeps the free CTA, cinematic background, original reports, and Mindprint", () => {
     const cta = doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta");
     expect(cta?.getAttribute("href")).toBe(doc.querySelector<HTMLAnchorElement>(".navcta")?.getAttribute("href"));
     expect(cta?.textContent).toContain("Show Me My Business");
     expect(cta?.getAttribute("target")).toBe("_blank");
     expect(doc.querySelector("#gl")).not.toBeNull();
-    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
     expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
     expect(css).toContain(".service-pricing");
@@ -232,8 +234,8 @@ describe("Business Forensics services and pricing", () => {
 });
 
 describe("CEO-first website flow without removing visual effects", () => {
-  it("shows evidence and service choices before the deep galleries", () => {
-    const ids = ["top", "leak", "find", "fix", "proof", "questions", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
+  it("shows evidence and clear deliverables before service choices", () => {
+    const ids = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "work", "sim", "experience", "about", "book"];
     const actual = Array.from(doc.querySelectorAll("main > section[id]"))
       .map(el => el.id);
     expect(actual).toEqual(ids);
@@ -253,8 +255,8 @@ describe("CEO-first website flow without removing visual effects", () => {
     expect(doc.querySelector(".marq")?.textContent).not.toContain("Top 10%");
     expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
     expect(doc.querySelectorAll(".golden-book-item")).toHaveLength(4);
-    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(67);
-    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(0);
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
     expect(doc.querySelector("#simC")).not.toBeNull();
     expect(doc.querySelector("#gl")).not.toBeNull();
@@ -308,14 +310,14 @@ describe("Clear business problems instead of unexplained internal metrics", () =
 
 
 describe("Three simple business questions explain the Aetheris process", () => {
-  it("appears directly between the evidence example and the pricing choices", () => {
+  it("appears after the evidence example and before the deliverables", () => {
     const questions = doc.querySelector<HTMLElement>("main > #questions");
     expect(questions).not.toBeNull();
     expect(questions?.previousElementSibling?.id).toBe("proof");
-    expect(questions?.nextElementSibling?.id).toBe("pricing");
+    expect(questions?.nextElementSibling?.id).toBe("deliverables");
     expect(questions?.querySelectorAll(".business-question-card")).toHaveLength(3);
     expect(questions?.querySelector("#questions-title")?.textContent).toContain("Three questions.");
-    expect(questions?.querySelector<HTMLAnchorElement>(".business-questions-link")?.getAttribute("href")).toBe("#pricing");
+    expect(questions?.querySelector<HTMLAnchorElement>(".business-questions-link")?.getAttribute("href")).toBe("#deliverables");
   });
 
   it("asks clear sales, marketing, and operations questions without implying a leak is already proven", () => {
@@ -337,12 +339,68 @@ describe("Three simple business questions explain the Aetheris process", () => {
 
   it("retains the visual systems and provides accessible mobile layout", () => {
     expect(doc.querySelector("#gl")).not.toBeNull();
-    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
     expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
     expect(doc.querySelector("#pricing-tiles-mount")).not.toBeNull();
     expect(css).toContain(".business-questions-grid");
     expect(css).toContain("@media(max-width:650px)");
     expect(css).toContain("@media(prefers-reduced-motion:reduce)");
+  });
+});
+
+
+describe("Client deliverables and focused investigation areas", () => {
+  it("explains five tangible outputs before showing the service prices", () => {
+    const section = doc.querySelector<HTMLElement>("main > #deliverables");
+    expect(section).not.toBeNull();
+    expect(section?.previousElementSibling?.id).toBe("questions");
+    expect(section?.nextElementSibling?.id).toBe("pricing");
+    const cards = [...section!.querySelectorAll<HTMLElement>(".client-output")];
+    expect(cards).toHaveLength(5);
+    expect(cards.map(el => el.querySelector("h3")?.textContent)).toEqual([
+      "Business X-Ray Report",
+      "Business Friction Map",
+      "Financial Impact Model",
+      "Prioritized Fix List",
+      "30/60/90-Day Action Plan",
+    ]);
+    expect(cards.map(el => el.querySelector(".client-output-format")?.textContent)).toEqual([
+      "PDF REPORT", "PROCESS DIAGRAM", "SPREADSHEET", "ACTION LIST", "ROADMAP",
+    ]);
+    expect(section?.textContent).toContain("Executive findings review");
+    expect(section?.textContent).toContain("60 MINUTES");
+    expect(section?.querySelector<HTMLAnchorElement>(".client-deliverables-cta")?.getAttribute("href")).toBe("#pricing");
+  });
+
+  it("shows sales, marketing, and operations only when a visitor opens them", () => {
+    const section = doc.querySelector<HTMLElement>("#deliverables")!;
+    const areas = [...section.querySelectorAll<HTMLDetailsElement>(".client-area")];
+    expect(areas).toHaveLength(3);
+    expect(areas.every(el => !el.open)).toBe(true);
+    expect(areas.map(el => el.querySelector(".client-area-name")?.textContent?.trim().split("From")[0]?.trim())).toEqual([
+      "Sales", "Marketing", "Operations",
+    ]);
+    expect(areas.every(el => el.querySelectorAll("li").length === 5)).toBe(true);
+    expect(section.textContent).toContain("one agreed business area");
+    expect(section.textContent).toContain("estimates, not guaranteed savings");
+  });
+
+  it("removes the active builds section without breaking reports, people, and pricing portals", () => {
+    const route = file("src/routes/index.tsx");
+    expect(doc.querySelector("#build-gallery")).toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
+    expect(doc.querySelector(".build-reel-card")).toBeNull();
+    expect(doc.querySelector("#gl")).not.toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
+    expect(doc.querySelector("#pricing-tiles-mount")).not.toBeNull();
+    expect(route).toContain("mounts.people");
+    expect(route).toContain("mounts.archive");
+    expect(route).toContain("mounts.pricing");
+    expect(route).not.toContain("CurvedLensCarousel");
+    expect(route).not.toContain("mounts.builds");
+    expect(css).toContain(".client-deliverables");
+    expect(css).toContain("@media(max-width:690px)");
   });
 });

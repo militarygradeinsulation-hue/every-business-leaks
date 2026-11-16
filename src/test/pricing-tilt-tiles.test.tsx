@@ -61,7 +61,7 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(css).toContain("@media(prefers-reduced-motion:reduce)");
   });
 
-  it("preserves HTML pricing as a no-JavaScript fallback without removing reports or animations", () => {
+  it("preserves HTML pricing as a no-JavaScript fallback with the remaining visual effects", () => {
     const enhanced = enhancePortfolioPage(rawBody, catalog, simulator, chrome);
     const page = new DOMParser().parseFromString(enhanced, "text/html");
     expect(page.querySelector("#pricing-tiles-mount")).not.toBeNull();
@@ -70,7 +70,8 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(page.querySelector("#pricing .service-proof-cta")).not.toBeNull();
     expect(page.querySelector("#golden-archive-flow")).not.toBeNull();
     expect(page.querySelector("#mindprint-examples-mount")).not.toBeNull();
-    expect(page.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(page.querySelector("#systems-motion-carousel")).toBeNull();
+    expect(page.querySelector("#deliverables")).not.toBeNull();
     expect(page.querySelector("#gl")).not.toBeNull();
     expect(page.querySelector("#simC")).not.toBeNull();
     const route = source("src/routes/index.tsx");
@@ -79,7 +80,7 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(route).toContain("mounts.pricing");
     expect(route).toContain("mounts.people");
     expect(route).toContain("mounts.archive");
-    expect(route).toContain("mounts.builds");
+    expect(route).not.toContain("mounts.builds");
     const css = source("src/site/portfolio.css");
     expect(css).toContain(".pricing-tiles-mount:not(:empty) + .service-choice-grid{display:none}");
     expect(css).toContain(".pricing-tiles-mount:empty{display:none}");

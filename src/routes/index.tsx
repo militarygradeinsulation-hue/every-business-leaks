@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import CurvedLensCarousel from "@/components/ui/3d-curved-carousel";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
-import { buildSlides, reportSlides } from "@/site/portfolio-carousel-data";
+import { reportSlides } from "@/site/portfolio-carousel-data";
 import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import { ServicePricingTiles } from "@/components/service-pricing-tiles";
@@ -19,7 +18,7 @@ import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
 
 const TITLE = "Aetheris Technology | Every business leaks.";
 const DESC =
-  "Find where your business loses time and money. Review the evidence, choose how to fix it, and explore real Aetheris reports, tools, and services.";
+  "Find where your business loses time and money. See the five assessment deliverables, review the evidence, and choose what to fix first.";
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new
@@ -30,7 +29,7 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { builds: HTMLElement; archive: HTMLElement; people: HTMLElement; pricing: HTMLElement | null };
+type PortfolioMounts = { archive: HTMLElement; people: HTMLElement; pricing: HTMLElement | null };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -87,12 +86,11 @@ function Index() {
   const [mounts, setMounts] = useState<PortfolioMounts | null>(null);
 
   useEffect(() => {
-    const builds = document.getElementById("systems-motion-carousel");
     const archive = document.getElementById("golden-archive-flow");
     const people = document.getElementById("mindprint-examples-mount");
     const pricing = document.getElementById("pricing-tiles-mount");
-    if (builds && archive && people) {
-      setMounts({ builds, archive, people, pricing });
+    if (archive && people) {
+      setMounts({ archive, people, pricing });
     }
   }, []);
 
@@ -156,17 +154,6 @@ function Index() {
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <PortfolioHtml />
-      {mounts && createPortal(
-        <CurvedLensCarousel
-          slides={buildSlides}
-          label="SYSTEMS IN MOTION / 67 REAL BUILDS"
-          background="#08101d"
-          ink="#f0eee9"
-          height="clamp(480px, 55vw, 660px)"
-          bend={0.5}
-        />,
-        mounts.builds,
-      )}
       {mounts && createPortal(
         <AnimatedTestimonials
           testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}

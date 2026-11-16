@@ -15,8 +15,6 @@ const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-const isSafeLink = (value: string): boolean => /^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(value);
-
 const priorityBuilds = [
   "Aetheris Technology", "Forensic Marketing", "LeadPulse", "FrictionMap",
   "HVAC FieldPro", "AetherDispatch", "Performance Command Dashboard",
@@ -34,59 +32,6 @@ export function sortForPresentation(builds: PortfolioBuild[]): PortfolioBuild[] 
   return builds.map((build, index) => ({ build, index }))
     .sort((a, b) => (rank.get(a.build.title) ?? 1000) - (rank.get(b.build.title) ?? 1000) || a.index - b.index)
     .map(({ build }) => build);
-}
-
-function buildTile(build: PortfolioBuild, number: number, duplicate: boolean): string {
-  const title = escapeHtml(build.title);
-  const description = escapeHtml(build.description);
-  const url = isSafeLink(build.url) ? escapeHtml(build.url) : "#build-gallery";
-  const image = isSafeLink(build.image) ? escapeHtml(build.image) : "";
-  const initials = escapeHtml(build.title.split(/\s+/).slice(0, 2).map(word => word[0] || "").join(""));
-  const presentation = duplicate ? ' tabindex="-1"' : "";
-  return `<a class="build-reel-card" href="${url}" target="_blank" rel="noopener noreferrer"${presentation}>
-    <span class="build-reel-shot">
-      <span class="build-reel-monogram" aria-hidden="true">${initials}</span>
-      ${image ? `<img src="${image}" alt="" loading="lazy" decoding="async" width="640" height="400">` : ""}
-      <span class="build-reel-number" aria-hidden="true">${String(number).padStart(2,"0")}</span>
-    </span>
-    <span class="build-reel-copy"><strong>${title}</strong><span>${description}</span></span>
-    <span class="build-reel-arrow" aria-hidden="true">↗</span>
-  </a>`;
-}
-
-function buildLane(builds: PortfolioBuild[], label: string, reverse: boolean, start: number): string {
-  const cards = builds.map((build, i) => buildTile(build, start + i, false)).join("\n");
-  const clone = builds.map((build, i) => buildTile(build, start + i, true)).join("\n");
-  return `<div class="build-reel-lane${reverse ? " reverse" : ""}" tabindex="0" aria-label="${label}. On a phone, swipe to view more projects.">
-    <div class="build-reel-track">
-      <div class="build-reel-set">${cards}</div>
-      <div class="build-reel-set" aria-hidden="true" inert>${clone}</div>
-    </div>
-  </div>`;
-}
-
-function renderBuildGallery(builds: PortfolioBuild[]): string {
-  const ordered = sortForPresentation(builds);
-  // Keep every working build link in semantic HTML for accessibility and
-  // no-JavaScript browsers. The React WebGL carousel mounts above this list.
-  const cards = ordered.map((build, index) => buildTile(build, index + 1, false)).join("\n");
-  return `<section class="build-gallery" id="build-gallery" aria-labelledby="build-gallery-title">
-    <header class="build-gallery-head">
-      <div><p class="portfolio-kicker">THE BUILD LIBRARY / ${builds.length} REAL SYSTEMS</p>
-        <h2 id="build-gallery-title">We find it. <span>We fix it.</span></h2>
-      </div>
-      <p>We do more than identify problems. Explore the working tools and systems we have built to solve them.</p>
-    </header>
-    <div id="systems-motion-carousel" class="portfolio-carousel-mount" aria-label="Interactive portfolio projects"></div>
-    <div class="build-library-fallback" aria-label="Systems gallery fallback: all ${builds.length} builds">
-      <p class="build-library-fallback-note">Explore the builds. Swipe sideways to see all ${builds.length} systems.</p>
-      <div class="build-library-fallback-track">${cards}</div>
-    </div>
-    <div class="build-gallery-foot">
-      <span>Browse ${builds.length} systems. Drag, swipe, or use the arrows. Select a project to see it.</span>
-      <a href="https://huggable-images-hub.lovable.app/" target="_blank" rel="noopener noreferrer">View the original build library ↗</a>
-    </div>
-  </section>`;
 }
 
 function renderMindprintWork(): string {
@@ -225,8 +170,96 @@ function renderThreeBusinessQuestions(): string {
     '</div>',
     '<div class="business-questions-bottom">',
     '<div><h3>Your answers tell me where to look.</h3><p>I follow the work from the first lead to the final payment. I check the evidence, find the cause, and show you what to fix first.</p><strong>That is business forensics. That is what Aetheris does.</strong></div>',
-    '<a class="business-questions-link" href="#pricing">See your choices <span aria-hidden="true">↗</span></a>',
+    '<a class="business-questions-link" href="#deliverables">See what you receive <span aria-hidden="true">↗</span></a>',
     '</div>',
+    '</div>',
+    '</section>',
+  ].join("\n");
+}
+
+
+/** A visible handoff, not a list of tools: five clear assessment deliverables. */
+function renderClientDeliverables(): string {
+  const outputs = [
+    { number: "01", name: "Business X-Ray Report", format: "PDF REPORT", summary: "What we examined, what we found, and the evidence behind each finding." },
+    { number: "02", name: "Business Friction Map", format: "PROCESS DIAGRAM", summary: "A visual map of the work, including delays, repeated steps, and handoffs." },
+    { number: "03", name: "Financial Impact Model", format: "SPREADSHEET", summary: "A clear estimate of time, cost, or lost opportunity, with the data and assumptions shown." },
+    { number: "04", name: "Prioritized Fix List", format: "ACTION LIST", summary: "What to fix first, why it matters, how hard it is, and who should own it." },
+    { number: "05", name: "30/60/90-Day Action Plan", format: "ROADMAP", summary: "The next steps, target dates, and measures to track progress." },
+  ];
+  const cards = outputs.map(item => [
+    '<article class="client-output">',
+    '<span class="client-output-number">' + item.number + '</span>',
+    '<h3>' + escapeHtml(item.name) + '</h3>',
+    '<p>' + escapeHtml(item.summary) + '</p>',
+    '<span class="client-output-format">' + escapeHtml(item.format) + '</span>',
+    '</article>',
+  ].join("")).join("\n");
+
+  const areas = [
+    {
+      number: "01", name: "Sales", summary: "From first lead to completed sale.",
+      outputs: [
+        "Lead-to-customer process map",
+        "Response and follow-up scorecard",
+        "Lost opportunity and pipeline review",
+        "CRM data quality findings",
+        "Sales improvement blueprint",
+      ],
+    },
+    {
+      number: "02", name: "Marketing", summary: "From marketing spend to paying customer.",
+      outputs: [
+        "Customer acquisition source map",
+        "Channel performance scorecard",
+        "Lead and acquisition cost analysis",
+        "Website and campaign findings",
+        "Marketing improvement blueprint",
+      ],
+    },
+    {
+      number: "03", name: "Operations", summary: "From daily work to completed delivery.",
+      outputs: [
+        "Systems and software inventory",
+        "Workflow and handoff map",
+        "Repeated work and manual task review",
+        "Software overlap and automation review",
+        "Systems improvement blueprint",
+      ],
+    },
+  ];
+  const areaDetails = areas.map(area => [
+    '<details class="client-area">',
+    '<summary><span class="client-area-number">' + area.number + '</span><span class="client-area-name">' + escapeHtml(area.name) +
+      '<small>' + escapeHtml(area.summary) + '</small></span><span class="client-area-toggle" aria-hidden="true">+</span></summary>',
+    '<div class="client-area-content"><p>Depending on the agreed scope and available information, the investigation can include:</p><ul>',
+    ...area.outputs.map(output => '<li>' + escapeHtml(output) + '</li>'),
+    '</ul></div>',
+    '</details>',
+  ].join("")).join("\n");
+
+  return [
+    '<section class="client-deliverables" id="deliverables" aria-labelledby="deliverables-title">',
+    '<div class="client-deliverables-shell">',
+    '<div class="client-deliverables-intro">',
+    '<p class="portfolio-kicker">WHAT YOU RECEIVE / BUSINESS FORENSICS</p>',
+    '<h2 id="deliverables-title">Real answers.<span> Clear deliverables.</span></h2>',
+    '<p>You will know what we found, what it may cost, and what to do next. Every focused assessment includes five practical outputs for the agreed business area.</p>',
+    '</div>',
+    '<div class="client-output-grid" aria-label="Five core assessment deliverables">' + cards + '</div>',
+    '<div class="client-deliverables-review"><div><strong>Included: Executive findings review</strong>',
+    '<p>We walk through the evidence, answer your questions, and agree on the next action.</p></div><span>60 MINUTES</span></div>',
+    '<div class="client-areas">',
+    '<div class="client-areas-head"><div><p class="portfolio-kicker">CHOOSE WHERE WE LOOK</p>',
+    '<h3>Sales. Marketing. Operations.</h3></div>',
+    '<p>Choose one area to start. Open an area below to see examples of the supporting analysis.</p></div>',
+    '<div class="client-areas-list">' + areaDetails + '</div>',
+    '</div>',
+    '<div class="client-deliverables-foot">',
+    '<p><strong>Your report belongs to you.</strong> Use the plan with your team, or choose Aetheris to build the solution.</p>',
+    '<a href="#pricing" class="client-deliverables-cta">See service options <span aria-hidden="true">↗</span></a>',
+    '</div>',
+    '<p class="client-deliverables-disclaimer">The assessment covers one agreed business area. Supporting analyses depend on scope and data access. Financial figures are estimates, not guaranteed savings or verified losses.</p>',
     '</div>',
     '</section>',
   ].join("\n");
@@ -234,7 +267,7 @@ function renderThreeBusinessQuestions(): string {
 
 /** Keep original animated sections; change only their position in the reading flow. */
 function executiveSectionOrder(original: string): string {
-  const order = ["pricing", "reports", "work", "build-gallery", "sim", "experience"] as const;
+  const order = ["pricing", "reports", "work", "sim", "experience"] as const;
   const extracted: string[] = [];
   let body = original;
   for (const id of order) {
@@ -249,8 +282,8 @@ function executiveSectionOrder(original: string): string {
   if (!marquee || !fix) return original;
   body = body.replace(marquee, "");
   return body.replace(fix, fix + "\n" + [
-    renderProofPreview(), renderThreeBusinessQuestions(), extracted[0], extracted[1], extracted[2],
-    extracted[3], extracted[4], marquee, extracted[5],
+    renderProofPreview(), renderThreeBusinessQuestions(), renderClientDeliverables(),
+    extracted[0], extracted[1], extracted[2], extracted[3], marquee, extracted[4],
   ].join("\n"));
 }
 
@@ -277,10 +310,10 @@ function renderExperience(): string {
 const sectionLinks = [
   ["The Leak", "#leak"],
   ["Proof", "#proof"],
+  ["What You Get", "#deliverables"],
   ["Services", "#pricing"],
   ["Reports", "#reports"],
   ["Mindprint", "#work"],
-  ["Builds", "#build-gallery"],
   ["About", "#about"],
 ] as const;
 
@@ -411,7 +444,7 @@ function renderLovablePartnerSpotlight(): string {
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */
-export function enhancePortfolioPage(original: string, builds: PortfolioBuild[], simulator: string, chrome: string): string {
+export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[], simulator: string, chrome: string): string {
   if (!original.includes('<section class="cases"') || !original.includes('<section class="about"')) {
     return original;
   }
@@ -419,7 +452,7 @@ export function enhancePortfolioPage(original: string, builds: PortfolioBuild[],
     .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
     .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, `${simulator}\n${renderMindprintWork()}`)
-    .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderBuildGallery(builds)}\n${renderArchivedGoldenReports()}\n${renderServicesPricing()}`)
+    .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderArchivedGoldenReports()}\n${renderServicesPricing()}`)
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`)
     .replace('Veteran-owned business research, forensics, and intelligence systems. We find where companies lose time, leads, and revenue, then build the fix.', 'We find where your business loses money, show you the evidence, and build the fix.')
     .replaceAll('Book your fifteen minutes', 'Show Me My Business')

@@ -3,8 +3,6 @@ import { memo, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
 import { reportSlides } from "@/site/portfolio-carousel-data";
-import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
-import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import { ServicePricingTiles } from "@/components/service-pricing-tiles";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
@@ -29,7 +27,7 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { archive: HTMLElement; people: HTMLElement; pricing: HTMLElement | null };
+type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -87,10 +85,9 @@ function Index() {
 
   useEffect(() => {
     const archive = document.getElementById("golden-archive-flow");
-    const people = document.getElementById("mindprint-examples-mount");
     const pricing = document.getElementById("pricing-tiles-mount");
-    if (archive && people) {
-      setMounts({ archive, people, pricing });
+    if (archive) {
+      setMounts({ archive, pricing });
     }
   }, []);
 
@@ -154,14 +151,6 @@ function Index() {
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <PortfolioHtml />
-      {mounts && createPortal(
-        <AnimatedTestimonials
-          testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}
-          autoplay
-          className="mindprint-portfolio-carousel"
-        />,
-        mounts.people,
-      )}
       {mounts && createPortal(
         <CoverFlowCarousel
           items={archivedReports}

@@ -1,4 +1,3 @@
-import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
 
 /**
  * Portfolio additions based on the companion Joseph Toney resume and build catalog.
@@ -33,26 +32,6 @@ export function sortForPresentation(builds: PortfolioBuild[]): PortfolioBuild[] 
     .sort((a, b) => (rank.get(a.build.title) ?? 1000) - (rank.get(b.build.title) ?? 1000) || a.index - b.index)
     .map(({ build }) => build);
 }
-
-function renderMindprintWork(): string {
-  const cards = MINDPRINT_PORTFOLIO_EXAMPLES.map(person =>
-    `<a class="mindprint-fallback-card" href="${escapeHtml(person.portfolioHref)}" aria-label="View ${escapeHtml(person.name)} full live Mindprint Intel Report">
-      <img src="${escapeHtml(person.src)}" alt="${escapeHtml(person.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-      <span><strong>${escapeHtml(person.name)}</strong><small>View full live Mindprint ↗</small></span>
-    </a>`
-  ).join("\n");
-  return `<section class="work mindprint-work" id="work" data-state="3" data-x="0" aria-labelledby="work-h">
-    <div class="work-head scene-lite">
-      <p class="mindprint-kicker">MINDPRINT / THE PEOPLE BEHIND THE BUSINESS</p>
-      <h2 class="big" id="work-h"><span class="l"><span>Walk in</span></span><span class="l"><span class="red">knowing.</span></span></h2>
-      <p class="lede">People affect results. Mindprint reviews available evidence about communication and decisions. Open four saved examples to see the sources and limits. These are informed hypotheses, not private knowledge.</p>
-    </div>
-    <div id="mindprint-examples-mount" class="mindprint-examples-mount" aria-label="Open the four original Mindprint Intel Reports"></div>
-    <div class="mindprint-work-fallback" aria-label="Four complete Mindprint Intel Reports">${cards}</div>
-    <p class="mindprint-disclaimer">Original owner-approved public Intel Reports. Open each report to review its own evidence, source coverage, and limitations. These are not endorsements.</p>
-  </section>`;
-}
-
 
 type ServicePackage = {
   step: string;
@@ -267,7 +246,7 @@ function renderClientDeliverables(): string {
 
 /** Keep original animated sections; change only their position in the reading flow. */
 function executiveSectionOrder(original: string): string {
-  const order = ["pricing", "reports", "work", "sim", "experience"] as const;
+  const order = ["pricing", "reports", "sim", "experience"] as const;
   const extracted: string[] = [];
   let body = original;
   for (const id of order) {
@@ -283,7 +262,7 @@ function executiveSectionOrder(original: string): string {
   body = body.replace(marquee, "");
   return body.replace(fix, fix + "\n" + [
     renderProofPreview(), renderThreeBusinessQuestions(), renderClientDeliverables(),
-    extracted[0], extracted[1], extracted[2], extracted[3], marquee, extracted[4],
+    extracted[0], extracted[1], extracted[2], marquee, extracted[3],
   ].join("\n"));
 }
 
@@ -313,7 +292,6 @@ const sectionLinks = [
   ["What You Get", "#deliverables"],
   ["Services", "#pricing"],
   ["Reports", "#reports"],
-  ["Mindprint", "#work"],
   ["About", "#about"],
 ] as const;
 
@@ -451,7 +429,7 @@ export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[]
   const composed = renderNavigation(original)
     .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
-    .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, `${simulator}\n${renderMindprintWork()}`)
+    .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, simulator)
     .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderArchivedGoldenReports()}\n${renderServicesPricing()}`)
     .replace('<section class="about"', `${renderExperience()}\n  <section class="about"`)
     .replace('Veteran-owned business research, forensics, and intelligence systems. We find where companies lose time, leads, and revenue, then build the fix.', 'We find where your business loses money, show you the evidence, and build the fix.')

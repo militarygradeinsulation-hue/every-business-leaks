@@ -20,8 +20,8 @@ afterEach(() => {
 });
 
 describe("Original Aetheris 3D background and scroll parallax", () => {
-  it("does not crash when Mindprint Work replaces the legacy drag strip", () => {
-    expect(html).toContain('id="mindprint-examples-mount"');
+  it("does not crash when the old work gallery is removed but the simulator remains", () => {
+    expect(html).not.toContain('id="mindprint-examples-mount"');
     expect(html).not.toContain('id="strip"');
     expect(html).toContain('id="gl"');
     expect(html).toContain('id="hudBar"');

@@ -7,7 +7,6 @@ import v4Simulator from "@/site/jt-v4-simulator.html?raw";
 import v4Chrome from "@/site/jt-v4-chrome.html?raw";
 import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
 import { enhancePortfolioPage, goldenReports } from "@/site/portfolio-enhancements";
-import { MINDPRINT_PORTFOLIO_EXAMPLES } from "@/site/mindprint-portfolio-data";
 
 const file = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 const enhancedBody = enhancePortfolioPage(rawBody, catalog, v4Simulator, v4Chrome);
@@ -25,7 +24,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
-    const expected = ["leak", "proof", "deliverables", "pricing", "reports", "work", "about"];
+    const expected = ["leak", "proof", "deliverables", "pricing", "reports", "about"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
     const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
       .filter(link => !link.classList.contains("nav-portal-mobile"));
@@ -49,76 +48,30 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 });
 
-describe("Work opens original saved full Mindprint Intel Reports", () => {
-  it("replaces the entire Built and Running section, including its large copied screenshots", () => {
-    const work = doc.querySelector<HTMLElement>("#work");
-    expect(work).not.toBeNull();
-    expect(work?.classList.contains("mindprint-work")).toBe(true);
-    expect(work?.textContent).toContain("Walk in");
-    expect(work?.textContent).toContain("knowing.");
-    expect(work?.textContent).not.toContain("Built and running");
-    expect(work?.querySelector("#strip")).toBeNull();
-    expect(work?.querySelectorAll("a.card")).toHaveLength(0);
-    expect(doc.getElementById("mindprint-examples-mount")).not.toBeNull();
-    expect(work?.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
+describe("Homepage stays focused without Walk In Knowing and public examples", () => {
+  it("removes the entire Mindprint promotion, four example cards, and navigation links", () => {
+    expect(doc.querySelector("#work")).toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).toBeNull();
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(0);
+    expect(doc.querySelector(".mindprint-work")).toBeNull();
+    expect(doc.querySelector('.desktop-nav a[href="#work"]')).toBeNull();
+    expect(doc.querySelector('.mobile-nav a[href="#work"]')).toBeNull();
+    expect(doc.querySelector("main")?.textContent).not.toContain("Walk in knowing.");
+    expect(file("src/routes/index.tsx")).not.toContain("mounts.people");
+    expect(file("src/site/portfolio-enhancements.ts")).not.toContain("renderMindprintWork");
   });
 
-  it("uses original saved Intel Report share links rather than editorial sample profiles", () => {
-    expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.name)).toEqual([
-      "Alex Hormozi", "Codie Sanchez", "Gary Vaynerchuk", "Justin Welsh",
-    ]);
-    expect(MINDPRINT_PORTFOLIO_EXAMPLES.map(person => person.href)).toEqual([
-      "https://businessforensics.tech/shared-intel/b3duZXI.XOkkyYu5Cuw3_sdeX6zAMiN3vD7uWP3X8q6Dh6pA1-M",
-      "https://businessforensics.tech/shared-intel/b3duZXI._SWaQWj6_udrvjQG5Z-fpobIX-Ef-jB6kCtQHjscD8g",
-      "https://businessforensics.tech/shared-intel/b3duZXI.49YOAHG-6GHVsh7KBf6DkQn7XIr9OXyupzN34WjkAbI",
-      "https://businessforensics.tech/shared-intel/b3duZXI.PAT1Ereym5t2C_35SnyhGT-yQU49QJnF4L8AL5q55OI",
-    ]);
-    const cards = [...doc.querySelectorAll<HTMLAnchorElement>(".mindprint-fallback-card")];
-    cards.forEach((card, i) => {
-      const person = MINDPRINT_PORTFOLIO_EXAMPLES[i]!;
-      expect(card.getAttribute("href")).toBe(person.portfolioHref);
-      expect(card.getAttribute("href")).toBe("/mindprint/" + person.slug);
-      expect(card.getAttribute("aria-label")).toContain("full live Mindprint");
-      expect(card.querySelector("img")?.getAttribute("src")).toBe(person.src);
-      expect(person.fallbackSrc).toMatch(/^https:\/\//);
-      expect(new URL(person.href).pathname).toMatch(/^\/shared-intel\/b3duZXI\.[A-Za-z0-9_-]{43}$/);
-      expect(person.liveHref).toMatch(/^https:\/\/mindsteal\.lovable\.app\/shared-intel\/b3duZXI\.[A-Za-z0-9_-]{43}$/);
-    });
-    const animated = file("src/components/ui/animated-testimonials.tsx");
-    expect(animated).toContain("AnimatePresence");
-    expect(animated).toContain("useReducedMotion");
-    expect(animated).toContain("fallbackSrc");
-    expect(animated).toContain("portfolioHref ??");
-    expect(animated).toContain("View full live Mindprint");
-    expect(animated).toContain("Open original report in a new tab");
-    const reader = file("src/routes/mindprint.$slug.tsx");
-    expect(reader).toContain('createFileRoute("/mindprint/$slug")');
-    expect(reader).toContain('src={person.liveHref}');
-    expect(reader).toContain('title={person.name + " original full Mindprint Intel Report, with Quick, Full and Intel views"}');
-    expect(reader).not.toContain("/examples/");
-    expect(animated).not.toContain('from "next/image"');
-    expect(animated).not.toContain("@tabler/icons-react");
-    expect(workspaceIsSafe()).toBe(true);
-  });
-
-  it("removes the Active Builds gallery from the homepage while retaining source data", () => {
+  it("preserves the lead simulator, background effects, original reports and direct saved-report routes", () => {
     expect(catalog).toHaveLength(67);
-    expect(new Set(catalog.map(build => build.url)).size).toBe(67);
     expect(doc.querySelector("#build-gallery")).toBeNull();
-    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
-    expect(doc.querySelector(".build-library-fallback")).toBeNull();
-    expect(file("src/routes/index.tsx")).not.toContain("mounts.builds");
+    expect(doc.querySelector("#sim")).not.toBeNull();
+    expect(doc.querySelector("#simC")).not.toBeNull();
+    expect(doc.querySelector("#gl")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
+    const route = file("src/routes/mindprint.$slug.tsx");
+    expect(route).toContain('createFileRoute("/mindprint/$slug")');
   });
 });
-
-function workspaceIsSafe() {
-  const text = file("src/routes/index.tsx");
-  return text.includes("createPortal(") &&
-    text.includes("mounts.people") &&
-    text.includes("testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}") &&
-    !text.includes("featuredReports") &&
-    !text.includes("reportViewer");
-}
 
 describe("Only original Golden Report PDFs can be opened", () => {
   const pdfPaths = [
@@ -195,7 +148,7 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "work", "sim", "experience", "about", "book"];
+    const sections = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "sim", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -219,7 +172,7 @@ describe("Business Forensics services and pricing", () => {
     expect(section?.textContent).toContain("not guarantees");
   });
 
-  it("keeps the free CTA, cinematic background, original reports, and Mindprint", () => {
+  it("keeps the free CTA, cinematic background, and original reports", () => {
     const cta = doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta");
     expect(cta?.getAttribute("href")).toBe(doc.querySelector<HTMLAnchorElement>(".navcta")?.getAttribute("href"));
     expect(cta?.textContent).toContain("Show Me My Business");
@@ -227,7 +180,7 @@ describe("Business Forensics services and pricing", () => {
     expect(doc.querySelector("#gl")).not.toBeNull();
     expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
-    expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).toBeNull();
     expect(css).toContain(".service-pricing");
     expect(css).toContain("@media(max-width:700px)");
   });
@@ -235,7 +188,7 @@ describe("Business Forensics services and pricing", () => {
 
 describe("CEO-first website flow without removing visual effects", () => {
   it("shows evidence and clear deliverables before service choices", () => {
-    const ids = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "work", "sim", "experience", "about", "book"];
+    const ids = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "sim", "experience", "about", "book"];
     const actual = Array.from(doc.querySelectorAll("main > section[id]"))
       .map(el => el.id);
     expect(actual).toEqual(ids);
@@ -249,11 +202,11 @@ describe("CEO-first website flow without removing visual effects", () => {
     expect(doc.querySelector("#top .who")?.textContent).toContain("show you the evidence");
   });
 
-  it("keeps original scroll scenes, moving marquee, sources, and four Mindprint faces", () => {
+  it("keeps original scroll scenes, moving marquee, and report sources", () => {
     expect(doc.querySelectorAll(".scene.tall")).toHaveLength(3);
     expect(doc.querySelectorAll(".marq-item")).toHaveLength(12);
     expect(doc.querySelector(".marq")?.textContent).not.toContain("Top 10%");
-    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(0);
     expect(doc.querySelectorAll(".golden-book-item")).toHaveLength(4);
     expect(doc.querySelectorAll(".build-library-fallback-track .build-reel-card")).toHaveLength(0);
     expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
@@ -341,7 +294,7 @@ describe("Three simple business questions explain the Aetheris process", () => {
     expect(doc.querySelector("#gl")).not.toBeNull();
     expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
-    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(0);
     expect(doc.querySelector("#pricing-tiles-mount")).not.toBeNull();
     expect(css).toContain(".business-questions-grid");
     expect(css).toContain("@media(max-width:650px)");
@@ -392,10 +345,10 @@ describe("Client deliverables and focused investigation areas", () => {
     expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector(".build-reel-card")).toBeNull();
     expect(doc.querySelector("#gl")).not.toBeNull();
-    expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
     expect(doc.querySelector("#pricing-tiles-mount")).not.toBeNull();
-    expect(route).toContain("mounts.people");
+    expect(route).not.toContain("mounts.people");
     expect(route).toContain("mounts.archive");
     expect(route).toContain("mounts.pricing");
     expect(route).not.toContain("CurvedLensCarousel");

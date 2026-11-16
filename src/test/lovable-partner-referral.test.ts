@@ -22,8 +22,8 @@ describe("Unified Lovable Expert banner", () => {
     expect(doc.querySelector("#gl")).not.toBeNull();
     expect(doc.querySelector("#pricing")).not.toBeNull();
     expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
-    expect(doc.querySelector("#mindprint-examples-mount")).not.toBeNull();
-    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
   });
 
   it("links the desktop banner and mobile equivalent to the exact Lovable profile", () => {

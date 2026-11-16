@@ -170,7 +170,7 @@ describe("Only original Golden Report PDFs can be opened", () => {
     expect(doc.querySelector("#reports")?.textContent).not.toContain("Unverified draft");
     expect(doc.querySelector("#reports")?.textContent).toContain("original PDF");
     expect(doc.querySelector("#reports")?.textContent).toContain("Modeled");
-    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#reports");
+    expect(doc.querySelector("#top .btn-line")?.getAttribute("href")).toBe("#proof");
     expect(doc.querySelector("#golden-archive-flow + .golden-report-fallback")).not.toBeNull();
   });
 });

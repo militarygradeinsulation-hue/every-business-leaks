@@ -193,7 +193,7 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["top", "leak", "find", "fix", "proof", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
+    const sections = ["top", "leak", "find", "fix", "proof", "questions", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
     const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
     expect(positions.every(position => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -233,7 +233,7 @@ describe("Business Forensics services and pricing", () => {
 
 describe("CEO-first website flow without removing visual effects", () => {
   it("shows evidence and service choices before the deep galleries", () => {
-    const ids = ["top", "leak", "find", "fix", "proof", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
+    const ids = ["top", "leak", "find", "fix", "proof", "questions", "pricing", "reports", "work", "build-gallery", "sim", "experience", "about", "book"];
     const actual = Array.from(doc.querySelectorAll("main > section[id]"))
       .map(el => el.id);
     expect(actual).toEqual(ids);
@@ -303,5 +303,46 @@ describe("Clear business problems instead of unexplained internal metrics", () =
     expect(css).toContain(".swap-clear");
     expect(v4Effects).toContain("['.drip',-18]");
     expect(v4Effects).toContain("['.swap',-26]");
+  });
+});
+
+
+describe("Three simple business questions explain the Aetheris process", () => {
+  it("appears directly between the evidence example and the pricing choices", () => {
+    const questions = doc.querySelector<HTMLElement>("main > #questions");
+    expect(questions).not.toBeNull();
+    expect(questions?.previousElementSibling?.id).toBe("proof");
+    expect(questions?.nextElementSibling?.id).toBe("pricing");
+    expect(questions?.querySelectorAll(".business-question-card")).toHaveLength(3);
+    expect(questions?.querySelector("#questions-title")?.textContent).toContain("Three questions.");
+    expect(questions?.querySelector<HTMLAnchorElement>(".business-questions-link")?.getAttribute("href")).toBe("#pricing");
+  });
+
+  it("asks clear sales, marketing, and operations questions without implying a leak is already proven", () => {
+    const questions = doc.querySelector<HTMLElement>("#questions")!;
+    const cards = [...questions.querySelectorAll<HTMLElement>(".business-question-card")];
+    expect(cards.map(card => card.querySelector("h3")?.textContent)).toEqual([
+      "How long does it take to turn a lead into a paying customer?",
+      "Where do your customers come from?",
+      "What systems do you use to manage your business?",
+    ]);
+    expect(cards.map(card => card.querySelector(".business-question-topic")?.textContent)).toEqual([
+      "SALES", "MARKETING", "OPERATIONS",
+    ]);
+    expect(questions.textContent).toContain("Your answers tell me where to look.");
+    expect(questions.textContent).toContain("first lead to the final payment");
+    expect(questions.textContent).toContain("That is business forensics.");
+    expect(questions.textContent).not.toContain("AI-powered");
+  });
+
+  it("retains the visual systems and provides accessible mobile layout", () => {
+    expect(doc.querySelector("#gl")).not.toBeNull();
+    expect(doc.querySelector("#systems-motion-carousel")).not.toBeNull();
+    expect(doc.querySelector("#golden-archive-flow")).not.toBeNull();
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(4);
+    expect(doc.querySelector("#pricing-tiles-mount")).not.toBeNull();
+    expect(css).toContain(".business-questions-grid");
+    expect(css).toContain("@media(max-width:650px)");
+    expect(css).toContain("@media(prefers-reduced-motion:reduce)");
   });
 });

@@ -207,6 +207,31 @@ function renderProofPreview(): string {
   </section>`;
 }
 
+
+/** Simple questions explain Aetheris before visitors choose a paid service. */
+function renderThreeBusinessQuestions(): string {
+  return [
+    '<section class="business-questions" id="questions" aria-labelledby="questions-title">',
+    '<div class="business-questions-inner">',
+    '<div class="business-questions-heading">',
+    '<p class="portfolio-kicker">THREE QUESTIONS / HOW WE FIND THE FRICTION</p>',
+    '<h2 id="questions-title">Three questions.<span> A clearer picture.</span></h2>',
+    '<p>Most business owners know their numbers. Few know what happens between them.</p>',
+    '</div>',
+    '<div class="business-questions-grid" aria-label="Three questions about your business">',
+    '<article class="business-question-card"><span class="business-question-number" aria-hidden="true">01</span><h3>How long does it take to turn a lead into a paying customer?</h3><p>Slow replies and missed follow-ups can cost sales.</p><span class="business-question-topic">SALES</span></article>',
+    '<article class="business-question-card"><span class="business-question-number" aria-hidden="true">02</span><h3>Where do your customers come from?</h3><p>See which marketing channels bring business and where money may be wasted.</p><span class="business-question-topic">MARKETING</span></article>',
+    '<article class="business-question-card"><span class="business-question-number" aria-hidden="true">03</span><h3>What systems do you use to manage your business?</h3><p>Find repeated work, disconnected tools, and processes that slow your team down.</p><span class="business-question-topic">OPERATIONS</span></article>',
+    '</div>',
+    '<div class="business-questions-bottom">',
+    '<div><h3>Your answers tell me where to look.</h3><p>I follow the work from the first lead to the final payment. I check the evidence, find the cause, and show you what to fix first.</p><strong>That is business forensics. That is what Aetheris does.</strong></div>',
+    '<a class="business-questions-link" href="#pricing">See your choices <span aria-hidden="true">↗</span></a>',
+    '</div>',
+    '</div>',
+    '</section>',
+  ].join("\n");
+}
+
 /** Keep original animated sections; change only their position in the reading flow. */
 function executiveSectionOrder(original: string): string {
   const order = ["pricing", "reports", "work", "build-gallery", "sim", "experience"] as const;
@@ -224,7 +249,7 @@ function executiveSectionOrder(original: string): string {
   if (!marquee || !fix) return original;
   body = body.replace(marquee, "");
   return body.replace(fix, fix + "\n" + [
-    renderProofPreview(), extracted[0], extracted[1], extracted[2],
+    renderProofPreview(), renderThreeBusinessQuestions(), extracted[0], extracted[1], extracted[2],
     extracted[3], extracted[4], marquee, extracted[5],
   ].join("\n"));
 }

@@ -31,14 +31,17 @@ describe("Live full Mindprint readers", () => {
     expect(reader).not.toContain("service_role");
   });
 
-  it("makes photos, thumbnails and buttons launch complete Mindprints", () => {
+  it("preserves the standalone report reader without promoting example faces on the homepage", () => {
     const carousel = source("src/components/ui/animated-testimonials.tsx");
-    const work = source("src/site/portfolio-enhancements.ts");
+    const site = source("src/site/portfolio-enhancements.ts");
+    const home = source("src/routes/index.tsx");
     expect(carousel).toContain("selected.portfolioHref ?? selected.href");
     expect(carousel).toContain("person.portfolioHref ?? person.href");
     expect(carousel).toContain("View full live Mindprint");
-    expect(carousel).toContain("Open original report in a new tab");
-    expect(work).toContain('href="${escapeHtml(person.portfolioHref)}"');
-    expect(work).not.toContain("newly generated scans");
+    expect(site).not.toContain("renderMindprintWork");
+    expect(site).not.toContain("mindprint-examples-mount");
+    expect(home).not.toContain("AnimatedTestimonials");
+    expect(home).not.toContain("MINDPRINT_PORTFOLIO_EXAMPLES");
+    expect(source("src/routes/mindprint.$slug.tsx")).toContain("src={person.liveHref}");
   });
 });

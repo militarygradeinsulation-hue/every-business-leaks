@@ -101,9 +101,11 @@ describe("Carousel portal mounts survive parent rerenders", () => {
     expect(routeCode).toContain("const PortfolioHtml = memo(");
     expect(routeCode).toContain("<PortfolioHtml />");
     expect(routeCode).toContain("createPortal(");
-    expect(routeCode).toContain("testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}");
-    expect(routeCode).toContain("mounts.people");
+    expect(routeCode).not.toContain("testimonials={MINDPRINT_PORTFOLIO_EXAMPLES}");
+    expect(routeCode).not.toContain("mounts.people");
     expect(routeCode).not.toContain("featuredReports");
     expect(routeCode).toContain("autoplayDelay={3600}");
+    expect(routeCode).toContain("mounts.archive");
+    expect(routeCode).toContain("mounts.pricing");
   });
 });

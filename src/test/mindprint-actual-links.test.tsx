@@ -52,15 +52,14 @@ describe("Every Business Leaks public Mindprint links", () => {
     expect(html).not.toContain("Open the actual Mindprint example");
   });
 
-  it("keeps four direct links in the no-JavaScript fallback gallery", () => {
-    const source = enhancePortfolioPage(body, builds, simulator, chrome);
-    const doc = new DOMParser().parseFromString(source, "text/html");
-    const cards = [...doc.querySelectorAll<HTMLAnchorElement>(".mindprint-fallback-card")];
-    expect(cards).toHaveLength(4);
-    cards.forEach((link, index) => {
-      expect(link.href).toBe(MINDPRINT_PORTFOLIO_EXAMPLES[index]!.href);
-      expect(link.target).toBe("_blank");
-    });
+  it("does not display Mindprint examples on the public homepage", () => {
+    const html = enhancePortfolioPage(body, builds, simulator, chrome);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("#work")).toBeNull();
+    expect(doc.querySelector("#mindprint-examples-mount")).toBeNull();
+    expect(doc.querySelectorAll(".mindprint-fallback-card")).toHaveLength(0);
+    expect(doc.querySelector('.desktop-nav a[href="#work"]')).toBeNull();
+    expect(doc.querySelector('.mobile-nav a[href="#work"]')).toBeNull();
   });
 
   it("makes the Business Leaks portal home link unambiguous", () => {

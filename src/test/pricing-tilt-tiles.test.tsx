@@ -69,7 +69,7 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(page.querySelector("#pricing .service-support")?.textContent).toContain("$1,500–$5,000");
     expect(page.querySelector("#pricing .service-proof-cta")).not.toBeNull();
     expect(page.querySelector("#golden-archive-flow")).not.toBeNull();
-    expect(page.querySelector("#mindprint-examples-mount")).not.toBeNull();
+    expect(page.querySelector("#mindprint-examples-mount")).toBeNull();
     expect(page.querySelector("#systems-motion-carousel")).toBeNull();
     expect(page.querySelector("#deliverables")).not.toBeNull();
     expect(page.querySelector("#gl")).not.toBeNull();
@@ -78,7 +78,7 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(route).toContain("createPortal(");
     expect(route).toContain("<ServicePricingTiles />");
     expect(route).toContain("mounts.pricing");
-    expect(route).toContain("mounts.people");
+    expect(route).not.toContain("mounts.people");
     expect(route).toContain("mounts.archive");
     expect(route).not.toContain("mounts.builds");
     const css = source("src/site/portfolio.css");

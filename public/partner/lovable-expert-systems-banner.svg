@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="384" viewBox="0 0 1536 384" role="img" aria-labelledby="t d">
+<title id="t">Lovable Expert Partner 2026 — Hire Aetheris Technology</title>
+<desc id="d">Lovable Expert Partner '26. Hire Aetheris Technology. We can fix or build your systems. Colorful Lovable heart, gold Aetheris emblem, neon light wave.</desc>
+<defs>
+<linearGradient id="heart" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ff8300"/><stop offset=".26" stop-color="#ff5b19"/><stop offset=".52" stop-color="#ff278e"/><stop offset=".76" stop-color="#aa55f5"/><stop offset="1" stop-color="#4776ff"/></linearGradient>
+<linearGradient id="cool" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#668fff"/><stop offset=".56" stop-color="#a459ff"/><stop offset="1" stop-color="#ec2be6"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a74df6"/><stop offset=".43" stop-color="#e32fda"/><stop offset=".71" stop-color="#ff3374"/><stop offset="1" stop-color="#ff8b0a"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2275ff"/><stop offset=".23" stop-color="#9033fe"/><stop offset=".49" stop-color="#ed2bee"/><stop offset=".75" stop-color="#ff3852"/><stop offset="1" stop-color="#ff8b00"/></linearGradient>
+<linearGradient id="div" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8612"/><stop offset=".56" stop-color="#ff3188"/><stop offset="1" stop-color="#427bff"/></linearGradient>
+<radialGradient id="gold" cx=".35" cy=".2" r=".95"><stop stop-color="#fff1c9"/><stop offset=".22" stop-color="#d9ad67"/><stop offset=".46" stop-color="#8f5e2a"/><stop offset=".7" stop-color="#e6c482"/><stop offset="1" stop-color="#67451f"/></radialGradient>
+<linearGradient id="goldText" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ddb0"/><stop offset=".5" stop-color="#a87934"/><stop offset="1" stop-color="#f9e1ba"/></linearGradient>
+<filter id="glow" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="9"/></filter>
+<path id="topArc" d="M1213 153A126 126 0 0 1 1465 153" fill="none"/>
+<path id="bottomArc" d="M1214 173A126 126 0 0 0 1464 173" fill="none"/>
+</defs>
+<rect width="1536" height="384" fill="#020202"/>
+<g opacity=".9"><path d="M0 304C250 348 322 354 502 335S850 312 1028 340S1380 355 1536 305L1536 384H0Z" fill="url(#wave)" opacity=".08"/>
+<path d="M0 304C240 348 327 356 503 335S826 310 1028 339S1366 356 1536 306" fill="none" stroke="url(#wave)" stroke-width="16" filter="url(#glow)" opacity=".78"/>
+<path d="M0 304C240 348 327 356 503 335S826 310 1028 339S1366 356 1536 306" fill="none" stroke="url(#wave)" stroke-width="3"/></g>
+<path d="M126 245V115C126 76 154 50 190 50S253 78 253 115V137H271C302 137 321 158 321 190C321 223 296 245 261 245Z" fill="url(#heart)"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="850" letter-spacing="-3">
+<text x="367" y="103" fill="#f8f6f4" font-size="81" textLength="378" lengthAdjust="spacingAndGlyphs">Lovable</text>
+<text x="774" y="103" fill="url(#cool)" font-size="81" textLength="312" lengthAdjust="spacingAndGlyphs">Expert</text>
+<text x="370" y="186" fill="url(#warm)" font-size="83" textLength="341" lengthAdjust="spacingAndGlyphs">Partner</text>
+<text x="754" y="186" fill="#ff840c" font-size="83" textLength="146" lengthAdjust="spacingAndGlyphs">’26</text>
+<text x="373" y="234" fill="#f5f2f1" font-size="46" letter-spacing="-1.5" textLength="666" lengthAdjust="spacingAndGlyphs">Hire Aetheris Technology</text>
+</g>
+<rect x="1127" y="51" height="194" width="4" rx="2" fill="url(#div)"/>
+<g transform="translate(1334 143)">
+<circle r="132" fill="#020202" stroke="url(#gold)" stroke-width="6"/>
+<circle r="122" fill="none" stroke="#a98045" stroke-width="2.5"/>
+<circle r="98" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".95"/>
+<circle r="95" fill="#050403" opacity=".92"/>
+<path d="M-61 63L-7 -61L19 -61L77 65L50 65L6 -27L-33 65Z" fill="url(#goldText)" stroke="#805523" stroke-width="2.5"/>
+<path d="M-28 30L15 21L27 38L-15 48Z" fill="url(#gold)" opacity=".92"/>
+<path d="M-45 16C-17 -8 21 -8 48 16C18 45 -18 45 -45 16Z" fill="#d5b079" stroke="#5e3d20" stroke-width="3"/>
+<path d="M-43 16C-15 0 20 1 47 16C13 40 -12 39 -43 16Z" fill="#101010"/>
+<circle cx="2" cy="16" r="15" fill="url(#gold)" stroke="#15100c" stroke-width="2"/>
+<circle cx="2" cy="16" r="8" fill="#0a0a09"/><circle cx="-2" cy="10" r="3" fill="#fff4d8"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="6" fill="url(#goldText)" text-anchor="middle">
+<text><textPath href="#topArc" startOffset="50%">AETHERIS</textPath></text>
+<text font-size="17" letter-spacing="4"><textPath href="#bottomArc" startOffset="50%">BUSINESS FORENSICS</textPath></text>
+</g>
+<text x="312" y="308" font-family="Arial,Helvetica,sans-serif" font-weight="850" font-size="48" letter-spacing="-1.8" fill="#f8f7f4"><tspan>We can </tspan><tspan fill="url(#warm)">fix</tspan><tspan> or </tspan><tspan fill="url(#warm)">build</tspan><tspan> your systems.</tspan></text>
+</svg>

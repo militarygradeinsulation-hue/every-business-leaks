@@ -403,22 +403,44 @@ function renderArchivedGoldenReports(): string {
 }
 
 
-const LOVABLE_PROFILE_URL = "https://lovable.dev/@theonlyarchitect";
 
-/** One linked banner replaces the previous collection of Lovable images. */
+const LOVABLE_PROFILE_URL = "https://lovable.dev/@theonlyarchitect";
+const JOB_REFERRAL_URL = "https://refer.micro1.ai/referral/jobs?referralCode=7e404a9f-90ff-4cfc-b0aa-331b6ecb28df&utm_source=referral&utm_medium=share&utm_campaign=job_referral";
+const LOVABLE_INVITE_URL = "https://lovable.dev/invite/99N64JU";
+
+/** One compact banner, the supplied design, on desktop and mobile. */
 function renderLovablePartnerSpotlight(): string {
-  const href = LOVABLE_PROFILE_URL;
-  const linkProps = 'href="' + href + '" target="_blank" rel="noopener noreferrer"';
   return `<aside class="lovable-partner-spotlight" aria-label="Lovable Expert Partner 2026">
-    <a class="lovable-partner-banner" ${linkProps} aria-label="Hire Aetheris Technology: view our Lovable Expert Partner 2026 profile">
-      <img src="/partner/lovable-expert-aetheris-banner.svg" width="2508" height="627" alt="Lovable Expert Partner ’26. Hire Aetheris Technology. QR code opens the Aetheris Lovable profile." loading="eager" decoding="async" fetchpriority="high">
-    </a>
-    <a class="lovable-partner-mobile" ${linkProps} aria-label="Hire Aetheris Technology: view the Lovable profile">
-      <span class="lovable-mobile-heading"><span>Lovable <b>Expert</b></span><strong>Partner ’26</strong></span>
-      <span class="lovable-mobile-hire">Hire Aetheris Technology</span>
-      <img src="/partner/lovable-profile-qr.svg" width="160" height="160" alt="QR code for the Aetheris Technology Lovable profile" loading="eager" decoding="async">
+    <a class="lovable-partner-banner" href="${LOVABLE_PROFILE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Hire Aetheris Technology on Lovable">
+      <img src="/partner/lovable-expert-systems-banner.svg" width="1536" height="384" alt="Lovable Expert Partner 2026. Hire Aetheris Technology. We can fix or build your systems. Aetheris Business Forensics." loading="eager" decoding="async" fetchpriority="high">
     </a>
   </aside>`;
+}
+
+/** Optional resources live below the main contact CTA, never above the service information. */
+function renderFooterReferrals(): string {
+  return `<section class="aetheris-referrals" aria-labelledby="aetheris-referrals-title">
+    <div class="aetheris-referrals-inner">
+      <div class="aetheris-referrals-intro"><p class="portfolio-kicker">MORE WAYS TO MOVE FORWARD</p>
+        <h2 id="aetheris-referrals-title">Need something else?</h2>
+      </div>
+      <div class="aetheris-referrals-grid">
+        <article class="aetheris-referrals-card">
+          <p class="aetheris-referrals-label">FIND WORK</p>
+          <h3>Need a job?</h3>
+          <p>Use my link to look for a job that fits your skills.</p>
+          <a href="${JOB_REFERRAL_URL}" target="_blank" rel="sponsored noopener noreferrer">Find a job <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="aetheris-referrals-card">
+          <p class="aetheris-referrals-label">BUILD IT YOURSELF</p>
+          <h3>Want to build something yourself?</h3>
+          <p>Start with Lovable for free. Use my invite link to check for bonus credits.</p>
+          <a href="${LOVABLE_INVITE_URL}" target="_blank" rel="sponsored noopener noreferrer">Start for free <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="aetheris-referrals-terms">Referral links. Credits, eligibility, and job availability depend on the providers.</p>
+    </div>
+  </section>`;
 }
 
 /** Compose the page on both server and client so the original HTML stays intact. */
@@ -440,5 +462,5 @@ export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[]
     .replace('Fifteen minutes. You describe the work that keeps stalling. I tell you where I’d look first and what fixing it is likely worth. No software pitch.', 'Show me the part of your business that is not working. I will explain what the available evidence suggests and where I would look first. No software pitch.')
     .replace('<li><b>You send one line.</b> What keeps breaking.</li><li><b>We talk 15 minutes.</b> I trace the cause.</li><li><b>You leave with a first fix.</b> Hire me or not.</li>', '<li><b>Tell me the problem.</b> One sentence is enough.</li><li><b>Review the evidence.</b> We identify what needs a closer look.</li><li><b>Choose what comes next.</b> Stop there or explore a solution.</li>')
     .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>3</b><span>clear ways to work with Aetheris</span>');
-  return executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()));
+  return executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()).replace("</main>", renderFooterReferrals() + "\n</main>"));
 }

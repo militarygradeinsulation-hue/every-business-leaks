@@ -13,6 +13,7 @@ import v4Chrome from "@/site/jt-v4-chrome.html?raw";
 import buildCatalog from "@/site/build-catalog.json";
 import { enhancePortfolioPage } from "@/site/portfolio-enhancements";
 import v4Effects from "@/site/jt-v4-effects.js.txt?raw";
+import { initializeIntroController } from "@/site/intro-controller";
 
 const TITLE = "Aetheris Technology | Every business leaks.";
 const DESC =
@@ -82,6 +83,9 @@ function ensureBackgroundRuntime(): Promise<void> {
 
 function Index() {
   const [mounts, setMounts] = useState<PortfolioMounts | null>(null);
+
+  // Always register Skip and the failsafe before the WebGL loader starts.
+  useEffect(() => initializeIntroController(document), []);
 
   useEffect(() => {
     const archive = document.getElementById("golden-archive-flow");

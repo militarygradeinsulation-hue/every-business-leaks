@@ -419,3 +419,46 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(max-width:1050px){.client-output-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-areas-list{grid-template-columns:1fr}.client-areas-head{flex-direction:column;align-items:flex-start}.client-area summary{min-height:76px}}
 @media(max-width:690px){.client-deliverables{padding:75px 19px}.client-deliverables-intro h2{font-size:clamp(39px,10vw,60px)}.client-output-grid{grid-template-columns:1fr;gap:13px}.client-output{min-height:0;padding:25px}.client-output h3{margin-top:14px}.client-deliverables-review{align-items:flex-start;flex-direction:column;padding:22px}.client-deliverables-foot{align-items:stretch;flex-direction:column;padding:24px}.client-deliverables-cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.client-area-toggle,.client-deliverables-cta{transition:none}}
+
+
+/* Compact replacement for the single Lovable Partner banner. */
+.lovable-partner-spotlight{
+  padding:clamp(86px,8vw,110px) clamp(16px,3vw,36px) clamp(12px,1.8vw,24px);
+  background:#030307;
+}
+.lovable-partner-banner{width:min(100%,1100px);max-width:1100px;overflow:hidden;border-radius:9px}
+.lovable-partner-banner picture{display:block}
+.lovable-partner-banner img{
+  width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;
+  border-radius:9px;
+}
+.lovable-partner-mobile-caption{display:none}
+@media(max-width:600px){
+  .lovable-partner-spotlight{padding:91px 12px 14px}
+  .lovable-partner-banner{display:block;width:100%;max-width:100%;border-radius:6px}
+  .lovable-partner-banner img{border-radius:6px}
+  .lovable-partner-mobile-caption{
+    display:block;margin:9px 0 0;text-align:center;color:#cbd4e3;
+    font-size:12px;line-height:1.45;letter-spacing:.015em;
+  }
+}
+
+/* Two low-noise referral actions at the bottom, below the main booking CTA. */
+.helpful-resources{position:relative;z-index:2;padding:clamp(40px,5vw,68px) var(--pad);background:#09111d;border-top:1px solid rgba(237,243,255,.15)}
+.helpful-resources-inner{width:100%;max-width:1320px;margin:0 auto}
+.helpful-resources-label{margin:0 0 19px;color:#e8909a;font:800 11px/1.5 ui-monospace,monospace;letter-spacing:.18em}
+.helpful-resources-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.helpful-resource{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0;padding:clamp(22px,2.4vw,31px);border:1px solid rgba(237,243,255,.16);border-radius:16px;background:linear-gradient(145deg,rgba(28,41,61,.86),rgba(10,18,31,.94))}
+.helpful-resource h2{margin:0 0 10px;font-size:clamp(22px,2.2vw,29px);font-weight:850;letter-spacing:-.035em;line-height:1.17;color:#fff}
+.helpful-resource p{margin:0;color:#c2cfdf;font-size:15px;line-height:1.5}
+.helpful-resource a{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;min-height:47px;padding:11px 19px;border:1px solid rgba(241,132,145,.75);border-radius:999px;color:#fff;background:#bf4250;font-size:14px;font-weight:800;text-decoration:none;transition:background .2s ease}
+.helpful-resource a:hover,.helpful-resource a:focus-visible{color:#fff;background:#df5262}
+.helpful-resource a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.helpful-resources-note{max-width:950px;margin:17px 0 0;color:#96a8c0;font-size:12px;line-height:1.5}
+@media(max-width:700px){
+  .helpful-resources{padding:40px 19px}
+  .helpful-resources-grid{grid-template-columns:1fr;gap:12px}
+  .helpful-resource{padding:23px}
+  .helpful-resource a{align-self:stretch;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.helpful-resource a{transition:none}}

@@ -323,22 +323,30 @@ section[id]{scroll-margin-top:clamp(90px,8vw,122px)}
 @media(prefers-reduced-motion:reduce){.pricing-hero-card{transition:none!important;transform:none!important}.pricing-hero-gloss::before{animation:none!important;opacity:.28}.pricing-hero-cta{transition:none!important}}
 
 
-/* Single unified Lovable Expert Partner banner and profile link. */
-.lovable-partner-spotlight{position:relative;z-index:2;padding:clamp(115px,10vw,150px) clamp(12px,2.5vw,36px) clamp(20px,3vw,42px);background:#030307;border-bottom:1px solid rgba(238,242,248,.17)}
-.lovable-partner-banner{display:block;max-width:1650px;margin:0 auto;text-decoration:none;border-radius:12px;overflow:hidden;outline-offset:5px}
-.lovable-partner-banner img{display:block;width:100%;height:auto;aspect-ratio:2508/627;object-fit:contain}
-.lovable-partner-banner:focus-visible,.lovable-partner-mobile:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.lovable-partner-mobile{display:none}
-@media(max-width:600px){
-  .lovable-partner-spotlight{padding:104px 14px 24px}
-  .lovable-partner-banner{display:none}
-  .lovable-partner-mobile{position:relative;display:flex;flex-direction:column;gap:13px;align-items:center;text-align:center;overflow:hidden;padding:22px 14px 26px;border-radius:15px;background:radial-gradient(ellipse at 50% 110%,rgba(208,39,204,.34),transparent 65%),linear-gradient(155deg,#030308,#111022 68%,#111020);color:#fff;text-decoration:none}
-  .lovable-mobile-heading{display:flex;flex-direction:column;align-items:center;gap:3px;font:850 clamp(27px,8vw,42px)/1.04 Arial,Helvetica,sans-serif;letter-spacing:-.055em}
-  .lovable-mobile-heading b{font-weight:850;background:linear-gradient(100deg,#6886ff,#df3de0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lovable-mobile-heading strong{font:inherit;background:linear-gradient(95deg,#a950f7,#ff5079 55%,#ff8200);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lovable-mobile-hire{font:800 clamp(16px,4.7vw,21px)/1.2 Arial,Helvetica,sans-serif}
-  .lovable-partner-mobile img{display:block;width:min(160px,48vw);height:auto;aspect-ratio:1;border-radius:9px;background:#fff}
-}
+/* Compact 4:1 partner banner, using the supplied artwork rather than a tall hero. */
+.lovable-partner-spotlight{position:relative;z-index:2;padding:clamp(96px,8vw,115px) clamp(14px,3vw,35px) 19px;background:#030307;border-bottom:1px solid rgba(238,242,248,.12)}
+.lovable-partner-banner{display:block;width:min(100%,960px);margin:0 auto;overflow:hidden;border-radius:13px;text-decoration:none;outline-offset:5px}
+.lovable-partner-banner picture,.lovable-partner-banner img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain}
+.lovable-partner-banner:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(max-width:600px){.lovable-partner-spotlight{padding:86px 10px 15px}.lovable-partner-banner{border-radius:9px}}
+
+/* Quiet footer referrals. They appear after the business offer, not inside the hero. */
+.footer-referrals{position:relative;z-index:2;background:linear-gradient(145deg,#090f1a,#121c2d);border-top:1px solid rgba(238,242,248,.14);padding:clamp(39px,5vw,65px) var(--pad)}
+.footer-referrals-inner{max-width:1200px;margin:0 auto}
+.footer-referrals-heading .portfolio-kicker{margin:0 0 13px;color:#f591a0;font-size:11px}
+.footer-referrals-heading h2{margin:0;color:#f7f8fb;font-size:clamp(26px,3.3vw,43px);line-height:1.1;letter-spacing:-.035em;font-weight:850}
+.footer-referrals-heading h2 span{color:#ef7784}
+.footer-referrals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.footer-referral-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;min-width:0;min-height:217px;padding:clamp(21px,2.7vw,31px);border:1px solid rgba(238,242,248,.19);border-radius:18px;background:rgba(25,38,58,.72)}
+.footer-referral-tag{color:#eea0a9;font:800 11px/1.4 ui-monospace,monospace;letter-spacing:.13em}
+.footer-referral-item h3{margin:13px 0 8px;color:#fff;font-size:clamp(22px,2.25vw,29px);line-height:1.18;letter-spacing:-.025em}
+.footer-referral-item p{margin:0;color:#c2cfdf;font-size:15px;line-height:1.55}
+.footer-referral-link{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:46px;padding:10px 20px;border:1px solid rgba(247,147,161,.7);border-radius:9999px;background:rgba(199,65,79,.9);color:#fff;font-size:14px;font-weight:800;text-decoration:none;transition:background .2s ease}
+.footer-referral-link:hover,.footer-referral-link:focus-visible{background:#e45565;color:#fff}
+.footer-referral-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.footer-referrals-note{margin:14px 0 0;color:#93a6be;font-size:12px;line-height:1.5}
+@media(max-width:680px){.footer-referrals{padding:42px 19px}.footer-referrals-grid{grid-template-columns:1fr;gap:13px}.footer-referral-item{min-height:0;padding:23px}.footer-referral-link{width:100%}}
+@media(prefers-reduced-motion:reduce){.footer-referral-link{transition:none}}
 
 
 /* Three executive questions appear immediately before Find It / Fix It / Scale It. */

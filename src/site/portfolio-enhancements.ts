@@ -407,17 +407,37 @@ const LOVABLE_PROFILE_URL = "https://lovable.dev/@theonlyarchitect";
 
 /** One linked banner replaces the previous collection of Lovable images. */
 function renderLovablePartnerSpotlight(): string {
-  const href = LOVABLE_PROFILE_URL;
-  const linkProps = 'href="' + href + '" target="_blank" rel="noopener noreferrer"';
+  const linkProps = 'href="' + LOVABLE_PROFILE_URL + '" target="_blank" rel="noopener noreferrer"';
   return `<aside class="lovable-partner-spotlight" aria-label="Lovable Expert Partner 2026">
-    <a class="lovable-partner-banner" ${linkProps} aria-label="Hire Aetheris Technology: view our Lovable Expert Partner 2026 profile">
-      <img src="/partner/lovable-expert-aetheris-banner.svg" width="2508" height="627" alt="Lovable Expert Partner ’26. Hire Aetheris Technology. QR code opens the Aetheris Lovable profile." loading="eager" decoding="async" fetchpriority="high">
+    <a class="lovable-partner-banner" ${linkProps} aria-label="Hire Aetheris Technology on Lovable">
+      <picture>
+        <source srcset="/partner/aetheris-lovable-expert-2026.avif" type="image/avif">
+        <img src="/partner/lovable-expert-aetheris-banner.svg" width="1536" height="384" alt="Lovable Expert Partner '26. Hire Aetheris Technology. We can fix or build your systems." loading="eager" decoding="async" fetchpriority="high">
+      </picture>
     </a>
-    <a class="lovable-partner-mobile" ${linkProps} aria-label="Hire Aetheris Technology: view the Lovable profile">
-      <span class="lovable-mobile-heading"><span>Lovable <b>Expert</b></span><strong>Partner ’26</strong></span>
-      <span class="lovable-mobile-hire">Hire Aetheris Technology</span>
-      <img src="/partner/lovable-profile-qr.svg" width="160" height="160" alt="QR code for the Aetheris Technology Lovable profile" loading="eager" decoding="async">
-    </a>
+    <p class="lovable-partner-mobile-caption">Lovable Expert Partner '26 · Hire Aetheris Technology</p>
+  </aside>`;
+}
+
+/** Two relevant resource links at the foot of the website; no additional homepage noise. */
+function renderHelpfulResources(): string {
+  const jobLink = "https://refer.micro1.ai/referral/jobs?referralCode=7e404a9f-90ff-4cfc-b0aa-331b6ecb28df&utm_source=referral&utm_medium=share&utm_campaign=job_referral";
+  const buildLink = "https://lovable.dev/invite/99N64JU";
+  return `<aside class="helpful-resources" id="resources" aria-labelledby="helpful-resources-title">
+    <div class="helpful-resources-inner">
+      <p class="helpful-resources-label" id="helpful-resources-title">TWO MORE WAYS I CAN HELP</p>
+      <div class="helpful-resources-grid">
+        <div class="helpful-resource">
+          <div><h2>Need a job?</h2><p>Use my link to find something perfect for you.</p></div>
+          <a href="${jobLink.replace(/&/g, "&amp;")}" target="_blank" rel="sponsored noopener noreferrer">Find your next job <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="helpful-resource">
+          <div><h2>Want to build something yourself?</h2><p>Start for free and get some credits with my link.</p></div>
+          <a href="${buildLink}" target="_blank" rel="sponsored noopener noreferrer">Start building for free <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="helpful-resources-note">These are referral links. Credits and other offers are subject to each provider's terms.</p>
+    </div>
   </aside>`;
 }
 
@@ -440,5 +460,6 @@ export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[]
     .replace('Fifteen minutes. You describe the work that keeps stalling. I tell you where I’d look first and what fixing it is likely worth. No software pitch.', 'Show me the part of your business that is not working. I will explain what the available evidence suggests and where I would look first. No software pitch.')
     .replace('<li><b>You send one line.</b> What keeps breaking.</li><li><b>We talk 15 minutes.</b> I trace the cause.</li><li><b>You leave with a first fix.</b> Hire me or not.</li>', '<li><b>Tell me the problem.</b> One sentence is enough.</li><li><b>Review the evidence.</b> We identify what needs a closer look.</li><li><b>Choose what comes next.</b> Stop there or explore a solution.</li>')
     .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>3</b><span>clear ways to work with Aetheris</span>');
-  return executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()));
+  const page = executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()));
+  return page.replace("</main>", renderHelpfulResources() + "\n</main>");
 }

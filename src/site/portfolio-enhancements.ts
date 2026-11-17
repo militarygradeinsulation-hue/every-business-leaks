@@ -447,7 +447,7 @@ export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[]
     return original;
   }
   const composed = renderNavigation(original)
-    .replace('<span>AETHERIS TECHNOLOGY</span></div>', '<span>AETHERIS TECHNOLOGY</span><b id="introN">000</b></div>')
+    .replace('<span>AETHERIS TECHNOLOGY</span><button', '<span>AETHERIS TECHNOLOGY</span><b id="introN" aria-hidden="true">000</b><button')
     .replace('<header class="nav">', `${chrome}\n<header class="nav">`)
     .replace(/<section class="work" id="work"[\s\S]*?<\/section>/, simulator)
     .replace(/<section class="cases" id="reports"[\s\S]*?<\/section>/, `${renderArchivedGoldenReports()}\n${renderServicesPricing()}`)

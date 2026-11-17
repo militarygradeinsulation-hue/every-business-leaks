@@ -41,9 +41,7 @@ return (function(){
   if (!reduce) document.body.classList.add('fx');
   function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
 
-  /* ---------- intro counter ---------- */
-  var introN = document.getElementById('introN');
-  if (introN && !reduce){ var i0 = performance.now(); (function tick(n){ var p = clamp((n-i0)/1300,0,1); introN.textContent = ('00'+Math.round(p*100)).slice(-3); if (p<1) requestAnimationFrame(tick); })(i0); }
+  // Intro counter and dismissal run independently of WebGL in intro-controller.ts.
 
   /* ---------- headline decode ---------- */
   var GLYPHS = 'ABCDEFGHKMNPRSTUVWXYZ0123456789#%/';

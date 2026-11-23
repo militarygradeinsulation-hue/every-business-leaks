@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, ChevronRight, CircleHelp, ClipboardList, FileSearch, Info, ScanSearch, ShieldAlert, Sparkles, Workflow } from "lucide-react";
-import { archiveQuality, hypotheses, stages, type EvidenceStatus } from "@/lib/forensic-preview";
+import { archiveQuality, estimateOpportunity, hypotheses, stages, type EvidenceStatus, type OpportunityInputs } from "@/lib/forensic-preview";
 
-type Lens = "journey" | "missing" | "actions";
+type Lens = "journey" | "missing" | "actions" | "economics";
 type Prompt = "plan" | "sales" | "operations";
 
 const labels: Record<EvidenceStatus, string> = {
@@ -48,6 +48,10 @@ export function HomepageForensicTools() {
   const [stageId, setStageId] = useState(stages[1].id);
   const [hypothesisId, setHypothesisId] = useState(hypotheses[0].id);
   const [prompt, setPrompt] = useState<Prompt>("plan");
+  const [inputs, setInputs] = useState<OpportunityInputs>({ monthlyVisits: 2000, currentInquiryPct: 2.5, improvedInquiryPct: 3.5, winPct: 20, contributionPerWin: 1500 });
+  const result = useMemo(() => estimateOpportunity(inputs), [inputs]);
+  const currency = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+  const updateInput = (key: keyof OpportunityInputs) => (value: string) => setInputs(previous => ({ ...previous, [key]: Math.max(0, Math.min(key.includes("Pct") ? 100 : 10000000, Number(value) || 0)) }));
   const stage = stages.find(item => item.id === stageId) ?? stages[1];
   const hypothesis = hypotheses.find(item => item.id === hypothesisId) ?? hypotheses[0];
   const activePrompt = prompts[prompt];
@@ -66,6 +70,7 @@ export function HomepageForensicTools() {
         <button type="button" className={lens==="journey"?"active":""} aria-pressed={lens==="journey"} onClick={()=>setLens("journey")}><Workflow size={18}/> BUSINESS X-RAY <span>01</span></button>
         <button type="button" className={lens==="missing"?"active":""} aria-pressed={lens==="missing"} onClick={()=>setLens("missing")}><CircleHelp size={18}/> MISSING INFORMATION <span>02</span></button>
         <button type="button" className={lens==="actions"?"active":""} aria-pressed={lens==="actions"} onClick={()=>setLens("actions")}><ClipboardList size={18}/> ASK THIS REPORT <span>03</span></button>
+        <button type="button" className={lens==="economics"?"active":""} aria-pressed={lens==="economics"} onClick={()=>setLens("economics")}><FileSearch size={18}/> ECONOMIC SCENARIO <span>04</span></button>
       </div>
 
       {lens==="journey" && <div className="bfl-inspection-layout">
@@ -123,6 +128,34 @@ export function HomepageForensicTools() {
           <ol className="bfl-action-steps">{activePrompt.steps.map(step=><li key={step}>{step}</li>)}</ol>
           <div className="bfl-next"><strong>WHY IT IS A SAMPLE</strong><p>Live AI generation and CRM actions are not connected in this preview. A real report must cite its sources and get approval before it changes anything.</p></div>
         </article>
+      </div>}
+
+      {lens==="economics" && <div className="bfl-scenario">
+        <div className="bfl-scenario-controls">
+          <span className="bfl-kicker">EDIT THE ASSUMPTIONS / DEMONSTRATION ONLY</span>
+          <h3>What could a verified improvement be worth?</h3>
+          <p>These are sample inputs, not scan results or measured losses. Add your actual numbers when they are available.</p>
+          <div className="bfl-scenario-grid">
+            {([
+              ["monthlyVisits", "Monthly website visits", "visits", 1],
+              ["currentInquiryPct", "Current inquiry rate", "%", 0.1],
+              ["improvedInquiryPct", "Improved inquiry rate", "%", 0.1],
+              ["winPct", "Win rate on added inquiries", "%", 0.1],
+              ["contributionPerWin", "Contribution per new win", "USD", 100],
+            ] as const).map(([key,label,suffix,step])=><label key={key}>
+              <span>{label}</span>
+              <span className="bfl-scenario-field"><input aria-label={label} type="number" min={0} max={key.includes("Pct")?100:10000000} step={step} value={inputs[key]} onChange={event=>updateInput(key)(event.target.value)}/><small>{suffix}</small></span>
+            </label>)}
+          </div>
+        </div>
+        <div className="bfl-scenario-results" aria-live="polite">
+          <span className="bfl-kicker">POTENTIAL ANNUAL CONTRIBUTION / NOT A LOSS CLAIM</span>
+          <strong>{currency(result.annualContribution)}</strong>
+          <p>Only if the entered conversion improvement and win contribution occur.</p>
+          <div><span>Additional inquiries each month</span><b>{result.extraInquiries.toFixed(1)}</b></div>
+          <div><span>Additional wins each month</span><b>{result.additionalWins.toFixed(2)}</b></div>
+          <p className="bfl-scenario-caution">This value is never added to the verified financial ledger. It does not confirm a financial leak.</p>
+        </div>
       </div>}
 
       <div className="bfl-forensic-footer">

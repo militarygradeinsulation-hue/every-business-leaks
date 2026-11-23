@@ -64,3 +64,23 @@
 @media(max-width:960px){.bfl-inspection-layout{grid-template-columns:1fr}.bfl-step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bfl-inspection-detail{min-height:380px}.bfl-bridge{grid-template-columns:1fr auto}.bfl-bridge>div:nth-of-type(2){border-top:1px solid var(--line);padding-top:20px}}
 @media(max-width:660px){.bfl-forensic{padding:65px 20px}.bfl-forensic-intro{align-items:start;flex-direction:column}.bfl-evidence-mark{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;justify-items:start}.bfl-evidence-mark small{text-align:left}.bfl-lens-tabs{display:grid;grid-template-columns:1fr;gap:6px}.bfl-lens-tabs button{width:100%}.bfl-step-list{grid-template-columns:1fr}.bfl-inspection-detail{min-height:0;padding:24px}.bfl-mini-facts{grid-template-columns:1fr;gap:14px}.bfl-bridge{grid-template-columns:1fr;gap:14px}.bfl-bridge>a{margin-left:38px}.bfl-forensic-footer{padding:18px}.bfl-view-full{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.bfl-forensic *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Economics tab: only client-entered scenarios, never claimed business losses. */
+.bfl-scenario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:12px;margin-top:13px}
+.bfl-scenario-controls,.bfl-scenario-results{border:1px solid var(--line);padding:clamp(25px,3.2vw,42px);background:#0d1424}
+.bfl-scenario-controls h3{font:800 clamp(25px,2.8vw,40px)/1.15 var(--f);margin:21px 0 12px;letter-spacing:-.03em}
+.bfl-scenario-controls>p,.bfl-scenario-results>p{color:var(--soft);line-height:1.7;font-size:13px;margin:0 0 22px}
+.bfl-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.bfl-scenario-grid label{display:grid;gap:8px;color:var(--soft);font-size:12px}
+.bfl-scenario-field{display:flex;align-items:center;border:1px solid #334765;background:#060A14}
+.bfl-scenario-field:focus-within{border-color:var(--brass)}
+.bfl-scenario-field input{width:100%;min-width:0;background:transparent;color:var(--text);border:0;outline:0;padding:14px 12px;font:700 14px var(--f)}
+.bfl-scenario-field small{color:var(--mute);padding-right:10px}
+.bfl-scenario-results{display:flex;flex-direction:column;background:linear-gradient(140deg,#172239,#060A14)}
+.bfl-scenario-results>strong{font:850 clamp(40px,4.7vw,69px)/1 var(--f);color:var(--text);margin:34px 0 14px;letter-spacing:-.05em;overflow-wrap:anywhere}
+.bfl-scenario-results>div{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid var(--line);font-size:12px}
+.bfl-scenario-results>div span{color:var(--soft)}
+.bfl-scenario-results>div b{color:var(--brass)}
+.bfl-scenario-caution{margin-top:auto!important;padding-top:22px;color:#F47078!important;font-size:11px!important}
+@media(max-width:800px){.bfl-scenario{grid-template-columns:1fr}}
+@media(max-width:480px){.bfl-scenario-grid{grid-template-columns:1fr}}

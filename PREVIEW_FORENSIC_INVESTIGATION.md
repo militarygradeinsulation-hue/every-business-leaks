@@ -1,14 +1,14 @@
 # Forensic investigation branch preview
 
 Preview branch: `preview/forensic-investigation-redesign-20261123`
-Preview branch homepage: `/` (redesigned)
-Additional preview route: `/investigate`
-Original site comparison: `/original`
+Preview branch homepage: `/` (restored original animation and layout, with an unobtrusive preview link)
+Optional investigation tools: `/investigate` (original Aetheris navy/red/brass/ice palette)
+Original site comparison without the ribbon: `/original`
 Production `main` branch: unchanged
 
 ## Purpose
 
-This is a **review-only, interactive design preview** built on a separate GitHub branch. Its homepage now displays the redesigned experience. The original branch homepage has been preserved at `/original`. Nothing has been merged or published to the existing production website. No Lovable credits or external scanning services were used.
+This is a **review-only, interactive design preview** built on a separate GitHub branch. Its homepage preserves the original Aetheris site, including all original portfolio effects and intro animations. The new investigation experience is available separately at `/investigate`, linked from a small branch-only ribbon. The original branch homepage is also preserved at `/original` without this ribbon. Nothing has been merged or published to the existing production website. No Lovable credits or external scanning services were used.
 
 ## Included
 
@@ -41,7 +41,7 @@ bun run build
 bun run dev
 ```
 
-Open `http://localhost:5173/` (or the port printed by Vite) to see the redesign. Open `/original` to compare with the original and `/investigate` as an alternate preview path.
+Open `http://localhost:5173/` (or the port printed by Vite) to see the restored original animated homepage. Open `/original` for the source-equivalent comparison view without the preview ribbon, and `/investigate` for the optional redesigned investigation tools.
 
 For a public staging URL, deploy **this branch** to a separate preview environment. Do not deploy the default branch, change the production domain, merge the pull request, or share production credentials. A GitHub branch alone does not automatically create a public preview URL.
 
@@ -57,3 +57,9 @@ Source: the user's uploaded 92-page historical archive generated Nov 22, 2026. T
 4. Reconcile all priced items and report totals against a canonical ledger. Keep unknowns unpriced until actual baseline data is available.
 5. Connect Ask This Report to a permissioned provider, with evidence references and explicit approval for external actions.
 6. Run user testing on desktop, iPhone and Android; confirm no lost data, usability issues, or unverified financial claims.
+
+## Original appearance and animation preservation
+
+The preview branch `/` now uses the original homepage host, original raw HTML and CSS, original WebGL V4 effects, intro controller, 3D Golden Report carousel, service pricing tiles, and existing body data. The only addition to this homepage is a small branch preview ribbon linking to `/investigate`.
+
+The optional `/investigate` page now follows the original brand colors: navy `#060A14`, white `#EEF2F8`, red `#E0303C`, brass `#D9B978`, ice `#A9C4F0`. It has lightweight CSS-only orbital effects and transitions, not the full original WebGL scene, custom cursor, 3D report carousel, or intro sequence. Those originals remain on `/` and `/original` rather than being transplanted unsafely into a new layout.

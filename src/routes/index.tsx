@@ -4,6 +4,8 @@ import { createPortal } from "react-dom";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
 import { reportSlides } from "@/site/portfolio-carousel-data";
 import { ServicePricingTiles } from "@/components/service-pricing-tiles";
+import { HomepageForensicTools } from "@/components/forensic-preview/HomepageForensicTools";
+import "@/components/forensic-preview/homepage-forensic.css";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
 import v4Css from "@/site/jt-v4-effects.css?raw";
@@ -18,7 +20,11 @@ import { initializeIntroController } from "@/site/intro-controller";
 const TITLE = "Aetheris Technology | Every business leaks.";
 const DESC =
   "Find where your business loses time and money. See the five assessment deliverables, review the evidence, and choose what to fix first.";
-const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome);
+// Preserve the original homepage and all animation targets. Add a stable portal mount
+// after the proof section; no changes to the original raw HTML or effects runtime.
+const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome)
+  .replace('href="#proof">See the Evidence</a>', 'href="#proof">See the Evidence</a><a class="btn btn-line" href="#forensic-tools">New: Explore Business X-Ray</a>')
+  .replace('<section class="business-questions"', '<div id="forensic-tools"><div id="forensic-tools-mount"></div></div>\n<section class="business-questions"');
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new
 // dangerouslySetInnerHTML payload on every carousel state update can replace
@@ -28,7 +34,7 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null };
+type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null; forensic: HTMLElement | null };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -90,8 +96,9 @@ function Index() {
   useEffect(() => {
     const archive = document.getElementById("golden-archive-flow");
     const pricing = document.getElementById("pricing-tiles-mount");
+    const forensic = document.getElementById("forensic-tools-mount");
     if (archive) {
-      setMounts({ archive, pricing });
+      setMounts({ archive, pricing, forensic });
     }
   }, []);
 
@@ -155,6 +162,7 @@ function Index() {
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <PortfolioHtml />
+      {mounts?.forensic && createPortal(<HomepageForensicTools />, mounts.forensic)}
       {mounts && createPortal(
         <CoverFlowCarousel
           items={archivedReports}

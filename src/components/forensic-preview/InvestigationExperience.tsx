@@ -356,6 +356,6 @@ export function InvestigationExperience() {
       <PricingPreview/>
       <section className="fi-closing"><Eyebrow>Stop guessing. Start knowing.</Eyebrow><h2>The answer is in the connections.</h2><p>One clear path from what we can see to what your company can prove.</p><a href="#top" className="fi-last-cta">Explore the investigation <ArrowUpRight size={18}/></a></section>
     </main>
-    <footer className="fi-footer"><span>AETHERIS TECHNOLOGY <small>© 2026 · BRANCH PREVIEW ONLY</small></span><p>Archive-derived clues are not validated findings. No visitor data is collected in this local demo.</p><a href="/">View the original website <ArrowUpRight size={15}/></a></footer>
+    <footer className="fi-footer"><span>AETHERIS TECHNOLOGY <small>© 2026 · BRANCH PREVIEW ONLY</small></span><p>Archive-derived clues are not validated findings. No visitor data is collected in this local demo.</p><a href="/original">View the original website <ArrowUpRight size={15}/></a></footer>
   </div>;
 }

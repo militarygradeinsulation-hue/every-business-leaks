@@ -1,12 +1,14 @@
 # Forensic investigation branch preview
 
 Preview branch: `preview/forensic-investigation-redesign-20261123`
-Preview route: `/investigate`
-Main site route: `/` (unchanged)
+Preview branch homepage: `/` (redesigned)
+Additional preview route: `/investigate`
+Original site comparison: `/original`
+Production `main` branch: unchanged
 
 ## Purpose
 
-This is a **review-only, interactive design preview** built on a separate GitHub branch. Nothing here has been merged or published to the existing production website. No Lovable credits or external scanning services were used.
+This is a **review-only, interactive design preview** built on a separate GitHub branch. Its homepage now displays the redesigned experience. The original branch homepage has been preserved at `/original`. Nothing has been merged or published to the existing production website. No Lovable credits or external scanning services were used.
 
 ## Included
 
@@ -39,7 +41,7 @@ bun run build
 bun run dev
 ```
 
-Open `http://localhost:5173/investigate` (or the port printed by Vite).
+Open `http://localhost:5173/` (or the port printed by Vite) to see the redesign. Open `/original` to compare with the original and `/investigate` as an alternate preview path.
 
 For a public staging URL, deploy **this branch** to a separate preview environment. Do not deploy the default branch, change the production domain, merge the pull request, or share production credentials. A GitHub branch alone does not automatically create a public preview URL.
 

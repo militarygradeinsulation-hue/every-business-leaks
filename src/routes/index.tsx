@@ -23,7 +23,8 @@ const DESC =
 // Preserve the original homepage and all animation targets. Add a stable portal mount
 // after the proof section; no changes to the original raw HTML or effects runtime.
 const body = enhancePortfolioPage(rawBody, buildCatalog, v4Simulator, v4Chrome)
-  .replace('<section class="business-questions"', '<div id="forensic-tools-mount"></div>\n<section class="business-questions"');
+  .replace('href="#proof">See the Evidence</a>', 'href="#proof">See the Evidence</a><a class="btn btn-line" href="#forensic-tools">New: Explore Business X-Ray</a>')
+  .replace('<section class="business-questions"', '<div id="forensic-tools"><div id="forensic-tools-mount"></div></div>\n<section class="business-questions"');
 
 // IMPORTANT: Keep the original HTML host mounted. Creating a new
 // dangerouslySetInnerHTML payload on every carousel state update can replace

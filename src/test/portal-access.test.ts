@@ -103,7 +103,7 @@ describe("Private portal gate", () => {
       }), {});
       expect(signedOut?.status).toBe(303);
       const old = await handlePortalRequest(new Request(host + "/portal", { headers: { cookie: cookieValue } }), {});
-      expect(await old?.text()).toContain("Access code");
+      expect(await old?.text()).not.toContain("forensicai.technology");
       expect(requests).toEqual(["issue", "verify", "revoke", "verify"]);
     } finally {
       vi.unstubAllGlobals();

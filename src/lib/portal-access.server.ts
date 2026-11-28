@@ -147,7 +147,7 @@ function directory(): string {
 <a class="action" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(link.label)} ↗</a></article>`).join("");
   return frame("Portal", `<main><div class="tag">PRIVATE PORTAL / UNLOCKED</div><h1>All your tools.<br><span>One place.</span></h1>
 <p>Your access code unlocks this directory. Each linked service still has its own login and security rules.</p>
-<div class="grid">${cards}</div><form class="logout" method="post" action="/portal/logout"><button type="submit">Lock this portal</button></form>
+<div class="grid">${cards}</div><p><a class="action" href="/admin/seo">SEO Opportunities ↗</a></p><form class="logout" method="post" action="/portal/logout"><button type="submit">Lock this portal</button></form>
 <p class="small">Session expires after eight hours. Do not share your code.</p></main>`);
 }
 function html(content: string, status = 200): Response { return new Response(content, { status, headers: headers() }); }

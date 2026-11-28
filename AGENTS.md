@@ -32,3 +32,6 @@ use the editor.
 - The home page renders the original uploaded site verbatim from src/site/ (CSS, body HTML, scripts as raw imports) to keep it pixel-identical.
 - Generate sitemap URLs from explicit staticData.sitemap route decisions using the versioned helper and server handler, so new public pages follow routing without maintaining a separate URL list; omit lastmod without authoritative page-specific dates.
 - Resolve legacy and modern entities subpaths to concrete ESM files before the root alias in Vite, so email rendering and HTML parsers bundle without nonexistent dependency paths.
+- Keep SEO analysis in server-only helpers behind a separate encrypted administrator session; client portal access never authorizes AI spending or search analysis.
+- Validate separate query/page CSV exports and structured AI output with shared schemas; never infer query-to-page joins or indexing status from independent exports.
+- Use the generated AI Gateway SDK model declarations and server-side Responses calls for SEO recommendations; never expose credentials or call providers from the browser.

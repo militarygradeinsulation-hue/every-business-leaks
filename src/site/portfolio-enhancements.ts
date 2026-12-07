@@ -1,3 +1,4 @@
+import { renderPodcast } from "./podcast-section";
 
 /**
  * Portfolio additions based on the companion Joseph Toney resume and build catalog.
@@ -293,6 +294,7 @@ const sectionLinks = [
   ["Services", "#pricing"],
   ["Reports", "#reports"],
   ["About", "#about"],
+  ["Podcast", "#podcast"],
 ] as const;
 
 /**
@@ -461,5 +463,5 @@ export function enhancePortfolioPage(original: string, _builds: PortfolioBuild[]
     .replace('<li><b>You send one line.</b> What keeps breaking.</li><li><b>We talk 15 minutes.</b> I trace the cause.</li><li><b>You leave with a first fix.</b> Hire me or not.</li>', '<li><b>Tell me the problem.</b> One sentence is enough.</li><li><b>Review the evidence.</b> We identify what needs a closer look.</li><li><b>Choose what comes next.</b> Stop there or explore a solution.</li>')
     .replaceAll('<b>Top 10%</b><span>of Lovable builders</span>', '<b>3</b><span>clear ways to work with Aetheris</span>');
   const page = executiveSectionOrder(composed.replace("<main>", "<main>\n" + renderLovablePartnerSpotlight()));
-  return page.replace("</main>", renderHelpfulResources() + "\n</main>");
+  return page.replace('<section class="cta" id="book"', renderPodcast() + '\n<section class="cta" id="book"').replace("</main>", renderHelpfulResources() + "\n</main>");
 }

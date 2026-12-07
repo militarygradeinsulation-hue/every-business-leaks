@@ -24,7 +24,7 @@ describe("Correct Every Business Leaks website branding", () => {
   });
 
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
-    const expected = ["leak", "proof", "deliverables", "pricing", "reports", "about"];
+    const expected = ["leak", "proof", "deliverables", "pricing", "reports", "about", "podcast"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
     const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
       .filter(link => !link.classList.contains("nav-portal-mobile"));
@@ -355,5 +355,19 @@ describe("Client deliverables and focused investigation areas", () => {
     expect(route).not.toContain("mounts.builds");
     expect(css).toContain(".client-deliverables");
     expect(css).toContain("@media(max-width:690px)");
+  });
+});
+
+
+describe("The ExtraOrdinary Podcast", () => {
+  it("includes verified video links, lazy thumbnails, and an independent player mount", () => {
+    const podcast = doc.querySelector("#podcast");
+    expect(podcast?.querySelector("h2")?.textContent).toContain("ExtraOrdinary");
+    expect(podcast?.querySelectorAll(".podcast-card")).toHaveLength(6);
+    expect(podcast?.querySelector('a[href="https://www.youtube.com/watch?v=O3G-SQztskg"]')).not.toBeNull();
+    expect(podcast?.querySelector('a[href="https://www.youtube.com/@businessforensicarchitect/videos"]')).not.toBeNull();
+    expect(podcast?.querySelectorAll('img[loading="lazy"]')).toHaveLength(6);
+    expect(podcast?.querySelector("#podcast-player-mount")).not.toBeNull();
+    expect(podcast?.querySelector("iframe")).toBeNull();
   });
 });

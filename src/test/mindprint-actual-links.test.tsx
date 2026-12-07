@@ -33,23 +33,25 @@ describe("Every Business Leaks public Mindprint links", () => {
       testimonials: MINDPRINT_PORTFOLIO_EXAMPLES, autoplay: false,
     }));
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/shared-intel/"]')];
+    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href^="/mindprint/"]')];
     expect(exampleLinks).toHaveLength(6); // main portrait, four thumbnails, and CTA
     const selected = MINDPRINT_PORTFOLIO_EXAMPLES[0]!;
-    expect(exampleLinks.filter(link => link.href === selected.href)).toHaveLength(3);
+    expect(exampleLinks.filter(link => link.getAttribute("href") === selected.portfolioHref)).toHaveLength(3);
     for (const person of MINDPRINT_PORTFOLIO_EXAMPLES) {
-      expect(exampleLinks.some(link => link.href === person.href)).toBe(true);
+      expect(exampleLinks.some(link => link.getAttribute("href") === person.portfolioHref)).toBe(true);
     }
-    expect(exampleLinks.every(link => link.target === "_blank")).toBe(true);
-    expect(exampleLinks.every(link => link.rel.includes("noopener"))).toBe(true);
+    const original = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/shared-intel/"]')];
+    expect(original).toHaveLength(1);
+    expect(original[0]?.getAttribute("href")).toBe(selected.liveHref);
+    expect(original[0]?.target).toBe("_blank");
+    expect(original[0]?.rel).toContain("noopener");
     expect(doc.querySelector('a[aria-label="Open Alex Hormozi complete original Mindprint Intel Report"]')).not.toBeNull();
     expect(doc.querySelectorAll('button[aria-label^="Previous Mindprint"],button[aria-label^="Next Mindprint"]').length).toBe(2);
-    expect(doc.querySelectorAll('button[aria-label^="Show "]')).toHaveLength(0);
-    expect(html).toContain("Open complete Mindprint");
-    expect(html).toContain("Complete saved Intel Report");
+    expect(doc.querySelectorAll('button[aria-label^="Go to example "]')).toHaveLength(4);
+    expect(html).toContain("View full live Mindprint");
+    expect(html).toContain("Original saved Intel Report");
     expect(html).toContain("Quick, Full, and Intel");
     expect(html).not.toContain("What this example shows");
-    expect(html).not.toContain("Open the actual Mindprint example");
   });
 
   it("does not display Mindprint examples on the public homepage", () => {

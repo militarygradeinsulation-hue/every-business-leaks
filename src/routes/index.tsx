@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { CoverFlowCarousel } from "@/components/ui/3-d-coverflow-carousel";
 import { reportSlides } from "@/site/portfolio-carousel-data";
 import { ServicePricingTiles } from "@/components/service-pricing-tiles";
+import { PodcastPlayer } from "@/components/podcast-player";
 import css from "@/site/site.css.txt?raw";
 import portfolioCss from "@/site/portfolio.css?raw";
 import v4Css from "@/site/jt-v4-effects.css?raw";
@@ -28,7 +29,7 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null };
+type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null; podcast: HTMLElement | null };
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -91,7 +92,7 @@ function Index() {
     const archive = document.getElementById("golden-archive-flow");
     const pricing = document.getElementById("pricing-tiles-mount");
     if (archive) {
-      setMounts({ archive, pricing });
+      setMounts({ archive, pricing, podcast: document.getElementById("podcast-player-mount") });
     }
   }, []);
 
@@ -163,6 +164,7 @@ function Index() {
         />,
         mounts.archive,
       )}
+      {mounts?.podcast && createPortal(<PodcastPlayer />, mounts.podcast)}
       {mounts?.pricing && createPortal(
         <ServicePricingTiles />,
         mounts.pricing,

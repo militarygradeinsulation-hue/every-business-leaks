@@ -103,7 +103,11 @@ describe("Private portal gate", () => {
       }), {});
       expect(signedOut?.status).toBe(303);
       const old = await handlePortalRequest(new Request(host + "/portal", { headers: { cookie: cookieValue } }), {});
-      expect(await old?.text()).toContain("Access code");
+      const signedOutPage = await old?.text();
+      expect(signedOutPage).toContain('type="password"');
+      expect(signedOutPage).toContain("Unlock Portal");
+      expect(signedOutPage).not.toContain("forensicai.technology");
+      expect(signedOutPage).not.toContain("aetheriscommand.lovable.app");
       expect(requests).toEqual(["issue", "verify", "revoke", "verify"]);
     } finally {
       vi.unstubAllGlobals();

@@ -1,0 +1,9 @@
+import { podcastChannel, podcastEpisodes } from "./podcast-episodes";
+const escapeText = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export function renderPodcast(): string {
+  const cards = podcastEpisodes.map(episode => {
+    const title = escapeText(episode.title);
+    return '<a class="podcast-card" href="https://www.youtube.com/watch?v=' + episode.id + '" target="_blank" rel="noopener noreferrer"><div class="podcast-thumb"><img src="https://i.ytimg.com/vi/' + episode.id + '/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="podcast-play" aria-hidden="true">&#9654;</span><span class="podcast-duration">' + episode.duration + '</span></div><h3>' + title + '</h3><span class="podcast-watch">Watch on YouTube &#8599;</span></a>';
+  }).join("");
+  return '<aside class="podcast-section" id="podcast" aria-labelledby="podcast-title"><div class="podcast-shell"><p class="portfolio-kicker">AETHERIS / CONVERSATIONS</p><div class="podcast-heading"><div><h2 id="podcast-title">The <span>ExtraOrdinary</span> Podcast.</h2><p>We explore people, ideas, and experiences that challenge how we think. Hear from business owners, leaders, experts, and people with unique perspectives.</p></div><a class="podcast-subscribe" href="' + podcastChannel + '?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube &#8599;</a></div><div id="podcast-player-mount"></div><h3 class="podcast-grid-title">Featured episodes</h3><div class="podcast-grid">' + cards + '</div><div class="podcast-bottom"><p>Find more conversations and new uploads on our YouTube channel.</p><a class="podcast-subscribe" href="' + podcastChannel + '/videos" target="_blank" rel="noopener noreferrer">View all videos &#8599;</a></div></div></aside>';
+}

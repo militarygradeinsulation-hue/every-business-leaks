@@ -153,3 +153,25 @@
     color: var(--color-foreground);
   }
 }
+
+.seo-workspace {
+  --background: oklch(0.16 0.012 260);
+  --foreground: oklch(0.96 0.005 260);
+  --card: oklch(0.21 0.012 260);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.67 0.2 24);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.29 0.018 260);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.74 0.012 260);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.35 0.01 260);
+  --input: var(--border);
+  --ring: var(--primary);
+  --destructive: oklch(0.76 0.15 24);
+  font-family: Archivo, Arial, sans-serif;
+  letter-spacing: 0;
+  color-scheme: dark;
+}

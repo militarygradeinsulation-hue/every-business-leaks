@@ -14,6 +14,7 @@ import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invo
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
 import { Route as MissedCallAuditRouteImport } from './routes/missed-call-audit'
+import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
@@ -43,6 +44,11 @@ const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
 const MissedCallAuditRoute = MissedCallAuditRouteImport.update({
   id: '/missed-call-audit',
   path: '/missed-call-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastGuestRoute = PodcastGuestRouteImport.update({
+  id: '/podcast-guest',
+  path: '/podcast-guest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortalRoute = PortalRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   MissedCallAuditRoute: typeof MissedCallAuditRoute
+  PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminSeoRoute: typeof AdminSeoRoute
@@ -196,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/missed-call-audit'
       fullPath: '/missed-call-audit'
       preLoaderRoute: typeof MissedCallAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcast-guest': {
+      id: '/podcast-guest'
+      path: '/podcast-guest'
+      fullPath: '/podcast-guest'
+      preLoaderRoute: typeof PodcastGuestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portal': {
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   MissedCallAuditRoute: MissedCallAuditRoute,
+  PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminSeoRoute: AdminSeoRoute,

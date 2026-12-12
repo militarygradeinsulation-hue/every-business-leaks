@@ -1,9 +1,10 @@
 import { guides, services, reports, faq } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
+import { guestMailto, inbox as email } from "./contact";
 
 const root = "https://businessforensics.tech/";
-const email = "aetheris.technology@outlook.com";
+const showUrl = "https://www.youtube.com/@BusinessForensicArchitect";
 const phone = "+13173762110";
 const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
 const external = 'target="_blank" rel="noopener"';
@@ -28,7 +29,7 @@ const org = {
   email,
   telephone: phone,
   founder: { "@id": root + "#founder" },
-  sameAs: ["https://www.youtube.com/@BusinessForensicArchitect"],
+  sameAs: [showUrl],
   description:
     "Veteran owned business forensics and systems development company. Aetheris investigates missed sales, marketing spend and repeated work.",
 };
@@ -84,7 +85,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#questions">FAQ</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 </body></html>`;
 const contact = `<section id="contact" class="end scene">
@@ -116,6 +117,7 @@ const graph = [
     },
     hasPart: [
       { "@id": root + "#questions" },
+      { "@id": root + "#podcast" },
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
@@ -148,6 +150,16 @@ const graph = [
         },
       })),
     },
+  },
+  {
+    "@type": "PodcastSeries",
+    "@id": root + "#podcast",
+    name: "The ExtraOrdinary Podcast",
+    url: root + "#podcast",
+    sameAs: showUrl,
+    author: { "@id": founder["@id"] },
+    publisher: { "@id": org["@id"] },
+    description: "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
   },
   {
     "@type": "FAQPage",
@@ -224,10 +236,36 @@ const homepage =
  <p>I led Marines in Iraq. I ran construction crews, made payroll and built software. I know what it feels like to shut the truck door at the end of the day and still have the whole job in your head.</p>
  <p>When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.</p>
  <p class="statement">Both did their jobs. <em>Where did the work go?</em></p>
- <a class="guideLink" ${external} href="https://www.youtube.com/@BusinessForensicArchitect">${icon("play")}Watch The ExtraOrdinary Podcast</a>
+ <div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a>
+ <a class="guideLink" href="#podcast">${icon("mail")}Be a guest</a></div>
  </div>
  <div class="orbits"><div class="orbitStage"><i></i><i></i><i></i><span class="seal medallion"><img src="${logo}" alt="Aetheris Business Forensics seal" loading="lazy" width="1390" height="1536"></span></div></div>
 </div></section>
+<section class="scene" id="podcast" aria-labelledby="guest-heading">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="tag">The ExtraOrdinary Podcast</div>
+      <h2 id="guest-heading">Be a guest on<br><em>the podcast.</em></h2>
+      <p>Think of the moment you knew something had to change. What happened? What do you wish someone had told you that day?</p>
+      <p>Share your story with Joseph Toney. Someone listening may face that same choice today.</p>
+      <a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch episodes on YouTube</a>
+      <div class="voice" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></span><canvas></canvas></div>
+    </div>
+    <div class="reveal guest-panel">
+      <form class="guest-form glass" method="post" action="/podcast-guest" aria-labelledby="guest-heading" id="guest-form">
+        <div class="guest-fields">
+          <label>Your name<input name="name" type="text" autocomplete="name" maxlength="90" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required></label>
+          <label class="guest-story">What would you like to share?<textarea name="story" rows="4" maxlength="1500" placeholder="A few sentences about your story and what listeners could learn." required></textarea></label>
+          <label hidden aria-hidden="true">Leave this field empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" class="btn">${icon("mail")}<span>Send my story</span></button>
+        </div>
+        <p class="guest-status" role="status" tabindex="-1" aria-live="polite"></p>
+        <p class="guest-direct">Prefer email? <a href="${guestMailto}">Email the podcast team</a></p>
+      </form>
+    </div>
+  </div>
+</section>
 <section id="questions" class="wrap split scene">
  <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
  <div class="knot" aria-hidden="true"><canvas></canvas></div></div>

@@ -67,7 +67,7 @@ export async function sendTemplateEmail(
       : template.subject
 
   try {
-    await sendLovableEmail(
+    const response = await sendLovableEmail(
       {
         to: recipient,
         from: { name: SITE_NAME, address: `noreply@${FROM_DOMAIN}` },
@@ -82,6 +82,7 @@ export async function sendTemplateEmail(
       },
       { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
     )
+    if (response.success === false) throw new Error('Email was not accepted')
   } catch (error) {
     if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
       return { sent: false, reason: 'recipient_suppressed' }

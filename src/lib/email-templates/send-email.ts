@@ -15,9 +15,50 @@ const SENDER_DOMAIN = "josephtoneymsbaibm.com"
 // Can be the root domain when display_from_root is enabled — this is cosmetic only.
 const FROM_DOMAIN = "josephtoneymsbaibm.com"
 
+export type EmailDeliveryStage =
+  | 'configuration'
+  | 'render_html'
+  | 'render_text'
+  | 'subject'
+  | 'provider'
+  | 'prepare_delivery'
+
+export type EmailDeliveryCategory = 'auth' | 'sender' | 'rate_limit' | 'suppressed' | 'other'
+
+export interface EmailDeliveryDiagnostics {
+  stage: EmailDeliveryStage
+  category: EmailDeliveryCategory
+  providerStatus?: number | undefined
+}
+
+// Never retain the original error: provider messages can contain private data.
+export class EmailDeliveryError extends Error implements EmailDeliveryDiagnostics {
+  constructor(
+    readonly stage: EmailDeliveryStage,
+    readonly category: EmailDeliveryCategory = 'other',
+    readonly providerStatus?: number,
+  ) {
+    super('Email delivery failed')
+    this.name = 'EmailDeliveryError'
+  }
+}
+
+function providerCategory(error: EmailAPIError): EmailDeliveryCategory {
+  const code = error.code ?? ''
+  if (code === 'recipient_suppressed') return 'suppressed'
+  if (error.status === 429 || /^(rate_limited|rate_limit_exceeded)$/.test(code)) return 'rate_limit'
+  if (error.status === 401 || /^(unauthorized|authentication_failed|(invalid|missing|expired)_(api_key|token))$/.test(code)) return 'auth'
+  if (/^(sender|sender_domain|domain)_(missing|invalid|not_found|unverified|not_verified|inactive|disabled|not_allowed|mismatch)$/.test(code) || code === 'emails_disabled') return 'sender'
+  return 'other'
+}
+
+function safeProviderStatus(status: number): number | undefined {
+  return Number.isInteger(status) && status >= 100 && status <= 599 ? status : undefined
+}
+
 export type SendTemplateEmailResult =
   | { sent: true }
-  | { sent: false; reason: 'recipient_suppressed' }
+  | { sent: false; reason: 'recipient_suppressed'; diagnostics: EmailDeliveryDiagnostics }
 
 export interface SendTemplateEmailOptions {
   templateData?: Record<string, any>
@@ -30,43 +71,39 @@ export interface SendTemplateEmailOptions {
  * Renders a registered template and sends it through Lovable's managed email
  * API. Suppression, retries, and rate limits are enforced by Lovable
  * server-side. A suppressed recipient is an expected outcome
- * ({ sent: false }); any other failure throws — EmailAPIError exposes
- * .code and .status for branching.
+ * ({ sent: false }); other failures throw only controlled delivery diagnostics.
  */
 export async function sendTemplateEmail(
   templateName: string,
   to: string,
   options: SendTemplateEmailOptions = {}
 ): Promise<SendTemplateEmailResult> {
-  const apiKey = process.env['LOVABLE_API_KEY']
-  if (!apiKey) {
-    throw new Error('LOVABLE_API_KEY is not configured')
-  }
-
-  const template = TEMPLATES[templateName]
-  if (!template) {
-    throw new Error(
-      `Template '${templateName}' not found. Available: ${Object.keys(TEMPLATES).join(', ')}`
-    )
-  }
-
-  // Template-level `to` takes precedence — notification templates always
-  // send to their fixed address.
-  const recipient = template.to || to
-  if (!recipient) {
-    throw new Error('Recipient is required (the template defines no fixed recipient)')
-  }
-
-  const templateData = options.templateData ?? {}
-  const element = React.createElement(template.component, templateData)
-  const html = await render(element)
-  const text = await render(element, { plainText: true })
-  const subject =
-    typeof template.subject === 'function'
-      ? template.subject(templateData)
-      : template.subject
-
+  let stage: EmailDeliveryStage = 'configuration'
   try {
+    const apiKey = process.env['LOVABLE_API_KEY']
+    if (!apiKey) throw new EmailDeliveryError(stage, 'auth')
+
+    const template = TEMPLATES[templateName]
+    if (!template) throw new EmailDeliveryError(stage)
+
+    // Template-level `to` takes precedence — notification templates always
+    // send to their fixed address.
+    const recipient = template.to || to
+    if (!recipient) throw new EmailDeliveryError(stage)
+
+    const templateData = options.templateData ?? {}
+    stage = 'render_html'
+    const element = React.createElement(template.component, templateData)
+    const html = await render(element)
+    stage = 'render_text'
+    const text = await render(element, { plainText: true })
+    stage = 'subject'
+    const subject =
+      typeof template.subject === 'function'
+        ? template.subject(templateData)
+        : template.subject
+
+    stage = 'provider'
     const response = await sendLovableEmail(
       {
         to: recipient,
@@ -82,12 +119,24 @@ export async function sendTemplateEmail(
       },
       { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
     )
-    if (response.success === false) throw new Error('Email was not accepted')
+    if (response.success === false) throw new EmailDeliveryError(stage)
   } catch (error) {
-    if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
-      return { sent: false, reason: 'recipient_suppressed' }
+    const failure = error instanceof EmailDeliveryError
+      ? error
+      : error instanceof EmailAPIError
+        ? new EmailDeliveryError(stage, providerCategory(error), safeProviderStatus(error.status))
+        : new EmailDeliveryError(stage)
+    const diagnostics: EmailDeliveryDiagnostics = {
+      stage: failure.stage,
+      category: failure.category,
+      ...(failure.providerStatus === undefined ? {} : { providerStatus: failure.providerStatus }),
     }
-    throw error
+    // Only fixed labels and a bounded HTTP status. Do not log the error or input.
+    console.error('[email-delivery]', { event: 'template_email_failed', ...diagnostics })
+    if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
+      return { sent: false, reason: 'recipient_suppressed', diagnostics }
+    }
+    throw failure
   }
 
   return { sent: true }

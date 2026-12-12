@@ -88,7 +88,7 @@
 
   function buildPointer() {
     if (!fine.matches) return;
-    const reticle = el('div', 'fx-pointer');
+    const reticle = el('div', 'fx-pointer', '<i></i>');
     const glow = el('div', 'fx-glow');
     reticle.setAttribute('aria-hidden', 'true');
     glow.setAttribute('aria-hidden', 'true');

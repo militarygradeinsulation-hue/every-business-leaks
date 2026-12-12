@@ -5,6 +5,7 @@ import { guestMailto, inbox as email } from "./contact";
 
 const root = "https://businessforensics.tech/";
 const showUrl = "https://www.youtube.com/@BusinessForensicArchitect";
+const linkedin = "https://www.linkedin.com/in/thejosephtoney";
 const phone = "+13173762110";
 const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
 const external = 'target="_blank" rel="noopener"';
@@ -29,7 +30,7 @@ const org = {
   email,
   telephone: phone,
   founder: { "@id": root + "#founder" },
-  sameAs: [showUrl],
+  sameAs: [showUrl, linkedin],
   description:
     "Veteran owned business forensics and systems development company. Aetheris investigates missed sales, marketing spend and repeated work.",
 };
@@ -40,6 +41,7 @@ const founder = {
   jobTitle: "Founder",
   worksFor: { "@id": org["@id"] },
   url: root + "#about",
+  sameAs: linkedin,
 };
 const site = {
   "@type": "WebSite",
@@ -86,7 +88,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;

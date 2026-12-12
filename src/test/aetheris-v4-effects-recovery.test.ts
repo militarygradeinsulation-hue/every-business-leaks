@@ -63,7 +63,7 @@ describe("Original Aetheris 3D background and scroll parallax", () => {
   });
 
   it("loads Three.js from this site rather than depending on a third-party CDN", () => {
-    const route = rootPath("src/routes/index.tsx");
+    const route = rootPath("src/routes/archive.tsx");
     const vendor = rootPath("public/vendor/three-r128.min.js");
     const license = rootPath("public/vendor/three-LICENSE.txt");
     expect(route).toContain('"/vendor/three-r128.min.js"');

@@ -1,0 +1,209 @@
+export const guides = [
+  {
+    area: "Sales",
+    slug: "missed-call-audit",
+    link: "Audit your missed calls",
+    title: "How to audit missed sales calls",
+    focus: "Find the calls nobody returned.",
+    description:
+      "Match missed calls to customer records, check response times and estimate the value of unanswered leads. Use this small business sales audit with your own call log.",
+    headline: "Your phone rang.<br><em>Their truck pulled in.</em>",
+    story:
+      "Rain taps the bottom of a mixing bowl under a leaking ceiling. A homeowner calls you. By the time you hear the voicemail, another roofer is in the driveway.",
+    trace:
+      "We match each call to a sales record. We check who got the message, when they replied and what happened next.",
+    result: "Potential sales per month",
+    basis:
+      "This assumes those leads would close at the rate you select. It measures possible revenue before expenses.",
+    example: "8 missed leads × $2,500 × 20% = $4,000",
+    intro:
+      "Compare the phone log with your sales records for the same period. Look for real buyers who have no recorded reply. Check texts and email before you mark a call as unanswered.",
+    question: "How much could unanswered leads be worth?",
+    steps: [
+      [
+        "Choose a full week of calls.",
+        "List the time, caller and destination for each missed call. Group repeat calls about the same job. Remove spam, vendor calls and requests for support. Count each buyer once.",
+      ],
+      [
+        "Find the first human reply.",
+        "Match the phone number to your customer records. Check the shared inbox, text history and outbound calls. An automatic receipt tells you the system worked. It does not tell you whether a buyer spoke to anyone.",
+      ],
+      [
+        "Find the break in the handoff.",
+        "For each inquiry, write down who was responsible and when that person saw it. Check the busiest hour and the first hour after closing. A voicemail that reaches a desk at 5 p.m. may sit there until the next morning.",
+      ],
+      [
+        "Test one change.",
+        "Assign one person to each new inquiry and name a backup. Agree on a reply time. Review comparable weeks and track unanswered inquiries, time to first reply and booked jobs.",
+      ],
+    ],
+    interpretation:
+      "Multiply the number of qualified inquiries without a reply by the typical sale and the close rate for similar leads. Eight inquiries at a typical sale of $2,500 and a 20% close rate suggest $4,000 in possible sales. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
+    takeaway:
+      "Pick one missed call. Ask the person who answered the next shift to show you where they would find it.",
+    media: 0,
+  },
+  {
+    area: "Marketing",
+    slug: "ad-spend-to-invoices",
+    link: "Trace ad spend to paid invoices",
+    title: "How to trace ad spend to paid invoices",
+    focus: "Follow one click to a payment.",
+    description:
+      "Check which campaigns produce paying customers. Match ad leads to invoices, allow for sales delays and investigate missing records before cutting the budget.",
+    headline: "The ads look great.<br><em>The calendar is empty.</em>",
+    story:
+      "Your phone lights up with another lead alert. In the shop, the whiteboard for next week still has five empty spaces.",
+    trace:
+      "We follow the inquiry from the ad to the quote and the paid invoice. A missing tracking code can make a good campaign look like a bad one.",
+    result: "Monthly spend to check",
+    basis:
+      "This is ad spend without a linked sale. A slow sales cycle or a missing record can explain the gap.",
+    example: "$8,000 × 30% = $2,400",
+    intro:
+      "Match each inquiry to its original campaign, then match that customer to a paid invoice. Allow enough time for a sale to close. Keep unknown sources separate from campaigns with no sales.",
+    question: "How much ad spend needs a closer look?",
+    steps: [
+      [
+        "Start with one campaign.",
+        "Choose a group of inquiries old enough to have reached payment. If a job usually takes two months to close, last week’s leads cannot give you a fair answer.",
+      ],
+      [
+        "Connect the source to the customer.",
+        "Match a lead ID, tracking number or campaign tag to the customer record. Check whether staff enter the same buyer twice. If several ads contributed, keep that fact visible and count the invoice once.",
+      ],
+      [
+        "Check payment status.",
+        "Compare the customer ID and job number with the invoice ledger. Separate open quotes, paid jobs, refunds and canceled orders. Trace one paid job backward to see where the campaign name disappeared.",
+      ],
+      [
+        "Test the tracking before changing the budget.",
+        "Submit a test inquiry through your own form. Follow it to the sales record. Mark the test clearly and exclude it from the totals. If the campaign disappears, repair the handoff and check again.",
+      ],
+    ],
+    interpretation:
+      "Divide spend on campaigns without a linked sale by all spend in the same group. If that share is 30% of an $8,000 budget, review $2,400. This is a tracking question. Missing data alone cannot tell you which ads wasted money.",
+    takeaway:
+      "Ask someone to pick a paid invoice from last month and show you the exact inquiry that started it.",
+    media: 1,
+  },
+  {
+    area: "Operations",
+    slug: "duplicate-data-entry-cost",
+    link: "Measure the cost of duplicate entry",
+    title: "How to calculate the cost of duplicate data entry",
+    focus: "Put a price on repeated work.",
+    description:
+      "Time repeated steps in your order process. Convert minutes into labor hours and monthly costs, then test a fix without losing important quality checks.",
+    headline: "One new address.<br><em>Two different screens.</em>",
+    story:
+      "At six in the morning, the crew pulls up to a dark house. The customer changed the address yesterday. The invoice is right. The dispatch screen is wrong.",
+    trace:
+      "We watch an order move from the office to the field. We find where someone has to type it twice and test a way to keep both screens in sync.",
+    result: "Monthly labor cost",
+    basis:
+      "This values time spent on repeated entry. Freeing up hours does not automatically reduce payroll.",
+    example: "300 orders × 10 minutes ÷ 60 × $30 = $1,500",
+    intro:
+      "Multiply the number of orders by the extra minutes per order. Divide by 60 to get hours, then multiply by the hourly labor cost. Time only the repeated step.",
+    question: "What does ten minutes per order cost?",
+    steps: [
+      [
+        "Follow one order.",
+        "Watch the person who receives it and the person who schedules it. List every place they enter the customer name, address, quantity and due date. Mark which record they trust when the details change.",
+      ],
+      [
+        "Separate verification from copying.",
+        "Ask why each step exists. Reading an address back to a customer can prevent a costly trip. Retyping an address that someone already confirmed can introduce a new error. Keep the useful check.",
+      ],
+      [
+        "Measure a mix of orders.",
+        "Time several routine jobs and several exceptions. Record only the extra minutes. If only some orders need repeated work, count just those orders in the calculation.",
+      ],
+      [
+        "Run a small test.",
+        "Let one team use the confirmed order as the source for dispatch. Check minutes per order, corrections and wrong addresses before expanding the change. Keep a person responsible for exceptions.",
+      ],
+    ],
+    interpretation:
+      "For 300 orders each month, ten extra minutes per order take 50 hours. At $30 per hour, that time costs $1,500. A faster process could return those hours to the team. Actual cash savings depend on staffing and overtime.",
+    takeaway:
+      "Change the address on one test order. Ask the crew which address appears on the phone they take into the field.",
+    media: 2,
+  },
+] as const;
+export const services = [
+  [
+    "Business forensic assessment",
+    "$2,500 to $7,500",
+    "Choose one area. We map the work, document the evidence and estimate the cost. You get a report, a process map, a cost model, a ranked list of fixes and a plan for the next 90 days. We review it with you for an hour.",
+  ],
+  [
+    "Pilot project",
+    "$10,000 to $25,000",
+    "We build one fix with your team. For a missed call, that might mean assigning a person to respond and alerting a backup. We measure response times before and after the change.",
+  ],
+  [
+    "Full implementation",
+    "$25,000 to $75,000+",
+    "We connect the systems your team uses, extend the tested fix to other teams and train the people who run it. We show them what to check when an exception occurs.",
+  ],
+  [
+    "Ongoing support",
+    "$1,500 to $5,000 per month",
+    "We monitor the process and maintain the software. If orders start to stall again, we trace the change and adjust the system with your team.",
+  ],
+] as const;
+// These prompts point to reports already in the site's public PDF catalog.
+export const reports = [
+  {
+    area: "Roofing",
+    field: "Roofing",
+    question: "Can a homeowner find the booking button?",
+    summary:
+      "Picture water spreading across a ceiling. Open the site on a phone. Count how many taps it takes to request help.",
+    alt: "A roofer working on a pitched roof at sunset",
+  },
+  {
+    area: "Professional Services",
+    field: "Consulting",
+    question: "Can a ready buyer reach a person?",
+    summary:
+      "Take the buyer’s seat. You have five minutes before a meeting. Can you find a name, a number and a way to book a call?",
+    alt: "Consultants reviewing a document by the window",
+  },
+  {
+    area: "Architecture / Engineering",
+    field: "Architecture and engineering",
+    question: "What does a buyer see in search?",
+    summary:
+      "Read the search results like a project manager choosing a firm. Which words tell you who can do the job?",
+    alt: "Sunset reflected on a glass office tower",
+  },
+] as const;
+export const faq = [
+  [
+    "What is business forensics?",
+    "Business forensics traces a job, sale or customer request through the records and people involved. Aetheris compares what should happen with what actually happened. We identify where the process broke, estimate the impact and recommend a fix.",
+  ],
+  [
+    "What happens on the free call?",
+    "Bring one example of work that stalled. In 20 minutes, we will walk through what happened, identify the records that could explain it and suggest a first check. You decide whether to go further.",
+  ],
+  [
+    "What does a business forensic assessment cost?",
+    "An Aetheris assessment of one business area costs $2,500 to $7,500. The price depends on the scope. You get written findings, a map of the process, a cost model, a list of priority fixes and a plan for the next 90 days.",
+  ],
+  [
+    "Do I need to share private records?",
+    "You can describe the problem on the first call without sharing customer names, passwords or private files. For an assessment, we agree on which records to review. A call log, a sample of orders or a few invoices may be enough to start.",
+  ],
+  [
+    "Can my team use the plan on its own?",
+    "Yes. You keep the report and the action plan. Your team can use them directly. If you want help, Aetheris can build and test one change before you invest in a wider rollout.",
+  ],
+  [
+    "How reliable are the dollar estimates?",
+    "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
+  ],
+] as const;

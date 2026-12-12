@@ -84,6 +84,6 @@ describe("Android intro escape and animation fallback", () => {
     expect(css).toContain("animation:introOut");
     expect(css).toContain("@keyframes introOut{to{opacity:0;visibility:hidden;transform:translate3d(0,-103%,0)}}");
     expect(css).not.toContain("@keyframes introOut{to{clip-path:");
-    expect(readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8")).toContain("initializeIntroController(document)");
+    expect(readFileSync(resolve(process.cwd(), "src/routes/archive.tsx"), "utf8")).toContain("initializeIntroController(document)");
   });
 });

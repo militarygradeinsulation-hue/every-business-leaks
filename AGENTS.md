@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- The home page renders the original uploaded site verbatim from src/site/ (CSS, body HTML, scripts as raw imports) to keep it pixel-identical.
+- The homepage and three guides serve HTML from src/site/forensics/ with static assets in public/forensics/. Keep the original WebGL portfolio at /archive outside the public sitemap.
 - Generate sitemap URLs from explicit staticData.sitemap route decisions using the versioned helper and server handler, so new public pages follow routing without maintaining a separate URL list; omit lastmod without authoritative page-specific dates.
 - Resolve legacy and modern entities subpaths to concrete ESM files before the root alias in Vite, so email rendering and HTML parsers bundle without nonexistent dependency paths.
 - Keep SEO analysis in server-only helpers behind a separate encrypted administrator session; client portal access never authorizes AI spending or search analysis.

@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
+import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
+import { Route as MissedCallAuditRouteImport } from './routes/missed-call-audit'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
@@ -19,6 +23,26 @@ import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/l
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdSpendToInvoicesRoute = AdSpendToInvoicesRouteImport.update({
+  id: '/ad-spend-to-invoices',
+  path: '/ad-spend-to-invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
+  id: '/duplicate-data-entry-cost',
+  path: '/duplicate-data-entry-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissedCallAuditRoute = MissedCallAuditRouteImport.update({
+  id: '/missed-call-audit',
+  path: '/missed-call-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortalRoute = PortalRouteImport.update({
@@ -50,6 +74,10 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/archive': typeof ArchiveRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/missed-call-audit': typeof MissedCallAuditRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -58,6 +86,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/archive': typeof ArchiveRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/missed-call-audit': typeof MissedCallAuditRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -67,6 +99,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/archive': typeof ArchiveRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/missed-call-audit': typeof MissedCallAuditRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -77,6 +113,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ad-spend-to-invoices'
+    | '/archive'
+    | '/duplicate-data-entry-cost'
+    | '/missed-call-audit'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -85,6 +125,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ad-spend-to-invoices'
+    | '/archive'
+    | '/duplicate-data-entry-cost'
+    | '/missed-call-audit'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -93,6 +137,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ad-spend-to-invoices'
+    | '/archive'
+    | '/duplicate-data-entry-cost'
+    | '/missed-call-audit'
     | '/portal'
     | '/sitemap.xml'
     | '/admin/seo'
@@ -102,6 +150,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
+  ArchiveRoute: typeof ArchiveRoute
+  DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
+  MissedCallAuditRoute: typeof MissedCallAuditRoute
   PortalRoute: typeof PortalRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminSeoRoute: typeof AdminSeoRoute
@@ -116,6 +168,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ad-spend-to-invoices': {
+      id: '/ad-spend-to-invoices'
+      path: '/ad-spend-to-invoices'
+      fullPath: '/ad-spend-to-invoices'
+      preLoaderRoute: typeof AdSpendToInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duplicate-data-entry-cost': {
+      id: '/duplicate-data-entry-cost'
+      path: '/duplicate-data-entry-cost'
+      fullPath: '/duplicate-data-entry-cost'
+      preLoaderRoute: typeof DuplicateDataEntryCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/missed-call-audit': {
+      id: '/missed-call-audit'
+      path: '/missed-call-audit'
+      fullPath: '/missed-call-audit'
+      preLoaderRoute: typeof MissedCallAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portal': {
@@ -158,6 +238,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
+  ArchiveRoute: ArchiveRoute,
+  DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
+  MissedCallAuditRoute: MissedCallAuditRoute,
   PortalRoute: PortalRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminSeoRoute: AdminSeoRoute,

@@ -35,9 +35,9 @@ function OriginalMindprint() {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#060b15] px-6 text-center text-white">
         <h1 className="text-3xl font-bold">Mindprint not found</h1>
-        <p className="text-white/70">Select one of the four published Mindprints in the portfolio.</p>
-        <Link to="/" hash="work" className="rounded-md border border-[#e6bd68] px-5 py-3 font-bold text-[#e6bd68]">
-          Back to Mindprints
+        <p className="text-white/70">Check the link or browse our sample reports.</p>
+        <Link reloadDocument to="/" hash="reports" className="rounded-md border border-[#e6bd68] px-5 py-3 font-bold text-[#e6bd68]">
+          Sample reports
         </Link>
       </main>
     );
@@ -56,11 +56,11 @@ function OriginalMindprint() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            to="/"
-            hash="work"
+            reloadDocument to="/"
+            hash="reports"
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-[#e6bd68] hover:text-[#e6bd68]"
           >
-            <ArrowLeft size={16} aria-hidden="true" /> All Mindprints
+            <ArrowLeft size={16} aria-hidden="true" /> Sample reports
           </Link>
           <a
             href={person.liveHref}

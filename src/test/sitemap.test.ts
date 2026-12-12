@@ -5,9 +5,14 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public sitemap", () => {
-  it("includes only the home page from the current site", () => {
+  it("includes the public home page and all three guides only", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/"]);
+    expect(sitemapStaticPaths(router)).toEqual([
+      "/",
+      "/ad-spend-to-invoices",
+      "/duplicate-data-entry-cost",
+      "/missed-call-audit",
+    ]);
   });
 
   it("uses the public domain and omits invented modification dates", () => {

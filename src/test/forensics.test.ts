@@ -1,0 +1,79 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { marketingDocument } from "@/site/forensics/pages.server";
+import { guides } from "@/site/forensics/content";
+
+const origin = "https://businessforensics.tech";
+const paths = ["/", ...guides.map((guide) => "/" + guide.slug)];
+
+async function page(path: string) {
+  const result = marketingDocument(path);
+  expect(result.status).toBe(200);
+  expect(result.headers.get("content-type")).toMatch(/^text\/html/);
+  const html = await result.text();
+  expect(html).not.toContain("chatgpt.site");
+  return new DOMParser().parseFromString(html, "text/html");
+}
+
+describe("Business forensics marketing pages", () => {
+  it.each(paths)(
+    "serves a complete document with production metadata for %s",
+    async (path) => {
+      const doc = await page(path);
+      expect(doc.querySelectorAll("h1")).toHaveLength(1);
+      expect(doc.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+      expect(
+        doc.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+      ).toBe(origin + path);
+      expect(
+        doc.querySelector('meta[property="og:url"]')?.getAttribute("content"),
+      ).toBe(origin + path);
+      const data = JSON.parse(
+        doc.querySelector('script[type="application/ld+json"]')?.textContent ||
+          "{}",
+      );
+      expect(data["@graph"]).toContainEqual(
+        expect.objectContaining({
+          "@type": path === "/" ? "WebPage" : "Article",
+          url: origin + path,
+        }),
+      );
+      expect(doc.querySelector('a[href="/portal"]')).toBeTruthy();
+      expect(doc.querySelector('a[href^="https://cal.com/"]')).toBeTruthy();
+      expect(doc.querySelector('a[href^="tel:"]')).toBeTruthy();
+      expect(doc.querySelector('a[href^="mailto:"]')).toBeTruthy();
+      for (const use of doc.querySelectorAll("use")) {
+        const href = use.getAttribute("href") || "";
+        expect(href.startsWith("#")).toBe(true);
+        expect(doc.getElementById(href.slice(1))).toBeTruthy();
+      }
+      for (const node of doc.querySelectorAll(
+        "img[src], script[src],link[href^='/'],a[href$='.pdf']",
+      )) {
+        const url = node.getAttribute("src") || node.getAttribute("href");
+        expect(existsSync("public" + url), url ?? "missing path").toBe(true);
+      }
+    },
+  );
+
+  it("links all guides, three sample PDFs and each calculator on the homepage", async () => {
+    const home = await page("/");
+    expect(home.querySelector("h1")?.textContent).toContain("Find the leaks.");
+    expect(home.querySelector("#motion")).toBeTruthy();
+    expect(
+      home.querySelectorAll('a[href^="/golden-reports/"][href$=".pdf"]'),
+    ).toHaveLength(3);
+    for (const guide of guides) {
+      const path = "/" + guide.slug;
+      expect(home.querySelector('a[href="' + path + '"]')).toBeTruthy();
+      const hash = "#" + guide.area.toLowerCase();
+      expect(
+        home.querySelector('a[data-area][href="' + hash + '"]'),
+      ).toBeTruthy();
+      expect(
+        (await page(path)).querySelector('a[href="/' + hash + '"]'),
+      ).toBeTruthy();
+    }
+    expect(marketingDocument("/portal").status).toBe(404);
+  });
+});

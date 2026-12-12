@@ -293,3 +293,50 @@ footer a{padding-block:5px}
  .navCall{display:inline-flex;align-items:center;gap:10px;color:#ffaf79}
 }
 .core{mask-image:linear-gradient(90deg,transparent,#000 16% 84%,transparent),linear-gradient(transparent,#000 9% 91%,transparent);mask-composite:intersect}
+
+/* The ExtraOrdinary Podcast */
+@media(min-width:1001px) and (max-width:1220px){
+ .bar{gap:14px}
+ .bar nav{gap:clamp(12px,1.45vw,17px);font-size:14px;white-space:nowrap}
+ .bar .portal{padding-left:16px}
+ .bar .top{padding-inline:16px}
+}
+.show-links{display:flex;flex-wrap:wrap;column-gap:26px;row-gap:14px;margin-top:28px}
+.show-links .guideLink{margin:0}
+#podcast{scroll-margin-top:-28px;background:radial-gradient(ellipse 45% 52% at 73% 59%,#ff6d1f1a,transparent)}
+#podcast .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #ffffff15}
+#podcast .copy p+p{margin-top:14px}
+#podcast .copy p{max-width:45ch}
+.voice{position:relative;display:flex;align-items:center;height:100px;margin:14px 0 -20px;transform:translateY(calc(var(--step) * .54));pointer-events:none}
+.voice canvas{width:calc(100% - 42px);left:42px;mask-image:linear-gradient(to right,black 75%,transparent)}
+.voice span{display:grid;place-items:center;position:relative;width:52px;aspect-ratio:1;border-radius:50%;border:1px solid #edaa777d;background:radial-gradient(circle at 21% 5%,#633e2a,#211614 60%,#150c09);color:#ffc79b;box-shadow:inset 0 1px 2px #ffecbe7d,0 2px #804018,0 8px 25px #000,0 0 44px #ff63273b;z-index:1}
+.voice svg{width:24px;height:24px;stroke-width:1.55}
+.guest-form{padding:clamp(24px,3vw,46px)}
+.guest-fields:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.guest-form [hidden]{display:none}
+.guest-form label{display:block;min-width:0;margin:0;font-size:15px;line-height:1.4;font-weight:600;color:#faf5f1}
+.guest-form input,.guest-form textarea{display:block;cursor:text;margin:9px 0 0;width:100%;min-width:0;border:1px solid #ffffff30;background:#0b0a0ba6;color:#fff;border-radius:10px;padding:13px 14px;font:400 16px/1.45 Arial,Helvetica,sans-serif;box-shadow:inset 0 2px 6px #0005;scroll-margin-top:116px}
+.guest-form textarea{resize:vertical;min-height:124px}
+.guest-form textarea::placeholder{color:#a9a2a1}
+.guest-form :is(input,textarea):focus{border-color:#ffa068;outline:2px solid #ff843c35;outline-offset:2px}
+.guest-story,.guest-form .btn{grid-column:1/-1}
+.guest-form .btn:disabled{opacity:.75;cursor:progress;transform:none}
+.guest-form p{max-width:none;text-align:center;font-size:15px;line-height:1.5;margin:17px 0 0}
+.guest-direct a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+.guest-direct a:hover{color:#ffe5cd}
+.guest-form .guest-status{color:#ffd6b9;outline:none}
+.guest-status:empty{display:none}
+.guest-form[data-sent] .guest-status{margin:0;color:#fff;font-size:19px}
+.guest-form[data-sent] .guest-status:before{content:'✓';display:block;margin:0 auto 16px;width:46px;line-height:46px;border-radius:50%;background:var(--amber);color:#180a01;font-weight:bold}
+@media(max-width:970px){.guest-fields:not([hidden]){grid-template-columns:1fr;gap:18px}}
+@media(max-width:760px){
+ #podcast .split{grid-template-columns:minmax(0,1fr);gap:24px}
+ #podcast{background:radial-gradient(ellipse at 60% 65%,#ff6d1f14,transparent 65%)}
+ #podcast .tag{font-size:12px;letter-spacing:.09em}
+ #podcast .copy .guideLink{margin-top:19px}
+ .voice{height:60px;margin:16px 0 0}
+ .voice span{width:44px}
+ .voice canvas{left:38px;width:calc(100% - 38px)}
+ .guest-form{padding:clamp(16px,5vw,26px)}
+ .guest-form .guest-direct{font-size:14px}
+}

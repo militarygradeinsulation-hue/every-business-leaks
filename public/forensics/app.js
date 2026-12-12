@@ -75,7 +75,7 @@ function calculator(){
  const sectionsByOldHash=new Map([
   ['#top','home'],['#leak','method'],['#fix','services'],['#proof','reports'],
   ['#work','reports'],['#pricing','services'],['#deliverables','services'],
-  ['#experience','about'],['#podcast','about'],['#book','contact']
+  ['#experience','about'],['#book','contact']
  ])
  const restore=()=>{
   const target=sectionsByOldHash.get(location.hash)
@@ -242,3 +242,96 @@ function trefoil(canvas){
  size()
 }
 if($('.knot canvas'))trefoil($('.knot canvas'))
+
+// Keep a failed pitch in the form and offer the same text in the guest's email app.
+const guestForm=$('#guest-form')
+if(guestForm){
+ const fields=guestForm.querySelector('.guest-fields')
+ const button=guestForm.querySelector('button')
+ const label=button.querySelector('span')
+ const status=guestForm.querySelector('.guest-status')
+ const mail=guestForm.querySelector('.guest-direct a')
+ const direct=mail.href
+ mail.addEventListener('click',()=>{
+  const data=new FormData(guestForm)
+  const pitch=[data.get('story'),data.get('name'),data.get('email')].filter(Boolean).join('\n\n')
+  mail.href=pitch ? direct+'&body='+encodeURIComponent(pitch) : direct
+ })
+ guestForm.addEventListener('submit',async event=>{
+  event.preventDefault()
+  if(button.disabled||fields.hidden)return
+  const body=new URLSearchParams(new FormData(guestForm))
+  const idle=label.textContent
+  button.disabled=true
+  label.textContent='Sending…'
+  status.textContent=''
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),20000)
+  try{
+   const response=await fetch(guestForm.action,{
+    method:'POST',headers:{Accept:'application/json'},body,signal:controller.signal
+   })
+   const result=await response.json()
+   if(typeof result.message!=='string')throw new Error('Unexpected response')
+   if(response.ok&&result.sent===true){
+    guestForm.reset()
+    guestForm.dataset.sent='true'
+    fields.hidden=true
+    mail.href=direct
+   }
+   status.textContent=result.message
+  }catch{
+   status.textContent='We couldn’t confirm your submission. Try again or email your story directly.'
+  }finally{
+   clearTimeout(timeout)
+   button.disabled=false
+   label.textContent=idle
+   status.focus({preventScroll:true})
+   status.scrollIntoView({block:'nearest'})
+  }
+ })
+}
+
+function soundWave(canvas){
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ let w,h,frame,visible=false,time=1,last=0
+ function draw(){
+  ctx.clearRect(0,0,w,h)
+  ctx.globalCompositeOperation='lighter'
+  for(let i=0;i<26;i++){
+   const p=i/25
+   ctx.beginPath()
+   for(let x=0;x<=w;x+=2){
+    const t=x/w
+    const envelope=Math.sin(t*Math.PI)**1.2
+    const y=h*(.5+envelope*(.29*Math.sin(t*15-time+2.6*p)+.13*Math.cos(t*27+time*.6+p*4)))
+    ctx.lineTo(x,y)
+   }
+   ctx.strokeStyle=i%5===0?'#ffae6469':'#f8532438'
+   ctx.lineWidth=i%5===0?1.1:.8
+   ctx.stroke()
+  }
+ }
+ function tick(now){
+  if(now-last>=40){time+=Math.min(.06,(now-last)/1000);last=now;draw()}
+  frame=requestAnimationFrame(tick)
+ }
+ function play(){
+  cancelAnimationFrame(frame)
+  if(!visible||document.hidden)return
+  draw()
+  if(moving())frame=requestAnimationFrame(tick)
+ }
+ new ResizeObserver(()=>{
+  w=canvas.clientWidth;h=canvas.clientHeight
+  const dpr=Math.min(devicePixelRatio,2)
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
+  play()
+ }).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(canvas)
+ document.addEventListener('visibilitychange',play)
+ window.addEventListener('motionchange',play)
+ reduced.addEventListener('change',play)
+}
+if($('.voice canvas'))soundWave($('.voice canvas'))

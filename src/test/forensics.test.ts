@@ -76,4 +76,28 @@ describe("Business forensics marketing pages", () => {
     }
     expect(marketingDocument("/portal").status).toBe(404);
   });
+
+  it("invites podcast guests on the homepage and links back from each guide", async () => {
+    const doc = await page("/");
+    expect(doc.querySelector('nav a[href="#podcast"]')).toBeTruthy();
+    const form = doc.querySelector(
+      '#podcast form[method="post"][action="/podcast-guest"]',
+    );
+    expect(form).toBeTruthy();
+    for (const name of ["name", "email", "story"]) {
+      expect(
+        form?.querySelector('[name="' + name + '"][required]'),
+      ).toBeTruthy();
+    }
+    expect(
+      form?.querySelector(
+        'a[href^="mailto:aetheris.technology@outlook.com?subject=Podcast"]',
+      ),
+    ).toBeTruthy();
+    for (const guide of guides) {
+      const article = await page("/" + guide.slug);
+      expect(article.querySelector('nav a[href="/#podcast"]')).toBeTruthy();
+      expect(article.querySelector('footer a[href="/#podcast"]')).toBeTruthy();
+    }
+  });
 });

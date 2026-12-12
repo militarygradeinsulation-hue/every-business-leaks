@@ -57,7 +57,7 @@ describe("Homepage stays focused without Walk In Knowing and public examples", (
     expect(doc.querySelector('.desktop-nav a[href="#work"]')).toBeNull();
     expect(doc.querySelector('.mobile-nav a[href="#work"]')).toBeNull();
     expect(doc.querySelector("main")?.textContent).not.toContain("Walk in knowing.");
-    expect(file("src/routes/index.tsx")).not.toContain("mounts.people");
+    expect(file("src/routes/archive.tsx")).not.toContain("mounts.people");
     expect(file("src/site/portfolio-enhancements.ts")).not.toContain("renderMindprintWork");
   });
 
@@ -340,7 +340,7 @@ describe("Client deliverables and focused investigation areas", () => {
   });
 
   it("removes the active builds section without breaking reports, people, and pricing portals", () => {
-    const route = file("src/routes/index.tsx");
+    const route = file("src/routes/archive.tsx");
     expect(doc.querySelector("#build-gallery")).toBeNull();
     expect(doc.querySelector("#systems-motion-carousel")).toBeNull();
     expect(doc.querySelector(".build-reel-card")).toBeNull();

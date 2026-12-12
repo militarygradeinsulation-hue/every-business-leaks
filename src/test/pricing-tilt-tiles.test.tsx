@@ -47,10 +47,9 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(component).toContain("onMouseLeave={resetTilt}");
     expect(component).toContain("translateZ(50px)");
     expect(component).toContain("translateZ(40px)");
-    expect(component).not.toContain("JANE DOE");
-    expect(component).not.toContain("JOHN DOE");
-    expect(component).not.toContain("4590");
-    expect(component).not.toContain("7421");
+    // The archive uses business service labels in place of sample bank card details.
+    expect(component).not.toMatch(/\b[A-Z]+ DOE\b/);
+    expect(component).not.toMatch(/\b\d{4}\b/);
     expect(SERVICE_TILE_OPTIONS.every(item =>
       item.primaryCardImage.startsWith("https://images.unsplash.com/") &&
       item.secondaryCardImage.startsWith("https://images.unsplash.com/")
@@ -74,7 +73,7 @@ describe("Aetheris interactive floating pricing tiles", () => {
     expect(page.querySelector("#deliverables")).not.toBeNull();
     expect(page.querySelector("#gl")).not.toBeNull();
     expect(page.querySelector("#simC")).not.toBeNull();
-    const route = source("src/routes/index.tsx");
+    const route = source("src/routes/archive.tsx");
     expect(route).toContain("createPortal(");
     expect(route).toContain("<ServicePricingTiles />");
     expect(route).toContain("mounts.pricing");

@@ -1,0 +1,244 @@
+import estimates from './estimates.js'
+
+const $=selector=>document.querySelector(selector)
+const all=selector=>[...document.querySelectorAll(selector)]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const moving=()=>!reduced.matches&&!document.body.classList.contains('still')
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const home=!!$('.hero')
+const menu=$('#menu')
+const nav=$('#nav')
+
+function toggle(open){
+ nav.classList.toggle('show',open)
+ menu.setAttribute('aria-expanded',open)
+}
+menu.onclick=()=>toggle(!nav.classList.contains('show'))
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('show')){toggle(false);menu.focus()}})
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
+
+const configs=[
+ [['Unanswered leads per month',8,100,1,''],['Typical sale',2500,20000,100,'$'],['Close rate',20,100,1,'%']],
+ [['Monthly ad spend',8000,50000,100,'$'],['Spend with no linked sale',30,100,1,'%']],
+ [['Orders per month',300,2000,10,''],['Extra minutes per order',10,60,1,''],['Hourly labor cost',30,150,1,'$']]
+]
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+function calculator(){
+ const inputs=$('#inputs'), output=$('output'), scope=$('.scope')
+ const saved=configs.map(fields=>fields.map(f=>f[1]))
+ let current=-1
+ function trace(value){
+  const amp=clamp(Math.log10(1+value)*7,0,41)
+  let lines=''
+  for(let i=0;i<19;i++){
+   let d=''
+   for(let x=0;x<=280;x+=3){
+    const env=Math.exp(-(((x-145)/83)**2))
+    const y=55+env*(amp*Math.sin(.036*x+i*.16+current)+14*Math.cos(.053*x+i*.25))+(i-9)*.8
+    d+=(x?'L':'M')+x+' '+y.toFixed(1)
+   }
+   lines+=`<path opacity="${.28+i*.03}" d="${d}"/>`
+  }
+  scope.innerHTML=lines
+ }
+ function update(){
+  const labels=[]
+  const [a,b,c]=Array.from(inputs.querySelectorAll('input'),(el,j)=>{
+   const v=Number(el.value),unit=configs[current][j][4]
+   saved[current][j]=v
+   const label=unit==='$'?money(v):v.toLocaleString('en-US')+unit
+   labels.push(label)
+   el.setAttribute('aria-valuetext',label)
+   el.previousElementSibling.textContent=label
+   el.style.setProperty('--value',(v/Number(el.max)*100)+'%')
+   return v
+  })
+  const result=[a*b*c/100,a*b/100,a*b*c/60][current]
+  if(current===2)labels[1]+=' ÷ 60'
+  $('#math').textContent=labels.join(' × ')
+  output.value=money(result)
+  trace(result)
+ }
+ function select(i){
+  if(current===i)return
+  current=i
+  const g=estimates[i]
+  all('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  all('#story article').forEach((a,j)=>a.hidden=j!==i)
+  $('#resultTitle').textContent=g.result
+  $('#note').textContent=g.basis
+  inputs.innerHTML=configs[i].map(([name,,max,step],j)=>`<label>${name}<strong aria-hidden="true"></strong><input type="range" min="0" max="${max}" step="${step}" value="${saved[i][j]}"></label>`).join('')
+  update()
+ }
+ // Keep bookmarks and referral links from the previous homepage useful.
+ const sectionsByOldHash=new Map([
+  ['#top','home'],['#leak','method'],['#fix','services'],['#proof','reports'],
+  ['#work','reports'],['#pricing','services'],['#deliverables','services'],
+  ['#experience','about'],['#podcast','about'],['#book','contact']
+ ])
+ const restore=()=>{
+  const target=sectionsByOldHash.get(location.hash)
+  if(target){
+   history.replaceState(history.state,'','#'+target)
+   document.getElementById(target).scrollIntoView({behavior:'instant'})
+   return
+  }
+  const i=estimates.findIndex(g=>location.hash==='#'+g.area.toLowerCase())
+  if(i<0)return
+  select(i)
+  $('#method').scrollIntoView({behavior:'instant'})
+ }
+ inputs.addEventListener('input',update)
+ $('#reset').onclick=()=>{
+  all('#inputs input').forEach((el,j)=>el.value=configs[current][j][1])
+  update()
+ }
+ all('[data-area]').forEach(el=>el.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  const i=+el.dataset.area,hash='#'+estimates[i].area.toLowerCase()
+  if(location.hash!==hash)history.pushState(null,'',hash)
+  select(i)
+  if(el.tagName==='A'){
+   all('.tabs button')[i].focus({preventScroll:true})
+   $('#method').scrollIntoView()
+  }
+ })
+ select(0)
+ restore()
+ window.addEventListener('hashchange',restore)
+}
+if(home){
+ calculator()
+ import('./motion.js')
+ const rateItems=all('.rates details')
+ const illuminate=()=>{
+  const index=rateItems.findIndex(item=>item.open)
+  all('.slice').forEach((item,i)=>item.classList.toggle('on',index===i))
+ }
+ rateItems.forEach(d=>d.addEventListener('toggle',illuminate))
+ illuminate()
+}
+
+// Keep offscreen scenes still. Scroll depth is tied to the actual viewport.
+const panes=all('.scene')
+const sections=all('nav a[href^="#"]')
+const header=$('header')
+const halo=$('.halo')
+let pending=false
+function drawScroll(){
+ pending=false
+ const height=innerHeight, progress=scrollY/Math.max(1,document.documentElement.scrollHeight-height)
+ const positions=panes.map(el=>el.getBoundingClientRect())
+ const motion=moving()
+ let current=''
+ for(let i=0;i<panes.length;i++){
+  const el=panes[i],rect=positions[i]
+  if(rect.top<height*.47&&rect.bottom>height*.29)current='#'+el.id
+  if(rect.top>height+150||rect.bottom< -150)continue
+  const phase=motion?clamp((height-rect.top*2-rect.height)/(height+rect.height),-1,1):0
+  el.style.setProperty('--phase',phase.toFixed(3))
+  el.style.setProperty('--step',(phase*(innerWidth<760?20:47)).toFixed(2)+'px')
+  el.style.setProperty('--turn',(phase*13).toFixed(2)+'deg')
+  if(el.id==='services')el.style.setProperty('--spread',motion?clamp(2.7+phase*4.5,0,5.6)+'%':'2%')
+ }
+ sections.forEach(el=>{
+  if(el.hash===current)el.setAttribute('aria-current','location')
+  else el.removeAttribute('aria-current')
+ })
+ if(motion)halo.style.transform='translateY('+Math.sin(scrollY*.002)*18+'vh)'
+ header.style.setProperty('--progress',clamp(progress,0,1))
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(drawScroll)}}
+for(const event of ['scroll','resize','load','motionchange','pageshow'])window.addEventListener(event,schedule,{passive:true})
+new ResizeObserver(schedule).observe(document.body)
+schedule()
+if(moving()&&'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){
+   e.target.classList.remove('waiting')
+   reveal.unobserve(e.target)
+  }
+ },{rootMargin:'0px 0px 20px'})
+ all('.reveal').forEach(el=>{
+  if(el.getBoundingClientRect().top>innerHeight){
+   el.classList.add('waiting')
+   reveal.observe(el)
+  }
+ })
+}
+const pointer=matchMedia('(hover:hover) and (pointer:fine)')
+all('.choices a,.glass,.btn,details').forEach(tile=>{
+ const clear=()=>{tile.style.removeProperty('--rx');tile.style.removeProperty('--ry')}
+ tile.addEventListener('pointermove',e=>{
+  if(!pointer.matches||!moving())return clear()
+  const rect=tile.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
+  tile.style.setProperty('--mx',x+'px')
+  tile.style.setProperty('--my',y+'px')
+  const angle=tile.hasAttribute('data-area')?9:tile.classList.contains('casefile')?6:tile.classList.contains('model')?1.6:0
+  if(!angle)return
+  tile.style.setProperty('--rx',angle*(.5-y/rect.height)+'deg')
+  tile.style.setProperty('--ry',angle*(x/rect.width-.5)+'deg')
+ })
+ tile.addEventListener('pointerleave',clear)
+ tile.addEventListener('pointercancel',clear)
+})
+
+// Particles travel along a trefoil. Orthogonal tangent frames keep each ring round.
+function trefoil(canvas){
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ const path=t=>[Math.sin(t)+2*Math.sin(2*t), Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)]
+ const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+ const unit=v=>{const d=Math.hypot(...v);return v.map(n=>n/d)}
+ const points=[]
+ for(let i=0;i<256;i++){
+  const u=i*Math.PI/128,p=path(u),v=unit(path(u+.001).map((a,j)=>a-p[j]))
+  const normal=unit(cross(v,[0,0,1])),side=cross(normal,v)
+  for(let j=0;j<24;j++){
+   const a=j*Math.PI/12+3*u
+   const [x,y,z]=p.map((n,k)=>n+.47*(Math.cos(a)*normal[k]+Math.sin(a)*side[k]))
+   points.push([x,y,z,u,j%5===0])
+  }
+ }
+ let frame=0,visible=false,w,h,last=0,time=0
+ function size(){
+  const dpr=Math.min(devicePixelRatio,1.6)
+  w=canvas.clientWidth;h=canvas.clientHeight
+  canvas.width=w*dpr;canvas.height=h*dpr
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  if(visible)draw()
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h)
+  const yaw=.5+Math.sin(time*.44)*.58,tilt=.49+.13*Math.cos(time*.31),rot=.42+time*.12
+  const X=Math.cos(yaw),Y=Math.sin(yaw),T=Math.cos(tilt),U=Math.sin(tilt),A=Math.cos(rot),B=Math.sin(rot)
+  ctx.globalCompositeOperation='lighter'
+  for(const [x,y,z,u,hot] of points){
+   const a=x*X-z*Y,b=x*Y+z*X,c=y*T-b*U,depth=b*T+y*U
+   const scale=h*1.28/(10-depth)
+   const pulse=Math.pow(Math.max(0,Math.cos(u*3-time*2.35)),9)
+   const r=clamp((hot?1.55:.97)+depth*.2+pulse*.82,.5,3)*Math.min(1.2,w/420+.22)
+   ctx.globalAlpha=clamp(.44+depth*.11+pulse*.35,.15,1)
+   ctx.fillStyle=hot?'#ffb66e':'#ff681c'
+   ctx.fillRect(w*.48+(a*A-c*B)*scale,h*.5+(a*B+c*A)*scale,r,r)
+  }
+ }
+ function tick(now){
+  if(now-last>=32){time+=Math.min(.05,(now-last)/1000);last=now;draw()}
+  frame=requestAnimationFrame(tick)
+ }
+ function play(){
+  cancelAnimationFrame(frame)
+  if(!visible||document.hidden)return
+  draw()
+  if(moving())frame=requestAnimationFrame(tick)
+ }
+ new ResizeObserver(size).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(canvas)
+ document.addEventListener('visibilitychange',play)
+ window.addEventListener('motionchange',play)
+ size()
+}
+if($('.knot canvas'))trefoil($('.knot canvas'))

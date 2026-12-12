@@ -97,7 +97,7 @@ describe("Visitor-controlled carousel motion", () => {
 
 describe("Carousel portal mounts survive parent rerenders", () => {
   it("uses a memoized static HTML host instead of replacing the carousel mount points", () => {
-    const routeCode = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
+    const routeCode = readFileSync(resolve(process.cwd(), "src/routes/archive.tsx"), "utf8");
     expect(routeCode).toContain("const PortfolioHtml = memo(");
     expect(routeCode).toContain("<PortfolioHtml />");
     expect(routeCode).toContain("createPortal(");

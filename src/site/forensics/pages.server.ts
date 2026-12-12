@@ -1,0 +1,309 @@
+import { guides, services, reports, faq } from "./content";
+import { goldenReports } from "@/site/portfolio-enhancements";
+import header from "./hero.html?raw";
+
+const root = "https://businessforensics.tech/";
+const email = "aetheris.technology@outlook.com";
+const phone = "+13173762110";
+const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
+const external = 'target="_blank" rel="noopener"';
+const logo = "/forensics/seal.jpg";
+const brand = "Aetheris Technology";
+const person = "Joseph Toney";
+const asset = (i: number) => `/forensics/industry-${i}.webp`;
+const icon = (name: string) =>
+  `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
+const book = (text = "Book a free call") =>
+  `<a class="btn" ${external} href="${calendar}">${icon("calendar")}${text}</a>`;
+const baseHeader = header
+  .slice(0, header.indexOf('<section class="hero">'))
+  .replaceAll(/(<a\b[^>]*?href=")#/g, "$1/#")
+  .replace('class="skip" href="/#home"', 'class="skip" href="#home"');
+const org = {
+  "@type": "Organization",
+  "@id": root + "#organization",
+  name: brand,
+  url: root,
+  logo: root + logo.slice(1),
+  email,
+  telephone: phone,
+  founder: { "@id": root + "#founder" },
+  sameAs: ["https://www.youtube.com/@BusinessForensicArchitect"],
+  description:
+    "Veteran owned business forensics and systems development company. Aetheris investigates missed sales, marketing spend and repeated work.",
+};
+const founder = {
+  "@type": "Person",
+  "@id": root + "#founder",
+  name: person,
+  jobTitle: "Founder",
+  worksFor: { "@id": org["@id"] },
+  url: root + "#about",
+};
+const site = {
+  "@type": "WebSite",
+  "@id": root + "#website",
+  url: root,
+  name: brand,
+  publisher: { "@id": org["@id"] },
+  inLanguage: "en-US",
+};
+function head(
+  title: string,
+  description: string,
+  graph: unknown[],
+  slug = "",
+  image = "forensics/business-forensics.jpg",
+  alt = "A human profile in copper light, Aetheris Business Forensics",
+) {
+  const url = root + slug;
+  return `<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title.replaceAll("&", "&amp;")}</title>
+<meta name="description" content="${description}">
+<meta name="google-site-verification" content="-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8">
+<meta name="author" content="Aetheris Technology">
+<meta name="theme-color" content="#060607">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/forensics/favicon.png"><link rel="apple-touch-icon" href="/forensics/favicon.png">
+<meta property="og:type" content="${slug ? "article" : "website"}">
+<meta property="og:site_name" content="Aetheris Technology">
+<meta property="og:title" content="${title.replaceAll("&", "&amp;")}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${root + image}">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title.replaceAll("&", "&amp;")}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${root + image}">
+<meta name="twitter:image:alt" content="${alt}">
+<link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
+</head>`;
+}
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#questions">FAQ</a><a href="/#home">Home</a></div></footer>
+<script type="module" src="/forensics/app.js"></script>
+</body></html>`;
+const contact = `<section id="contact" class="end scene">
+  <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>
+  <div class="wrap reveal">
+    <div class="tag">Free call · 20 minutes</div>
+    <h2>What part of work<br><em>came home with you?</em></h2>
+    <p>Maybe it’s the quote you meant to send. Maybe it’s the job you have to do twice tomorrow. Bring that one example. Leave with a first step you can take, even if you never hire us.</p>
+    <div class="actions">${book()}<a class="btn outline" href="mailto:${email}?subject=Can%20we%20look%20at%20a%20problem%20in%20my%20business%3F">${icon("mail")}Email Aetheris</a></div>
+    <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a href="mailto:${email}">${email}</a></div>
+  </div>
+</section>`;
+const title = "Business Forensics for Sales, Marketing & Operations | Aetheris";
+const description =
+  "Find out where leads go unanswered, ad spend goes untracked and work gets repeated. Try the calculator, read a sample report or book a free 20 minute call.";
+const graph = [
+  {
+    "@type": "WebPage",
+    "@id": root + "#page",
+    url: root,
+    name: title,
+    description,
+    isPartOf: { "@id": site["@id"] },
+    about: { "@id": org["@id"] },
+    inLanguage: "en-US",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: root + "forensics/business-forensics.jpg",
+    },
+    hasPart: [
+      { "@id": root + "#questions" },
+      ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
+    ],
+  },
+  {
+    "@type": "Service",
+    "@id": root + "#services",
+    name: "Business forensics and systems implementation",
+    provider: { "@id": org["@id"] },
+    url: root + "#services",
+    serviceType: [
+      "Business process analysis",
+      "Sales process audit",
+      "Marketing attribution analysis",
+      "Workflow automation",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Aetheris services",
+      itemListElement: services.map(([name, price, description], i) => ({
+        "@type": "Offer",
+        url: root + "#services",
+        name,
+        description: price + ". " + description,
+        itemOffered: { "@type": "Service", name, description },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "USD",
+          minPrice: [2500, 10000, 25000, 1500][i],
+          maxPrice: [7500, 25000, undefined, 5000][i],
+        },
+      })),
+    },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": root + "#questions",
+    url: root + "#questions",
+    mainEntity: faq.map(([name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  },
+];
+const sampleReports = reports.map((entry) => {
+  const source = goldenReports.find((report) => report.area === entry.area);
+  if (!source) throw new Error("Missing sample PDF for " + entry.area);
+  return {
+    ...entry,
+    company: source.company,
+    href: source.href,
+    len: source.pages,
+  };
+});
+
+const homepage =
+  head(title, description, graph) +
+  header +
+  `
+<section id="method" class="wrap split scene">
+ <div class="copy reveal">
+  <div class="tag">How business forensics works</div>
+  <div class="tabs" role="group" aria-label="Choose a business area">${guides.map((g, i) => `<button aria-controls="case-${i}" data-area="${i}" aria-pressed="${i === 0}">${g.area}</button>`).join("")}</div>
+  <div id="story" aria-live="polite">${guides.map((g, i) => `<article id="case-${i}" ${i ? "hidden" : ""}><h2>${g.headline}</h2><p>${g.story}</p><p>${g.trace}</p><a href="/${g.slug}" class="guideLink">${icon("book")}${g.link}</a></article>`).join("")}</div>
+ </div>
+ <div class="float reveal">
+  <div class="model glass">
+   <div class="result">
+    <div class="tag" id="resultTitle">Potential sales per month</div>
+    <output aria-live="polite" aria-labelledby="resultTitle">$4,000</output>
+    <svg class="scope" viewBox="0 0 280 110" aria-hidden="true"></svg>
+    <div id="math">8 × $2,500 × 20%</div>
+   </div>
+   <div id="inputs"></div>
+   <p id="note">This is an example. Change the inputs to estimate your own exposure.</p>
+   <noscript><p>Enable JavaScript to adjust the inputs. Each guide below includes a worked example.</p></noscript>
+   <div class="calculatorActions"><a class="link" href="${calendar}" ${external}>${icon("calendar")}Discuss my numbers</a><button id="reset" type="button">Reset example</button></div>
+  </div>
+ </div>
+</section>
+<section class="band scene" id="reports"><div class="wrap chapter">
+ <div class="opening reveal"><div><div class="tag">Sample reports</div><h2>See what the<br><em>records reveal.</em></h2></div>
+ <p>Open an original business forensics report. Check the evidence behind each recommendation. The financial figures are estimates. Use company records to check them.</p></div>
+ <div class="covers">${sampleReports
+   .map(
+     ({ company, field, href, len, question, summary, alt }, i) => `
+  <div class="float reveal"><a class="casefile glass" ${external} href="${href}">
+  <div class="photo"><img loading="lazy" decoding="async" width="682" height="682" src="${asset(i)}" alt="${alt}"><span>${field}</span></div>
+  <div class="paper"><div class="firm">${company}</div><h3>${question}</h3><p>${summary}</p><strong>${icon("file")}Read report <small>PDF · ${len} pages</small></strong></div>
+  </a></div>`,
+   )
+   .join("")}</div>
+</div></section>
+<section id="services" class="wrap chapter scene">
+ <div class="opening reveal"><div><div class="tag">Services and pricing</div><h2>One fix at a time.</h2></div><p>Start with a single process. Take the plan back to your team, or have us build and test the change with you.</p></div>
+ <div class="servicegrid">
+ <div class="core" role="img" aria-label="Four suspended glass layers light up as you explore assessment, testing, implementation and support.">
+ <div class="assembly">${services.map((s, i) => `<img class="slice s${i}" style="--z:${i - 1.5}" width="1050" height="1312" alt="" loading="lazy" decoding="async" src="/forensics/assembly.webp">`).join("")}<i class="beam"></i></div></div>
+ <div class="rates reveal">${services.map(([name, price, body], i) => `<details name="services" ${i === 0 ? "open" : ""}><summary>${name}<span>${price}</span></summary><p>${body}</p></details>`).join("")}
+ <p class="fine">Scope determines the price. We quote software, API usage, third party fees and additional work separately.</p></div>
+ </div>
+</section>
+<section class="band scene" id="about"><div class="wrap split">
+ <div class="copy reveal"><div class="tag">Behind Aetheris</div>
+ <h2>Joseph Toney</h2><div class="byline">Founder · U.S. Marine Corps veteran</div>
+ <p>I led Marines in Iraq. I ran construction crews, made payroll and built software. I know what it feels like to shut the truck door at the end of the day and still have the whole job in your head.</p>
+ <p>When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.</p>
+ <p class="statement">Both did their jobs. <em>Where did the work go?</em></p>
+ <a class="guideLink" ${external} href="https://www.youtube.com/@BusinessForensicArchitect">${icon("play")}Watch The ExtraOrdinary Podcast</a>
+ </div>
+ <div class="orbits"><div class="orbitStage"><i></i><i></i><i></i><span class="seal medallion"><img src="${logo}" alt="Aetheris Business Forensics seal" loading="lazy" width="1390" height="1536"></span></div></div>
+</div></section>
+<section id="questions" class="wrap split scene">
+ <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
+ <div class="knot" aria-hidden="true"><canvas></canvas></div></div>
+ <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+</section>
+<section class="wrap resources"><h2>Guides for your team</h2><div>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>
+${contact}</main>${footer}`;
+const documents = new Map<string, string>([["/", homepage]]);
+for (const [i, g] of guides.entries()) {
+  const path = g.slug,
+    url = root + path,
+    headerTitle = g.title + " | Aetheris Technology";
+  const article = {
+    "@type": "Article",
+    "@id": url + "#article",
+    url,
+    headline: g.title,
+    description: g.description,
+    mainEntityOfPage: url,
+    publisher: { "@id": org["@id"] },
+    author: { "@id": org["@id"] },
+    image: root + asset(i).slice(1),
+    inLanguage: "en-US",
+    isPartOf: { "@id": site["@id"] },
+  };
+  const crumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: root },
+      { "@type": "ListItem", position: 2, name: g.title, item: url },
+    ],
+  };
+  documents.set(
+    "/" + path,
+    head(
+      headerTitle,
+      g.description,
+      [article, crumbs],
+      path,
+      asset(i).slice(1),
+      reports[g.media].alt,
+    ) +
+      baseHeader +
+      `
+ <article class="guide">
+  <div class="wrap split guideHead">
+   <div><a class="tag" href="/#method">${g.area} guide</a><h1>${g.title}</h1><p>${g.intro}</p>
+   <div class="actions"><a class="btn" href="/#${g.area.toLowerCase()}">Use the calculator</a></div></div>
+   <div class="guideArt"><img src="${asset(i)}" alt="${reports[g.media].alt}" width="682" height="682"></div>
+  </div>
+  <div class="reading">
+   <div class="tag">Field notes from Aetheris</div><h2>${g.focus}</h2>
+   ${g.steps.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join("")}
+   <aside class="example glass"><h3>${g.question}</h3><strong>${g.example}</strong><p>${g.interpretation}</p><a class="guideLink" href="/#${g.area.toLowerCase()}">Try your own numbers</a></aside>
+   <h3>One thing to check today</h3><p>${g.takeaway}</p>
+   <div class="resources"><h3>Related guides</h3>${guides
+     .filter((other) => other !== g)
+     .map(
+       (other) =>
+         `<a class="guideLink" href="/${other.slug}">${icon("book")}${other.title}</a>`,
+     )
+     .join("")}</div>
+  </div>
+ </article>${contact}</main>${footer}`,
+  );
+}
+
+// The marketing pages are complete HTML documents. Keep the portal and all
+// application routes on the existing React shell, without sharing global CSS.
+export function marketingDocument(path: string): Response {
+  const html = documents.get(path);
+  if (!html) return new Response("Not found", { status: 404 });
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+    },
+  });
+}

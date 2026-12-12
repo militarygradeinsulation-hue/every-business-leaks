@@ -172,7 +172,7 @@ function SeoWorkspace() {
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <Button asChild variant="ghost" className="px-0 font-bold">
-            <Link to="/">
+            <Link reloadDocument to="/">
               <ArrowLeft /> AETHERIS
             </Link>
           </Button>

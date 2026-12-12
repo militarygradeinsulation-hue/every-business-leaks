@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { sendTemplateEmail } from "./email-templates/send-email";
+import {
+  EmailDeliveryError,
+  sendTemplateEmail,
+  type EmailDeliveryDiagnostics,
+} from "./email-templates/send-email";
 import { guestMailto, inbox } from "@/site/forensics/contact";
 
 const details = z.object({
@@ -24,9 +28,23 @@ const messages = {
   503: "We couldn’t confirm your submission. Try again or email your story directly.",
 } as const;
 
-function respond(request: Request, status: keyof typeof messages) {
+function respond(
+  request: Request,
+  status: keyof typeof messages,
+  diagnostics?: EmailDeliveryDiagnostics,
+) {
   const message = messages[status];
-  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  const headers: Record<string, string> = {
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex",
+  };
+  if (status === 503 && diagnostics) {
+    headers["X-Podcast-Delivery-Stage"] = diagnostics.stage;
+    headers["X-Podcast-Delivery-Category"] = diagnostics.category;
+    if (diagnostics.providerStatus !== undefined) {
+      headers["X-Podcast-Provider-Status"] = String(diagnostics.providerStatus);
+    }
+  }
   if (request.headers.get("accept")?.includes("application/json")) {
     return Response.json(
       { sent: status === 200, message },
@@ -129,9 +147,22 @@ export async function submitGuestInquiry(request: Request): Promise<Response> {
       replyTo: email,
       idempotencyKey: "podcast-" + id,
     });
-    return respond(request, result.sent ? 200 : 503);
-  } catch {
-    // Never log a guest's contact information or story.
-    return respond(request, 503);
+    return result.sent
+      ? respond(request, 200)
+      : respond(request, 503, result.diagnostics);
+  } catch (error) {
+    if (error instanceof EmailDeliveryError) {
+      return respond(request, 503, error);
+    }
+    // Failures before the mail helper also expose only a fixed stage label.
+    const diagnostics: EmailDeliveryDiagnostics = {
+      stage: "prepare_delivery",
+      category: "other",
+    };
+    console.error("[podcast-guest]", {
+      event: "podcast_guest_failed",
+      ...diagnostics,
+    });
+    return respond(request, 503, diagnostics);
   }
 }

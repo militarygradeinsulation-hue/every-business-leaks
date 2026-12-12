@@ -96,11 +96,13 @@ interface OutgoingMail {
  * delivers for a sender domain that is verified and Active in its dashboard,
  * so an unset or unverified EMAIL_SENDER_DOMAIN returns 403 from the provider.
  */
-type Transport = 'lovable' | 'mailgun' | 'resend'
+type Transport = 'lovable' | 'mailgun' | 'resend' | 'gmail'
 
 function selectTransport(): Transport {
   const explicit = process.env['EMAIL_TRANSPORT']
-  if (explicit === 'lovable' || explicit === 'mailgun' || explicit === 'resend') return explicit
+  if (explicit === 'lovable' || explicit === 'mailgun' || explicit === 'resend' || explicit === 'gmail') return explicit
+  // The owner's connected Gmail account sends notifications without a verified sender domain.
+  if (process.env['GOOGLE_MAIL_API_KEY'] && process.env['LOVABLE_API_KEY']) return 'gmail'
   if (process.env['MAILGUN_API_KEY']) return 'mailgun'
   if (process.env['RESEND_API_KEY']) return 'resend'
   return 'lovable'
@@ -127,6 +129,47 @@ async function sendWithMailgun(mail: OutgoingMail) {
     body: form,
   })
   if (!response.ok) throw new EmailDeliveryError('provider', httpCategory(response.status), response.status)
+}
+
+const b64 = (s: string) =>
+  btoa(Array.from(new TextEncoder().encode(s), (b) => String.fromCharCode(b)).join(''))
+const mimeHeader = (v: string) => (/^[\x20-\x7E]*$/.test(v) ? v : `=?UTF-8?B?${b64(v)}?=`)
+const noBreaks = (v: string) => v.replace(/[\r\n]+/g, ' ')
+
+async function sendWithGmail(mail: OutgoingMail) {
+  const boundary = crypto.randomUUID()
+  const lines = [
+    // Gmail fills in the connected account's address; only the display name is set here.
+    `From: ${mimeHeader(SITE_NAME)}`,
+    `To: ${noBreaks(mail.to)}`,
+    `Subject: ${mimeHeader(noBreaks(mail.subject))}`,
+    ...(mail.replyTo ? [`Reply-To: ${noBreaks(mail.replyTo)}`] : []),
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    `--${boundary}`,
+    'Content-Type: text/plain; charset="UTF-8"',
+    'Content-Transfer-Encoding: base64',
+    '',
+    b64(mail.text),
+    `--${boundary}`,
+    'Content-Type: text/html; charset="UTF-8"',
+    'Content-Transfer-Encoding: base64',
+    '',
+    b64(mail.html),
+    `--${boundary}--`,
+  ]
+  const raw = b64(lines.join('\r\n')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  const response = await fetch('https://connector-gateway.lovable.dev/google_mail/gmail/v1/users/me/messages/send', {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${process.env['LOVABLE_API_KEY']}`,
+      'x-connection-api-key': process.env['GOOGLE_MAIL_API_KEY']!,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ raw }),
+  })
+  if (!response.ok) throw new EmailDeliveryError('provider', httpCategory(response.status), safeProviderStatus(response.status))
 }
 
 async function sendWithResend(mail: OutgoingMail) {
@@ -191,7 +234,9 @@ export async function sendTemplateEmail(
       label: templateName,
     }
 
-    if (transport === 'mailgun') {
+    if (transport === 'gmail') {
+      await sendWithGmail(mail)
+    } else if (transport === 'mailgun') {
       await sendWithMailgun(mail)
     } else if (transport === 'resend') {
       await sendWithResend(mail)

@@ -37,6 +37,8 @@ function submit(
 describe("Podcast guest inquiries", () => {
   beforeEach(() => {
     vi.stubEnv("LOVABLE_API_KEY", "test-placeholder");
+    vi.stubEnv("GOOGLE_MAIL_API_KEY", "");
+    vi.stubEnv("EMAIL_TRANSPORT", "lovable");
     vi.stubGlobal("crypto", webcrypto);
     send.mockReset().mockResolvedValue({ success: true });
     renderer.mockReset();
@@ -185,5 +187,25 @@ describe("Podcast guest inquiries", () => {
     expect(await response.text()).not.toContain("private-crypto-sentinel");
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain("private-crypto-sentinel");
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe("Podcast guest inquiries through the connected Gmail account", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+  it("sends to the site inbox with the guest as reply-to", async () => {
+    vi.stubEnv("LOVABLE_API_KEY", "k");
+    vi.stubEnv("GOOGLE_MAIL_API_KEY", "g");
+    vi.stubEnv("EMAIL_TRANSPORT", "");
+    const fetcher = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await submit({}, { "cf-connecting-ip": "198.51.100.7" });
+    expect(response.status).toBe(200);
+    const raw = JSON.parse(fetcher.mock.calls[0]![1].body).raw as string;
+    const decoded = Buffer.from(raw.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString();
+    expect(decoded).toContain(`To: ${inbox}`);
+    expect(decoded).toContain(`Reply-To: ${pitch.email}`);
   });
 });

@@ -84,27 +84,38 @@ body::after {
 
 /* ---------- 2. Custom reticle pointer ---------- */
 
+/* Zero-size anchor placed at the pointer. The visual sits on the child so a
+   press can scale the glyph without scaling the anchor's own translate
+   (that combination pulled the reticle ~86px off the cursor). */
 .fx-pointer {
   position: fixed;
   left: 0;
   top: 0;
+  width: 0;
+  height: 0;
   z-index: 2147483001;
   pointer-events: none;
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
   opacity: 0;
   transition: opacity .25s;
   will-change: transform;
+}
+
+.fx-pointer i {
+  position: absolute;
+  left: -23px;
+  top: -23px;
+  width: 46px;
+  height: 46px;
   background:
     linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 50% 0 / 1px 11px no-repeat,
     linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 50% 100% / 1px 11px no-repeat,
     linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 0 50% / 11px 1px no-repeat,
     linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 100% 50% / 11px 1px no-repeat;
   filter: drop-shadow(0 0 6px rgba(255, 106, 34, .55));
+  transition: scale .16s var(--fx-ease), background-size .16s var(--fx-ease);
 }
 
-.fx-pointer::after {
+.fx-pointer i::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -117,12 +128,11 @@ body::after {
   box-shadow: 0 0 8px 1px rgba(255, 122, 51, .8);
 }
 
-.fx-pointer.is-hot {
-  transform-origin: center;
+.fx-pointer.is-hot i {
   background-size: 1px 16px, 1px 16px, 16px 1px, 16px 1px;
 }
 
-.fx-pointer.is-hot::after { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: transparent; border: 1px solid #fff3e6; }
+.fx-pointer.is-hot i::after { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: transparent; border: 1px solid #fff3e6; }
 
 /* halo that trails the pointer */
 .fx-glow {
@@ -140,8 +150,9 @@ body::after {
   transition: transform .55s var(--fx-ease), opacity .4s;
 }
 
-.fx-pointer.is-press { transform-origin: center; scale: .82 }
-.fx-pointer.is-press::after { background: var(--fx-copper); }
+/* press feedback scales the child only, so the anchor stays on the cursor */
+.fx-pointer.is-press i { scale: .82 }
+.fx-pointer.is-press i::after { background: var(--fx-copper); }
 
 html.fx-cursor,
 html.fx-cursor * { cursor: none !important }

@@ -82,11 +82,13 @@ function head(
 <meta name="twitter:image" content="${root + image}">
 <meta name="twitter:image:alt" content="${alt}">
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
+<link rel="stylesheet" href="/forensics/futurist.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
 const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
+<script src="/forensics/futurist.js" defer></script>
 </body></html>`;
 const contact = `<section id="contact" class="end scene">
   <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>

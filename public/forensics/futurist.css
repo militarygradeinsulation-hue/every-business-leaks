@@ -1,0 +1,792 @@
+/* =========================================================================
+   AETHERIS — FORENSIC INSTRUMENT SURFACE
+   Additive upgrade layer for businessforensics.tech
+   Drop-in: does not require markup changes. Remove the <link> to revert.
+   Design intent: not neon sci-fi — a precision instrument. Hairlines, live
+   telemetry, measured motion. Copper = human signal. White = machine truth.
+   ========================================================================= */
+
+:root {
+  --fx-copper: var(--o, #ff7028);
+  --fx-copper-hi: #ffb27a;
+  --fx-line: rgba(255, 145, 84, .18);
+  --fx-line-soft: rgba(255, 255, 255, .07);
+  --fx-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --fx-ease: cubic-bezier(.16, .84, .3, 1);
+  --fx-rail: 0;
+}
+
+::selection { background: var(--fx-copper); color: #0a0502; }
+
+html { scrollbar-color: #4a2a18 #0a0a0b; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0b; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff7a33, #8a3d15);
+  border: 3px solid #0a0a0b;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: #ff8f4c; }
+
+/* ---------- 1. Ambient surface: grain, scanlines, drifting heat ---------- */
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+/* film grain */
+body::before {
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fx-grain 6s steps(5) infinite;
+}
+
+/* phosphor scanlines, extremely faint */
+body::after {
+  opacity: .38;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, .05) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+@keyframes fx-grain {
+  0%   { transform: translate3d(0, 0, 0) }
+  20%  { transform: translate3d(-8px, 4px, 0) }
+  40%  { transform: translate3d(6px, -6px, 0) }
+  60%  { transform: translate3d(-4px, -4px, 0) }
+  80%  { transform: translate3d(5px, 6px, 0) }
+  100% { transform: translate3d(0, 0, 0) }
+}
+
+.fx-aurora {
+  position: fixed;
+  inset: -30vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 78% 30%, rgba(190, 74, 18, .16), transparent 70%),
+    radial-gradient(closest-side at 18% 78%, rgba(120, 48, 18, .13), transparent 70%);
+  will-change: transform;
+  animation: fx-drift 46s ease-in-out infinite alternate;
+}
+
+@keyframes fx-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1) }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.06) }
+}
+
+/* ---------- 2. Custom reticle pointer ---------- */
+
+.fx-pointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483001;
+  pointer-events: none;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  opacity: 0;
+  transition: opacity .25s;
+  will-change: transform;
+  background:
+    linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 50% 0 / 1px 11px no-repeat,
+    linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 50% 100% / 1px 11px no-repeat,
+    linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 0 50% / 11px 1px no-repeat,
+    linear-gradient(var(--fx-copper-hi), var(--fx-copper-hi)) 100% 50% / 11px 1px no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 106, 34, .55));
+}
+
+.fx-pointer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
+  border-radius: 50%;
+  background: #fff3e6;
+  box-shadow: 0 0 8px 1px rgba(255, 122, 51, .8);
+}
+
+.fx-pointer.is-hot {
+  transform-origin: center;
+  background-size: 1px 16px, 1px 16px, 16px 1px, 16px 1px;
+}
+
+.fx-pointer.is-hot::after { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: transparent; border: 1px solid #fff3e6; }
+
+/* halo that trails the pointer */
+.fx-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  z-index: 2147482002;
+  pointer-events: none;
+  opacity: .5;
+  background: radial-gradient(closest-side, rgba(255, 108, 40, .13), transparent 72%);
+  will-change: transform;
+  transition: transform .55s var(--fx-ease), opacity .4s;
+}
+
+.fx-pointer.is-press { transform-origin: center; scale: .82 }
+.fx-pointer.is-press::after { background: var(--fx-copper); }
+
+html.fx-cursor,
+html.fx-cursor * { cursor: none !important }
+html.fx-cursor input,
+html.fx-cursor textarea,
+html.fx-cursor select { cursor: text !important }
+
+/* ---------- 3. HUD frame ---------- */
+
+.fx-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: none;
+  font: 500 10px/1 var(--fx-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255, 190, 150, .55);
+}
+
+.fx-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid rgba(255, 145, 84, .38);
+}
+.fx-corner.tl { top: 13px; left: 13px; border-top-width: 1px; border-left-width: 1px }
+.fx-corner.tr { top: 13px; right: 13px; border-top-width: 1px; border-right-width: 1px }
+.fx-corner.bl { bottom: 13px; left: 13px; border-bottom-width: 1px; border-left-width: 1px }
+.fx-corner.br { bottom: 13px; right: 13px; border-bottom-width: 1px; border-right-width: 1px }
+
+.fx-hud-left,
+.fx-hud-right {
+  position: absolute;
+  bottom: 14px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  opacity: .5;
+  transition: opacity .4s;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+@media (min-width: 1280px) {
+  .fx-hud-left, .fx-hud-right { display: flex }
+}
+.fx-hud.fx-end .fx-hud-left,
+.fx-hud.fx-end .fx-hud-right { opacity: 0 }
+.fx-hud-left { left: 16px }
+.fx-hud-right { right: 16px }
+.fx-hud-right b,
+.fx-hud-left b { color: rgba(255, 196, 158, .85); font-weight: 500; font-variant-numeric: tabular-nums }
+
+.fx-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7dffb0;
+  box-shadow: 0 0 8px #4dff92;
+  animation: fx-pulse 2.4s ease-in-out infinite;
+}
+@keyframes fx-pulse { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+
+/* top scroll progress hairline */
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 2147483002;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #7a3410, var(--fx-copper) 55%, #ffe6cc);
+  box-shadow: 0 0 10px rgba(255, 112, 40, .5);
+}
+
+/* ---------- 4. Section rail ---------- */
+
+.fx-rail {
+  position: fixed;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  font: 500 9.5px/1 var(--fx-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+@media (min-width: 1280px) { .fx-rail { display: flex } }
+
+.fx-rail::before {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(255, 255, 255, .12);
+}
+.fx-rail::after {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 8px;
+  width: 1px;
+  height: calc((100% - 16px) * var(--fx-rail));
+  background: linear-gradient(var(--fx-copper), #ffd0ab);
+  box-shadow: 0 0 7px rgba(255, 112, 40, .8);
+}
+
+.fx-rail a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  color: rgba(255, 255, 255, .34);
+  transition: color .3s;
+}
+.fx-rail a i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: #0a0a0b;
+  flex-shrink: 0;
+  transition: border-color .3s, box-shadow .3s, background .3s;
+  z-index: 1;
+}
+.fx-rail a span {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+.fx-rail:hover a span { opacity: 1; transform: none }
+.fx-rail a[aria-current] { color: #ffd3b4 }
+.fx-rail a[aria-current] i {
+  background: var(--fx-copper);
+  border-color: #ffc9a4;
+  box-shadow: 0 0 0 3px rgba(255, 112, 40, .16), 0 0 14px rgba(255, 112, 40, .9);
+}
+
+/* ---------- 5. Header ---------- */
+
+header {
+  background: linear-gradient(#050505, rgba(5, 5, 5, .86) 70%, rgba(5, 5, 5, .6));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+#nav a {
+  position: relative;
+  padding: 6px 0;
+}
+#nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--fx-copper);
+  box-shadow: 0 0 8px rgba(255, 112, 40, .6);
+  transition: transform .35s var(--fx-ease);
+}
+#nav a:hover::after,
+#nav a[aria-current="location"]::after { transform: scaleX(1) }
+
+.logo span:last-child { position: relative }
+
+/* ---------- 6. Tag chips + section indices ---------- */
+
+.tag {
+  font-family: var(--fx-mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: #ffa877;
+}
+.tag::before { width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--fx-copper)) }
+
+.fx-tagged::before { display: none !important }
+
+.fx-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0;
+  padding: 4px 7px 3px;
+  border: 1px solid rgba(255, 145, 84, .28);
+  border-radius: 3px;
+  color: #ff9a5c;
+  font: 600 9.5px/1 var(--fx-mono);
+  letter-spacing: .16em;
+  background: rgba(255, 112, 40, .05);
+}
+
+/* ---------- 7. Hero ---------- */
+
+.hero h1 { position: relative }
+.hero h1::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  height: 38%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(180deg, transparent, rgba(255, 150, 90, .10) 55%, rgba(255, 228, 205, .20), transparent);
+  animation: fx-h1-scan 1.7s .25s var(--fx-ease) 1 both;
+}
+@keyframes fx-h1-scan {
+  0%   { transform: translateY(-60%); opacity: 0 }
+  18%  { opacity: 1 }
+  100% { transform: translateY(300%); opacity: 0 }
+}
+
+.hero h1 em {
+  text-shadow: 0 0 46px rgba(255, 112, 40, .28);
+}
+
+/* hero frame + ruler */
+.fx-frame-v {
+  position: absolute;
+  inset: 3% 1.5% 3% 47%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .9;
+}
+.fx-frame-v i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(255, 150, 92, .4);
+}
+.fx-frame-v i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px }
+.fx-frame-v i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px }
+.fx-frame-v i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px }
+.fx-frame-v i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px }
+
+.fx-ruler {
+  position: absolute;
+  right: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 150, 92, .55) 0 1px, transparent 1px 11px) right top / 6px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) right top / 1px 100% no-repeat;
+  opacity: .55;
+}
+
+.fx-annot {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font: 500 9px/1.5 var(--fx-mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255, 196, 158, .62);
+  white-space: nowrap;
+}
+.fx-annot::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 34px;
+  height: 1px;
+  background: rgba(255, 150, 92, .55);
+}
+.fx-annot.a1 { right: 4%; top: 16% }
+.fx-annot.a2 { left: 48%; bottom: 17% }
+.fx-annot.a2::before { width: 60px }
+
+/* telemetry strip under CTAs */
+.fx-tel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  margin-top: 38px;
+  border-top: 1px solid var(--fx-line-soft);
+  padding-top: 15px;
+  font: 500 10px/1 var(--fx-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8d8885;
+  max-width: 540px;
+}
+.fx-tel span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.fx-tel span + span { border-left: 1px solid var(--fx-line-soft) }
+.fx-tel span:first-child { padding-left: 0 }
+.fx-tel b { color: #ffbd93; font-weight: 500 }
+.fx-tel .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6dffa6;
+  box-shadow: 0 0 7px #2fe07a;
+  animation: fx-pulse 2s ease-in-out infinite;
+}
+
+/* scroll cue removed — the HUD depth readout carries this signal */
+
+/* ---------- 8. Ticker ---------- */
+
+.fx-ticker {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid rgba(255, 145, 84, .16);
+  background:
+    linear-gradient(90deg, #0b0b0c, #100d0b 50%, #0b0b0c);
+  padding: 11px 0;
+  z-index: 2;
+}
+.fx-ticker::before,
+.fx-ticker::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+.fx-ticker::before { left: 0; background: linear-gradient(90deg, #0b0b0c, transparent) }
+.fx-ticker::after { right: 0; background: linear-gradient(270deg, #0b0b0c, transparent) }
+
+.fx-track {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee 52s linear infinite;
+}
+.fx-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font: 500 10.5px/1 var(--fx-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #7e7a78;
+  white-space: nowrap;
+}
+.fx-track span b { color: #b9b2ad; font-weight: 500 }
+.fx-track span::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: rgba(255, 112, 40, .7);
+}
+@keyframes fx-marquee { to { transform: translateX(-50%) } }
+
+/* ---------- 9. Section entry scan ---------- */
+
+.scene { position: relative }
+
+.scene.fx-in::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 176, 128, .65), rgba(255, 255, 255, .9), rgba(255, 176, 128, .65), transparent);
+  box-shadow: 0 0 18px 1px rgba(255, 112, 40, .35);
+  animation: fx-sweep 1.5s var(--fx-ease) 1 both;
+}
+@keyframes fx-sweep {
+  0%   { transform: translateY(0); opacity: 0 }
+  12%  { opacity: 1 }
+  100% { transform: translateY(var(--fx-h, 600px)); opacity: 0 }
+}
+
+/* ---------- 10. Glass: specular sweep + corner brackets ---------- */
+
+.glass:after {
+  background:
+    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 172, 103, .16), transparent),
+    radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .10), transparent 70%);
+}
+
+.fx-brackets {
+  position: absolute;
+  inset: 10px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .75;
+}.fx-brackets i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid rgba(255, 158, 106, .55);
+}
+.fx-brackets i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px }
+.fx-brackets i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px }
+.fx-brackets i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px }
+.fx-brackets i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px }
+
+/* ---------- 11. Calculator console ---------- */
+
+.fx-console {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 78% 18%, #000, transparent 82%);
+  mask-image: radial-gradient(ellipse 90% 70% at 78% 18%, #000, transparent 82%);
+}
+
+.fx-live {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 9px/1 var(--fx-mono);
+  letter-spacing: .2em;
+  color: #ffbf97;
+  padding: 5px 8px 4px;
+  border: 1px solid rgba(255, 145, 84, .3);
+  border-radius: 3px;
+  background: rgba(20, 10, 6, .7);
+  pointer-events: none;
+}
+
+.model .result .tag { padding-right: 104px }
+.fx-live i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6dffa6;
+  box-shadow: 0 0 7px #2fe07a;
+  animation: fx-pulse 1.8s ease-in-out infinite;
+}
+
+#math {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 22px;
+}
+#math::before {
+  content: '\25B8';
+  color: var(--fx-copper);
+  font-size: 11px;
+}
+#math::after {
+  content: '';
+  width: 7px;
+  height: 13px;
+  background: rgba(255, 176, 128, .8);
+  animation: fx-caret 1.25s steps(1) infinite;
+  margin-left: 1px;
+}
+@keyframes fx-caret { 0%, 55% { opacity: 1 } 56%, 100% { opacity: 0 } }
+
+output.fx-flash { animation: fx-flash .5s ease-out }
+@keyframes fx-flash {
+  0% { color: #fff6ee; text-shadow: 0 0 26px rgba(255, 150, 90, .9) }
+  100% { color: inherit }
+}
+
+/* sliders: instrument ticks behind the track */
+#inputs input {
+  background-image: none;
+}
+#inputs label { position: relative }
+
+/* ---------- 12. Report cards: reticle on the photo ---------- */
+
+.photo .fx-reticle {
+  position: absolute;
+  inset: 9px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background:
+    linear-gradient(rgba(255, 200, 160, .95), rgba(255, 200, 160, .95)) 50% 0 / 1px 9px no-repeat,
+    linear-gradient(rgba(255, 200, 160, .95), rgba(255, 200, 160, .95)) 50% 100% / 1px 9px no-repeat,
+    linear-gradient(rgba(255, 200, 160, .95), rgba(255, 200, 160, .95)) 0 50% / 9px 1px no-repeat,
+    linear-gradient(rgba(255, 200, 160, .95), rgba(255, 200, 160, .95)) 100% 50% / 9px 1px no-repeat;
+}
+.photo .fx-reticle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 185, .9), transparent);
+  box-shadow: 0 0 12px rgba(255, 140, 70, .7);
+  animation: fx-photo-scan 3.4s var(--fx-ease) infinite;
+}
+@keyframes fx-photo-scan {
+  0%, 8% { top: 4%; opacity: 0 }
+  18% { opacity: 1 }
+  82% { opacity: 1 }
+  92%, 100% { top: 96%; opacity: 0 }
+}
+.casefile:hover .fx-reticle,
+.casefile:focus-visible .fx-reticle { opacity: 1 }
+
+.casefile .photo span {
+  border-color: rgba(255, 255, 255, .28);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+/* ---------- 13. Services / assembly ---------- */
+
+.fx-ring {
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 72%,
+    rgba(255, 140, 70, .34) 82%,
+    rgba(255, 255, 255, .5) 86%,
+    transparent 90% 100%
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent 71%, #000 72%, #000 73%, transparent 74%);
+  mask-image: radial-gradient(closest-side, transparent 71%, #000 72%, #000 73%, transparent 74%);
+  animation: fx-orbit 18s linear infinite;
+  opacity: .45;
+}
+@keyframes fx-orbit { to { transform: rotate(360deg) } }
+
+details summary { position: relative }
+
+/* ---------- 14. FAQ numbering ---------- */
+
+.fx-q {
+  display: inline-block;
+  margin-right: 10px;
+  color: rgba(255, 145, 84, .55);
+  font: 500 11px/1 var(--fx-mono);
+  letter-spacing: .1em;
+  transform: translateY(-1px);
+}
+
+/* ---------- 15. End / contact ---------- */
+
+.end { position: relative; overflow: hidden }
+.end::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: 90vw;
+  height: 70vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 104, 34, .18), transparent 70%);
+  animation: fx-breathe 8s ease-in-out infinite;
+}
+@keyframes fx-breathe { 0%, 100% { opacity: .55; transform: translateX(-50%) scale(.94) } 50% { opacity: 1; transform: translateX(-50%) scale(1.06) } }
+
+footer .wrap { border-top: 1px solid var(--fx-line-soft) }
+
+/* ---------- 16. Motion preferences ---------- */
+
+.still .fx-aurora,
+.still .fx-track,
+.still .fx-ring,
+.still body::before,
+.still #math::after { animation-play-state: paused !important }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .fx-aurora,
+  .fx-led,
+  .fx-ticker .fx-track,
+  .fx-ring,
+  #math::after,
+  .fx-reticle::after,
+  .end::before { animation: none !important }
+  .hero h1::after { display: none }
+  .fx-glow, .fx-pointer { display: none }
+  html.fx-cursor, html.fx-cursor * { cursor: auto !important }
+  .scene.fx-in::after { display: none }
+}
+
+/* ---------- 17. Small screens ---------- */
+
+@media (max-width: 1100px) {
+  .fx-annot, .fx-ruler, .fx-frame-v { display: none }
+}
+
+@media (max-width: 760px) {
+  .tag { letter-spacing: .15em; font-size: 10px }
+  .fx-hud-right, .fx-hud-left { display: none }
+  .fx-corner { width: 15px; height: 15px }
+  .fx-tel {
+    margin-top: 30px;
+    gap: 10px 0;
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+  .fx-tel span { padding: 0 11px }
+  .fx-idx { margin-right: 0; font-size: 9px; padding: 4px 6px 3px }
+  .fx-ticker { padding: 9px 0 }
+  .fx-track span { font-size: 9.5px; letter-spacing: .18em; gap: 18px; padding-right: 18px }
+  .fx-live { top: 10px; right: 10px; font-size: 8px }
+  .model .result .tag { padding-right: 86px }
+}
+
+/* ---------- 18. Print ---------- */
+
+@media print {
+  .fx-hud, .fx-rail, .fx-glow, .fx-pointer, .fx-ticker,
+  .fx-frame-v, .fx-annot, .fx-progress, .fx-aurora { display: none !important }
+  body::before, body::after { display: none }
+}

@@ -326,3 +326,4 @@ nav a[aria-current]{color:#ff985b}
 #quick-fixes .fixrow{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1100px){#quick-fixes .fixrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#quick-fixes .fixrow{grid-template-columns:1fr}}
+.leader figcaption p+p{margin-top:12px}.leadstatement{font-size:20px!important;font-weight:700;color:#f2f2f4!important;margin-top:16px!important}.leadstatement em{font-style:normal;color:var(--o)}.leader .show-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}

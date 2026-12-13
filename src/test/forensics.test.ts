@@ -139,13 +139,17 @@ describe("Business forensics marketing pages", () => {
     expect(trust.competence.some(([h]) => h.startsWith(built + " systems built"))).toBe(true);
   });
 
-  it("shows Aetheris leadership right after the founder story", async () => {
+  it("shows Aetheris leadership with the founder story in the CEO card", async () => {
     const home = await page("/");
     const cards = home.querySelectorAll("#leadership .leader");
     expect(cards).toHaveLength(leaders.length);
     for (const card of cards) expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
-    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(order.indexOf("leadership")).toBe(order.indexOf("about") + 1);
+    expect(home.querySelector("#about")).toBeNull();
+    expect(home.querySelector('nav a[href="#leadership"]')).toBeTruthy();
+    const joseph = cards[0];
+    expect(joseph.textContent).toContain("Where did the work go?");
+    expect(joseph.querySelector('a[href="/podcast"]')).toBeTruthy();
+    expect(joseph.querySelector('a[href*="youtube.com"]')).toBeTruthy();
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

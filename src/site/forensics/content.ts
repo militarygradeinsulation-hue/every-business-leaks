@@ -389,6 +389,10 @@ export const leaders = [
     photo: "/forensics/leader-joseph.webp",
     alt: "Joseph Toney at home with his wife and three children",
     bio: "Marine Corps veteran. Built and exited two contracting companies. Leads every investigation and the method behind it.",
+    story: [
+      "I led Marines in Iraq. I ran construction crews, made payroll and built software. I know what it feels like to shut the truck door at the end of the day and still have the whole job in your head.",
+      "When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.",
+    ],
   },
   {
     name: "Braden",

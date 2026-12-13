@@ -1,4 +1,4 @@
-import { guides, services, reports, faq } from "./content";
+import { guides, services, reports, faq, quickFixes } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -88,7 +88,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -176,6 +176,29 @@ const sampleReports = reports.map((entry) => {
   };
 });
 
+const fixMail = (name: string) =>
+  `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
+const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
+ <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
+ <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a price and a start date.</p></div>
+ <div class="fixgroups">${quickFixes
+   .map(
+     ({ category, items }) => `<div class="fixgroup reveal"><h3>${category}</h3><div class="fixrow">${items
+       .map(
+         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span>${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
+       )
+       .join("")}</div></div>`,
+   )
+   .join("")}</div>
+</section>
+<aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
+ <button type="button" class="fixclose" aria-label="Close">×</button>
+ <div class="tag">Quick fixes</div>
+ <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
+ <p>We can fix one small problem now. Fixed price. No contract.</p>
+ <a class="btn" href="#quick-fixes">See quick fixes</a>
+</aside>`;
+
 const homepage =
   head(title, description, graph) +
   header +
@@ -223,6 +246,7 @@ const homepage =
  <p class="fine">Scope determines the price. We quote software, API usage, third party fees and additional work separately.</p></div>
  </div>
 </section>
+${quickFixSection}
 <section class="band scene" id="about"><div class="wrap split">
  <div class="copy reveal"><div class="tag">Behind Aetheris</div>
  <h2>Joseph Toney</h2><div class="byline">Founder · U.S. Marine Corps veteran</div>

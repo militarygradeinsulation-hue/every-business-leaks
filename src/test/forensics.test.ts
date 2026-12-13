@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingDocument } from "@/site/forensics/pages.server";
-import { guides } from "@/site/forensics/content";
+import { guides, quickFixes } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", ...guides.map((guide) => "/" + guide.slug)];
@@ -77,6 +77,24 @@ describe("Business forensics marketing pages", () => {
       ).toBeTruthy();
     }
     expect(marketingDocument("/portal").status).toBe(404);
+  });
+
+  it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {
+    const home = await page("/");
+    expect(home.querySelector('nav a[href="#quick-fixes"]')).toBeTruthy();
+    const cards = home.querySelectorAll("#quick-fixes .fixcard");
+    expect(cards.length).toBe(
+      quickFixes.reduce((n, group) => n + group.items.length, 0),
+    );
+    for (const card of cards) {
+      expect(
+        card.querySelector('a[href^="mailto:aetheris.technology@outlook.com?subject=Quick%20fix"]'),
+      ).toBeTruthy();
+    }
+    const nudge = home.querySelector("#fixnudge");
+    expect(nudge?.hasAttribute("hidden")).toBe(true);
+    expect(nudge?.querySelector("button.fixclose")).toBeTruthy();
+    expect(nudge?.querySelector('a[href="#quick-fixes"]')).toBeTruthy();
   });
 
   it("invites podcast guests on /podcast and links to it from every page", async () => {

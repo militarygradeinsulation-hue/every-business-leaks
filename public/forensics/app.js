@@ -337,3 +337,37 @@ function soundWave(canvas){
  reduced.addEventListener('change',play)
 }
 if($('.voice canvas'))soundWave($('.voice canvas'))
+
+// Show the quick-fix card once per visitor: after 60% scroll or on exit intent.
+const nudge=$('#fixnudge')
+if(nudge){
+ const key='aetheris-fixnudge'
+ let seen=false
+ try{seen=localStorage.getItem(key)==='1'}catch{}
+ const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
+ const fixes=$('#quick-fixes')
+ const show=()=>{
+  if(seen)return
+  const r=fixes.getBoundingClientRect()
+  if(r.top<innerHeight&&r.bottom>0)return
+  seen=true
+  remember()
+  nudge.hidden=false
+  requestAnimationFrame(()=>nudge.classList.add('show'))
+  removeEventListener('scroll',onScroll)
+  document.removeEventListener('mouseout',onExit)
+ }
+ const hide=()=>{nudge.classList.remove('show');setTimeout(()=>nudge.hidden=true,350)}
+ const onScroll=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight
+  if(max>0&&scrollY/max>=.6)show()
+ }
+ const onExit=e=>{if(!e.relatedTarget&&e.clientY<=0)show()}
+ if(!seen){
+  addEventListener('scroll',onScroll,{passive:true})
+  document.addEventListener('mouseout',onExit)
+ }
+ nudge.querySelector('.fixclose').addEventListener('click',hide)
+ nudge.querySelector('a').addEventListener('click',hide)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
+}

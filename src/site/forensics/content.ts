@@ -207,3 +207,47 @@ export const faq = [
     "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
   ],
 ] as const;
+
+// Fixed-scope work a buyer can order without a contract. Set price to a
+// string such as "$750" to show it; null shows "Request a price".
+export const quickFixes = [
+  {
+    category: "Scans",
+    items: [
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", null],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", null],
+    ],
+  },
+  {
+    category: "Reports",
+    items: [
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", null],
+    ],
+  },
+  {
+    category: "Analytics",
+    items: [
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", null],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", null],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", null],
+    ],
+  },
+  {
+    category: "Website Edits",
+    items: [
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", null],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", null],
+    ],
+  },
+  {
+    category: "System Builds",
+    items: [
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", null],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", null],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", null],
+    ],
+  },
+] as const satisfies readonly {
+  category: string;
+  items: readonly (readonly [string, string, string | null])[];
+}[];

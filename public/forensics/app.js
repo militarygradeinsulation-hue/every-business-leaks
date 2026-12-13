@@ -78,6 +78,8 @@ function calculator(){
   ['#experience','about'],['#book','contact']
  ])
  const restore=()=>{
+  // The podcast moved to its own page.
+  if(location.hash==='#podcast'){location.replace('/podcast');return}
   const target=sectionsByOldHash.get(location.hash)
   if(target){
    history.replaceState(history.state,'','#'+target)

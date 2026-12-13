@@ -104,7 +104,7 @@ const contact = `<section id="contact" class="end scene">
 </section>`;
 const title = "Business Forensics for Commercial Trade Contractors | Aetheris";
 const description =
-  "For mechanical, electrical, roofing and plumbing contractors: find where bid requests go unanswered, spend goes untracked and office-to-field work gets repeated. Book a free 20 minute call.";
+  "For $5M to $50M mechanical, HVAC, electrical, roofing, plumbing and fire protection contractors: find where bids, spend and field work leak. Book a free 20 minute call.";
 const graph = [
   {
     "@type": "WebPage",

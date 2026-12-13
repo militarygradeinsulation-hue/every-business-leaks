@@ -13,4 +13,8 @@
 - [x] Analyze supplied evidence through AI Gateway with prioritized actionable output.
 - [x] Add evidence previews, priority filters, limitations, and report export.
 - [x] Test input/access rules (23 tests pass), verify a real AI Gateway response, and confirm preview build health.
-- [ ] Verify signed-in administrator analysis, export, and desktop/mobile layout end to end — blocked because the newly saved administrator password and session key are not available in the sandbox preview environment.
+- [x] Recheck saved credentials and refresh the supervised preview; sign-in now identifies the administrator password configuration blocker explicitly.
+- [x] Verify missing credentials, missing session configuration, wrong-password rejection, and signed-out/stale-session AI protection in tests.
+- [ ] Refresh the administrator password — the secure update form was declined; existing credentials remain unchanged.
+- [ ] Restore verified access to BusinessForensics.tech for the linked Aetheris Google account — Google's current property list reports it as unverified.
+- [ ] Verify signed-in analysis using real query/page exports, report export, and desktop/mobile layout after the password and Google access blockers are resolved.

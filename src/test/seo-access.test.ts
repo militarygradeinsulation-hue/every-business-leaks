@@ -23,7 +23,7 @@ vi.mock("@tanstack/react-start/server", () => ({
   useSession: async () => ({ data: state.session, update: vi.fn(), clear: vi.fn() }),
 }));
 vi.mock("@/lib/seo/analysis.server", () => ({ runAnalysis: state.run }));
-import { analyzeSeo } from "@/lib/seo.functions";
+import { analyzeSeo, seoLogin, seoAccess } from "@/lib/seo.functions";
 const input = {
   site: "https://businessforensics.tech/",
   startDate: "2026-11-01",
@@ -51,6 +51,30 @@ function configure() {
   vi.stubEnv("SEO_SESSION_SECRET", "test-only-encryption-key-at-least-32-characters");
 }
 describe("AI analysis administrator boundary", () => {
+  it("keeps access locked when administrator credentials are unavailable", async () => {
+    vi.stubEnv("SEO_ADMIN_PASSWORD", "");
+    await expect(seoAccess()).resolves.toEqual({ admin: false });
+    await expect(seoLogin({ data: { password: "invalid-password" } })).rejects.toThrow(
+      "Administrator password configuration needs to be refreshed.",
+    );
+    expect(state.run).not.toHaveBeenCalled();
+  });
+  it("rejects sign-in when the encrypted session is not configured", async () => {
+    configure();
+    vi.stubEnv("SEO_SESSION_SECRET", "");
+    await expect(seoLogin({ data: { password } })).rejects.toThrow(
+      "Administrator session configuration needs to be refreshed.",
+    );
+    expect(state.run).not.toHaveBeenCalled();
+  });
+  it("rejects a wrong password without granting administrator access", async () => {
+    configure();
+    await expect(seoLogin({ data: { password: "invalid-password" } })).resolves.toEqual({
+      ok: false,
+    });
+    expect(state.session.admin).toBe(false);
+    expect(state.run).not.toHaveBeenCalled();
+  });
   it("does not call the model for a signed-out caller", async () => {
     configure();
     await expect(analyzeSeo({ data: input })).rejects.toThrow("Administrator sign-in required");

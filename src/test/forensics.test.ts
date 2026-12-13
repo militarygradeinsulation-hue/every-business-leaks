@@ -85,6 +85,10 @@ describe("Business forensics marketing pages", () => {
       expect(home.querySelectorAll("#" + group.slug + " .fixcard")).toHaveLength(group.items.length);
     }
     expect(home.querySelector('.hero a[href="/owner-score"]')).toBeTruthy();
+    const tiles = [...home.querySelectorAll(".choices a[data-area] > div")].map(
+      (d) => d.childNodes[0]?.textContent?.trim(),
+    );
+    expect([...tiles].sort()).toEqual(quickFixes.map((g) => g.problem).sort());
     for (const group of quickFixes) {
       const section = home.querySelector("#" + group.slug);
       expect(section?.querySelectorAll(".fixtools i")).toHaveLength(group.tools.length);

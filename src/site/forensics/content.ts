@@ -454,6 +454,8 @@ export const hireCompare = {
 
 // Live builds, each checked to load on 2026-12-13. [name, what it does, category, url, thumbnail]
 export const builds = [
+  ["Business X-Ray", "Private diagnostic that shows where a business may be losing money.", "Trades & operations", "https://aetherischip.app/", "/forensics/work/108.webp"],
+  ["Aetheris Command Dashboard", "CRM and ERP dashboard for pipeline, revenue and operations in one view.", "Trades & operations", "https://absolute-ledger-flow.lovable.app/", "/forensics/work/109.webp"],
   ["MindPrint", "Profiles a person from their public footprint so you know who you are talking to.", "Sales & marketing", "https://yourbrain.technology/", "/forensics/work/01.webp"],
   ["LedgerLine", "Bulk queue that processes and tracks media transcription jobs.", "Trades & operations", "https://whisper-flow-queue.lovable.app/", "/forensics/work/02.webp"],
   ["Bio-Pure Wastewater", "Site for a wastewater system that makes difficult land buildable.", "Websites & brands", "https://buildable-land-system.lovable.app/", "/forensics/work/03.webp"],
@@ -512,4 +514,10 @@ export const builds = [
   ["Stitch Video", "Creates videos in minutes.", "AI tools", "https://stitchvideobyaetheris.lovable.app", "/forensics/work/65.webp"],
   ["Atelier Curriculum", "Course platform built around industry leaders.", "Websites & brands", "https://ateliercurriculum.lovable.app", "/forensics/work/66.webp"],
   ["Digital Assets", "Management system for digital assets.", "Websites & brands", "https://digitalassetsbyaetheris.lovable.app", "/forensics/work/67.webp"],
+  ["Ask Intros", "Executive networking where both sides opt in before a warm introduction.", "Sales & marketing", "https://intros.today/", "/forensics/work/102.webp"],
+  ["TailorMail", "Outbound and ideal-customer intelligence workbench.", "Sales & marketing", "https://tailor-mail-studio.lovable.app/", "/forensics/work/107.webp"],
+  ["OncoMatrix", "Cancer research workspace with live AI lab agents and a shared log.", "AI tools", "https://oncomatrix.lovable.app/", "/forensics/work/103.webp"],
+  ["Centauri Part Maker", "Describe or photograph a part and get a dimensioned, 3D-printable model.", "AI tools", "https://braintoprint.lovable.app/", "/forensics/work/104.webp"],
+  ["Aetheris Bot Wars", "3D combat robot arena that runs in the browser.", "Websites & brands", "https://aetherisbotwars.lovable.app/", "/forensics/work/105.webp"],
+  ["Gaia Group Consulting", "Site for a consulting firm that aligns systems, people and process.", "Websites & brands", "https://thegaiagroup.lovable.app/", "/forensics/work/106.webp"],
 ] as const;

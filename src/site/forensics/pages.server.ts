@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -185,12 +185,24 @@ export const fixFrom =
       items.map(([, , price]) => Number(price.replace(/[^0-9.]/g, ""))),
     ),
   ).toLocaleString("en-US");
+function ctaButton(
+  [label, target]: readonly [string, string],
+  items: readonly (readonly [string, string, string, string])[],
+) {
+  if (target.startsWith("/")) return `<a class="btn" href="${target}">${label}</a>`;
+  const item = items.find(([name]) => name === target);
+  if (!item) throw new Error("Unknown quick fix for CTA: " + target);
+  return `<a class="btn" href="${fixMail(item[0])}">${icon("mail")}${label} · ${item[2]}</a>`;
+}
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
  <p>Founders, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> name the same three problems. Pick one fix below. Fixed price. No contract. We reply with a start date.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
-     ({ problem, slug, headline, body, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${problem}</h3><p class="fixlead"><strong>${headline}</strong> ${body}</p><div class="fixrow">${items
+     ({ problem, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${problem}</h3><p class="fixlead"><strong>${headline}</strong> ${body}</p>
+ <div class="fixtools"><span>Shows up in</span>${tools.map((t) => `<i>${t}</i>`).join("")}</div>
+ <div class="fixhow glass"><p><strong>How we fix it.</strong> ${fix}</p>${ctaButton(cta, items)}</div>
+ <div class="fixrow">${items
        .map(
          ([name, text, price, kind]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
        )
@@ -207,10 +219,18 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 
+const trustSection = `<section id="trust" class="wrap scene trust">
+ <div class="tag">Why owners trust Aetheris</div>
+ <div class="trustgrid">
+  <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
+  <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
+ </div>
+</section>`;
 const homepage =
   head(title, description, graph) +
   header +
   `
+${trustSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
   <div class="tag">How business forensics works</div>

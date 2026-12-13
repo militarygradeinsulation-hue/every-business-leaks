@@ -435,7 +435,7 @@ header {
   background: rgba(255, 150, 92, .55);
 }
 .fx-annot.a1 { right: 4%; top: 16% }
-.fx-annot.a2 { left: 48%; bottom: 17% }
+.fx-annot.a2 { left: max(48%, 760px); bottom: 17% }
 .fx-annot.a2::before { width: 60px }
 
 /* telemetry strip under CTAs */

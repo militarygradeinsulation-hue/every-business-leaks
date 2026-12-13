@@ -216,8 +216,11 @@ export const quickFixes = [
   {
     problem: "Owner bottleneck",
     slug: "owner-bottleneck",
-    headline: "You own a job, not an asset.",
-    body: "When every quote, call and decision runs through you, the company stops when you stop. Buyers and lenders see that risk and value the company lower.",
+    headline: "Everything lands on your desk.",
+    body: "Nobody decided what needs you and what does not. Quotes, change orders, purchase orders and customer problems all wait for you. The company stops when you stop.",
+    tools: ["Your inbox", "Your phone", "Text messages", "Quote approvals", "Change orders", "Purchase orders"],
+    fix: "We map who decides what, up to which dollar amount. Then we route each request in the tools you already use. Only owner-level decisions reach you.",
+    cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
       ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics"],
       ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build"],
@@ -226,10 +229,13 @@ export const quickFixes = [
     ],
   },
   {
-    problem: "Cost of existing",
-    slug: "cost-of-existing",
-    headline: "You pay for tools you do not use.",
-    body: "More software on a broken process makes the broken process faster. The best return is often in the spend you already have.",
+    problem: "Subscription tax",
+    slug: "subscription-tax",
+    headline: "You pay for tools nobody uses.",
+    body: "Seats and features sit unused. Ad and outreach spend does not tie to a signed contract. More software on a broken process only makes it fail faster.",
+    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier"],
+    fix: "We list every subscription and campaign. We check what your team uses and what brings in contracts. Then we cut, merge or fix each one.",
+    cta: ["Audit my stack", "Software Stack Audit"],
     items: [
       ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics"],
       ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan"],
@@ -238,10 +244,13 @@ export const quickFixes = [
     ],
   },
   {
-    problem: "Lying dashboards",
-    slug: "lying-dashboards",
-    headline: "Your dashboard is green. Jobs still leak.",
-    body: "Customers see one company. Inside, sales, office and field work in separate systems. The gaps between them do not show up in your reports.",
+    problem: "Broken handoffs",
+    slug: "broken-handoffs",
+    headline: "The job falls between your tools.",
+    body: "The lead is in the CRM. The quote is in a quoting tool. The job is in a field tool. Nobody owns the gap, and your reports do not show it.",
+    tools: ["Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Email", "Text messages"],
+    fix: "We trace one job through every tool and find where it drops. Then we connect the tools so the record moves with the job.",
+    cta: ["Trace one job", "Missed-Call Scan"],
     items: [
       ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan"],
       ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report"],
@@ -254,6 +263,11 @@ export const quickFixes = [
   slug: string;
   headline: string;
   body: string;
+  tools: readonly string[];
+  fix: string;
+  // [label, target]: a path starting with "/" links there; otherwise the
+  // name of a quick fix in this group, shown with its price.
+  cta: readonly [string, string];
   items: readonly (readonly [string, string, string, string])[];
 }[];
 
@@ -265,9 +279,26 @@ export const ownerQuestions = [
   ["Does a second layer of leaders make day-to-day decisions without you?", "owner-bottleneck"],
   ["Do your key customers have a working relationship with someone besides you?", "owner-bottleneck"],
   ["Could a new hire learn their job without shadowing you?", "owner-bottleneck"],
-  ["Are estimating, scheduling and invoicing written down so others can follow them?", "cost-of-existing"],
-  ["Does your team use most of the features in the software you pay for?", "cost-of-existing"],
-  ["Can you see pipeline, backlog and cash in one place without asking anyone?", "lying-dashboards"],
-  ["When you check a job yourself, does it match what your reports say?", "lying-dashboards"],
-  ["Does every new inquiry have one named owner and a backup?", "lying-dashboards"],
+  ["Are estimating, scheduling and invoicing written down so others can follow them?", "subscription-tax"],
+  ["Does your team use most of the features in the software you pay for?", "subscription-tax"],
+  ["Can you see pipeline, backlog and cash in one place without asking anyone?", "broken-handoffs"],
+  ["When you check a job yourself, does it match what your reports say?", "broken-handoffs"],
+  ["Does every new inquiry have one named owner and a backup?", "broken-handoffs"],
 ] as const;
+
+// Trust has two parts: competence (can they do it?) and warmth (are they on my side?).
+// Keep each line true and checkable.
+export const trust = {
+  competence: [
+    ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
+    ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
+    ["100+ businesses reviewed", "Traced marketing and lead flow for more than 100 companies before Aetheris."],
+    ["30+ AI systems in production", "Built for specialty manufacturing, commercial construction and aerospace."],
+  ],
+  warmth: [
+    ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],
+    ["We show our work", "Each number comes with the records behind it, so you can check it yourself."],
+    ["No contract on quick fixes", "Pay for one piece of work. Stop whenever you want."],
+    ["Plain answers", "We talk in jobs, quotes and crews, not jargon."],
+  ],
+} as const;

@@ -75,7 +75,8 @@ function calculator(){
  const sectionsByOldHash=new Map([
   ['#top','home'],['#leak','method'],['#fix','services'],['#proof','reports'],
   ['#work','reports'],['#pricing','services'],['#deliverables','services'],
-  ['#experience','about'],['#book','contact']
+  ['#experience','about'],['#book','contact'],
+  ['#cost-of-existing','subscription-tax'],['#lying-dashboards','broken-handoffs']
  ])
  const restore=()=>{
   // The podcast moved to its own page.

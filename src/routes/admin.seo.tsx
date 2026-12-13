@@ -105,8 +105,14 @@ function SeoWorkspace() {
       setPassword("");
       if (r.ok) setAdmin(true);
       else setError("Password not accepted.");
-    } catch {
-      setError("Sign-in could not complete. Please try again.");
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "";
+      setError(
+        message === "Administrator password configuration needs to be refreshed." ||
+          message === "Administrator session configuration needs to be refreshed."
+          ? message
+          : "Sign-in could not complete. Please try again.",
+      );
     } finally {
       setBusy(false);
     }

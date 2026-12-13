@@ -34,8 +34,10 @@ export const seoLogin = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ password: z.string().max(256) }).parse(d))
   .handler(async ({ data }) => {
     const expected = process.env["SEO_ADMIN_PASSWORD"] ?? "";
-    if (expected.length < 16 || (process.env["SEO_SESSION_SECRET"] ?? "").length < 32)
-      throw new Error("Administrator access is not configured yet.");
+    if (expected.length < 16)
+      throw new Error("Administrator password configuration needs to be refreshed.");
+    if ((process.env["SEO_SESSION_SECRET"] ?? "").length < 32)
+      throw new Error("Administrator session configuration needs to be refreshed.");
     if (!passwordMatches(data.password, expected)) return { ok: false };
     const session = await adminSession();
     await session.update({ admin: true, credentialHash: await fingerprint(expected) });

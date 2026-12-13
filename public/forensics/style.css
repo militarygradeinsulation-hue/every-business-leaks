@@ -377,3 +377,15 @@ nav a[aria-current]{color:#ff985b}
 @media (max-width:800px){.workgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.workgrid{grid-template-columns:1fr}}
 .workcard[hidden]{display:none!important}
+
+.workpage{padding-top:140px;padding-bottom:40px}.workpage h1{font-size:clamp(36px,4.6vw,64px);line-height:1.04;margin:14px 0 0}.workpage h1 em{color:var(--o);font-style:normal}
+.workpage .opening{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;align-items:end;margin-bottom:28px}
+.worktools{display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.worksearch input{width:min(460px,80vw);background:#0b0b0c;border:1px solid #ffffff2e;border-radius:999px;padding:12px 18px;color:#fff;font-size:15px}
+.workcount{color:#a9a9ad;font:600 12px/1 monospace;letter-spacing:.1em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.workpage .workgrid{content-visibility:auto}
+.worknone{color:#b9b9bd;margin:20px 0}.worknone a{color:var(--o)}
+.workpage .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+a.workmore{display:inline-flex;margin-top:18px}
+@media (max-width:760px){.workpage .opening{grid-template-columns:1fr}.workpage{padding-top:110px}}

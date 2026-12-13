@@ -234,7 +234,7 @@ const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
      ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
    )
    .join("")}</div>
- <details class="gtterms"><summary>Conditions</summary><ul>${guaranteeTerms.map((t) => `<li>${t}</li>`).join("")}</ul><p>We confirm the target and these terms in writing before any paid work starts.</p></details>
+ <details class="gtterms"><summary>The fine print, in plain words</summary><div class="gtgroups">${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}</div></details>
 </section>`;
 const homepage =
   head(title, description, graph) +

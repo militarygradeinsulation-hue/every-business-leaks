@@ -320,7 +320,7 @@ export const guarantees = [
   {
     name: "No leak, no fee",
     promise: "If we do not find a problem worth fixing, you do not pay.",
-    detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee.",
+    detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee. You give us every record on your kickoff checklist.",
     cta: null,
   },
   {
@@ -330,15 +330,46 @@ export const guarantees = [
     cta: null,
   },
 ] as const;
+// Plain-language terms, grouped so a client can find their part fast.
+// Fair to the client, and every claim is settled by logs, not opinion.
 export const guaranteeTerms = [
-  "Clocks start when we receive the access and records we ask for. A delay on your side pauses the clock.",
-  "We set up tracking before go-live. The system's own logs are the record for every KPI.",
-  "For KPI targets, the system stays live, with tracking on and settings unchanged by your team, for the full 90-day measurement window. Real change in a business takes about three months.",
-  "Your team follows through: the people we train complete the training, and the system handles at least 90% of the work it covers, shown in its usage logs.",
-  "No leak, no fee applies only when you give us the complete records we ask for.",
-  "You make a claim in writing within 14 days after the target date or the end of the 90-day window. We review the logs with you.",
-  "We get 14 days to fix a missed target before a refund.",
-  "After a refund on a system build, we turn off what we built.",
-  "Refunds cover our fee only. Software, phone number, text message and other third-party fees are not refundable.",
-  "One free scan and one guarantee claim per company.",
+  [
+    "What we promise",
+    [
+      "Before work starts, we both sign a one-page agreement with the target, the start date and how we measure it.",
+      "We set up tracking before go-live. You can see the logs at any time.",
+      "If the logs show we missed the target and you did your part, you get our fee back.",
+    ],
+  ],
+  [
+    "What we need from you",
+    [
+      "Pay the invoice in full and on time.",
+      "Give us the access and records on your kickoff checklist within 10 days. If they come late, the clock pauses for the same number of days.",
+      "Name one person on your team who answers our questions within 2 business days.",
+      "Have the people we train finish the training.",
+      "Use the system for at least 90% of the work it covers, as shown in its usage logs.",
+      "Keep the system on, with tracking on, for the full 90 days. Tell us before you change any setting.",
+    ],
+  ],
+  [
+    "How a claim works",
+    [
+      "Send a written claim within 14 days after the target date or the end of the 90-day window.",
+      "We review the logs with you within 5 business days.",
+      "If we missed and you did your part, we get 14 days to fix it. If it is still not met, we refund our fee within 10 business days.",
+      "After a refund, we turn off what we built.",
+    ],
+  ],
+  [
+    "What the guarantee does not cover",
+    [
+      "Software, phone number, text message, ad spend and other third-party costs.",
+      "Results that depend on things outside the system, such as your pricing, crews, market or staff changes.",
+      "Days when a third-party service, such as your phone carrier or CRM, is down. We leave those days out of the measurement.",
+      "Days when tracking was off or changed on your side. We leave those days out. If more than 10 days are missing, the guarantee ends.",
+      "Changes you ask for after we start. A change sets a new target date, which we agree on in writing.",
+      "More than the fee you paid for that fix. One free scan and one claim per company. The guarantee cannot be transferred.",
+    ],
+  ],
 ] as const;

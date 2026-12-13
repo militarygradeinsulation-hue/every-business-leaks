@@ -242,6 +242,10 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="leadgrid">${leaders
    .map(
      (leader) => `<figure class="leader glass reveal"><img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async"><figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
+       "linkedin" in leader
+         ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">Luka on LinkedIn</a></div>`
+         : ""
+     }${
        "story" in leader
          ? `${leader.story.map((p) => `<p>${p}</p>`).join("")}<p class="leadstatement">Both did their jobs. <em>Where did the work go?</em></p><div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a><a class="guideLink" href="/podcast">${icon("mail")}Be a guest</a></div>`
          : ""

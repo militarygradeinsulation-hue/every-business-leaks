@@ -401,4 +401,19 @@ export const leaders = [
     alt: "Braden with his wife and baby on a farm wagon ride",
     bio: "Runs operations and client delivery, so every fix ships on time and does what we promised.",
   },
+  {
+    name: "Dean Young",
+    role: "Chief of Sales",
+    photo: "/forensics/leader-dean.webp",
+    alt: "Dean Young, far right, out with friends",
+    bio: "Leads sales and the first conversation with every owner. Straight answers, no pitch.",
+  },
+  {
+    name: "Luka Salerno",
+    role: "Head of Media",
+    photo: "/forensics/leader-luka.webp",
+    alt: "Luka Salerno with his family in a park",
+    bio: "Runs the podcast, video and content, so owners can see how we think before they ever call us.",
+    linkedin: "https://www.linkedin.com/in/lukasalerno/",
+  },
 ] as const;

@@ -35,3 +35,4 @@ use the editor.
 - Keep SEO analysis in server-only helpers behind a separate encrypted administrator session; client portal access never authorizes AI spending or search analysis.
 - Validate separate query/page CSV exports and structured AI output with shared schemas; never infer query-to-page joins or indexing status from independent exports.
 - Use the generated AI Gateway SDK model declarations and server-side Responses calls for SEO recommendations; never expose credentials or call providers from the browser.
+- App email transport prefers the linked Gmail connector (GOOGLE_MAIL_API_KEY) when present; EMAIL_TRANSPORT overrides. Why: the workspace has no verified Lovable sender domain for this project.

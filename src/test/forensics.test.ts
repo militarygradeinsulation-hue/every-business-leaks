@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
-import { guides, ownerQuestions, quickFixes } from "@/site/forensics/content";
+import { guides, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
@@ -101,6 +101,17 @@ describe("Business forensics marketing pages", () => {
     const fixes = JSON.parse(score.getElementById("owner-fixes")?.textContent || "{}");
     expect(Object.keys(fixes).sort()).toEqual(quickFixes.map((g) => g.slug).sort());
     expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
+  });
+
+  it("shows competence and warmth near the top of the homepage", async () => {
+    const home = await page("/");
+    expect(home.querySelector(".trustline")?.textContent).toContain("No pitch");
+    const cols = home.querySelectorAll("#trust .trustcol");
+    expect(cols).toHaveLength(2);
+    expect(cols[0].querySelectorAll("li")).toHaveLength(trust.competence.length);
+    expect(cols[1].querySelectorAll("li")).toHaveLength(trust.warmth.length);
+    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
+    expect(order.indexOf("trust")).toBeLessThan(order.indexOf("method"));
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

@@ -285,3 +285,20 @@ export const ownerQuestions = [
   ["When you check a job yourself, does it match what your reports say?", "broken-handoffs"],
   ["Does every new inquiry have one named owner and a backup?", "broken-handoffs"],
 ] as const;
+
+// Trust has two parts: competence (can they do it?) and warmth (are they on my side?).
+// Keep each line true and checkable.
+export const trust = {
+  competence: [
+    ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
+    ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
+    ["100+ businesses reviewed", "Traced marketing and lead flow for more than 100 companies before Aetheris."],
+    ["30+ AI systems in production", "Built for specialty manufacturing, commercial construction and aerospace."],
+  ],
+  warmth: [
+    ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],
+    ["We show our work", "Each number comes with the records behind it, so you can check it yourself."],
+    ["No contract on quick fixes", "Pay for one piece of work. Stop whenever you want."],
+    ["Plain answers", "We talk in jobs, quotes and crews, not jargon."],
+  ],
+} as const;

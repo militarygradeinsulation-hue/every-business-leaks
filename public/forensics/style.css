@@ -284,3 +284,14 @@ nav a[aria-current]{color:#ff985b}
 .fixhow p{margin:0;max-width:720px;color:#c6c6c8;font-size:15px;line-height:1.55}.fixhow p strong{color:var(--o)}
 .fixhow .btn{white-space:nowrap}
 @media (max-width:760px){.fixhow .btn{width:100%;justify-content:center;white-space:normal}}
+
+.lead p.trustline{margin-top:8px;margin-bottom:-6px;font-size:15px;color:#e8e8ea;max-width:560px}
+.trust{padding:70px 0 30px}
+.trustgrid{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:18px}
+.trustcol h2{font-size:clamp(26px,2.6vw,38px);margin:0 0 18px}
+.trustcol:last-child h2{color:var(--o)}
+.trustcol ul{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.trustcol li{display:grid;gap:4px;padding-left:16px;border-left:2px solid #ffffff22}
+.trustcol:last-child li{border-left-color:var(--o)}
+.trustcol strong{color:#f2f2f4;font-size:17px}.trustcol span{color:#b9b9bd;font-size:15px;line-height:1.5}
+@media (max-width:760px){.trustgrid{grid-template-columns:1fr;gap:40px}}

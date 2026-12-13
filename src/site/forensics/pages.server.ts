@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -219,10 +219,18 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 
+const trustSection = `<section id="trust" class="wrap scene trust">
+ <div class="tag">Why owners trust Aetheris</div>
+ <div class="trustgrid">
+  <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
+  <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
+ </div>
+</section>`;
 const homepage =
   head(title, description, graph) +
   header +
   `
+${trustSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
   <div class="tag">How business forensics works</div>

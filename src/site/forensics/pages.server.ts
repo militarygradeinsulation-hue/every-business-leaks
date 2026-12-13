@@ -88,7 +88,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -222,7 +222,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
 const trustSection = `<section id="trust" class="wrap scene trust">
  <div class="tag">Why owners trust Aetheris</div>
  <div class="trustgrid">
-  <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
+  <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul><div class="partnerline"><img src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"><span>We build and fix systems on Lovable.</span></div></div>
   <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
  </div>
 </section>`;
@@ -392,12 +392,13 @@ const podcastGraph = [
 ];
 documents.set(
   "/podcast",
-  head(podcastTitle, podcastDescription, podcastGraph, "podcast") +
+  head(podcastTitle, podcastDescription, podcastGraph, "podcast", "forensics/extraordinary-podcast.webp", "The ExtraOrdinary Podcast logo") +
     baseHeader +
     `
 <section class="scene" id="podcast" aria-labelledby="guest-heading">
   <div class="wrap split">
     <div class="copy reveal">
+      <img class="podlogo" src="/forensics/extraordinary-podcast.webp" width="900" height="899" alt="The ExtraOrdinary Podcast logo: three hosts with the words Alignment. Decisions. Execution. Lead from the front." loading="eager" decoding="async">
       <div class="tag">The ExtraOrdinary Podcast</div>
       <h1 id="guest-heading">Be a guest on<br><em>the podcast.</em></h1>
       <p>Think of the moment you knew something had to change. What happened? What do you wish someone had told you that day?</p>

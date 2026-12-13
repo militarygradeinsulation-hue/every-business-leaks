@@ -40,7 +40,7 @@ const founder = {
   name: person,
   jobTitle: "Founder",
   worksFor: { "@id": org["@id"] },
-  url: root + "#about",
+  url: root + "#leadership",
   sameAs: linkedin,
 };
 const site = {
@@ -241,7 +241,11 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <p>We know what it costs when work comes home with you. That is why we fix the system, not just the symptom.</p></div>
  <div class="leadgrid">${leaders
    .map(
-     ({ name, role, photo, alt, bio }) => `<figure class="leader glass reveal"><img src="${photo}" width="1000" height="750" alt="${alt}" loading="lazy" decoding="async"><figcaption><h3>${name}</h3><div class="leadrole">${role}</div><p>${bio}</p></figcaption></figure>`,
+     (leader) => `<figure class="leader glass reveal"><img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async"><figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
+       "story" in leader
+         ? `${leader.story.map((p) => `<p>${p}</p>`).join("")}<p class="leadstatement">Both did their jobs. <em>Where did the work go?</em></p><div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a><a class="guideLink" href="/podcast">${icon("mail")}Be a guest</a></div>`
+         : ""
+     }</figcaption></figure>`,
    )
    .join("")}</div>
 </section>`;
@@ -295,17 +299,6 @@ ${trustSection}
 </section>
 ${quickFixSection}
 ${guaranteeSection}
-<section class="band scene" id="about"><div class="wrap split">
- <div class="copy reveal"><div class="tag">Behind Aetheris</div>
- <h2>Joseph Toney</h2><div class="byline">Founder · U.S. Marine Corps veteran</div>
- <p>I led Marines in Iraq. I ran construction crews, made payroll and built software. I know what it feels like to shut the truck door at the end of the day and still have the whole job in your head.</p>
- <p>When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.</p>
- <p class="statement">Both did their jobs. <em>Where did the work go?</em></p>
- <div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a>
- <a class="guideLink" href="/podcast">${icon("mail")}Be a guest</a></div>
- </div>
- <div class="orbits"><div class="orbitStage"><i></i><i></i><i></i><span class="seal medallion"><img src="${logo}" alt="Aetheris Business Forensics seal" loading="lazy" width="1390" height="1536"></span></div></div>
-</div></section>
 ${leadershipSection}
 <section id="questions" class="wrap split scene">
  <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>

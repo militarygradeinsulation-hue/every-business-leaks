@@ -187,7 +187,7 @@ export const fixFrom =
   ).toLocaleString("en-US");
 function ctaButton(
   [label, target]: readonly [string, string],
-  items: readonly (readonly [string, string, string, string])[],
+  items: readonly (readonly [string, string, string, string, string])[],
 ) {
   if (target.startsWith("/")) return `<a class="btn" href="${target}">${label}</a>`;
   const item = items.find(([name]) => name === target);
@@ -204,7 +204,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="fixhow glass"><p><strong>How we fix it.</strong> ${fix}</p>${ctaButton(cta, items)}</div>
  <div class="fixrow">${items
        .map(
-         ([name, text, price, kind]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
+         ([name, text, price, kind, target]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><p class="fixtarget"><strong>Guaranteed:</strong> ${target}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
        )
        .join("")}</div></div>`,
    )
@@ -228,13 +228,13 @@ const trustSection = `<section id="trust" class="wrap scene trust">
 </section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
- <p>We put our fee behind our work. If we do not find a problem, you do not pay. If what we build does not work, you get your money back.</p></div>
+ <p>We put our fee behind our work. Every promise has a number and a clock, and tracking logs settle every claim. If we miss, you get your money back.</p></div>
  <div class="gtgrid">${guarantees
    .map(
      ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
    )
    .join("")}</div>
- <details class="gtterms"><summary>Conditions</summary><ul>${guaranteeTerms.map((t) => `<li>${t}</li>`).join("")}</ul><p>We confirm the exact result and terms in writing before any paid work starts.</p></details>
+ <details class="gtterms"><summary>Conditions</summary><ul>${guaranteeTerms.map((t) => `<li>${t}</li>`).join("")}</ul><p>We confirm the target and these terms in writing before any paid work starts.</p></details>
 </section>`;
 const homepage =
   head(title, description, graph) +

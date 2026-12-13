@@ -209,7 +209,8 @@ export const faq = [
 ] as const;
 
 // Fixed-scope work a buyer can order without a contract, grouped by the three
-// problems owners name most. Each item: [name, description, price, kind].
+// problems owners name most. Each item: [name, description, price, kind, guaranteed target].
+// The target is a delivery time or a time-based KPI read from system logs.
 // Each price is a display string that starts with "$"; the nudge derives
 // "From $X" from these.
 export const quickFixes = [
@@ -222,10 +223,10 @@ export const quickFixes = [
     fix: "We map who decides what, up to which dollar amount. Then we route each request in the tools you already use. Only owner-level decisions reach you.",
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
-      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics"],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build"],
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build"],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build"],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 30 days."],
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 30 days."],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 30 days."],
     ],
   },
   {
@@ -237,10 +238,10 @@ export const quickFixes = [
     fix: "We list every subscription and campaign. We check what your team uses and what brings in contracts. Then we cut, merge or fix each one.",
     cta: ["Audit my stack", "Software Stack Audit"],
     items: [
-      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics"],
-      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan"],
-      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan"],
-      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit"],
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
+      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan", "Delivered within 7 business days of access."],
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan", "Delivered within 5 business days."],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit", "Draft within 5 business days. Live within 2 business days of your approval."],
     ],
   },
   {
@@ -252,10 +253,10 @@ export const quickFixes = [
     fix: "We trace one job through every tool and find where it drops. Then we connect the tools so the record moves with the job.",
     cta: ["Trace one job", "Missed-Call Scan"],
     items: [
-      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan"],
-      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report"],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics"],
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit"],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "Contact in 2 taps on a phone, and 98% of form submissions arrive, measured for 30 days."],
     ],
   },
 ] as const satisfies readonly {
@@ -268,7 +269,7 @@ export const quickFixes = [
   // [label, target]: a path starting with "/" links there; otherwise the
   // name of a quick fix in this group, shown with its price.
   cta: readonly [string, string];
-  items: readonly (readonly [string, string, string, string])[];
+  items: readonly (readonly [string, string, string, string, string])[];
 }[];
 
 // Owner Dependency Score. Answers: No = 0, Partly = 1, Yes = 2.
@@ -303,31 +304,36 @@ export const trust = {
   ],
 } as const;
 
-// Guarantees. Terms are summarized here and confirmed in writing before work starts.
+// Guarantees. Every promise is tied to a delivery time or a time-based KPI
+// read from tracking logs, so a claim is settled by data, not opinion.
 export const guarantees = [
   {
     name: "Free to start",
     promise: "The 20-minute call and a first-pass Leak Scan cost nothing.",
-    detail: "We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
+    detail: "One free scan per company. We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
     cta: ["Request a free Leak Scan", "Free Leak Scan"],
   },
   {
     name: "No leak, no fee",
     promise: "If we do not find a problem worth fixing, you do not pay.",
-    detail: "On an assessment or investigation, if we do not document at least three times our fee in yearly leakage, we refund our full fee.",
+    detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee.",
     cta: null,
   },
   {
     name: "Results guaranteed",
-    promise: "Each system we build does what we said it would do, or you get your money back.",
-    detail: "We agree on the result in writing before we start. If the system does not deliver it and we cannot fix it within 14 days, we refund our full fee.",
+    promise: "Each fix has a target. Miss it, and you get your money back.",
+    detail: "Every quick fix lists its target: a delivery time or a time-based KPI. Tracking logs are the record. If we miss the target and cannot fix it within 14 days, we refund our fee.",
     cta: null,
   },
 ] as const;
 export const guaranteeTerms = [
-  "You give us access to the records or systems we need within 10 days of the start.",
-  "We measure a starting baseline before work begins.",
-  "Your team uses the system as we set it up.",
-  "You make a claim within 30 days of delivery.",
-  "Software, phone number, text message and other third-party fees are not refundable.",
+  "Clocks start when we receive the access and records we ask for. A delay on your side pauses the clock.",
+  "We set up tracking before go-live. The system's own logs are the record for every KPI.",
+  "The system stays live, with tracking on and settings unchanged by your team, for the full 30-day measurement window.",
+  "No leak, no fee applies only when you give us the complete records we ask for.",
+  "You make a claim in writing within 14 days after the window ends. We review the logs with you.",
+  "We get 14 days to fix a missed target before a refund.",
+  "After a refund on a system build, we turn off what we built.",
+  "Refunds cover our fee only. Software, phone number, text message and other third-party fees are not refundable.",
+  "One free scan and one guarantee claim per company.",
 ] as const;

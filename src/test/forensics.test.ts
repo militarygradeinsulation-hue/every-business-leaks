@@ -122,6 +122,14 @@ describe("Business forensics marketing pages", () => {
     const home = await page("/");
     expect(home.querySelectorAll("#guarantee .gtcard")).toHaveLength(guarantees.length);
     expect(home.querySelector("#guarantee .gtterms li")).toBeTruthy();
+    for (const group of quickFixes) {
+      for (const [name, , , , target] of group.items) {
+        expect(target, name).toMatch(/within|measured for/);
+      }
+    }
+    expect(home.querySelectorAll("#quick-fixes .fixtarget")).toHaveLength(
+      quickFixes.reduce((n, g) => n + g.items.length, 0),
+    );
     expect(home.querySelector('nav a[href="#guarantee"]')).toBeTruthy();
     expect(home.querySelector('#guarantee a[href*="Free%20Leak%20Scan"]')).toBeTruthy();
     const archive = readFileSync("src/site/body.html", "utf8");

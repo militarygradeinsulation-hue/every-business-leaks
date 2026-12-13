@@ -308,3 +308,4 @@ nav a[aria-current]{color:#ff985b}
 @media (max-width:900px){.gtgrid{grid-template-columns:1fr}}
 .fixcard .fixtarget{font-size:13px;color:#c6c6c8;border-top:1px solid #ffffff14;padding-top:10px}.fixcard .fixtarget strong{color:var(--o)}
 .gtterms p{font-size:15px;color:#b9b9bd;margin:6px 0 0}
+.fixquote{font-size:clamp(24px,2.4vw,34px);font-weight:700;color:#f2f2f4;margin:4px 0 10px;line-height:1.15}

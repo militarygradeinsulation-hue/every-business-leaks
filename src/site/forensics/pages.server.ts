@@ -196,10 +196,10 @@ function ctaButton(
 }
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
- <p>Founders, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> name the same three problems. Pick one fix below. Fixed price. No contract. We reply with a start date.</p></div>
+ <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
-     ({ problem, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${problem}</h3><p class="fixlead"><strong>${headline}</strong> ${body}</p>
+     ({ problem, category, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${category}</h3><p class="fixquote">“${problem}.”</p><p class="fixlead"><strong>${headline}</strong> ${body}</p>
  <div class="fixtools"><span>Shows up in</span>${tools.map((t) => `<i>${t}</i>`).join("")}</div>
  <div class="fixhow glass"><p><strong>How we fix it.</strong> ${fix}</p>${ctaButton(cta, items)}</div>
  <div class="fixrow">${items

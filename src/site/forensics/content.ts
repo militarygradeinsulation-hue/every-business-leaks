@@ -215,12 +215,13 @@ export const faq = [
 // "From $X" from these.
 export const quickFixes = [
   {
-    problem: "Owner bottleneck",
+    problem: "It all runs through me",
+    category: "Owner bottleneck",
     slug: "owner-bottleneck",
-    headline: "Everything lands on your desk.",
-    body: "Nobody decided what needs you and what does not. Quotes, change orders, purchase orders and customer problems all wait for you. The company stops when you stop.",
-    tools: ["Your inbox", "Your phone", "Text messages", "Quote approvals", "Change orders", "Purchase orders"],
-    fix: "We map who decides what, up to which dollar amount. Then we route each request in the tools you already use. Only owner-level decisions reach you.",
+    headline: "You took Friday off and still approved three change orders from the truck.",
+    body: "Your PMs text you before they price an add. Your estimators wait for you to sign off on bids. Your best GCs only call your cell. You built a company that does millions a year, and it still cannot make a $5,000 decision without you.",
+    tools: ["Your cell phone", "Texts from PMs", "Bid sign-offs", "Change orders", "Purchase orders", "GC calls"],
+    fix: "We write down who can approve what, and up to which dollar amount. Then we route each request through the tools your team already uses. Only the calls that need you reach you.",
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
       ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
@@ -230,12 +231,13 @@ export const quickFixes = [
     ],
   },
   {
-    problem: "Subscription tax",
+    problem: "Paying for tools nobody opens",
+    category: "Subscription tax",
     slug: "subscription-tax",
-    headline: "You pay for tools nobody uses.",
-    body: "Seats and features sit unused. Ad and outreach spend does not tie to a signed contract. More software on a broken process only makes it fail faster.",
-    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier"],
-    fix: "We list every subscription and campaign. We check what your team uses and what brings in contracts. Then we cut, merge or fix each one.",
+    headline: "You bought the CRM to fix follow-up. Two people log in. The office still runs on Excel.",
+    body: "Your marketing agency sends a report every month, and nobody can tell you which ad won a job. The outreach tool sends emails that nobody tracks. Every renewal goes through because nobody has time to check it.",
+    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier", "Excel"],
+    fix: "We list every subscription and campaign. We check what your team actually uses and what brings in signed contracts. Then we cut, merge or fix each one.",
     cta: ["Audit my stack", "Software Stack Audit"],
     items: [
       ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
@@ -245,12 +247,13 @@ export const quickFixes = [
     ],
   },
   {
-    problem: "Broken handoffs",
+    problem: "Lost between office and field",
+    category: "Broken handoffs",
     slug: "broken-handoffs",
-    headline: "The job falls between your tools.",
-    body: "The lead is in the CRM. The quote is in a quoting tool. The job is in a field tool. Nobody owns the gap, and your reports do not show it.",
-    tools: ["Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Email", "Text messages"],
-    fix: "We trace one job through every tool and find where it drops. Then we connect the tools so the record moves with the job.",
+    headline: "The GC says they called twice. Your office says nobody called.",
+    body: "The bid request landed in the shared inbox. The estimator thought sales had it. The quote went out a week late, and the GC gave the job to the shop that answered first. Your pipeline report still looks fine.",
+    tools: ["The shared inbox", "Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Text messages"],
+    fix: "We trace one real job through every inbox, tool and person it touched, and find where it dropped. Then we connect the tools so the record moves with the job.",
     cta: ["Trace one job", "Missed-Call Scan"],
     items: [
       ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
@@ -261,6 +264,7 @@ export const quickFixes = [
   },
 ] as const satisfies readonly {
   problem: string;
+  category: string;
   slug: string;
   headline: string;
   body: string;

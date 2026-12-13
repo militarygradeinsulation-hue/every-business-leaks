@@ -323,3 +323,6 @@ nav a[aria-current]{color:#ff985b}
 .leadrole{font:600 12px/1.4 monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin:6px 0 10px}
 .leader p{margin:0;color:#b9b9bd;font-size:15px;line-height:1.55}
 @media (max-width:760px){.leadgrid{grid-template-columns:1fr}}
+#quick-fixes .fixrow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){#quick-fixes .fixrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#quick-fixes .fixrow{grid-template-columns:1fr}}

@@ -85,6 +85,14 @@ describe("Business forensics marketing pages", () => {
       expect(home.querySelectorAll("#" + group.slug + " .fixcard")).toHaveLength(group.items.length);
     }
     expect(home.querySelector('.hero a[href="/owner-score"]')).toBeTruthy();
+    for (const group of quickFixes) {
+      const section = home.querySelector("#" + group.slug);
+      expect(section?.querySelectorAll(".fixtools i")).toHaveLength(group.tools.length);
+      const cta = section?.querySelector(".fixhow a.btn");
+      expect(cta?.textContent).toContain(group.cta[0]);
+      if (group.cta[1].startsWith("/")) expect(cta?.getAttribute("href")).toBe(group.cta[1]);
+      else expect(cta?.getAttribute("href")).toContain(encodeURIComponent("Quick fix: " + group.cta[1]));
+    }
     const score = await page("/owner-score");
     expect(score.querySelectorAll("#owner-form .oq li")).toHaveLength(ownerQuestions.length);
     for (const [, area] of ownerQuestions) {

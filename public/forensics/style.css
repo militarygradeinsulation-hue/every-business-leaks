@@ -277,3 +277,10 @@ nav a[aria-current]{color:#ff985b}
 #owner-result .scoreline{display:flex;align-items:baseline;gap:6px;margin-top:8px}
 #owner-result .actions{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:760px){#owner-result .actions .btn{flex:1 1 100%;width:100%;justify-content:center}}
+.fixtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.fixtools span{font:600 11px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#a9a9ad;margin-right:4px}
+.fixtools i{font-style:normal;font-size:13px;color:#e8e8ea;border:1px solid #ffffff2e;border-radius:999px;padding:5px 11px}
+.fixhow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;border-radius:14px;margin:0 0 18px;flex-wrap:wrap}
+.fixhow p{margin:0;max-width:720px;color:#c6c6c8;font-size:15px;line-height:1.55}.fixhow p strong{color:var(--o)}
+.fixhow .btn{white-space:nowrap}
+@media (max-width:760px){.fixhow .btn{width:100%;justify-content:center;white-space:normal}}

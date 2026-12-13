@@ -358,3 +358,22 @@ nav a[aria-current]{color:#ff985b}
 #leadership .leader:first-child img{width:40%;object-position:center}
 @media (max-width:900px){#leadership .leader:first-child img{width:100%}}
 .workbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:34px;padding:22px 26px;border-radius:16px;flex-wrap:wrap}.workbar h3{margin:8px 0 6px;font-size:22px;color:#f2f2f4}.workbar p{margin:0;color:#b9b9bd;font-size:15px;max-width:640px}.workbar .btn{white-space:nowrap}@media (max-width:760px){.workbar .btn{width:100%;justify-content:center}}
+
+.work{margin:30px 0 40px}.workhead h3{font-size:clamp(22px,2.2vw,30px);margin:10px 0 6px;color:#f2f2f4}.workhead p{margin:0 0 16px;color:#b9b9bd}
+.workfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.workfilters button{background:none;border:1px solid #ffffff2e;color:#c6c6c8;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.workfilters button.on{background:var(--o);border-color:var(--o);color:#111}
+.workgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.workcard{display:flex;flex-direction:column;gap:6px;border-radius:14px;overflow:hidden;padding-bottom:14px;text-decoration:none;color:inherit;transition:transform .2s}
+.workcard:hover{transform:translateY(-3px)}
+.workcard img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;margin-bottom:6px}
+.workcard>span,.workcard>strong,.workcard>em{padding:0 14px}
+.workcard strong{color:#f2f2f4;font-size:16px}.workcard>span:not(.workcat){color:#b9b9bd;font-size:13px;line-height:1.45}
+.workcard .workcat{font:600 10px/1.4 monospace;letter-spacing:.12em;text-transform:uppercase;color:#a9a9ad}
+.workcard em{font-style:normal;color:var(--o);font-size:13px;font-weight:600;margin-top:auto}
+.work.collapsed .workcard.extra{display:none}
+.workmore{margin-top:16px}
+@media (max-width:1100px){.workgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.workgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.workgrid{grid-template-columns:1fr}}
+.workcard[hidden]{display:none!important}

@@ -372,3 +372,17 @@ if(nudge){
  nudge.querySelector('a').addEventListener('click',hide)
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
 }
+
+// Build gallery: collapse to 12, filter by category.
+const work=$('#work')
+if(work){
+ const more=work.querySelector('.workmore')
+ work.classList.add('collapsed'); more.hidden=false
+ more.addEventListener('click',()=>{work.classList.remove('collapsed');more.hidden=true})
+ work.querySelectorAll('.workfilters button').forEach(b=>b.addEventListener('click',()=>{
+  work.querySelectorAll('.workfilters button').forEach(x=>x.classList.toggle('on',x===b))
+  const c=b.dataset.cat
+  if(c!=='all'){work.classList.remove('collapsed');more.hidden=true}
+  work.querySelectorAll('.workcard').forEach(card=>{card.hidden=c!=='all'&&card.dataset.cat!==c})
+ }))
+}

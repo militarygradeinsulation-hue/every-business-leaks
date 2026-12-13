@@ -12,6 +12,7 @@ describe("Public sitemap", () => {
       "/ad-spend-to-invoices",
       "/duplicate-data-entry-cost",
       "/missed-call-audit",
+      "/owner-score",
       "/podcast",
     ]);
   });

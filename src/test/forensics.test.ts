@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { marketingDocument } from "@/site/forensics/pages.server";
-import { guides, quickFixes } from "@/site/forensics/content";
+import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
+import { guides, ownerQuestions, quickFixes } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
-const paths = ["/", "/podcast", ...guides.map((guide) => "/" + guide.slug)];
+const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
 
 async function page(path: string) {
   const result = marketingDocument(path);
@@ -34,7 +34,7 @@ describe("Business forensics marketing pages", () => {
       );
       expect(data["@graph"]).toContainEqual(
         expect.objectContaining({
-          "@type": path === "/" || path === "/podcast" ? "WebPage" : "Article",
+          "@type": ["/", "/podcast", "/owner-score"].includes(path) ? "WebPage" : "Article",
           url: origin + path,
         }),
       );
@@ -79,6 +79,22 @@ describe("Business forensics marketing pages", () => {
     expect(marketingDocument("/portal").status).toBe(404);
   });
 
+  it("groups quick fixes by the three problems and links the owner score", async () => {
+    const home = await page("/");
+    for (const group of quickFixes) {
+      expect(home.querySelectorAll("#" + group.slug + " .fixcard")).toHaveLength(group.items.length);
+    }
+    expect(home.querySelector('.hero a[href="/owner-score"]')).toBeTruthy();
+    const score = await page("/owner-score");
+    expect(score.querySelectorAll("#owner-form .oq li")).toHaveLength(ownerQuestions.length);
+    for (const [, area] of ownerQuestions) {
+      expect(quickFixes.some((g) => g.slug === area)).toBe(true);
+    }
+    const fixes = JSON.parse(score.getElementById("owner-fixes")?.textContent || "{}");
+    expect(Object.keys(fixes).sort()).toEqual(quickFixes.map((g) => g.slug).sort());
+    expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
+  });
+
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {
     const home = await page("/");
     expect(home.querySelector('nav a[href="#quick-fixes"]')).toBeTruthy();
@@ -91,8 +107,13 @@ describe("Business forensics marketing pages", () => {
         card.querySelector('a[href^="mailto:aetheris.technology@outlook.com?subject=Quick%20fix"]'),
       ).toBeTruthy();
     }
+    for (const card of cards) {
+      expect(card.querySelector(".fixprice")?.textContent).toMatch(/^\$\d/);
+    }
     const nudge = home.querySelector("#fixnudge");
     expect(nudge?.hasAttribute("hidden")).toBe(true);
+    expect(fixFrom).toBe("$495");
+    expect(nudge?.textContent).toContain("From " + fixFrom);
     expect(nudge?.querySelector("button.fixclose")).toBeTruthy();
     expect(nudge?.querySelector('a[href="#quick-fixes"]')).toBeTruthy();
   });

@@ -208,46 +208,66 @@ export const faq = [
   ],
 ] as const;
 
-// Fixed-scope work a buyer can order without a contract. Set price to a
-// string such as "$750" to show it; null shows "Request a price".
+// Fixed-scope work a buyer can order without a contract, grouped by the three
+// problems owners name most. Each item: [name, description, price, kind].
+// Each price is a display string that starts with "$"; the nudge derives
+// "From $X" from these.
 export const quickFixes = [
   {
-    category: "Scans",
+    problem: "Owner bottleneck",
+    slug: "owner-bottleneck",
+    headline: "You own a job, not an asset.",
+    body: "When every quote, call and decision runs through you, the company stops when you stop. Buyers and lenders see that risk and value the company lower.",
     items: [
-      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", null],
-      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", null],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics"],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build"],
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build"],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build"],
     ],
   },
   {
-    category: "Reports",
+    problem: "Cost of existing",
+    slug: "cost-of-existing",
+    headline: "You pay for tools you do not use.",
+    body: "More software on a broken process makes the broken process faster. The best return is often in the spend you already have.",
     items: [
-      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", null],
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics"],
+      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan"],
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan"],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit"],
     ],
   },
   {
-    category: "Analytics",
+    problem: "Lying dashboards",
+    slug: "lying-dashboards",
+    headline: "Your dashboard is green. Jobs still leak.",
+    body: "Customers see one company. Inside, sales, office and field work in separate systems. The gaps between them do not show up in your reports.",
     items: [
-      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", null],
-      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", null],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", null],
-    ],
-  },
-  {
-    category: "Website Edits",
-    items: [
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", null],
-      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", null],
-    ],
-  },
-  {
-    category: "System Builds",
-    items: [
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", null],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", null],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", null],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan"],
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report"],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics"],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit"],
     ],
   },
 ] as const satisfies readonly {
-  category: string;
-  items: readonly (readonly [string, string, string | null])[];
+  problem: string;
+  slug: string;
+  headline: string;
+  body: string;
+  items: readonly (readonly [string, string, string, string])[];
 }[];
+
+// Owner Dependency Score. Answers: No = 0, Partly = 1, Yes = 2.
+// Each question maps to one of the three problems above.
+export const ownerQuestions = [
+  ["Could your company run for three months without you and keep revenue steady?", "owner-bottleneck"],
+  ["Does someone other than you approve most quotes and bids?", "owner-bottleneck"],
+  ["Does a second layer of leaders make day-to-day decisions without you?", "owner-bottleneck"],
+  ["Do your key customers have a working relationship with someone besides you?", "owner-bottleneck"],
+  ["Could a new hire learn their job without shadowing you?", "owner-bottleneck"],
+  ["Are estimating, scheduling and invoicing written down so others can follow them?", "cost-of-existing"],
+  ["Does your team use most of the features in the software you pay for?", "cost-of-existing"],
+  ["Can you see pipeline, backlog and cash in one place without asking anyone?", "lying-dashboards"],
+  ["When you check a job yourself, does it match what your reports say?", "lying-dashboards"],
+  ["Does every new inquiry have one named owner and a backup?", "lying-dashboards"],
+] as const;

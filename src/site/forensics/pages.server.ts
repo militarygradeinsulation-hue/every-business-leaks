@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -178,24 +178,32 @@ const sampleReports = reports.map((entry) => {
 
 const fixMail = (name: string) =>
   `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
+export const fixFrom =
+  "$" +
+  Math.min(
+    ...quickFixes.flatMap(({ items }) =>
+      items.map(([, , price]) => Number(price.replace(/[^0-9.]/g, ""))),
+    ),
+  ).toLocaleString("en-US");
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
- <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a price and a start date.</p></div>
+ <p>Founders, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> name the same three problems. Pick one fix below. Fixed price. No contract. We reply with a start date.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
-     ({ category, items }) => `<div class="fixgroup reveal"><h3>${category}</h3><div class="fixrow">${items
+     ({ problem, slug, headline, body, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${problem}</h3><p class="fixlead"><strong>${headline}</strong> ${body}</p><div class="fixrow">${items
        .map(
-         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span>${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
+         ([name, text, price, kind]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
        )
        .join("")}</div></div>`,
    )
    .join("")}</div>
+ <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
  <div class="tag">Quick fixes</div>
  <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
- <p>We can fix one small problem now. Fixed price. No contract.</p>
+ <p>We can fix one small problem now. From ${fixFrom}. Fixed price. No contract.</p>
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 
@@ -383,6 +391,69 @@ documents.set(
   </div>
 </section>
 ${contact}</main>${footer}`,
+);
+
+const scoreUrl = root + "owner-score";
+const scoreTitle = "Owner Dependency Score for Contractors | Aetheris";
+const scoreDescription =
+  "Ten questions, two minutes. Find out if your contracting company could run for three months without you, and what your time in the business costs.";
+documents.set(
+  "/owner-score",
+  head(scoreTitle, scoreDescription, [
+    {
+      "@type": "WebPage",
+      "@id": scoreUrl + "#page",
+      url: scoreUrl,
+      name: scoreTitle,
+      description: scoreDescription,
+      isPartOf: { "@id": site["@id"] },
+      inLanguage: "en-US",
+    },
+  ], "owner-score") +
+    baseHeader +
+    `
+<section class="wrap scene owner-score">
+ <div class="opening"><div><div class="tag">Owner Dependency Score · 2 minutes</div>
+ <h1>Could your company run<br><em>three months without you?</em></h1></div>
+ <p>Buyers, lenders and partners ask this first. Answer ten questions. You get a score, the problem that costs you most and the first fix to make. Nothing is sent to us unless you choose to book a call.</p></div>
+ <form id="owner-form" class="glass" novalidate>
+  <ol class="oq">${ownerQuestions
+    .map(
+      ([q, area], i) => `<li data-area="${area}"><fieldset><legend>${q}</legend><div class="oqopts">${["No", "Partly", "Yes"]
+        .map(
+          (label, v) => `<label><input type="radio" name="q${i}" value="${v}" required><span>${label}</span></label>`,
+        )
+        .join("")}</div></fieldset></li>`,
+    )
+    .join("")}</ol>
+  <div class="oqcost">
+   <label>Hours per week you spend on work someone else could do<input type="number" name="hours" min="0" max="100" step="1" value="20" inputmode="numeric"></label>
+   <label>What one hour of your time is worth ($)<input type="number" name="rate" min="0" max="2000" step="5" value="150" inputmode="numeric"></label>
+  </div>
+  <button type="submit" class="btn">${icon("focus")}Show my score</button>
+  <noscript><p>Enable JavaScript to see your score. Or book a free call and we will walk through it with you.</p></noscript>
+ </form>
+ <div id="owner-result" class="glass" hidden aria-live="polite" tabindex="-1">
+  <div class="tag">Your Owner Dependency Score</div>
+  <div class="scoreline"><output id="owner-score-value">0</output><span class="of">/ 100</span></div>
+  <h2 id="owner-band"></h2>
+  <p id="owner-band-text"></p>
+  <p id="owner-cost"></p>
+  <div id="owner-fix"></div>
+  <div class="actions">${book()}<a class="btn outline" href="/#quick-fixes">See all quick fixes</a></div>
+  <p class="fine">The time cost is your hours multiplied by your rate over 52 weeks. It values your time. It is not a forecast of savings.</p>
+ </div>
+</section>
+${contact}</main>
+<script type="application/json" id="owner-fixes">${JSON.stringify(
+      Object.fromEntries(
+        quickFixes.map(({ slug, problem, headline, items }) => [
+          slug,
+          { problem, headline, fix: items[0][0], price: items[0][2] },
+        ]),
+      ),
+    )}</script>
+<script type="module" src="/forensics/owner-score.js"></script>${footer}`,
 );
 
 // The marketing pages are complete HTML documents. Keep the portal and all

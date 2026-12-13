@@ -46,6 +46,15 @@
       <div class="fx-hud-left"><i class="fx-led"></i><b class="fx-trace">0x0000</b><span class="fx-sec">00/00</span></div>
       <div class="fx-hud-right"><b class="fx-pct">000</b><span>%</span><span class="fx-clock">--:--:--</span></div>
     `);
+    // Connection sparks: small particles floating off the forearm areas.
+    const connection = doc.querySelector('.connection');
+    if (connection && !connection.querySelector('.fx-spark')) {
+      ['s1','s2','s3','s4','s5','s6'].forEach((cls) => {
+        const s = doc.createElement('span');
+        s.className = 'fx-spark ' + cls;
+        connection.appendChild(s);
+      });
+    }
     hud.setAttribute('aria-hidden', 'true');
     progress.setAttribute('aria-hidden', 'true');
 
@@ -297,6 +306,10 @@
       const p = Math.min(1, Math.max(0, scrollY / max));
 
       doc.documentElement.style.setProperty('--fx-rail', p.toFixed(4));
+      doc.documentElement.style.setProperty('--fx-scroll-progress', p.toFixed(4));
+      // Hands-close effect: ramps up as the user scrolls into the lower page.
+      const handsP = Math.min(1, Math.max(0, (p - 0.45) / 0.55));
+      doc.documentElement.style.setProperty('--fx-hands', handsP.toFixed(4));
       const bar = $('.fx-progress');
       if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
       if (hudPct) hudPct.textContent = String(Math.round(p * 100)).padStart(3, '0');

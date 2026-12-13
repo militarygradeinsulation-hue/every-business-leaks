@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
-import { guides, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
+import { guarantees, guides, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
@@ -109,13 +109,25 @@ describe("Business forensics marketing pages", () => {
 
   it("shows competence and warmth near the top of the homepage", async () => {
     const home = await page("/");
-    expect(home.querySelector(".trustline")?.textContent).toContain("No pitch");
+    expect(home.querySelector(".trustline")?.textContent).toContain("No leak, no fee");
     const cols = home.querySelectorAll("#trust .trustcol");
     expect(cols).toHaveLength(2);
     expect(cols[0].querySelectorAll("li")).toHaveLength(trust.competence.length);
     expect(cols[1].querySelectorAll("li")).toHaveLength(trust.warmth.length);
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
     expect(order.indexOf("trust")).toBeLessThan(order.indexOf("method"));
+  });
+
+  it("states the guarantee with conditions and keeps the systems count consistent", async () => {
+    const home = await page("/");
+    expect(home.querySelectorAll("#guarantee .gtcard")).toHaveLength(guarantees.length);
+    expect(home.querySelector("#guarantee .gtterms li")).toBeTruthy();
+    expect(home.querySelector('nav a[href="#guarantee"]')).toBeTruthy();
+    expect(home.querySelector('#guarantee a[href*="Free%20Leak%20Scan"]')).toBeTruthy();
+    const archive = readFileSync("src/site/body.html", "utf8");
+    const built = archive.match(/<b>(\d+\+)<\/b><span>AI and business systems built/)?.[1];
+    expect(built).toBeTruthy();
+    expect(trust.competence.some(([h]) => h.startsWith(built + " systems built"))).toBe(true);
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

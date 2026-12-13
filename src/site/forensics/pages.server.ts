@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -209,7 +209,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
        .join("")}</div></div>`,
    )
    .join("")}</div>
- <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix.</p>
+ <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. System builds are covered by our <a href="#guarantee">results guarantee</a>.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
@@ -225,6 +225,16 @@ const trustSection = `<section id="trust" class="wrap scene trust">
   <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
   <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
  </div>
+</section>`;
+const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
+ <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
+ <p>We put our fee behind our work. If we do not find a problem, you do not pay. If what we build does not work, you get your money back.</p></div>
+ <div class="gtgrid">${guarantees
+   .map(
+     ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
+   )
+   .join("")}</div>
+ <details class="gtterms"><summary>Conditions</summary><ul>${guaranteeTerms.map((t) => `<li>${t}</li>`).join("")}</ul><p>We confirm the exact result and terms in writing before any paid work starts.</p></details>
 </section>`;
 const homepage =
   head(title, description, graph) +
@@ -275,6 +285,7 @@ ${trustSection}
  </div>
 </section>
 ${quickFixSection}
+${guaranteeSection}
 <section class="band scene" id="about"><div class="wrap split">
  <div class="copy reveal"><div class="tag">Behind Aetheris</div>
  <h2>Joseph Toney</h2><div class="byline">Founder · U.S. Marine Corps veteran</div>

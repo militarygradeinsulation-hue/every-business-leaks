@@ -1,4 +1,4 @@
-import { guides, services, reports, faq } from "./content";
+import { guides, services, reports, faq, quickFixes } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -15,7 +15,7 @@ const person = "Joseph Toney";
 const asset = (i: number) => `/forensics/industry-${i}.webp`;
 const icon = (name: string) =>
   `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-const book = (text = "Book a free call") =>
+const book = (text = "Book a free 20-minute call") =>
   `<a class="btn" ${external} href="${calendar}">${icon("calendar")}${text}</a>`;
 const baseHeader = header
   .slice(0, header.indexOf('<section class="hero">'))
@@ -88,23 +88,23 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology</span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
 const contact = `<section id="contact" class="end scene">
   <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>
   <div class="wrap reveal">
-    <div class="tag">Free call · 20 minutes</div>
+    <div class="tag">Free call · 20 minutes · no obligation</div>
     <h2>What part of work<br><em>came home with you?</em></h2>
     <p>Maybe it’s the quote you meant to send. Maybe it’s the job you have to do twice tomorrow. Bring that one example. Leave with a first step you can take, even if you never hire us.</p>
     <div class="actions">${book()}<a class="btn outline" href="mailto:${email}?subject=Can%20we%20look%20at%20a%20problem%20in%20my%20business%3F">${icon("mail")}Email Aetheris</a></div>
     <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a href="mailto:${email}">${email}</a></div>
   </div>
 </section>`;
-const title = "Business Forensics for Sales, Marketing & Operations | Aetheris";
+const title = "Business Forensics for Commercial Trade Contractors | Aetheris";
 const description =
-  "Find out where leads go unanswered, ad spend goes untracked and work gets repeated. Try the calculator, read a sample report or book a free 20 minute call.";
+  "For $5M to $50M mechanical, HVAC, electrical, roofing, plumbing and fire protection contractors: find where bids, spend and field work leak. Book a free 20 minute call.";
 const graph = [
   {
     "@type": "WebPage",
@@ -121,7 +121,6 @@ const graph = [
     },
     hasPart: [
       { "@id": root + "#questions" },
-      { "@id": root + "#podcast" },
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
@@ -156,16 +155,6 @@ const graph = [
     },
   },
   {
-    "@type": "PodcastSeries",
-    "@id": root + "#podcast",
-    name: "The ExtraOrdinary Podcast",
-    url: root + "#podcast",
-    sameAs: showUrl,
-    author: { "@id": founder["@id"] },
-    publisher: { "@id": org["@id"] },
-    description: "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
-  },
-  {
     "@type": "FAQPage",
     "@id": root + "#questions",
     url: root + "#questions",
@@ -187,6 +176,29 @@ const sampleReports = reports.map((entry) => {
   };
 });
 
+const fixMail = (name: string) =>
+  `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
+const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
+ <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
+ <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a price and a start date.</p></div>
+ <div class="fixgroups">${quickFixes
+   .map(
+     ({ category, items }) => `<div class="fixgroup reveal"><h3>${category}</h3><div class="fixrow">${items
+       .map(
+         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span>${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
+       )
+       .join("")}</div></div>`,
+   )
+   .join("")}</div>
+</section>
+<aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
+ <button type="button" class="fixclose" aria-label="Close">×</button>
+ <div class="tag">Quick fixes</div>
+ <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
+ <p>We can fix one small problem now. Fixed price. No contract.</p>
+ <a class="btn" href="#quick-fixes">See quick fixes</a>
+</aside>`;
+
 const homepage =
   head(title, description, graph) +
   header +
@@ -201,14 +213,14 @@ const homepage =
   <div class="model glass">
    <div class="result">
     <div class="tag" id="resultTitle">Potential sales per month</div>
-    <output aria-live="polite" aria-labelledby="resultTitle">$4,000</output>
+    <output aria-live="polite" aria-labelledby="resultTitle">$32,000</output>
     <svg class="scope" viewBox="0 0 280 110" aria-hidden="true"></svg>
-    <div id="math">8 × $2,500 × 20%</div>
+    <div id="math">4 × $40,000 × 20%</div>
    </div>
    <div id="inputs"></div>
    <p id="note">This is an example. Change the inputs to estimate your own exposure.</p>
-   <noscript><p>Enable JavaScript to adjust the inputs. Each guide below includes a worked example.</p></noscript>
-   <div class="calculatorActions"><a class="link" href="${calendar}" ${external}>${icon("calendar")}Discuss my numbers</a><button id="reset" type="button">Reset example</button></div>
+   <noscript><ul class="example-inputs"><li>Bid requests with no reply, per month: 4</li><li>Average contract value: $40,000</li><li>Your win rate on bids: 20%</li></ul><p>Enable JavaScript to adjust the inputs. Each guide below includes a worked example.</p></noscript>
+   <div class="calculatorActions"><button id="reset" type="button">Reset example</button></div>
   </div>
  </div>
 </section>
@@ -234,6 +246,7 @@ const homepage =
  <p class="fine">Scope determines the price. We quote software, API usage, third party fees and additional work separately.</p></div>
  </div>
 </section>
+${quickFixSection}
 <section class="band scene" id="about"><div class="wrap split">
  <div class="copy reveal"><div class="tag">Behind Aetheris</div>
  <h2>Joseph Toney</h2><div class="byline">Founder · U.S. Marine Corps veteran</div>
@@ -241,35 +254,10 @@ const homepage =
  <p>When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.</p>
  <p class="statement">Both did their jobs. <em>Where did the work go?</em></p>
  <div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a>
- <a class="guideLink" href="#podcast">${icon("mail")}Be a guest</a></div>
+ <a class="guideLink" href="/podcast">${icon("mail")}Be a guest</a></div>
  </div>
  <div class="orbits"><div class="orbitStage"><i></i><i></i><i></i><span class="seal medallion"><img src="${logo}" alt="Aetheris Business Forensics seal" loading="lazy" width="1390" height="1536"></span></div></div>
 </div></section>
-<section class="scene" id="podcast" aria-labelledby="guest-heading">
-  <div class="wrap split">
-    <div class="copy reveal">
-      <div class="tag">The ExtraOrdinary Podcast</div>
-      <h2 id="guest-heading">Be a guest on<br><em>the podcast.</em></h2>
-      <p>Think of the moment you knew something had to change. What happened? What do you wish someone had told you that day?</p>
-      <p>Share your story with Joseph Toney. Someone listening may face that same choice today.</p>
-      <a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch episodes on YouTube</a>
-      <div class="voice" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></span><canvas></canvas></div>
-    </div>
-    <div class="reveal guest-panel">
-      <form class="guest-form glass" method="post" action="/podcast-guest" aria-labelledby="guest-heading" id="guest-form">
-        <div class="guest-fields">
-          <label>Your name<input name="name" type="text" autocomplete="name" maxlength="90" required></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required></label>
-          <label class="guest-story">What would you like to share?<textarea name="story" rows="4" maxlength="1500" placeholder="A few sentences about your story and what listeners could learn." required></textarea></label>
-          <label hidden aria-hidden="true">Leave this field empty<input name="fax" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="btn">${icon("mail")}<span>Send my story</span></button>
-        </div>
-        <p class="guest-status" role="status" tabindex="-1" aria-live="polite"></p>
-        <p class="guest-direct">Prefer email? <a href="${guestMailto}">Email the podcast team</a></p>
-      </form>
-    </div>
-  </div>
-</section>
 <section id="questions" class="wrap split scene">
  <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
  <div class="knot" aria-hidden="true"><canvas></canvas></div></div>
@@ -336,6 +324,66 @@ for (const [i, g] of guides.entries()) {
  </article>${contact}</main>${footer}`,
   );
 }
+
+const podcastUrl = root + "podcast";
+const podcastTitle = "Be a Guest on The ExtraOrdinary Podcast | Aetheris";
+const podcastDescription =
+  "Share the moment you knew something had to change. Apply to be a guest on The ExtraOrdinary Podcast with Joseph Toney.";
+const podcastGraph = [
+  {
+    "@type": "WebPage",
+    "@id": podcastUrl + "#page",
+    url: podcastUrl,
+    name: podcastTitle,
+    description: podcastDescription,
+    isPartOf: { "@id": site["@id"] },
+    about: { "@id": podcastUrl + "#podcast" },
+    inLanguage: "en-US",
+  },
+  {
+    "@type": "PodcastSeries",
+    "@id": podcastUrl + "#podcast",
+    name: "The ExtraOrdinary Podcast",
+    url: podcastUrl + "#podcast",
+    sameAs: showUrl,
+    author: { "@id": founder["@id"] },
+    publisher: { "@id": org["@id"] },
+    description: "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
+  },
+];
+documents.set(
+  "/podcast",
+  head(podcastTitle, podcastDescription, podcastGraph, "podcast") +
+    baseHeader +
+    `
+<section class="scene" id="podcast" aria-labelledby="guest-heading">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="tag">The ExtraOrdinary Podcast</div>
+      <h1 id="guest-heading">Be a guest on<br><em>the podcast.</em></h1>
+      <p>Think of the moment you knew something had to change. What happened? What do you wish someone had told you that day?</p>
+      <p>Share your story with Joseph Toney. Someone listening may face that same choice today.</p>
+      <a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch episodes on YouTube</a>
+      <div class="voice" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></span><canvas></canvas></div>
+    </div>
+    <div class="reveal guest-panel">
+      <form class="guest-form glass" method="post" action="/podcast-guest" aria-labelledby="guest-heading" id="guest-form">
+        <div class="guest-fields">
+          <label>Your name<input name="name" type="text" autocomplete="name" maxlength="90" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required></label>
+          <label class="guest-story">What would you like to share?<textarea name="story" rows="4" maxlength="1500" placeholder="A few sentences about your story and what listeners could learn." required></textarea></label>
+          <label hidden aria-hidden="true">Leave this field empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" class="btn">${icon("mail")}<span>Send my story</span></button>
+        </div>
+        <p class="guest-status" role="status" tabindex="-1" aria-live="polite"></p>
+        <p class="guest-privacy">We use your name and email only to reply about your story. We do not add you to a mailing list or share your details.</p>
+        <p class="guest-direct">Prefer email? <a href="${guestMailto}">Email the podcast team</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+${contact}</main>${footer}`,
+);
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.

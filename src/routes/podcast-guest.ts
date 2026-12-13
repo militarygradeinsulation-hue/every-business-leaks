@@ -6,7 +6,7 @@ export const Route = createFileRoute("/podcast-guest")({
   server: {
     handlers: {
       GET: () =>
-        new Response(null, { status: 302, headers: { Location: "/#podcast" } }),
+        new Response(null, { status: 302, headers: { Location: "/podcast" } }),
       POST: ({ request }) => submitGuestInquiry(request),
     },
   },

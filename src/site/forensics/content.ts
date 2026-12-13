@@ -9,13 +9,13 @@ export const guides = [
       "Match missed calls to customer records, check response times and estimate the value of unanswered leads. Use this small business sales audit with your own call log.",
     headline: "Your phone rang.<br><em>Their truck pulled in.</em>",
     story:
-      "Rain taps the bottom of a mixing bowl under a leaking ceiling. A homeowner calls you. By the time you hear the voicemail, another roofer is in the driveway.",
+      "A facilities manager calls about a rooftop unit that failed overnight. The call goes to a project manager on a jobsite. By the time he hears the voicemail, another contractor has a tech on the roof and a quote on the desk.",
     trace:
-      "We match each call to a sales record. We check who got the message, when they replied and what happened next.",
+      "We match each call and bid request to an estimate or a contract. We check who got the message, when they replied and what happened next.",
     result: "Potential sales per month",
     basis:
       "This assumes those leads would close at the rate you select. It measures possible revenue before expenses.",
-    example: "8 missed leads × $2,500 × 20% = $4,000",
+    example: "4 bid requests × $40,000 × 20% = $32,000",
     intro:
       "Compare the phone log with your sales records for the same period. Look for real buyers who have no recorded reply. Check texts and email before you mark a call as unanswered.",
     question: "How much could unanswered leads be worth?",
@@ -38,7 +38,7 @@ export const guides = [
       ],
     ],
     interpretation:
-      "Multiply the number of qualified inquiries without a reply by the typical sale and the close rate for similar leads. Eight inquiries at a typical sale of $2,500 and a 20% close rate suggest $4,000 in possible sales. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
+      "Multiply the number of qualified bid requests without a reply by the average contract value and your win rate on similar bids. Four requests at an average contract of $40,000 and a 20% win rate suggest $32,000 in possible contract value. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
     takeaway:
       "Pick one missed call. Ask the person who answered the next shift to show you where they would find it.",
     media: 0,
@@ -103,7 +103,7 @@ export const guides = [
     result: "Monthly labor cost",
     basis:
       "This values time spent on repeated entry. Freeing up hours does not automatically reduce payroll.",
-    example: "300 orders × 10 minutes ÷ 60 × $30 = $1,500",
+    example: "300 work orders × 10 minutes ÷ 60 × $45 = $2,250",
     intro:
       "Multiply the number of orders by the extra minutes per order. Divide by 60 to get hours, then multiply by the hourly labor cost. Time only the repeated step.",
     question: "What does ten minutes per order cost?",
@@ -126,7 +126,7 @@ export const guides = [
       ],
     ],
     interpretation:
-      "For 300 orders each month, ten extra minutes per order take 50 hours. At $30 per hour, that time costs $1,500. A faster process could return those hours to the team. Actual cash savings depend on staffing and overtime.",
+      "For 300 orders each month, ten extra minutes per order take 50 hours. At a loaded cost of $45 per hour, that time costs $2,250. A faster process could return those hours to the team. Actual cash savings depend on staffing and overtime.",
     takeaway:
       "Change the address on one test order. Ask the crew which address appears on the phone they take into the field.",
     media: 2,
@@ -207,3 +207,47 @@ export const faq = [
     "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
   ],
 ] as const;
+
+// Fixed-scope work a buyer can order without a contract. Set price to a
+// string such as "$750" to show it; null shows "Request a price".
+export const quickFixes = [
+  {
+    category: "Scans",
+    items: [
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", null],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", null],
+    ],
+  },
+  {
+    category: "Reports",
+    items: [
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", null],
+    ],
+  },
+  {
+    category: "Analytics",
+    items: [
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", null],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", null],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", null],
+    ],
+  },
+  {
+    category: "Website Edits",
+    items: [
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", null],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", null],
+    ],
+  },
+  {
+    category: "System Builds",
+    items: [
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", null],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", null],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", null],
+    ],
+  },
+] as const satisfies readonly {
+  category: string;
+  items: readonly (readonly [string, string, string | null])[];
+}[];

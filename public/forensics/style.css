@@ -226,3 +226,25 @@ nav a[aria-current]{color:#ff985b}
 .choices a:nth-child(2) .sculpture{mask-position:50% 50%}
 .choices a:nth-child(3) .sculpture{mask-position:100% 50%}
 .choices .sculpture{mask-image:url(objects.webp),url(objects.webp),url(objects.webp);filter:saturate(1.55) brightness(1.38)}
+
+.lead p.define{font-size:15px;color:#a9a9ad;border-left:2px solid #b87333;padding-left:12px;margin-top:12px}
+.lead p.define strong{color:#e8e8ea}
+.guest-privacy{font-size:13px;color:#a9a9ad;margin-top:10px}
+
+#quick-fixes .fixgroups{margin-top:40px;display:flex;flex-direction:column;gap:34px}
+.fixrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.fixrow{grid-template-columns:1fr}}
+.fixgroup h3{font:600 14px/1.4 monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--o);margin:0 0 12px}
+.fixcard{padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.fixcard h4{margin:0;font-size:19px;color:#f2f2f4}
+.fixcard p{margin:0;color:#b9b9bd;font-size:15px;line-height:1.5}
+.fixfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;font-size:14px;color:#a9a9ad}
+.fixfoot .link{display:inline-flex;align-items:center;gap:6px;color:var(--o);font-weight:600}
+.fixfoot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+#fixnudge{position:fixed;right:20px;bottom:20px;z-index:60;width:min(340px,calc(100vw - 40px));padding:22px;border-radius:16px;background:#111113f2;border:1px solid #ffffff26;box-shadow:0 20px 60px #000a;transform:translateY(20px);opacity:0;transition:transform .35s,opacity .35s}
+#fixnudge.show{transform:none;opacity:1}
+#fixnudge h3{margin:8px 0 6px;font-size:20px}
+#fixnudge p{margin:0 0 14px;color:#b9b9bd;font-size:15px}
+#fixnudge .btn{width:100%;justify-content:center}
+.fixclose{position:absolute;top:8px;right:10px;background:none;border:0;color:#a9a9ad;font-size:24px;line-height:1;cursor:pointer;padding:6px}
+@media (prefers-reduced-motion:reduce){#fixnudge{transition:none}}

@@ -14,6 +14,7 @@ import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invo
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
 import { Route as MissedCallAuditRouteImport } from './routes/missed-call-audit'
+import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -44,6 +45,11 @@ const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
 const MissedCallAuditRoute = MissedCallAuditRouteImport.update({
   id: '/missed-call-audit',
   path: '/missed-call-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastRoute = PodcastRouteImport.update({
+  id: '/podcast',
+  path: '/podcast',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PodcastGuestRoute = PodcastGuestRouteImport.update({
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
+  '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast'
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast'
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/missed-call-audit'
+    | '/podcast'
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   MissedCallAuditRoute: typeof MissedCallAuditRoute
+  PodcastRoute: typeof PodcastRoute
   PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -209,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/missed-call-audit'
       fullPath: '/missed-call-audit'
       preLoaderRoute: typeof MissedCallAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcast': {
+      id: '/podcast'
+      path: '/podcast'
+      fullPath: '/podcast'
+      preLoaderRoute: typeof PodcastRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/podcast-guest': {
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   MissedCallAuditRoute: MissedCallAuditRoute,
+  PodcastRoute: PodcastRoute,
   PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

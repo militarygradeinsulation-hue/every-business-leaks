@@ -19,9 +19,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
 
 const configs=[
- [['Unanswered leads per month',8,100,1,''],['Typical sale',2500,20000,100,'$'],['Close rate',20,100,1,'%']],
- [['Monthly ad spend',8000,50000,100,'$'],['Spend with no linked sale',30,100,1,'%']],
- [['Orders per month',300,2000,10,''],['Extra minutes per order',10,60,1,''],['Hourly labor cost',30,150,1,'$']]
+ [['Bid requests with no reply, per month',4,50,1,''],['Average contract value',40000,500000,1000,'$'],['Your win rate on bids',20,100,1,'%']],
+ [['Monthly marketing spend',8000,50000,100,'$'],['Share with no linked contract',30,100,1,'%']],
+ [['Work orders per month',300,2000,10,''],['Minutes retyped per order',10,60,1,''],['Loaded hourly labor cost',45,150,1,'$']]
 ]
 const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 function calculator(){
@@ -78,6 +78,8 @@ function calculator(){
   ['#experience','about'],['#book','contact']
  ])
  const restore=()=>{
+  // The podcast moved to its own page.
+  if(location.hash==='#podcast'){location.replace('/podcast');return}
   const target=sectionsByOldHash.get(location.hash)
   if(target){
    history.replaceState(history.state,'','#'+target)
@@ -335,3 +337,37 @@ function soundWave(canvas){
  reduced.addEventListener('change',play)
 }
 if($('.voice canvas'))soundWave($('.voice canvas'))
+
+// Show the quick-fix card once per visitor: after 60% scroll or on exit intent.
+const nudge=$('#fixnudge')
+if(nudge){
+ const key='aetheris-fixnudge'
+ let seen=false
+ try{seen=localStorage.getItem(key)==='1'}catch{}
+ const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
+ const fixes=$('#quick-fixes')
+ const show=()=>{
+  if(seen)return
+  const r=fixes.getBoundingClientRect()
+  if(r.top<innerHeight&&r.bottom>0)return
+  seen=true
+  remember()
+  nudge.hidden=false
+  requestAnimationFrame(()=>nudge.classList.add('show'))
+  removeEventListener('scroll',onScroll)
+  document.removeEventListener('mouseout',onExit)
+ }
+ const hide=()=>{nudge.classList.remove('show');setTimeout(()=>nudge.hidden=true,350)}
+ const onScroll=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight
+  if(max>0&&scrollY/max>=.6)show()
+ }
+ const onExit=e=>{if(!e.relatedTarget&&e.clientY<=0)show()}
+ if(!seen){
+  addEventListener('scroll',onScroll,{passive:true})
+  document.addEventListener('mouseout',onExit)
+ }
+ nudge.querySelector('.fixclose').addEventListener('click',hide)
+ nudge.querySelector('a').addEventListener('click',hide)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
+}

@@ -405,7 +405,7 @@ export const leaders = [
     name: "Dean Young",
     role: "Chief of Sales",
     photo: "/forensics/leader-dean.webp",
-    alt: "Dean Young",
+    alt: "Dean Young, far right, out with friends",
     bio: "Leads sales and the first conversation with every owner. Straight answers, no pitch.",
   },
   {

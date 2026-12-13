@@ -180,22 +180,23 @@ const fixMail = (name: string) =>
   `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
- <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a price and a start date.</p></div>
+ <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a start date.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
      ({ category, items }) => `<div class="fixgroup reveal"><h3>${category}</h3><div class="fixrow">${items
        .map(
-         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span>${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
+         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span class="fixprice">${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
        )
        .join("")}</div></div>`,
    )
    .join("")}</div>
+ <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
  <div class="tag">Quick fixes</div>
  <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
- <p>We can fix one small problem now. Fixed price. No contract.</p>
+ <p>We can fix one small problem now. From $495. Fixed price. No contract.</p>
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 

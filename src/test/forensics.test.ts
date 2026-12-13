@@ -91,6 +91,9 @@ describe("Business forensics marketing pages", () => {
         card.querySelector('a[href^="mailto:aetheris.technology@outlook.com?subject=Quick%20fix"]'),
       ).toBeTruthy();
     }
+    for (const card of cards) {
+      expect(card.querySelector(".fixprice")?.textContent).toMatch(/^\$\d/);
+    }
     const nudge = home.querySelector("#fixnudge");
     expect(nudge?.hasAttribute("hidden")).toBe(true);
     expect(nudge?.querySelector("button.fixclose")).toBeTruthy();

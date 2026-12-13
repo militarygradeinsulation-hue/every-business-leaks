@@ -248,3 +248,5 @@ nav a[aria-current]{color:#ff985b}
 #fixnudge .btn{width:100%;justify-content:center}
 .fixclose{position:absolute;top:8px;right:10px;background:none;border:0;color:#a9a9ad;font-size:24px;line-height:1;cursor:pointer;padding:6px}
 @media (prefers-reduced-motion:reduce){#fixnudge{transition:none}}
+.fixfoot .fixprice{font-size:18px;font-weight:700;color:#f2f2f4}
+.fixfine{margin-top:28px;color:#a9a9ad;font-size:14px}

@@ -214,37 +214,37 @@ export const quickFixes = [
   {
     category: "Scans",
     items: [
-      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", null],
-      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", null],
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495"],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950"],
     ],
   },
   {
     category: "Reports",
     items: [
-      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", null],
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250"],
     ],
   },
   {
     category: "Analytics",
     items: [
-      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", null],
-      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", null],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", null],
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950"],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450"],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250"],
     ],
   },
   {
     category: "Website Edits",
     items: [
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", null],
-      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", null],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950"],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650"],
     ],
   },
   {
     category: "System Builds",
     items: [
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", null],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", null],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", null],
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup"],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750"],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950"],
     ],
   },
 ] as const satisfies readonly {

@@ -297,7 +297,7 @@ export const trust = {
   competence: [
     ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
     ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
-    ["100+ businesses reviewed", "Traced marketing and lead flow for more than 100 companies before Aetheris."],
+    ["3,000+ businesses reviewed", "Traced marketing and lead flow for more than 3,000 companies before Aetheris."],
     ["300+ systems built, 30+ AI systems in production", "AI and business systems for specialty manufacturing, commercial construction and aerospace."],
   ],
   warmth: [

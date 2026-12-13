@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -236,6 +236,15 @@ const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
    .join("")}</div>
  <details class="gtterms"><summary>The fine print, in plain words</summary><div class="gtgroups">${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}</div></details>
 </section>`;
+const leadershipSection = `<section id="leadership" class="wrap chapter scene">
+ <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
+ <p>We know what it costs when work comes home with you. That is why we fix the system, not just the symptom.</p></div>
+ <div class="leadgrid">${leaders
+   .map(
+     ({ name, role, photo, alt, bio }) => `<figure class="leader glass reveal"><img src="${photo}" width="1000" height="750" alt="${alt}" loading="lazy" decoding="async"><figcaption><h3>${name}</h3><div class="leadrole">${role}</div><p>${bio}</p></figcaption></figure>`,
+   )
+   .join("")}</div>
+</section>`;
 const homepage =
   head(title, description, graph) +
   header +
@@ -297,6 +306,7 @@ ${guaranteeSection}
  </div>
  <div class="orbits"><div class="orbitStage"><i></i><i></i><i></i><span class="seal medallion"><img src="${logo}" alt="Aetheris Business Forensics seal" loading="lazy" width="1390" height="1536"></span></div></div>
 </div></section>
+${leadershipSection}
 <section id="questions" class="wrap split scene">
  <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
  <div class="knot" aria-hidden="true"><canvas></canvas></div></div>

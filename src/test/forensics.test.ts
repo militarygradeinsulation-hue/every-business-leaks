@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
-import { guarantees, guides, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
+import { guarantees, guides, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
@@ -137,6 +137,15 @@ describe("Business forensics marketing pages", () => {
     const built = archive.match(/<b>(\d+\+)<\/b><span>AI and business systems built/)?.[1];
     expect(built).toBeTruthy();
     expect(trust.competence.some(([h]) => h.startsWith(built + " systems built"))).toBe(true);
+  });
+
+  it("shows Aetheris leadership right after the founder story", async () => {
+    const home = await page("/");
+    const cards = home.querySelectorAll("#leadership .leader");
+    expect(cards).toHaveLength(leaders.length);
+    for (const card of cards) expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
+    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
+    expect(order.indexOf("leadership")).toBe(order.indexOf("about") + 1);
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

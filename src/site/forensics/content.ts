@@ -380,3 +380,21 @@ export const guaranteeTerms = [
     ],
   ],
 ] as const;
+
+// Leadership. Family photos on purpose: we run businesses and raise families too.
+export const leaders = [
+  {
+    name: "Joseph Toney",
+    role: "Chief Executive Officer",
+    photo: "/forensics/leader-joseph.webp",
+    alt: "Joseph Toney at home with his wife and three children",
+    bio: "Marine Corps veteran. Built and exited two contracting companies. Leads every investigation and the method behind it.",
+  },
+  {
+    name: "Braden",
+    role: "Chief Operating Officer",
+    photo: "/forensics/leader-braden.webp",
+    alt: "Braden with his wife and baby on a farm wagon ride",
+    bio: "Runs operations and client delivery, so every fix ships on time and does what we promised.",
+  },
+] as const;

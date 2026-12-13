@@ -318,6 +318,12 @@ export const guarantees = [
     cta: ["Request a free Leak Scan", "Free Leak Scan"],
   },
   {
+    name: "Savings on day one",
+    promise: "On day one, we show you money you are losing, in your own records.",
+    detail: "On the first business day after we have your records, we show you at least one dollar figure you are losing now, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    cta: null,
+  },
+  {
     name: "No leak, no fee",
     promise: "If we do not find a problem worth fixing, you do not pay.",
     detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee. You give us every record on your kickoff checklist.",
@@ -369,6 +375,7 @@ export const guaranteeTerms = [
       "Days when a third-party service, such as your phone carrier or CRM, is down. We leave those days out of the measurement.",
       "Days when tracking was off or changed on your side. We leave those days out. If more than 10 days are missing, the guarantee ends.",
       "Changes you ask for after we start. A change sets a new target date, which we agree on in writing.",
+      "Day-one savings applies to assessments, investigations and audits. Day one is the first business day after we have every record on your kickoff checklist. It shows a documented dollar figure. It does not promise that the money is already back in your account.",
       "More than the fee you paid for that fix. One free scan and one claim per company. The guarantee cannot be transferred.",
     ],
   ],

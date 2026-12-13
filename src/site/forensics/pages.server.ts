@@ -228,7 +228,7 @@ const trustSection = `<section id="trust" class="wrap scene trust">
 </section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
- <p>We put our fee behind our work. Every promise has a number and a clock, and tracking logs settle every claim. If we miss, you get your money back.</p></div>
+ <p>We put our fee behind our work. You see money you are losing on day one. Every promise has a number and a clock, and logs settle every claim. If we miss, you get your money back.</p></div>
  <div class="gtgrid">${guarantees
    .map(
      ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,

@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -194,6 +194,20 @@ function ctaButton(
   if (!item) throw new Error("Unknown quick fix for CTA: " + target);
   return `<a class="btn" href="${fixMail(item[0])}">${icon("mail")}${label} · ${item[2]}</a>`;
 }
+const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "AI tools"];
+const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
+const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrder.indexOf(b[2]));
+const workSection = `<div class="work reveal" id="work">
+ <div class="workhead"><div class="tag">See the work first</div><h3>${builds.length} live builds. Open any of them right now.</h3>
+ <p>Proof before you pay. Every one of these is a working tool or site we built, live on the web today.</p></div>
+ <div class="workfilters" role="group" aria-label="Filter builds"><button type="button" class="on" data-cat="all">All</button>${buildCats.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div>
+ <div class="workgrid">${sortedBuilds
+   .map(
+     ([name, what, cat, url, thumb], i) => `<a class="workcard glass${i >= 12 ? " extra" : ""}" data-cat="${cat}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${cat}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`,
+   )
+   .join("")}</div>
+ <button type="button" class="btn outline workmore" hidden>Show all ${builds.length} builds</button>
+</div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>
  <p>Most of this work does not need a new employee or an open-ended hourly bill. One fixed price, one deadline, and you stop paying when the work is done.</p></div>
@@ -211,6 +225,7 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
  <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
+ ${workSection}
  ${hireSection}
  <div class="fixgroups">${quickFixes
    .map(
@@ -240,7 +255,6 @@ const trustSection = `<section id="trust" class="wrap scene trust">
   <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul><div class="partnerline"><img src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"><span>We build and fix systems on Lovable.</span></div></div>
   <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
  </div>
- <div class="workbar glass reveal" id="see-the-work"><div><div class="tag">See the work</div><h3>Browse what gets built on Obsidian, our AI build platform.</h3><p>Open a live build, look at the code, or remix it. Tools for construction, quotes, work orders and sales.</p></div><a class="btn" ${external} href="https://obsidianvibe.live/library">${icon("focus")}Browse the build library</a></div>
 </section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>

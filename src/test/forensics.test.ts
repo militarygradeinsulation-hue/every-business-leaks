@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
-import { guarantees, guides, hireCompare, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
+import { builds, guarantees, guides, hireCompare, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
@@ -116,7 +116,6 @@ describe("Business forensics marketing pages", () => {
     expect(cols[1].querySelectorAll("li")).toHaveLength(trust.warmth.length);
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
     expect(order.indexOf("trust")).toBeLessThan(order.indexOf("method"));
-    expect(home.querySelector('#trust #see-the-work a[href="https://obsidianvibe.live/library"]')).toBeTruthy();
   });
 
   it("states the guarantee with conditions and keeps the systems count consistent", async () => {
@@ -164,6 +163,19 @@ describe("Business forensics marketing pages", () => {
     expect(box?.querySelectorAll(".hirerow")).toHaveLength(hireCompare.rows.length + 1);
     expect(box?.textContent).toContain("$50 to $200 an hour");
     expect(box?.querySelector('a[href*="Custom%20contract%20work"]')).toBeTruthy();
+  });
+
+  it("shows live builds as proof at the top of quick fixes", async () => {
+    const home = await page("/");
+    const cards = home.querySelectorAll("#quick-fixes #work .workcard");
+    expect(cards).toHaveLength(builds.length);
+    for (const card of cards) {
+      expect(card.getAttribute("href")).toMatch(/^https:\/\//);
+      expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
+    }
+    for (const [, , , , thumb] of builds) expect(existsSync("public" + thumb)).toBe(true);
+    const order = [...home.querySelectorAll("#quick-fixes > *")].map((e) => e.id);
+    expect(order.indexOf("work")).toBeLessThan(order.indexOf("before-you-hire"));
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

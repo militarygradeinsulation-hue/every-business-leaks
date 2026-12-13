@@ -342,3 +342,18 @@ nav a[aria-current]{color:#ff985b}
 .hirerow .us{color:#f2f2f4;font-weight:600}.hirelabels .us{color:var(--o)}
 .hirecta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
 @media (max-width:860px){.hirelabels{display:none}.hirerow{grid-template-columns:1fr;gap:6px}.hirerow [role=cell]:before{content:attr(data-label) ": ";color:#a9a9ad;font-weight:400}.hirerow .us:before{color:var(--o)}}
+/* Leadership v2: CEO feature card + three compact cards, smaller photos */
+#leadership .leadgrid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px}
+#leadership .leader img{aspect-ratio:16/10;max-height:200px}
+#leadership .leader:first-child{grid-column:1/-1;flex-direction:row;align-items:stretch}
+#leadership .leader:first-child img{width:38%;max-height:none;aspect-ratio:auto;height:auto;object-fit:cover;flex:none}
+#leadership .leader:first-child figcaption{padding:26px 30px}
+#leadership .leader figcaption{padding:18px 20px 20px}
+#leadership .leader h3{font-size:21px}
+@media (max-width:900px){#leadership .leadgrid{grid-template-columns:1fr 1fr}#leadership .leader:first-child{flex-direction:column}#leadership .leader:first-child img{width:100%;aspect-ratio:16/10;max-height:240px}}
+@media (max-width:640px){#leadership .leadgrid{grid-template-columns:1fr}}
+#leadership .leader img{object-position:center 18%}
+#leadership .leader:first-child img{width:30%}
+@media (max-width:900px){#leadership .leader:first-child img{width:100%}}
+#leadership .leader:first-child img{width:40%;object-position:center}
+@media (max-width:900px){#leadership .leader:first-child img{width:100%}}

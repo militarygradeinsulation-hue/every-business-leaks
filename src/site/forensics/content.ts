@@ -293,7 +293,7 @@ export const trust = {
     ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
     ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
     ["100+ businesses reviewed", "Traced marketing and lead flow for more than 100 companies before Aetheris."],
-    ["30+ AI systems in production", "Built for specialty manufacturing, commercial construction and aerospace."],
+    ["900 built, 30+ AI systems in production", "Systems built for specialty manufacturing, commercial construction and aerospace."],
   ],
   warmth: [
     ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],

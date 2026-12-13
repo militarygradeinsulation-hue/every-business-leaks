@@ -187,7 +187,7 @@ export const fixFrom =
   ).toLocaleString("en-US");
 function ctaButton(
   [label, target]: readonly [string, string],
-  items: readonly (readonly [string, string, string, string])[],
+  items: readonly (readonly [string, string, string, string, string])[],
 ) {
   if (target.startsWith("/")) return `<a class="btn" href="${target}">${label}</a>`;
   const item = items.find(([name]) => name === target);
@@ -196,20 +196,20 @@ function ctaButton(
 }
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
- <p>Founders, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> name the same three problems. Pick one fix below. Fixed price. No contract. We reply with a start date.</p></div>
+ <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
-     ({ problem, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${problem}</h3><p class="fixlead"><strong>${headline}</strong> ${body}</p>
+     ({ problem, category, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${category}</h3><p class="fixquote">“${problem}.”</p><p class="fixlead"><strong>${headline}</strong> ${body}</p>
  <div class="fixtools"><span>Shows up in</span>${tools.map((t) => `<i>${t}</i>`).join("")}</div>
  <div class="fixhow glass"><p><strong>How we fix it.</strong> ${fix}</p>${ctaButton(cta, items)}</div>
  <div class="fixrow">${items
        .map(
-         ([name, text, price, kind]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
+         ([name, text, price, kind, target]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><p class="fixtarget"><strong>Guaranteed:</strong> ${target}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
        )
        .join("")}</div></div>`,
    )
    .join("")}</div>
- <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. System builds are covered by our <a href="#guarantee">results guarantee</a>.</p>
+ <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Every quick fix target is covered by our <a href="#guarantee">results guarantee</a>.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
@@ -228,13 +228,13 @@ const trustSection = `<section id="trust" class="wrap scene trust">
 </section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
- <p>We put our fee behind our work. If we do not find a problem, you do not pay. If what we build does not work, you get your money back.</p></div>
+ <p>We put our fee behind our work. You see money you are losing on day one. Every promise has a number and a clock, and logs settle every claim. If we miss, you get your money back.</p></div>
  <div class="gtgrid">${guarantees
    .map(
      ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
    )
    .join("")}</div>
- <details class="gtterms"><summary>Conditions</summary><ul>${guaranteeTerms.map((t) => `<li>${t}</li>`).join("")}</ul><p>We confirm the exact result and terms in writing before any paid work starts.</p></details>
+ <details class="gtterms"><summary>The fine print, in plain words</summary><div class="gtgroups">${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}</div></details>
 </section>`;
 const homepage =
   head(title, description, graph) +

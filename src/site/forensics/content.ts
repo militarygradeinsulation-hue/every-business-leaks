@@ -209,57 +209,62 @@ export const faq = [
 ] as const;
 
 // Fixed-scope work a buyer can order without a contract, grouped by the three
-// problems owners name most. Each item: [name, description, price, kind].
+// problems owners name most. Each item: [name, description, price, kind, guaranteed target].
+// The target is a delivery time or a time-based KPI read from system logs.
 // Each price is a display string that starts with "$"; the nudge derives
 // "From $X" from these.
 export const quickFixes = [
   {
-    problem: "Owner bottleneck",
+    problem: "It all runs through me",
+    category: "Owner bottleneck",
     slug: "owner-bottleneck",
-    headline: "Everything lands on your desk.",
-    body: "Nobody decided what needs you and what does not. Quotes, change orders, purchase orders and customer problems all wait for you. The company stops when you stop.",
-    tools: ["Your inbox", "Your phone", "Text messages", "Quote approvals", "Change orders", "Purchase orders"],
-    fix: "We map who decides what, up to which dollar amount. Then we route each request in the tools you already use. Only owner-level decisions reach you.",
+    headline: "You took Friday off and still approved three change orders from the truck.",
+    body: "Your PMs text you before they price an add. Your estimators wait for you to sign off on bids. Your best GCs only call your cell. You built a company that does millions a year, and it still cannot make a $5,000 decision without you.",
+    tools: ["Your cell phone", "Texts from PMs", "Bid sign-offs", "Change orders", "Purchase orders", "GC calls"],
+    fix: "We write down who can approve what, and up to which dollar amount. Then we route each request through the tools your team already uses. Only the calls that need you reach you.",
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
-      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics"],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build"],
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build"],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build"],
+      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days."],
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 90 days."],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
   {
-    problem: "Subscription tax",
+    problem: "Paying for tools nobody opens",
+    category: "Subscription tax",
     slug: "subscription-tax",
-    headline: "You pay for tools nobody uses.",
-    body: "Seats and features sit unused. Ad and outreach spend does not tie to a signed contract. More software on a broken process only makes it fail faster.",
-    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier"],
-    fix: "We list every subscription and campaign. We check what your team uses and what brings in contracts. Then we cut, merge or fix each one.",
+    headline: "You bought the CRM to fix follow-up. Two people log in. The office still runs on Excel.",
+    body: "Your marketing agency sends a report every month, and nobody can tell you which ad won a job. The outreach tool sends emails that nobody tracks. Every renewal goes through because nobody has time to check it.",
+    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier", "Excel"],
+    fix: "We list every subscription and campaign. We check what your team actually uses and what brings in signed contracts. Then we cut, merge or fix each one.",
     cta: ["Audit my stack", "Software Stack Audit"],
     items: [
-      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics"],
-      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan"],
-      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan"],
-      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit"],
+      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
+      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan", "Delivered within 7 business days of access."],
+      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan", "Delivered within 5 business days."],
+      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit", "Draft within 5 business days. Live within 2 business days of your approval."],
     ],
   },
   {
-    problem: "Broken handoffs",
+    problem: "Lost between office and field",
+    category: "Broken handoffs",
     slug: "broken-handoffs",
-    headline: "The job falls between your tools.",
-    body: "The lead is in the CRM. The quote is in a quoting tool. The job is in a field tool. Nobody owns the gap, and your reports do not show it.",
-    tools: ["Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Email", "Text messages"],
-    fix: "We trace one job through every tool and find where it drops. Then we connect the tools so the record moves with the job.",
+    headline: "The GC says they called twice. Your office says nobody called.",
+    body: "The bid request landed in the shared inbox. The estimator thought sales had it. The quote went out a week late, and the GC gave the job to the shop that answered first. Your pipeline report still looks fine.",
+    tools: ["The shared inbox", "Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Text messages"],
+    fix: "We trace one real job through every inbox, tool and person it touched, and find where it dropped. Then we connect the tools so the record moves with the job.",
     cta: ["Trace one job", "Missed-Call Scan"],
     items: [
-      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan"],
-      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report"],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics"],
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit"],
+      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
+      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
 ] as const satisfies readonly {
   problem: string;
+  category: string;
   slug: string;
   headline: string;
   body: string;
@@ -268,7 +273,7 @@ export const quickFixes = [
   // [label, target]: a path starting with "/" links there; otherwise the
   // name of a quick fix in this group, shown with its price.
   cta: readonly [string, string];
-  items: readonly (readonly [string, string, string, string])[];
+  items: readonly (readonly [string, string, string, string, string])[];
 }[];
 
 // Owner Dependency Score. Answers: No = 0, Partly = 1, Yes = 2.
@@ -303,31 +308,75 @@ export const trust = {
   ],
 } as const;
 
-// Guarantees. Terms are summarized here and confirmed in writing before work starts.
+// Guarantees. Every promise is tied to a delivery time or a time-based KPI
+// read from tracking logs, so a claim is settled by data, not opinion.
 export const guarantees = [
   {
     name: "Free to start",
     promise: "The 20-minute call and a first-pass Leak Scan cost nothing.",
-    detail: "We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
+    detail: "One free scan per company. We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
     cta: ["Request a free Leak Scan", "Free Leak Scan"],
+  },
+  {
+    name: "Savings on day one",
+    promise: "On day one, we show you money you are losing, in your own records.",
+    detail: "On the first business day after we have your records, we show you at least one dollar figure you are losing now, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    cta: null,
   },
   {
     name: "No leak, no fee",
     promise: "If we do not find a problem worth fixing, you do not pay.",
-    detail: "On an assessment or investigation, if we do not document at least three times our fee in yearly leakage, we refund our full fee.",
+    detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee. You give us every record on your kickoff checklist.",
     cta: null,
   },
   {
     name: "Results guaranteed",
-    promise: "Each system we build does what we said it would do, or you get your money back.",
-    detail: "We agree on the result in writing before we start. If the system does not deliver it and we cannot fix it within 14 days, we refund our full fee.",
+    promise: "Each fix has a target. Miss it, and you get your money back.",
+    detail: "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. If your team used the system and we still missed the target, and we cannot fix it within 14 days, we refund our fee.",
     cta: null,
   },
 ] as const;
+// Plain-language terms, grouped so a client can find their part fast.
+// Fair to the client, and every claim is settled by logs, not opinion.
 export const guaranteeTerms = [
-  "You give us access to the records or systems we need within 10 days of the start.",
-  "We measure a starting baseline before work begins.",
-  "Your team uses the system as we set it up.",
-  "You make a claim within 30 days of delivery.",
-  "Software, phone number, text message and other third-party fees are not refundable.",
+  [
+    "What we promise",
+    [
+      "Before work starts, we both sign a one-page agreement with the target, the start date and how we measure it.",
+      "We set up tracking before go-live. You can see the logs at any time.",
+      "If the logs show we missed the target and you did your part, you get our fee back.",
+    ],
+  ],
+  [
+    "What we need from you",
+    [
+      "Pay the invoice in full and on time.",
+      "Give us the access and records on your kickoff checklist within 10 days. If they come late, the clock pauses for the same number of days.",
+      "Name one person on your team who answers our questions within 2 business days.",
+      "Have the people we train finish the training.",
+      "Use the system for at least 90% of the work it covers, as shown in its usage logs.",
+      "Keep the system on, with tracking on, for the full 90 days. Tell us before you change any setting.",
+    ],
+  ],
+  [
+    "How a claim works",
+    [
+      "Send a written claim within 14 days after the target date or the end of the 90-day window.",
+      "We review the logs with you within 5 business days.",
+      "If we missed and you did your part, we get 14 days to fix it. If it is still not met, we refund our fee within 10 business days.",
+      "After a refund, we turn off what we built.",
+    ],
+  ],
+  [
+    "What the guarantee does not cover",
+    [
+      "Software, phone number, text message, ad spend and other third-party costs.",
+      "Results that depend on things outside the system, such as your pricing, crews, market or staff changes.",
+      "Days when a third-party service, such as your phone carrier or CRM, is down. We leave those days out of the measurement.",
+      "Days when tracking was off or changed on your side. We leave those days out. If more than 10 days are missing, the guarantee ends.",
+      "Changes you ask for after we start. A change sets a new target date, which we agree on in writing.",
+      "Day-one savings applies to assessments, investigations and audits. Day one is the first business day after we have every record on your kickoff checklist. It shows a documented dollar figure. It does not promise that the money is already back in your account.",
+      "More than the fee you paid for that fix. One free scan and one claim per company. The guarantee cannot be transferred.",
+    ],
+  ],
 ] as const;

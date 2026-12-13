@@ -150,6 +150,9 @@ describe("Business forensics marketing pages", () => {
     expect(joseph.textContent).toContain("Where did the work go?");
     expect(joseph.querySelector('a[href="/podcast"]')).toBeTruthy();
     expect(joseph.querySelector('a[href*="youtube.com"]')).toBeTruthy();
+    const luka = [...cards].find((c) => c.textContent?.includes("Luka Salerno"));
+    expect(luka?.textContent).toContain("Head of Media");
+    expect(luka?.querySelector('a[href="https://www.linkedin.com/in/lukasalerno/"]')).toBeTruthy();
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

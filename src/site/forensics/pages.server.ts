@@ -1,3 +1,4 @@
+import { sharedBuilds } from "./shared-builds";
 import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
@@ -88,7 +89,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
+const footer = `<footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -197,16 +198,17 @@ function ctaButton(
 const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "AI tools"];
 const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
 const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrder.indexOf(b[2]));
+const totalBuilds = builds.length + sharedBuilds.length;
+const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string) =>
+  `<a class="workcard glass" data-cat="${cat}" data-q="${(name + " " + what + " " + cat).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
 const workSection = `<div class="work reveal" id="work">
- <div class="workhead"><div class="tag">See the work first</div><h3>${builds.length} live builds. Open any of them right now.</h3>
- <p>Proof before you pay. Every one of these is a working tool or site we built, live on the web today.</p></div>
- <div class="workfilters" role="group" aria-label="Filter builds"><button type="button" class="on" data-cat="all">All</button>${buildCats.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div>
+ <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. Open any of them right now.</h3>
+ <p>Proof before you pay. Every one is a working tool or site we built, live on the web today.</p></div>
  <div class="workgrid">${sortedBuilds
-   .map(
-     ([name, what, cat, url, thumb], i) => `<a class="workcard glass${i >= 12 ? " extra" : ""}" data-cat="${cat}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${cat}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`,
-   )
+   .slice(0, 12)
+   .map(([name, what, cat, url, thumb]) => workCard(name, what, cat, url, thumb, "Live app"))
    .join("")}</div>
- <button type="button" class="btn outline workmore" hidden>Show all ${builds.length} builds</button>
+ <a class="btn outline workmore" href="/work">See all ${totalBuilds} builds</a>
 </div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>
@@ -523,6 +525,40 @@ ${contact}</main>
       ),
     )}</script>
 <script type="module" src="/forensics/owner-score.js"></script>${footer}`,
+);
+
+const workUrl = root + "work";
+const workTitle = `Our Work: ${totalBuilds} Live Builds | Aetheris`;
+const workDescription = `Open any of ${totalBuilds} working tools, dashboards and sites built by Aetheris: field service, quoting, CRM, analytics, AI tools and more.`;
+const allCats = [...catOrder.slice(0, 4), "Games & labs", "AI tools"];
+documents.set(
+  "/work",
+  head(workTitle, workDescription, [
+    {
+      "@type": "WebPage",
+      "@id": workUrl + "#page",
+      url: workUrl,
+      name: workTitle,
+      description: workDescription,
+      isPartOf: { "@id": site["@id"] },
+      inLanguage: "en-US",
+    },
+  ], "work") +
+    baseHeader +
+    `
+<section class="wrap scene workpage" id="work-all">
+ <div class="opening"><div><div class="tag">Our work</div><h1>${totalBuilds} builds.<br><em>Open any of them.</em></h1></div>
+ <p>Field service tools, quoting pipelines, CRMs, dashboards, AI tools and sites. Every card opens a live build in a new tab.</p></div>
+ <div class="worktools"><label class="worksearch"><span class="sr">Search builds</span><input type="search" placeholder="Search: roofing, quote, CRM, HVAC…" autocomplete="off"></label><span class="workcount" aria-live="polite">${totalBuilds} builds</span></div>
+ <div class="workfilters" role="group" aria-label="Filter builds"><button type="button" class="on" data-cat="all">All</button>${allCats.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div>
+ <div class="workgrid">${sortedBuilds.map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app")).join("")}${[...sharedBuilds]
+      .sort((a, b) => allCats.indexOf(a[2]) - allCats.indexOf(b[2]))
+      .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build"))
+      .join("")}</div>
+ <p class="worknone" hidden>No builds match. Try another word, or <a href="${calendar}" ${external}>tell us what you need</a>.</p>
+ <div class="actions">${book()}<a class="btn outline" href="/#quick-fixes">See quick fixes</a></div>
+</section>
+${contact}</main>${footer}`,
 );
 
 // The marketing pages are complete HTML documents. Keep the portal and all

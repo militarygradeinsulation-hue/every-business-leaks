@@ -373,16 +373,16 @@ if(nudge){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
 }
 
-// Build gallery: collapse to 12, filter by category.
-const work=$('#work')
-if(work){
- const more=work.querySelector('.workmore')
- work.classList.add('collapsed'); more.hidden=false
- more.addEventListener('click',()=>{work.classList.remove('collapsed');more.hidden=true})
- work.querySelectorAll('.workfilters button').forEach(b=>b.addEventListener('click',()=>{
-  work.querySelectorAll('.workfilters button').forEach(x=>x.classList.toggle('on',x===b))
-  const c=b.dataset.cat
-  if(c!=='all'){work.classList.remove('collapsed');more.hidden=true}
-  work.querySelectorAll('.workcard').forEach(card=>{card.hidden=c!=='all'&&card.dataset.cat!==c})
- }))
+// Work page: filter by category and search.
+const workAll=$('#work-all')
+if(workAll){
+ const cards=[...workAll.querySelectorAll('.workcard')],input=workAll.querySelector('input[type=search]'),count=workAll.querySelector('.workcount'),none=workAll.querySelector('.worknone')
+ let cat='all'
+ const apply=()=>{
+  const q=(input.value||'').trim().toLowerCase();let n=0
+  cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.q.includes(q));c.hidden=!ok;if(ok)n++})
+  count.textContent=n+(n===1?' build':' builds');none.hidden=n>0
+ }
+ workAll.querySelectorAll('.workfilters button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;workAll.querySelectorAll('.workfilters button').forEach(x=>x.classList.toggle('on',x===b));apply()}))
+ input.addEventListener('input',apply)
 }

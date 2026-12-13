@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
+import { sharedBuilds } from "@/site/forensics/shared-builds";
 import { builds, guarantees, guides, hireCompare, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
-const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
+const paths = ["/", "/podcast", "/owner-score", "/work", ...guides.map((guide) => "/" + guide.slug)];
 
 async function page(path: string) {
   const result = marketingDocument(path);
@@ -34,7 +35,7 @@ describe("Business forensics marketing pages", () => {
       );
       expect(data["@graph"]).toContainEqual(
         expect.objectContaining({
-          "@type": ["/", "/podcast", "/owner-score"].includes(path) ? "WebPage" : "Article",
+          "@type": ["/", "/podcast", "/owner-score", "/work"].includes(path) ? "WebPage" : "Article",
           url: origin + path,
         }),
       );
@@ -168,7 +169,13 @@ describe("Business forensics marketing pages", () => {
   it("shows live builds as proof at the top of quick fixes", async () => {
     const home = await page("/");
     const cards = home.querySelectorAll("#quick-fixes #work .workcard");
-    expect(cards).toHaveLength(builds.length);
+    expect(cards).toHaveLength(12);
+    expect(home.querySelector('#work a[href="/work"]')).toBeTruthy();
+    const work = await page("/work");
+    const all = work.querySelectorAll("#work-all .workcard");
+    expect(all).toHaveLength(builds.length + sharedBuilds.length);
+    for (const card of all) expect(card.getAttribute("href")).toMatch(/^https:\/\//);
+    for (const [, , , , thumb] of sharedBuilds) expect(existsSync("public" + thumb)).toBe(true);
     for (const card of cards) {
       expect(card.getAttribute("href")).toMatch(/^https:\/\//);
       expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();

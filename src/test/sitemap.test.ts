@@ -14,6 +14,7 @@ describe("Public sitemap", () => {
       "/missed-call-audit",
       "/owner-score",
       "/podcast",
+      "/work",
     ]);
   });
 

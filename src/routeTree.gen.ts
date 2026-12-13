@@ -19,6 +19,7 @@ import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -73,6 +74,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminSeoRoute = AdminSeoRouteImport.update({
   id: '/admin/seo',
   path: '/admin/seo',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -149,6 +158,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
+    | '/work'
     | '/admin/seo'
     | '/mindprint/$slug'
     | '/lovable/email/transactional/preview'
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
+    | '/work'
     | '/admin/seo'
     | '/mindprint/$slug'
     | '/lovable/email/transactional/preview'
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sitemap.xml'
+    | '/work'
     | '/admin/seo'
     | '/mindprint/$slug'
     | '/lovable/email/transactional/preview'
@@ -195,6 +207,7 @@ export interface RootRouteChildren {
   PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
   MindprintSlugRoute: typeof MindprintSlugRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/seo': {
       id: '/admin/seo'
       path: '/admin/seo'
@@ -307,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
   MindprintSlugRoute: MindprintSlugRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

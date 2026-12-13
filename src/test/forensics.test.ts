@@ -116,6 +116,7 @@ describe("Business forensics marketing pages", () => {
     expect(cols[1].querySelectorAll("li")).toHaveLength(trust.warmth.length);
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
     expect(order.indexOf("trust")).toBeLessThan(order.indexOf("method"));
+    expect(home.querySelector('#trust #see-the-work a[href="https://obsidianvibe.live/library"]')).toBeTruthy();
   });
 
   it("states the guarantee with conditions and keeps the systems count consistent", async () => {

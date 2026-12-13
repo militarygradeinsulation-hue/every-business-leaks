@@ -240,6 +240,7 @@ const trustSection = `<section id="trust" class="wrap scene trust">
   <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul><div class="partnerline"><img src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"><span>We build and fix systems on Lovable.</span></div></div>
   <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
  </div>
+ <div class="workbar glass reveal" id="see-the-work"><div><div class="tag">See the work</div><h3>Browse what gets built on Obsidian, our AI build platform.</h3><p>Open a live build, look at the code, or remix it. Tools for construction, quotes, work orders and sales.</p></div><a class="btn" ${external} href="https://obsidianvibe.live/library">${icon("focus")}Browse the build library</a></div>
 </section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>

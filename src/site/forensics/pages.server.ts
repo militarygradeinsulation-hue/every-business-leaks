@@ -209,7 +209,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
        .join("")}</div></div>`,
    )
    .join("")}</div>
- <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. System builds are covered by our <a href="#guarantee">results guarantee</a>.</p>
+ <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Every quick fix target is covered by our <a href="#guarantee">results guarantee</a>.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>

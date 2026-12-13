@@ -122,9 +122,10 @@ describe("Business forensics marketing pages", () => {
     const home = await page("/");
     expect(home.querySelectorAll("#guarantee .gtcard")).toHaveLength(guarantees.length);
     expect(home.querySelector("#guarantee .gtterms li")).toBeTruthy();
+    expect(home.querySelector(".fixfine")?.textContent).toContain("Every quick fix target is covered");
     for (const group of quickFixes) {
       for (const [name, , , , target] of group.items) {
-        expect(target, name).toMatch(/within|measured for/);
+        expect(target, name).toMatch(/within \d+ (business )?(days|minutes|seconds|hours)|measured for 30 days/);
       }
     }
     expect(home.querySelectorAll("#quick-fixes .fixtarget")).toHaveLength(

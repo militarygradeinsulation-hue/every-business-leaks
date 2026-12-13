@@ -259,7 +259,7 @@ export const quickFixes = [
       ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
       ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
       ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "Contact in 2 taps on a phone, and 98% of form submissions arrive, measured for 30 days."],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 30 days."],
     ],
   },
 ] as const satisfies readonly {
@@ -333,9 +333,9 @@ export const guarantees = [
 export const guaranteeTerms = [
   "Clocks start when we receive the access and records we ask for. A delay on your side pauses the clock.",
   "We set up tracking before go-live. The system's own logs are the record for every KPI.",
-  "The system stays live, with tracking on and settings unchanged by your team, for the full 30-day measurement window.",
+  "For KPI targets, the system stays live, with tracking on and settings unchanged by your team, for the full 30-day measurement window.",
   "No leak, no fee applies only when you give us the complete records we ask for.",
-  "You make a claim in writing within 14 days after the window ends. We review the logs with you.",
+  "You make a claim in writing within 14 days after the target date or the end of the 30-day window. We review the logs with you.",
   "We get 14 days to fix a missed target before a refund.",
   "After a refund on a system build, we turn off what we built.",
   "Refunds cover our fee only. Software, phone number, text message and other third-party fees are not refundable.",

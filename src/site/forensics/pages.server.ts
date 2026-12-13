@@ -178,6 +178,13 @@ const sampleReports = reports.map((entry) => {
 
 const fixMail = (name: string) =>
   `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
+export const fixFrom =
+  "$" +
+  Math.min(
+    ...quickFixes.flatMap(({ items }) =>
+      items.map(([, , price]) => Number(price.replace(/[^0-9.]/g, ""))),
+    ),
+  ).toLocaleString("en-US");
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
  <p>We can take one task off your plate now. Fixed price. No contract. Pick the work below and we will reply with a start date.</p></div>
@@ -185,7 +192,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
    .map(
      ({ category, items }) => `<div class="fixgroup reveal"><h3>${category}</h3><div class="fixrow">${items
        .map(
-         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span class="fixprice">${price ?? "Fixed price · No contract"}</span><a class="link" href="${fixMail(name)}">${icon("mail")}${price ? "Order now" : "Request a price"}</a></div></div>`,
+         ([name, body, price]) => `<div class="fixcard glass"><h4>${name}</h4><p>${body}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
        )
        .join("")}</div></div>`,
    )
@@ -196,7 +203,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <button type="button" class="fixclose" aria-label="Close">×</button>
  <div class="tag">Quick fixes</div>
  <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
- <p>We can fix one small problem now. From $495. Fixed price. No contract.</p>
+ <p>We can fix one small problem now. From ${fixFrom}. Fixed price. No contract.</p>
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 

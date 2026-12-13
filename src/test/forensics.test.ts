@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { marketingDocument } from "@/site/forensics/pages.server";
+import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
 import { guides, quickFixes } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
@@ -96,6 +96,8 @@ describe("Business forensics marketing pages", () => {
     }
     const nudge = home.querySelector("#fixnudge");
     expect(nudge?.hasAttribute("hidden")).toBe(true);
+    expect(fixFrom).toBe("$495");
+    expect(nudge?.textContent).toContain("From " + fixFrom);
     expect(nudge?.querySelector("button.fixclose")).toBeTruthy();
     expect(nudge?.querySelector('a[href="#quick-fixes"]')).toBeTruthy();
   });

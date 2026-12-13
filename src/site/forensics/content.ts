@@ -208,8 +208,8 @@ export const faq = [
   ],
 ] as const;
 
-// Fixed-scope work a buyer can order without a contract. Set price to a
-// string such as "$750" to show it; null shows "Request a price".
+// Fixed-scope work a buyer can order without a contract. Each price is a
+// display string that starts with "$"; the nudge derives "From $X" from these.
 export const quickFixes = [
   {
     category: "Scans",
@@ -249,5 +249,5 @@ export const quickFixes = [
   },
 ] as const satisfies readonly {
   category: string;
-  items: readonly (readonly [string, string, string | null])[];
+  items: readonly (readonly [string, string, string])[];
 }[];

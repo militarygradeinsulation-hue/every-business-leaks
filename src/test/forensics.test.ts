@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
-import { guarantees, guides, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
+import { guarantees, guides, hireCompare, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
 const paths = ["/", "/podcast", "/owner-score", ...guides.map((guide) => "/" + guide.slug)];
@@ -154,6 +154,15 @@ describe("Business forensics marketing pages", () => {
     expect(luka?.textContent).toContain("Head of Media");
     expect(luka?.querySelector('a[href="https://www.linkedin.com/in/lukasalerno/"]')).toBeTruthy();
     expect([...cards].some((c) => c.textContent?.includes("Dean Young") && c.textContent.includes("Chief of Sales"))).toBe(true);
+  });
+
+  it("compares a hire, a freelancer and Aetheris before the quick fixes", async () => {
+    const home = await page("/");
+    const box = home.querySelector("#quick-fixes #before-you-hire");
+    expect(box).toBeTruthy();
+    expect(box?.querySelectorAll(".hirerow")).toHaveLength(hireCompare.rows.length + 1);
+    expect(box?.textContent).toContain("$50 to $200 an hour");
+    expect(box?.querySelector('a[href*="Custom%20contract%20work"]')).toBeTruthy();
   });
 
   it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {

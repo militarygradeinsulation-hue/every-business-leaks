@@ -293,7 +293,7 @@ export const trust = {
     ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
     ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
     ["100+ businesses reviewed", "Traced marketing and lead flow for more than 100 companies before Aetheris."],
-    ["30+ AI systems in production", "Built for specialty manufacturing, commercial construction and aerospace."],
+    ["300+ systems built, 30+ AI systems in production", "AI and business systems for specialty manufacturing, commercial construction and aerospace."],
   ],
   warmth: [
     ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],
@@ -302,3 +302,32 @@ export const trust = {
     ["Plain answers", "We talk in jobs, quotes and crews, not jargon."],
   ],
 } as const;
+
+// Guarantees. Terms are summarized here and confirmed in writing before work starts.
+export const guarantees = [
+  {
+    name: "Free to start",
+    promise: "The 20-minute call and a first-pass Leak Scan cost nothing.",
+    detail: "We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
+    cta: ["Request a free Leak Scan", "Free Leak Scan"],
+  },
+  {
+    name: "No leak, no fee",
+    promise: "If we do not find a problem worth fixing, you do not pay.",
+    detail: "On an assessment or investigation, if we do not document at least three times our fee in yearly leakage, we refund our full fee.",
+    cta: null,
+  },
+  {
+    name: "Results guaranteed",
+    promise: "Each system we build does what we said it would do, or you get your money back.",
+    detail: "We agree on the result in writing before we start. If the system does not deliver it and we cannot fix it within 14 days, we refund our full fee.",
+    cta: null,
+  },
+] as const;
+export const guaranteeTerms = [
+  "You give us access to the records or systems we need within 10 days of the start.",
+  "We measure a starting baseline before work begins.",
+  "Your team uses the system as we set it up.",
+  "You make a claim within 30 days of delivery.",
+  "Software, phone number, text message and other third-party fees are not refundable.",
+] as const;

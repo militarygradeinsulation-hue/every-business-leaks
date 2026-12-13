@@ -19,9 +19,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
 
 const configs=[
- [['Unanswered leads per month',8,100,1,''],['Typical sale',2500,20000,100,'$'],['Close rate',20,100,1,'%']],
- [['Monthly ad spend',8000,50000,100,'$'],['Spend with no linked sale',30,100,1,'%']],
- [['Orders per month',300,2000,10,''],['Extra minutes per order',10,60,1,''],['Hourly labor cost',30,150,1,'$']]
+ [['Bid requests with no reply, per month',4,50,1,''],['Average contract value',40000,500000,1000,'$'],['Your win rate on bids',20,100,1,'%']],
+ [['Monthly marketing spend',8000,50000,100,'$'],['Share with no linked contract',30,100,1,'%']],
+ [['Work orders per month',300,2000,10,''],['Minutes retyped per order',10,60,1,''],['Loaded hourly labor cost',45,150,1,'$']]
 ]
 const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 function calculator(){

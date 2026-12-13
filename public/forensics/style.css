@@ -226,3 +226,7 @@ nav a[aria-current]{color:#ff985b}
 .choices a:nth-child(2) .sculpture{mask-position:50% 50%}
 .choices a:nth-child(3) .sculpture{mask-position:100% 50%}
 .choices .sculpture{mask-image:url(objects.webp),url(objects.webp),url(objects.webp);filter:saturate(1.55) brightness(1.38)}
+
+.lead p.define{font-size:15px;color:#a9a9ad;border-left:2px solid #b87333;padding-left:12px;margin-top:12px}
+.lead p.define strong{color:#e8e8ea}
+.guest-privacy{font-size:13px;color:#a9a9ad;margin-top:10px}

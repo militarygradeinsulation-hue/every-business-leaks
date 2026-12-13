@@ -62,7 +62,7 @@ function respond(
     <body><main class="wrap chapter"><div class="tag">The ExtraOrdinary Podcast</div>
     <h1>${title}</h1><p>${message}</p>
     <p><a class="guideLink" href="${guestMailto}">${inbox}</a></p>
-    <a class="guideLink" href="/#podcast">Back to the podcast</a></main></body></html>`,
+    <a class="guideLink" href="/podcast">Back to the podcast</a></main></body></html>`,
     {
       status,
       headers: { ...headers, "Content-Type": "text/html; charset=utf-8" },

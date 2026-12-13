@@ -4,7 +4,7 @@ import { marketingDocument } from "@/site/forensics/pages.server";
 import { guides } from "@/site/forensics/content";
 
 const origin = "https://businessforensics.tech";
-const paths = ["/", ...guides.map((guide) => "/" + guide.slug)];
+const paths = ["/", "/podcast", ...guides.map((guide) => "/" + guide.slug)];
 
 async function page(path: string) {
   const result = marketingDocument(path);
@@ -34,7 +34,7 @@ describe("Business forensics marketing pages", () => {
       );
       expect(data["@graph"]).toContainEqual(
         expect.objectContaining({
-          "@type": path === "/" ? "WebPage" : "Article",
+          "@type": path === "/" || path === "/podcast" ? "WebPage" : "Article",
           url: origin + path,
         }),
       );
@@ -58,7 +58,9 @@ describe("Business forensics marketing pages", () => {
 
   it("links all guides, three sample PDFs and each calculator on the homepage", async () => {
     const home = await page("/");
-    expect(home.querySelector("h1")?.textContent).toContain("Find the leaks.");
+    expect(home.querySelector("h1")?.textContent).toContain("Your margin still leaks.");
+    expect(home.body.textContent).toContain("Chaos Theory Forensics");
+    expect(home.body.textContent).not.toContain("Discuss my numbers");
     expect(home.querySelector("#motion")).toBeTruthy();
     expect(
       home.querySelectorAll('a[href^="/golden-reports/"][href$=".pdf"]'),
@@ -77,9 +79,12 @@ describe("Business forensics marketing pages", () => {
     expect(marketingDocument("/portal").status).toBe(404);
   });
 
-  it("invites podcast guests on the homepage and links back from each guide", async () => {
-    const doc = await page("/");
-    expect(doc.querySelector('nav a[href="#podcast"]')).toBeTruthy();
+  it("invites podcast guests on /podcast and links to it from every page", async () => {
+    const home = await page("/");
+    expect(home.querySelector('nav a[href="/podcast"]')).toBeTruthy();
+    expect(home.querySelector("#podcast")).toBeNull();
+    const doc = await page("/podcast");
+    expect(doc.querySelector(".guest-privacy")).toBeTruthy();
     const form = doc.querySelector(
       '#podcast form[method="post"][action="/podcast-guest"]',
     );
@@ -96,8 +101,8 @@ describe("Business forensics marketing pages", () => {
     ).toBeTruthy();
     for (const guide of guides) {
       const article = await page("/" + guide.slug);
-      expect(article.querySelector('nav a[href="/#podcast"]')).toBeTruthy();
-      expect(article.querySelector('footer a[href="/#podcast"]')).toBeTruthy();
+      expect(article.querySelector('nav a[href="/podcast"]')).toBeTruthy();
+      expect(article.querySelector('footer a[href="/podcast"]')).toBeTruthy();
     }
   });
 });

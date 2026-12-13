@@ -9,13 +9,13 @@ export const guides = [
       "Match missed calls to customer records, check response times and estimate the value of unanswered leads. Use this small business sales audit with your own call log.",
     headline: "Your phone rang.<br><em>Their truck pulled in.</em>",
     story:
-      "Rain taps the bottom of a mixing bowl under a leaking ceiling. A homeowner calls you. By the time you hear the voicemail, another roofer is in the driveway.",
+      "A facilities manager calls about a rooftop unit that failed overnight. The call goes to a project manager on a jobsite. By the time he hears the voicemail, another contractor has a tech on the roof and a quote on the desk.",
     trace:
-      "We match each call to a sales record. We check who got the message, when they replied and what happened next.",
+      "We match each call and bid request to an estimate or a contract. We check who got the message, when they replied and what happened next.",
     result: "Potential sales per month",
     basis:
       "This assumes those leads would close at the rate you select. It measures possible revenue before expenses.",
-    example: "8 missed leads × $2,500 × 20% = $4,000",
+    example: "4 bid requests × $40,000 × 20% = $32,000",
     intro:
       "Compare the phone log with your sales records for the same period. Look for real buyers who have no recorded reply. Check texts and email before you mark a call as unanswered.",
     question: "How much could unanswered leads be worth?",
@@ -38,7 +38,7 @@ export const guides = [
       ],
     ],
     interpretation:
-      "Multiply the number of qualified inquiries without a reply by the typical sale and the close rate for similar leads. Eight inquiries at a typical sale of $2,500 and a 20% close rate suggest $4,000 in possible sales. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
+      "Multiply the number of qualified bid requests without a reply by the average contract value and your win rate on similar bids. Four requests at an average contract of $40,000 and a 20% win rate suggest $32,000 in possible contract value. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
     takeaway:
       "Pick one missed call. Ask the person who answered the next shift to show you where they would find it.",
     media: 0,
@@ -103,7 +103,7 @@ export const guides = [
     result: "Monthly labor cost",
     basis:
       "This values time spent on repeated entry. Freeing up hours does not automatically reduce payroll.",
-    example: "300 orders × 10 minutes ÷ 60 × $30 = $1,500",
+    example: "300 work orders × 10 minutes ÷ 60 × $45 = $2,250",
     intro:
       "Multiply the number of orders by the extra minutes per order. Divide by 60 to get hours, then multiply by the hourly labor cost. Time only the repeated step.",
     question: "What does ten minutes per order cost?",
@@ -126,7 +126,7 @@ export const guides = [
       ],
     ],
     interpretation:
-      "For 300 orders each month, ten extra minutes per order take 50 hours. At $30 per hour, that time costs $1,500. A faster process could return those hours to the team. Actual cash savings depend on staffing and overtime.",
+      "For 300 orders each month, ten extra minutes per order take 50 hours. At a loaded cost of $45 per hour, that time costs $2,250. A faster process could return those hours to the team. Actual cash savings depend on staffing and overtime.",
     takeaway:
       "Change the address on one test order. Ask the crew which address appears on the phone they take into the field.",
     media: 2,

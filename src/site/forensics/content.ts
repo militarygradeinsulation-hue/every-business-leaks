@@ -225,9 +225,9 @@ export const quickFixes = [
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
       ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 30 days."],
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 30 days."],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 30 days."],
+      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days."],
+      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 90 days."],
+      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
   {
@@ -259,7 +259,7 @@ export const quickFixes = [
       ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
       ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
       ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 30 days."],
+      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
 ] as const satisfies readonly {
@@ -326,16 +326,17 @@ export const guarantees = [
   {
     name: "Results guaranteed",
     promise: "Each fix has a target. Miss it, and you get your money back.",
-    detail: "Every quick fix lists its target: a delivery time or a time-based KPI. Tracking logs are the record. If we miss the target and cannot fix it within 14 days, we refund our fee.",
+    detail: "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. If your team used the system and we still missed the target, and we cannot fix it within 14 days, we refund our fee.",
     cta: null,
   },
 ] as const;
 export const guaranteeTerms = [
   "Clocks start when we receive the access and records we ask for. A delay on your side pauses the clock.",
   "We set up tracking before go-live. The system's own logs are the record for every KPI.",
-  "For KPI targets, the system stays live, with tracking on and settings unchanged by your team, for the full 30-day measurement window.",
+  "For KPI targets, the system stays live, with tracking on and settings unchanged by your team, for the full 90-day measurement window. Real change in a business takes about three months.",
+  "Your team follows through: the people we train complete the training, and the system handles at least 90% of the work it covers, shown in its usage logs.",
   "No leak, no fee applies only when you give us the complete records we ask for.",
-  "You make a claim in writing within 14 days after the target date or the end of the 30-day window. We review the logs with you.",
+  "You make a claim in writing within 14 days after the target date or the end of the 90-day window. We review the logs with you.",
   "We get 14 days to fix a missed target before a refund.",
   "After a refund on a system build, we turn off what we built.",
   "Refunds cover our fee only. Software, phone number, text message and other third-party fees are not refundable.",

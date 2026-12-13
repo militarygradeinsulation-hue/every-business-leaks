@@ -1,4 +1,4 @@
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -194,9 +194,24 @@ function ctaButton(
   if (!item) throw new Error("Unknown quick fix for CTA: " + target);
   return `<a class="btn" href="${fixMail(item[0])}">${icon("mail")}${label} · ${item[2]}</a>`;
 }
+const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
+ <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>
+ <p>Most of this work does not need a new employee or an open-ended hourly bill. One fixed price, one deadline, and you stop paying when the work is done.</p></div>
+ <div class="hiregrid" role="table" aria-label="Full-time hire, freelance marketplace and Aetheris compared">
+  <div class="hirerow hirelabels" role="row"><span role="columnheader"></span>${hireCompare.options.map((o) => `<span role="columnheader" class="${o.name === "Aetheris" ? "us" : ""}">${o.name}</span>`).join("")}</div>
+  ${hireCompare.rows
+    .map(
+      (r, i) => `<div class="hirerow" role="row"><span role="rowheader">${r}</span>${hireCompare.options.map((o) => `<span role="cell" data-label="${o.name}" class="${o.name === "Aetheris" ? "us" : ""}">${o.cells[i]}</span>`).join("")}</div>`,
+    )
+    .join("")}
+ </div>
+ <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
+ <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
+</div>`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
  <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
+ ${hireSection}
  <div class="fixgroups">${quickFixes
    .map(
      ({ problem, category, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${category}</h3><p class="fixquote">“${problem}.”</p><p class="fixlead"><strong>${headline}</strong> ${body}</p>

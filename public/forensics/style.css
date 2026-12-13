@@ -332,3 +332,13 @@ nav a[aria-current]{color:#ff985b}
 @media (max-width:760px){.partnerline{flex-wrap:wrap}.partnerline img{height:52px}}
 #leadership .leadgrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1100px){#leadership .leadgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:700px){#leadership .leadgrid{grid-template-columns:1fr}}
 #leadership .leadgrid{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:760px){#leadership .leadgrid{grid-template-columns:1fr}}
+
+.hirecompare{margin:34px 0 44px;padding:28px;border:1px solid #ffffff1f;border-radius:18px;background:#ffffff06}
+.hirehead h3{font-size:clamp(22px,2.2vw,30px);margin:10px 0 8px;color:#f2f2f4}.hirehead p{margin:0 0 20px;color:#b9b9bd;max-width:760px}
+.hiregrid{display:grid;gap:0;border-top:1px solid #ffffff14}
+.hirerow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff14;font-size:15px;color:#c6c6c8}
+.hirerow [role=rowheader]{font:600 12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase;color:#a9a9ad}
+.hirelabels span{font-weight:700;color:#f2f2f4}
+.hirerow .us{color:#f2f2f4;font-weight:600}.hirelabels .us{color:var(--o)}
+.hirecta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+@media (max-width:860px){.hirelabels{display:none}.hirerow{grid-template-columns:1fr;gap:6px}.hirerow [role=cell]:before{content:attr(data-label) ": ";color:#a9a9ad;font-weight:400}.hirerow .us:before{color:var(--o)}}

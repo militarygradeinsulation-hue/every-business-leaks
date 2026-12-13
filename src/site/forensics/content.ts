@@ -417,3 +417,37 @@ export const leaders = [
     linkedin: "https://www.linkedin.com/in/lukasalerno/",
   },
 ] as const;
+
+// "Talk to us before you hire." Rows compare the same four questions for each option.
+export const hireCompare = {
+  rows: ["What it costs", "Who manages the work", "How fast", "If it misses"],
+  options: [
+    {
+      name: "A full-time hire",
+      cells: [
+        "Salary plus taxes, benefits, software, a desk and training.",
+        "You do.",
+        "Weeks to hire. Months to learn your business.",
+        "You still pay, and you start over.",
+      ],
+    },
+    {
+      name: "A freelance marketplace",
+      cells: [
+        "About $50 to $200 an hour, with no fixed total.",
+        "You do: you write the brief and check the work.",
+        "Depends on who you find and when they are free.",
+        "The hours are already billed.",
+      ],
+    },
+    {
+      name: "Aetheris",
+      cells: [
+        "One fixed price, from $495. No contract.",
+        "We do. You approve the result.",
+        "A delivery deadline on every fix, in writing.",
+        "You get your fee back under our guarantee.",
+      ],
+    },
+  ],
+} as const;

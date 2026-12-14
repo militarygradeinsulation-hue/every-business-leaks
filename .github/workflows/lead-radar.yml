@@ -1,0 +1,61 @@
+name: Lead radar
+
+# Free daily lead radar. Runs on GitHub Actions minutes only: no paid APIs, no AI calls.
+# Weekdays at 7:00 a.m. Eastern (12:00 UTC). The Response Index batch runs on Mondays.
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      index:
+        description: "Also run a Response Index batch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: lead-radar
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RADAR_DATA: radar-data
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Open the data branch
+        run: |
+          git config user.name "Aetheris lead radar"
+          git config user.email "radar@businessforensics.tech"
+          if git ls-remote --exit-code --heads origin radar-data >/dev/null; then
+            git fetch --depth=1 origin radar-data
+            git worktree add -B radar-data radar-data origin/radar-data
+          else
+            git worktree add --orphan -b radar-data radar-data
+          fi
+      - name: Find questions
+        run: bun radar/questions.ts
+      - name: Response Index batch (Mondays)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: if [ "$(date -u +%u)" = "1" ]; then bun radar/response-index.ts; else echo "Index runs on Mondays"; fi
+      - name: Response Index batch (manual)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.index == 'true'
+        continue-on-error: true
+        run: bun radar/response-index.ts
+      - name: Save data
+        run: |
+          cd radar-data
+          git add -A
+          git diff --cached --quiet || git commit -qm "Radar data $(date -u +%F)"
+          git push -q origin radar-data
+      - name: Post the digest
+        run: |
+          DIGEST_OUT=digest.md bun radar/digest.ts
+          for n in $(gh issue list --state open --search "Lead radar in:title" --json number --jq '.[].number'); do gh issue close "$n" -c "Replaced by today's digest." >/dev/null; done
+          gh issue create --title "Lead radar $(date -u +%F)" --body-file digest.md

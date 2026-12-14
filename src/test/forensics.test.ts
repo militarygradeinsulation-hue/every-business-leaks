@@ -242,3 +242,43 @@ describe("Business forensics marketing pages", () => {
     }
   });
 });
+
+describe("SEO and answer-engine signals", () => {
+  it("serves llms.txt and llms-full.txt built from page content", async () => {
+    const { llmsTxt, llmsFullTxt } = await import("@/site/forensics/llms.server");
+    const { faq, quickFixes, leaders } = await import("@/site/forensics/content");
+    expect(llmsTxt.startsWith("# Aetheris Technology")).toBe(true);
+    expect(llmsTxt).toContain("https://businessforensics.tech/llms-full.txt");
+    for (const [q] of faq) expect(llmsFullTxt).toContain(q);
+    for (const l of leaders) expect(llmsFullTxt).toContain(l.name);
+    for (const q of quickFixes)
+      for (const [name, , price] of q.items) {
+        expect(llmsFullTxt).toContain(`${name} (`);
+        expect(llmsFullTxt).toContain(price);
+      }
+    expect(llmsFullTxt).not.toMatch(/<[a-z]+[ >]/);
+  });
+
+  it("lets AI crawlers in and keeps private areas out in robots.txt", () => {
+    const robots = readFileSync("public/robots.txt", "utf8");
+    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "Bingbot"]) expect(robots).toContain(`User-agent: ${bot}`);
+    expect(robots).toContain("Disallow: /portal");
+    expect(robots).toContain("Sitemap: https://businessforensics.tech/sitemap.xml");
+  });
+
+  it("publishes rich structured data on the homepage and /work", async () => {
+    const graphOf = async (path: string) => {
+      const doc = await page(path);
+      return JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"] as Record<string, unknown>[];
+    };
+    const home = await graphOf("/");
+    const types = home.flatMap((n) => [n["@type"]].flat());
+    for (const t of ["ProfessionalService", "Person", "FAQPage", "Service", "WebPage"]) expect(types).toContain(t);
+    expect(home.filter((n) => n["@type"] === "Person")).toHaveLength(4);
+    const quick = home.find((n) => n["@id"] === "https://businessforensics.tech/#quick-fixes") as { hasOfferCatalog: { itemListElement: { price: number }[] } };
+    expect(quick.hasOfferCatalog.itemListElement.every((o) => o.price > 0)).toBe(true);
+    const work = await graphOf("/work");
+    const list = work.find((n) => n["@type"] === "ItemList") as { numberOfItems: number; itemListElement: unknown[] };
+    expect(list.itemListElement).toHaveLength(list.numberOfItems);
+  });
+});

@@ -206,7 +206,38 @@ export const faq = [
     "How reliable are the dollar estimates?",
     "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
   ],
+  [
+    "Who does Aetheris work with?",
+    "Aetheris works with commercial trade contractors that do $5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
+  ],
+  [
+    "How is Aetheris different from a marketing agency or a consultant?",
+    "An agency sells more leads. A consultant sells advice. Aetheris finds where your company loses work and money, proves it with your own records and then builds the fix. Each fix has a target and a refund if we miss it.",
+  ],
+  [
+    "Can I hire Aetheris for one small job?",
+    "Yes. Quick fixes are fixed-price jobs with no contract, from $495. Examples are a missed-call text-back, a software stack audit, quote follow-up automation and analytics reports. Each one lists its price and its target.",
+  ],
+  [
+    "What is an owner bottleneck?",
+    "An owner bottleneck is when decisions, approvals and customer calls must go through the owner before work can continue. Jobs wait, and the owner cannot step away. We set approval limits and route requests so only the decisions that need the owner reach the owner.",
+  ],
+  [
+    "What is subscription tax?",
+    "Subscription tax is the money a company pays every month for software that the team does not use, or uses with spreadsheets on the side. A software stack audit lists each tool, who uses it and what to keep, cut or fix.",
+  ],
+  [
+    "Is Aetheris veteran owned?",
+    "Yes. Joseph Toney, a Marine Corps veteran, founded Aetheris. He built and sold two contracting companies before Aetheris. The company is in Noblesville, Indiana, and works with clients across the United States.",
+  ],
+  [
+    "How fast will I see results?",
+    "On the first business day after we have your records, we show you at least one dollar figure you are losing now. Most system fixes are measured over 90 days, because that is how long it takes to see a healthy change when your team uses the system.",
+  ],
 ] as const;
+
+// Date of the last content review. Used for sitemap lastmod and article dateModified.
+export const siteUpdated = "2026-12-13";
 
 // Fixed-scope work a buyer can order without a contract, grouped by the three
 // problems owners name most. Each item: [name, description, price, kind, guaranteed target].

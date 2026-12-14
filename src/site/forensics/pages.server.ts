@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -22,28 +22,90 @@ const baseHeader = header
   .slice(0, header.indexOf('<section class="hero">'))
   .replaceAll(/(<a\b[^>]*?href=")#/g, "$1/#")
   .replace('class="skip" href="/#home"', 'class="skip" href="#home"');
+const crumbs = (name: string, url: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: root },
+    { "@type": "ListItem", position: 2, name, item: url },
+  ],
+});
+const leaderId = (name: string) => root + "#" + name.toLowerCase().replace(/[^a-z]+/g, "-");
+const topics = [
+  "Business forensics",
+  "Business process audit",
+  "Revenue leakage",
+  "Construction operations",
+  "Commercial trade contractors",
+  "HVAC contractor operations",
+  "Electrical contractor operations",
+  "Workflow automation",
+  "AI systems for contractors",
+  "Sales process audit",
+  "Marketing attribution",
+  "Software stack audit",
+  "Missed call follow-up",
+  "Quote follow-up automation",
+];
 const org = {
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   "@id": root + "#organization",
   name: brand,
+  alternateName: ["Aetheris", "Aetheris Business Forensics"],
   url: root,
-  logo: root + logo.slice(1),
+  logo: { "@type": "ImageObject", url: root + logo.slice(1) },
+  image: root + "forensics/business-forensics.jpg",
+  slogan: "Every business leaks.",
   email,
   telephone: phone,
+  priceRange: "$495 to $75,000+",
+  address: { "@type": "PostalAddress", addressLocality: "Noblesville", addressRegion: "IN", addressCountry: "US" },
+  areaServed: { "@type": "Country", name: "United States" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: phone,
+    email,
+    url: calendar,
+    areaServed: "US",
+    availableLanguage: "English",
+  },
   founder: { "@id": root + "#founder" },
+  employee: leaders.map((l) => ({ "@id": l.name === person ? root + "#founder" : leaderId(l.name) })),
+  knowsAbout: topics,
+  award: "Lovable Expert Partner 2026",
   sameAs: [showUrl, linkedin],
   description:
-    "Veteran owned business forensics and systems development company. Aetheris investigates missed sales, marketing spend and repeated work.",
+    "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak, proves it with the company's own records, then builds AI and automation fixes with guaranteed targets.",
 };
 const founder = {
   "@type": "Person",
   "@id": root + "#founder",
   name: person,
-  jobTitle: "Founder",
+  jobTitle: "Chief Executive Officer",
+  description:
+    "Marine Corps veteran and founder of Aetheris Technology. Built and exited two contracting companies. Has reviewed marketing and lead flow for more than 3,000 businesses and built 300+ systems, with 30+ AI systems in production.",
   worksFor: { "@id": org["@id"] },
   url: root + "#leadership",
-  sameAs: linkedin,
+  image: root + "forensics/leader-joseph.webp",
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Liberty University" },
+    { "@type": "CollegeOrUniversity", name: "Anderson University" },
+  ],
+  knowsAbout: topics,
+  sameAs: [linkedin, showUrl],
 };
+const team = leaders
+  .filter((l) => l.name !== person)
+  .map((l) => ({
+    "@type": "Person",
+    "@id": leaderId(l.name),
+    name: l.name,
+    jobTitle: l.role,
+    description: l.bio,
+    image: root + l.photo.slice(1),
+    worksFor: { "@id": org["@id"] },
+    ...("linkedin" in l ? { sameAs: [l.linkedin] } : {}),
+  }));
 const site = {
   "@type": "WebSite",
   "@id": root + "#website",
@@ -67,6 +129,9 @@ function head(
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title.replaceAll("&", "&amp;")}</title>
 <meta name="description" content="${description}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="text/plain" href="${root}llms.txt" title="Aetheris summary for AI assistants">
 <meta name="google-site-verification" content="-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8">
 <meta name="author" content="Aetheris Technology">
 <meta name="theme-color" content="#060607">
@@ -86,7 +151,7 @@ function head(
 <meta name="twitter:image:alt" content="${alt}">
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
 <link rel="stylesheet" href="/forensics/futurist.css">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, site, ...graph] })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
 const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
@@ -120,6 +185,8 @@ const graph = [
       "@type": "ImageObject",
       url: root + "forensics/business-forensics.jpg",
     },
+    dateModified: siteUpdated,
+    speakable: { "@type": "SpeakableSpecification", cssSelector: [".hero h1", "#questions summary", "#questions details p"] },
     hasPart: [
       { "@id": root + "#questions" },
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
@@ -153,6 +220,32 @@ const graph = [
           maxPrice: [7500, 25000, undefined, 5000][i],
         },
       })),
+    },
+  },
+  {
+    "@type": "Service",
+    "@id": root + "#quick-fixes",
+    name: "Fixed-price quick fixes for trade contractors",
+    description: "Fixed-price jobs with no contract: scans, reports, analytics, website edits and system builds. Each fix lists a guaranteed target.",
+    provider: { "@id": org["@id"] },
+    areaServed: "US",
+    url: root + "#quick-fixes",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Aetheris quick fixes",
+      itemListElement: quickFixes.flatMap(({ category, items }) =>
+        items.map(([name, desc, price, kind, target]) => ({
+          "@type": "Offer",
+          url: root + "#quick-fixes",
+          name,
+          category: category + " · " + kind,
+          description: desc + " Guarantee: " + target,
+          price: Number(price.replace(/[^0-9.]/g, "")),
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          itemOffered: { "@type": "Service", name, description: desc },
+        })),
+      ),
     },
   },
   {
@@ -364,24 +457,20 @@ for (const [i, g] of guides.entries()) {
     description: g.description,
     mainEntityOfPage: url,
     publisher: { "@id": org["@id"] },
-    author: { "@id": org["@id"] },
+    author: { "@id": root + "#founder" },
+    dateModified: siteUpdated,
+    about: g.area + " process audit for trade contractors",
     image: root + asset(i).slice(1),
     inLanguage: "en-US",
     isPartOf: { "@id": site["@id"] },
   };
-  const crumbs = {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: root },
-      { "@type": "ListItem", position: 2, name: g.title, item: url },
-    ],
-  };
+  const trail = crumbs(g.title, url);
   documents.set(
     "/" + path,
     head(
       headerTitle,
       g.description,
-      [article, crumbs],
+      [article, trail],
       path,
       asset(i).slice(1),
       reports[g.media].alt,
@@ -436,6 +525,7 @@ const podcastGraph = [
     publisher: { "@id": org["@id"] },
     description: "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
   },
+  crumbs("Podcast", podcastUrl),
 ];
 documents.set(
   "/podcast",
@@ -488,6 +578,19 @@ documents.set(
       isPartOf: { "@id": site["@id"] },
       inLanguage: "en-US",
     },
+    {
+      "@type": "WebApplication",
+      "@id": scoreUrl + "#tool",
+      name: "Owner Dependency Score",
+      url: scoreUrl,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      provider: { "@id": org["@id"] },
+      description: scoreDescription,
+    },
+    crumbs("Owner Score", scoreUrl),
   ], "owner-score") +
     baseHeader +
     `
@@ -550,7 +653,28 @@ documents.set(
       description: workDescription,
       isPartOf: { "@id": site["@id"] },
       inLanguage: "en-US",
+      mainEntity: { "@id": workUrl + "#builds" },
     },
+    {
+      "@type": "ItemList",
+      "@id": workUrl + "#builds",
+      name: "Aetheris builds",
+      numberOfItems: totalBuilds,
+      itemListElement: [...sortedBuilds, ...sharedBuilds].map(([name, what, cat, url], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "SoftwareApplication",
+          name,
+          url,
+          applicationCategory: cat,
+          operatingSystem: "Web",
+          ...(what ? { description: what } : {}),
+          creator: { "@id": org["@id"] },
+        },
+      })),
+    },
+    crumbs("Our work", workUrl),
   ], "work") +
     baseHeader +
     `

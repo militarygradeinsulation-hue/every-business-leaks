@@ -415,3 +415,14 @@ if(toTop){
  addEventListener('scroll',onS,{passive:true});onS()
  toTop.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=document.getElementById('home');if(h)h.focus({preventScroll:true})})
 }
+
+// Homepage build rail: arrow buttons scroll one screen of cards.
+const rail=$('#work .workrail')
+if(rail){
+ const prev=$('#work .railbtn.prev'),next=$('#work .railbtn.next')
+ const upd=()=>{const max=rail.scrollWidth-rail.clientWidth-4;prev.hidden=rail.scrollLeft<=4;next.hidden=rail.scrollLeft>=max}
+ const step=d=>rail.scrollBy({left:d*Math.max(300,rail.clientWidth-80),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1))
+ rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})
+}

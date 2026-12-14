@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -327,9 +327,19 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
  <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
 </div>`;
+const flagshipSection = `<section id="audit" class="wrap scene flagship">
+ <div class="flagcard glass">
+  <div class="flagmain"><div class="tag">Start here</div><h2>${flagship.name}</h2><p class="flagpromise">${flagship.promise}</p>
+   <ul class="flaggets">${flagship.gets.map((g) => `<li>${g}</li>`).join("")}</ul>
+   <p class="flagmath">${flagship.math}</p></div>
+  <div class="flagside"><div class="flagprice">${flagship.price}<span>${flagship.priceNote}</span></div><div class="flagtime">Delivered in ${flagship.time}</div>
+   <p class="flagguarantee"><strong>No leak, no fee.</strong> ${flagship.guarantee}</p>
+   ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
+ </div>
+</section>`;
 const steps = [
   ["Talk to us", "Free · 20 minutes", "Book a call and bring one problem from your week. You leave with a first step, even if you never hire us."],
-  ["We find the leak", "Day one: your first dollar figure", "We trace the problem through your own records. On the first business day, you see money you lose now."],
+  ["We find the leak", "The Margin Leak Audit · $2,500", "We trace the problem through your own records. On the first business day, you see money you lose now. In 10 business days, you get the full audit."],
   ["We fix it", "Fixed price · guaranteed target", "We build one fix with your team and measure it. If we miss the target, you get your money back."],
   ["We keep it running", "Only if you want it", "We watch the numbers and adjust the system when work starts to stall again. Stop whenever you want."],
 ] as const;
@@ -346,8 +356,8 @@ const howSection = `<section id="how" class="wrap chapter scene howsvc">
  <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
 </section>`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
- <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
- <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
+ <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Already know the leak?<br><em>Fix it now.</em></h2></div>
+ <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one sounds like your week, pick a fix. Fixed price. No contract. Not sure where the leak is? <a href="#audit">Start with the Margin Leak Audit</a>.</p></div>
  ${workSection}
  ${hireSection}
  <div class="fixgroups">${quickFixes
@@ -404,6 +414,7 @@ const homepage =
   head(title, description, graph) +
   header +
   `
+${flagshipSection}
 ${howSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
@@ -627,7 +638,7 @@ documents.set(
   <p id="owner-band-text"></p>
   <p id="owner-cost"></p>
   <div id="owner-fix"></div>
-  <div class="actions">${book()}<a class="btn outline" href="/#quick-fixes">See all quick fixes</a></div>
+  <div class="actions">${book()}<a class="btn outline" href="/#audit">See the Margin Leak Audit</a></div>
   <p class="fine">The time cost is your hours multiplied by your rate over 52 weeks. It values your time. It is not a forecast of savings.</p>
  </div>
 </section>

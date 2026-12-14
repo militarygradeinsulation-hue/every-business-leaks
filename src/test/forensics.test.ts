@@ -108,6 +108,17 @@ describe("Business forensics marketing pages", () => {
     expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
   });
 
+  it("leads with the Margin Leak Audit right after the hero", async () => {
+    const home = await page("/");
+    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
+    expect(order[0]).toBe("audit");
+    const audit = home.querySelector("#audit");
+    expect(audit?.textContent).toContain("Margin Leak Audit");
+    expect(audit?.querySelector('a[href^="https://cal.com/"]')).toBeTruthy();
+    expect(audit?.querySelector('a[href="/owner-score"]')).toBeTruthy();
+    expect(home.querySelector('nav a[href="#audit"]')).toBeTruthy();
+  });
+
   it("shows the proof strip in How it works, with no separate trust section", async () => {
     const home = await page("/");
     expect(home.querySelector(".trustline")?.textContent).toContain("No leak, no fee");

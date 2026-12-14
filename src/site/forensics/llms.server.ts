@@ -26,7 +26,7 @@ ${flagship.gets.map((g) => `- ${g}`).join("\n")}
 
 Aetheris opened in 2026. The ${founding.spots} founding contractors pay ${founding.price} for one business area. Benefits include ${founding.perks.join(", ")}. ${founding.ask}
 
-The refund thresholds are ${flagship.threshold} for the standard audit and ${founding.threshold} for the founding audit. They cover documented annual losses. Cash recovery depends on what changes and what the customer pays.`;
+The refund thresholds are ${flagship.threshold} for the standard audit and ${founding.threshold} for the founding audit. ${flagship.counts} Cash recovery depends on what changes and what the customer pays.`;
 
 const pages = `## Pages
 

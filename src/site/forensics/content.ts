@@ -192,11 +192,11 @@ export const faq = [
   ],
   [
     "What does the Margin Leak Audit cost?",
-    "The Margin Leak Audit costs $2,500 for one business area. We suggest you start with one area. Three areas cost $7,500. Five founding contractors can apply for the $1,250 rate for one area. You get written findings, a process map, a cost model, a priority fix list and a 90 day plan in 10 business days.",
+    "The Margin Leak Audit costs $2,500 for one business area. We suggest you start with one area. Three areas cost $7,500. Five founding contractors can apply for the $1,250 rate for one area. You get written findings, a process map, a cost model, a priority fix list and a 90 day plan in 10 business days. The audit fee guarantee counts only verified unbilled work and avoidable costs you already paid.",
   ],
   [
     "What does the audit guarantee cover?",
-    "We calculate annual losses from the records you supply. If that figure falls below three times the fee you paid, we refund the audit fee. The threshold is $7,500 for a standard audit or $3,750 for a founding audit. We cannot guarantee how much you will collect.",
+    "We add up the annual losses we can trace to your own records: work you did but never billed, and avoidable costs you already paid, such as idle software or duplicate entry. If that total is less than three times the audit fee, we refund the fee. Possible sales and the estimated value of your time are shown in the report but do not count toward the threshold. The threshold is $7,500 for a standard audit and $3,750 for a founding audit. We cannot guarantee how much you will collect.",
   ],
   [
     "Do I need to share private records?",
@@ -261,8 +261,8 @@ export const flagship = {
     "Three fixes ranked by cost and expected impact",
     "A 90 day plan and an hour with us to review it",
   ],
-  guarantee: "If the annual losses we document total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
-  counts: "What counts toward the 3× test: unbilled work, costs you can cut and staff or owner hours at a rate we agree on before kickoff. Lost sales count only as gross margin at your own win rate, never as contract value.",
+  guarantee: "If the verified annual losses that qualify total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
+  counts: "Only verified unbilled work and avoidable costs you have already paid count toward the 3× threshold. Possible sales and the estimated value of owner time do not count.",
 } as const;
 
 export const founding = {
@@ -446,12 +446,12 @@ export const guarantees = [
   {
     name: "First finding",
     promise: "We trace the first dollar amount to your records.",
-    detail: "We show you at least one dollar figure you lose now. You see it on the first business day after we get your records, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    detail: "We show you at least one verified amount of unbilled work or avoidable costs you already paid. You see it on the first business day after we get your records. We trace it line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
     cta: null,
   },
   {
     name: "Audit refund",
-    promise: "The threshold is three times the audit fee you paid.",
+    promise: "Only verified unbilled work and avoidable costs already paid count toward the three times fee threshold.",
     detail: flagship.guarantee,
     cta: null,
   },
@@ -468,10 +468,10 @@ export const guaranteeTerms = [
   [
     "What counts toward the 3× test",
     [
-      "Unbilled work you can invoice or that you will stop missing.",
-      "Costs you can cut, such as unused software, rework and repeat trips.",
-      "Staff or owner hours, at an hourly rate we agree on before kickoff.",
-      "Lost sales, counted only as gross margin at your own win rate. Contract value never counts.",
+      "Verified work you completed but did not bill.",
+      "Verified avoidable costs you already paid, such as idle software, paid labor for duplicate entry and repeat trips.",
+      "Estimated owner time and unpaid staff time do not count. Paid labor counts only when records verify the avoidable cost.",
+      "Possible sales and future savings do not count. Do not count the same cost twice.",
     ],
   ],
   [
@@ -505,12 +505,12 @@ export const guaranteeTerms = [
   [
     "What the guarantee does not cover",
     [
-      "Software, phone number, text message, ad spend and other third-party costs.",
+      "The refund does not reimburse software, phone number, text message, ad spend or other third-party fees. Verified avoidable costs already paid can still count toward the audit threshold.",
       "Results that depend on things outside the system, such as your pricing, crews, market or staff changes.",
       "Days when a third-party service, such as your phone carrier or CRM, is down. We leave those days out of the measurement.",
       "Days when tracking was off or changed on your side. We leave those days out. If more than 10 days are missing, the guarantee ends.",
       "Changes you ask for after we start. A change sets a new target date, which we agree on in writing.",
-      "The first finding applies to assessments, investigations and audits. Day one is the first business day after we have every record on your kickoff checklist. It shows a documented dollar figure. It does not promise that the money is already back in your account.",
+      "The first finding applies to assessments, investigations and audits. Day one is the first business day after we have every record on your kickoff checklist. It shows verified unbilled work or an avoidable cost you already paid. It does not promise that the money is already back in your account.",
       "More than the fee you paid for that fix. One free scan and one claim per company. You cannot transfer the guarantee.",
     ],
   ],

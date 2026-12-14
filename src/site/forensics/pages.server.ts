@@ -403,18 +403,18 @@ const guaranteeSection = `<section id="guarantee" class="wrap scene">
   <div class="guarantee-intro"><div class="tag">Audit fee guarantee</div><h2>Three times <em>your fee.</em></h2>
    <p>${flagship.guarantee}</p>
    <p class="gtcounts">${flagship.counts}</p>
-   <p>We show you the records and the math. The guarantee covers what we can document. The amount you collect depends on the changes you make and what customers pay.</p>
+   <p>We show you the records and the math. The guarantee covers only verified unbilled work and avoidable costs you already paid. The amount you collect depends on the changes you make and what customers pay.</p>
   </div>
   <div class="thresholds">
     <table><caption>Refund thresholds for one business area</caption>
-    <thead><tr><th>Audit</th><th>Fee paid</th><th>Refund if annual<br>loss is below</th></tr></thead>
+    <thead><tr><th>Audit</th><th>Fee paid</th><th>Refund if verified annual<br>loss that qualifies is below</th></tr></thead>
     <tbody><tr><th scope="row">Standard</th><td>${flagship.price}</td><td>${flagship.threshold}</td></tr>
     <tr><th scope="row"><a href="#founding">Founding</a></th><td>${founding.price}</td><td>${founding.threshold}</td></tr></tbody></table>
     <p>Send the requested records within 10 days. Submit a written claim within 14 days of the target date. See the full conditions below.</p>
   </div>
   <details class="gtterms"><summary>Read the guarantee and claim terms</summary>
    <div class="gtgroups">
-    ${guarantees.map(({name,detail})=>`<div><h4>${name}</h4><p>${detail}</p></div>`).join("")}
+    ${guarantees.map(({name,promise,detail})=>`<div><h4>${name}</h4><p>${promise}</p><p>${detail}</p></div>`).join("")}
     ${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}
    </div>
   </details>

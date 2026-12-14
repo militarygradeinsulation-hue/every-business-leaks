@@ -344,8 +344,8 @@ const flagshipSection = `<section id="audit" class="wrap scene flagship">
    <p class="flagguarantee"><strong>No leak, no fee.</strong> ${flagship.guarantee}</p>
    ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
  </div>
- <div class="founding glass" id="founding"><div><div class="tag">Founding clients · ${founding.spots} spots</div><h3>We are new. <em>Your results become our proof.</em></h3>
-  <p>Aetheris opened in 2026. Joseph's 3,000+ business reviews and 300+ system builds came before Aetheris. Aetheris itself has no client case studies yet, and we will not fake them. So we are taking ${founding.spots} founding contractors on better terms than anyone after them.</p></div>
+ <div class="founding glass" id="founding"><div><div class="tag">Founding contractor program · ${founding.spots} spots</div><h3>Half the price. <em>A direct line to the founder.</em></h3>
+  <p>Joseph Toney leads every audit. He is a Marine Corps veteran who built and exited two contracting companies and has reviewed more than 3,000 businesses. Aetheris opened in 2026, and the first ${founding.spots} contractors get founding terms.</p></div>
   <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Claim a founding spot")}</div>
  </div>
 </section>`;
@@ -363,7 +363,6 @@ const howSection = `<section id="how" class="wrap chapter scene howsvc">
  <div class="rates reveal">${steps.map(([name, when, body], i) => `<details name="steps" ${i === 0 ? "open" : ""}><summary><b class="stepnum">${i + 1}</b>${name}<span>${when}</span></summary><p>${body}</p></details>`).join("")}
  <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
- <p class="proofnote">This is Joseph's track record from before Aetheris: business reviews and system builds. Aetheris contractor results start with our founding clients.</p>
  </div>
  </div>
  <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>

@@ -23,7 +23,7 @@ ${flagship.price} for ${flagship.priceNote}, delivered in ${flagship.time}. ${fl
 
 ${flagship.gets.map((g) => `- ${g}`).join("\n")}
 
-Aetheris opened in 2026 and has no client case studies yet. It is taking ${founding.spots} founding contractors: ${founding.perks.join("; ")}. ${founding.ask}`;
+Aetheris opened in 2026. It is taking ${founding.spots} founding contractors: ${founding.perks.join("; ")}. ${founding.ask}`;
 
 const pages = `## Pages
 

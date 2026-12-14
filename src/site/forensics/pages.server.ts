@@ -75,7 +75,7 @@ const org = {
   award: "Lovable Expert Partner 2026",
   sameAs: [showUrl, linkedin],
   description:
-    "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak, proves it with the company's own records, then builds AI and automation fixes with guaranteed targets.",
+    "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak. It proves the loss with the company's own records. Then it builds AI and automation fixes with guaranteed targets.",
 };
 const founder = {
   "@type": "Person",
@@ -313,7 +313,7 @@ const workSection = `<div class="work reveal" id="work">
 </div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>
- <p>Most of this work does not need a new employee or an open-ended hourly bill. One fixed price, one deadline, and you stop paying when the work is done.</p></div>
+ <p>Most of this work does not need a new employee or an open-ended hourly bill. One fixed price and one deadline. You stop paying when we finish.</p></div>
  <div class="hiregrid" role="table" aria-label="Full-time hire, freelance marketplace and Aetheris compared">
   <div class="hirerow hirelabels" role="row"><span role="columnheader"></span>${hireCompare.options.map((o) => `<span role="columnheader" class="${o.name === "Aetheris" ? "us" : ""}">${o.name}</span>`).join("")}</div>
   ${hireCompare.rows
@@ -342,7 +342,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
        .join("")}</div></div>`,
    )
    .join("")}</div>
- <p class="fine fixfine">Prices cover our work. Software, text message and phone number fees are billed at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Every quick fix target is covered by our <a href="#guarantee">results guarantee</a>.</p>
+ <p class="fine fixfine">Prices cover our work. We bill software, text message and phone number fees at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Our <a href="#guarantee">results guarantee</a> covers every quick fix target.</p>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
@@ -597,7 +597,7 @@ documents.set(
 <section class="wrap scene owner-score">
  <div class="opening"><div><div class="tag">Owner Dependency Score · 2 minutes</div>
  <h1>Could your company run<br><em>three months without you?</em></h1></div>
- <p>Buyers, lenders and partners ask this first. Answer ten questions. You get a score, the problem that costs you most and the first fix to make. Nothing is sent to us unless you choose to book a call.</p></div>
+ <p>Buyers, lenders and partners ask this first. Answer ten questions. You get a score, the problem that costs you most and the first fix to make. We do not see your answers unless you choose to book a call.</p></div>
  <form id="owner-form" class="glass" novalidate>
   <ol class="oq">${ownerQuestions
     .map(
@@ -613,7 +613,7 @@ documents.set(
    <label>What one hour of your time is worth ($)<input type="number" name="rate" min="0" max="2000" step="5" value="150" inputmode="numeric"></label>
   </div>
   <button type="submit" class="btn">${icon("focus")}Show my score</button>
-  <noscript><p>Enable JavaScript to see your score. Or book a free call and we will walk through it with you.</p></noscript>
+  <noscript><p>Enable JavaScript to see your score. Or book a free call and we walk through it with you.</p></noscript>
  </form>
  <div id="owner-result" class="glass" hidden aria-live="polite" tabindex="-1">
   <div class="tag">Your Owner Dependency Score</div>

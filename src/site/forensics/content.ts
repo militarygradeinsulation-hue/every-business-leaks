@@ -9,7 +9,7 @@ export const guides = [
       "Match missed calls to customer records, check response times and estimate the value of unanswered leads. Use this small business sales audit with your own call log.",
     headline: "Your phone rang.<br><em>Their truck pulled in.</em>",
     story:
-      "A facilities manager calls about a rooftop unit that failed overnight. The call goes to a project manager on a jobsite. By the time he hears the voicemail, another contractor has a tech on the roof and a quote on the desk.",
+      "A facilities manager calls about a rooftop unit that failed overnight. The call goes to a project manager on a jobsite. When he hears the voicemail, another contractor already has a tech on the roof and a quote on the desk.",
     trace:
       "We match each call and bid request to an estimate or a contract. We check who got the message, when they replied and what happened next.",
     result: "Potential sales per month",
@@ -38,7 +38,7 @@ export const guides = [
       ],
     ],
     interpretation:
-      "Multiply the number of qualified bid requests without a reply by the average contract value and your win rate on similar bids. Four requests at an average contract of $40,000 and a 20% win rate suggest $32,000 in possible contract value. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
+      "Count the qualified bid requests that got no reply. Multiply that count by your average contract value and your win rate on similar bids. Four requests at an average contract of $40,000 and a 20% win rate suggest $32,000 in possible contract value. The buyers may have chosen someone else even with a fast reply. This estimate does not establish a loss.",
     takeaway:
       "Pick one missed call. Ask the person who answered the next shift to show you where they would find it.",
     media: 0,
@@ -136,7 +136,7 @@ export const services = [
   [
     "Business forensic assessment",
     "$2,500 to $7,500",
-    "Choose one area. We map the work, document the evidence and estimate the cost. You get a report, a process map, a cost model, a ranked list of fixes and a plan for the next 90 days. We review it with you for an hour.",
+    "Choose one area. We map the work, document the evidence and estimate the cost. You get a report, a process map, a cost model, a ranked fix list and a 90-day plan. We review it with you for an hour.",
   ],
   [
     "Pilot project",
@@ -146,7 +146,7 @@ export const services = [
   [
     "Full implementation",
     "$25,000 to $75,000+",
-    "We connect the systems your team uses, extend the tested fix to other teams and train the people who run it. We show them what to check when an exception occurs.",
+    "We connect the systems your team uses and extend the tested fix to other teams. Then we train the people who run it. We show them what to check when an exception occurs.",
   ],
   [
     "Ongoing support",
@@ -188,11 +188,11 @@ export const faq = [
   ],
   [
     "What happens on the free call?",
-    "Bring one example of work that stalled. In 20 minutes, we will walk through what happened, identify the records that could explain it and suggest a first check. You decide whether to go further.",
+    "Bring one example of work that stalled. In 20 minutes, we walk through what happened and find the records that can explain it. Then we suggest a first check. You decide whether to go further.",
   ],
   [
     "What does a business forensic assessment cost?",
-    "An Aetheris assessment of one business area costs $2,500 to $7,500. The price depends on the scope. You get written findings, a map of the process, a cost model, a list of priority fixes and a plan for the next 90 days.",
+    "An Aetheris assessment of one business area costs $2,500 to $7,500. The price depends on the scope. You get written findings, a process map, a cost model, a priority fix list and a 90-day plan.",
   ],
   [
     "Do I need to share private records?",
@@ -208,7 +208,7 @@ export const faq = [
   ],
   [
     "Who does Aetheris work with?",
-    "Aetheris works with commercial trade contractors that do $5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
+    "Aetheris works with commercial trade contractors that do $5M to $50M a year. That includes mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
   ],
   [
     "How is Aetheris different from a marketing agency or a consultant?",
@@ -224,7 +224,7 @@ export const faq = [
   ],
   [
     "What is subscription tax?",
-    "Subscription tax is the money a company pays every month for software that the team does not use, or uses with spreadsheets on the side. A software stack audit lists each tool, who uses it and what to keep, cut or fix.",
+    "Subscription tax is the money you pay each month for software your team does not use. It also covers tools your team works around with spreadsheets. A software stack audit lists each tool, who uses it and what to keep, cut or fix.",
   ],
   [
     "Is Aetheris veteran owned?",
@@ -232,7 +232,7 @@ export const faq = [
   ],
   [
     "How fast will I see results?",
-    "On the first business day after we have your records, we show you at least one dollar figure you are losing now. Most system fixes are measured over 90 days, because that is how long it takes to see a healthy change when your team uses the system.",
+    "We show you at least one dollar figure you lose now, on the first business day after we get your records. We measure most system fixes over 90 days. A healthy change takes about that long when your team uses the system.",
   ],
 ] as const;
 
@@ -287,9 +287,9 @@ export const quickFixes = [
     fix: "We trace one real job through every inbox, tool and person it touched, and find where it dropped. Then we connect the tools so the record moves with the job.",
     cta: ["Trace one job", "Missed-Call Scan"],
     items: [
-      ["Missed-Call Scan", "We compare your call log with your records and show which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
+      ["Missed-Call Scan", "We compare your call log with your records. You see which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
       ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors, with the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
+      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors. You see the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
       ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
@@ -351,7 +351,7 @@ export const guarantees = [
   {
     name: "Savings on day one",
     promise: "On day one, we show you money you are losing, in your own records.",
-    detail: "On the first business day after we have your records, we show you at least one dollar figure you are losing now, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    detail: "We show you at least one dollar figure you lose now. You see it on the first business day after we get your records, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
     cta: null,
   },
   {
@@ -363,7 +363,7 @@ export const guarantees = [
   {
     name: "Results guaranteed",
     promise: "Each fix has a target. Miss it, and you get your money back.",
-    detail: "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. If your team used the system and we still missed the target, and we cannot fix it within 14 days, we refund our fee.",
+    detail: "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. Your team must use the system. If we still miss the target and cannot fix it within 14 days, we refund our fee.",
     cta: null,
   },
 ] as const;
@@ -407,7 +407,7 @@ export const guaranteeTerms = [
       "Days when tracking was off or changed on your side. We leave those days out. If more than 10 days are missing, the guarantee ends.",
       "Changes you ask for after we start. A change sets a new target date, which we agree on in writing.",
       "Day-one savings applies to assessments, investigations and audits. Day one is the first business day after we have every record on your kickoff checklist. It shows a documented dollar figure. It does not promise that the money is already back in your account.",
-      "More than the fee you paid for that fix. One free scan and one claim per company. The guarantee cannot be transferred.",
+      "More than the fee you paid for that fix. One free scan and one claim per company. You cannot transfer the guarantee.",
     ],
   ],
 ] as const;
@@ -421,7 +421,7 @@ export const leaders = [
     alt: "Joseph Toney at home with his wife and three children",
     bio: "Marine Corps veteran. Built and exited two contracting companies. Leads every investigation and the method behind it.",
     story: [
-      "I led Marines in Iraq. I ran construction crews, made payroll and built software. I know what it feels like to shut the truck door at the end of the day and still have the whole job in your head.",
+      "I led Marines in Iraq. I ran construction crews, made payroll and built software. I know how it feels to shut the truck door at night and still carry the whole job in your head.",
       "When a job goes wrong, I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.",
     ],
   },

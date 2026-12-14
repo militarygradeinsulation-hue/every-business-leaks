@@ -294,18 +294,26 @@ const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Webs
 const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
 const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrder.indexOf(b[2]));
 const totalBuilds = builds.length + sharedBuilds.length;
-const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string) =>
-  `<a class="workcard glass" data-cat="${cat}" data-q="${(name + " " + what + " " + cat).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
+// Builds made for contractors go first, so a trade owner sees his world before anything else.
+const contractorLive = new Set(["HVAC Field Pro", "FieldLine AI", "FieldLine", "EmberQuote", "NFPA 25 Quote Pipeline", "Aetheris Jobsite", "Vertex Roofing", "Business X-Ray", "Aetheris Command", "Aetheris Command Dashboard", "AuraInvoice"]);
+const tradeWords = /HVAC|roof|contractor|field service|field work|crew|dispatch|jobsite|construct|skilled trades|plumb|electric|estimator|technician|fire protection|fire command|NFPA|deficien|mechanical/i;
+export const forContractors = (name: string, what: string, live: boolean) => (live ? contractorLive.has(name) : tradeWords.test(name + " " + what));
+const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string, pro = false) =>
+  `<a class="workcard glass${pro ? " pro" : ""}" data-cat="${cat}"${pro ? ' data-pro="1"' : ""} data-q="${(name + " " + what + " " + cat + (pro ? " contractor" : "")).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${pro ? '<b class="probadge">For contractors</b> ' : ""}${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
 const railOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "Games & labs", "AI tools"];
-const railBuilds = [
-  ...sortedBuilds.map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app")),
-  ...[...sharedBuilds]
-    .sort((a, b) => railOrder.indexOf(a[2]) - railOrder.indexOf(b[2]))
-    .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build")),
-];
+const orderedCards = (order: readonly string[]) => {
+  const live = sortedBuilds.map(([n, w, c, u, t]) => ({ html: workCard(n, w, c, u, t, "Live app", forContractors(n, w, true)), pro: forContractors(n, w, true) }));
+  const shared = [...sharedBuilds]
+    .sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]))
+    .map(([n, w, c, u, t]) => ({ html: workCard(n, w || c, c, u, t, "Obsidian build", forContractors(n, w, false)), pro: forContractors(n, w, false) }));
+  const all = [...live, ...shared];
+  return [...all.filter((x) => x.pro), ...all.filter((x) => !x.pro)].map((x) => x.html);
+};
+const contractorCount = [...builds.map((b) => forContractors(b[0], b[1], true)), ...sharedBuilds.map((b) => forContractors(b[0], b[1], false))].filter(Boolean).length;
+const railBuilds = orderedCards(railOrder);
 const workSection = `<div class="work reveal" id="work">
- <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. Scroll through them right here.</h3>
- <p>Proof before you pay. Use the arrows or swipe. Each card opens the live build in a new tab, so you never lose your place.</p></div>
+ <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. The ${contractorCount} made for contractors come first.</h3>
+ <p>Field service, dispatch, quoting, fire protection and electrical tools first. Then everything else we build. Use the arrows or swipe. Each card opens the live build in a new tab.</p></div>
  <div class="railwrap">
   <button type="button" class="railbtn prev" aria-label="Scroll builds left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="workrail" tabindex="0" role="region" aria-label="All builds, scroll sideways">${railBuilds.join("")}</div>
@@ -337,7 +345,7 @@ const flagshipSection = `<section id="audit" class="wrap scene flagship">
    ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
  </div>
  <div class="founding glass" id="founding"><div><div class="tag">Founding clients · ${founding.spots} spots</div><h3>We are new. <em>Your results become our proof.</em></h3>
-  <p>Aetheris opened in 2026. We do not have client case studies yet, and we will not fake them. So we are taking ${founding.spots} founding contractors on better terms than anyone after them.</p></div>
+  <p>Aetheris opened in 2026. Joseph's 3,000+ business reviews and 300+ system builds came before Aetheris. Aetheris itself has no client case studies yet, and we will not fake them. So we are taking ${founding.spots} founding contractors on better terms than anyone after them.</p></div>
   <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Claim a founding spot")}</div>
  </div>
 </section>`;
@@ -355,6 +363,7 @@ const howSection = `<section id="how" class="wrap chapter scene howsvc">
  <div class="rates reveal">${steps.map(([name, when, body], i) => `<details name="steps" ${i === 0 ? "open" : ""}><summary><b class="stepnum">${i + 1}</b>${name}<span>${when}</span></summary><p>${body}</p></details>`).join("")}
  <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
+ <p class="proofnote">This is Joseph's track record from before Aetheris: business reviews and system builds. Aetheris contractor results start with our founding clients.</p>
  </div>
  </div>
  <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
@@ -703,11 +712,8 @@ documents.set(
  <div class="opening"><div><div class="tag">Our work</div><h1>${totalBuilds} builds.<br><em>Open any of them.</em></h1></div>
  <p>Field service tools, quoting pipelines, CRMs, dashboards, AI tools and sites. Every card opens a live build in a new tab.</p></div>
  <div class="worktools"><label class="worksearch"><span class="sr">Search builds</span><input type="search" placeholder="Search: roofing, quote, CRM, HVAC…" autocomplete="off"></label><span class="workcount" aria-live="polite">${totalBuilds} builds</span></div>
- <div class="workfilters" role="group" aria-label="Filter builds"><button type="button" class="on" data-cat="all">All</button>${allCats.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div>
- <div class="workgrid">${sortedBuilds.map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app")).join("")}${[...sharedBuilds]
-      .sort((a, b) => allCats.indexOf(a[2]) - allCats.indexOf(b[2]))
-      .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build"))
-      .join("")}</div>
+ <div class="workfilters" role="group" aria-label="Filter builds"><button type="button" class="on" data-cat="all">All</button><button type="button" data-cat="contractors">For contractors</button>${allCats.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div>
+ <div class="workgrid">${orderedCards(allCats).join("")}</div>
  <div class="workpager" role="navigation" aria-label="Build pages" hidden><button type="button" class="btn outline" data-step="-1">← Previous</button><span class="workpageof" aria-live="polite"></span><button type="button" class="btn outline" data-step="1">Next →</button></div>
  <p class="worknone" hidden>No builds match. Try another word, or <a href="${calendar}" ${external}>tell us what you need</a>.</p>
  <div class="actions">${book()}<a class="btn outline" href="/#quick-fixes">See quick fixes</a></div>

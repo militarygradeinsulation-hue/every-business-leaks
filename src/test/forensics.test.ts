@@ -113,6 +113,8 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelector(".trustline")?.textContent).toContain("No leak, no fee");
     expect(home.querySelector("#trust")).toBeNull();
     expect(home.querySelectorAll("#how .proofstrip li")).toHaveLength(trust.competence.length);
+    expect(home.querySelectorAll("#how .rates details")).toHaveLength(home.querySelectorAll("#how .slice").length);
+    expect(home.querySelectorAll("#quick-fixes #services li")).toHaveLength(4);
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
     expect(order.indexOf("how")).toBeLessThan(order.indexOf("method"));
   });

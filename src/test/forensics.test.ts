@@ -154,6 +154,9 @@ describe("Business forensics marketing pages", () => {
     const luka = [...cards].find((c) => c.textContent?.includes("Luka Salerno"));
     expect(luka?.textContent).toContain("Head of Media");
     expect(luka?.querySelector('a[href="https://www.linkedin.com/in/lukasalerno/"]')).toBeTruthy();
+    for (const url of ["https://www.linkedin.com/in/braden-roberts-5515563a6/", "https://www.linkedin.com/in/-deanyoung/"]) {
+      expect(home.querySelector(`#leadership a[href="${url}"]`)).toBeTruthy();
+    }
     expect([...cards].some((c) => c.textContent?.includes("Dean Young") && c.textContent.includes("Chief of Sales"))).toBe(true);
   });
 

@@ -3,7 +3,7 @@ import { demo } from "./content";
 // One set of illustrative May records drives the case, its totals and the sample audit.
 export const measures = {
   unbilled: "Unbilled work",
-  cost: "Costs to check",
+  cost: "Avoidable costs paid",
   bids: "Possible sales",
   time: "Owner time",
 } as const;
@@ -294,7 +294,7 @@ export const investigation = `
   <div id="case-live" class="sr" role="status" aria-live="polite"></div>
  </div>
  <noscript><p><a class="guideLink" href="#sample-sheet">Review all six findings in the sample audit</a></p></noscript>
- <div class="case-foot"><p>All figures cover May. Possible sales, owner time and unbilled work stay separate from costs. No sign up required.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
+ <div class="case-foot"><p>All figures cover May. Only unbilled work and avoidable costs already paid count toward our audit guarantee. Possible sales and owner time are shown for context only.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
  </div>
 </section>`;
 
@@ -305,6 +305,7 @@ export const sampleSheet = `<article id="sample-sheet" aria-label="Sample Margin
  <h3>${caseHeading}</h3>
  <p>Monthly review for a fictional $12 million contractor. These figures illustrate the method. They do not represent a client result or a forecast of savings.</p>
  <div class="sheet-values">${labels.map((k) => `<div>${measures[k]}<b>${fmt(k, total(k))}</b></div>`).join("")}</div>
+ <p class="sheet-counts"><strong>Counts toward the guarantee:</strong> unbilled work and avoidable costs already paid (${fmt("unbilled", total("unbilled"))} + ${fmt("cost", total("cost"))}): the license fees, the wasted dispatch trip and the duplicate entry hours. Possible sales and owner time are shown for context only.</p>
  <h4>Evidence and first actions</h4>
  <ol>${findings.map((f, i) => `<li><b>${number(i + 1)} &nbsp; ${f.title}</b><strong>${f.math} = ${fmt(f.category, f.amount)}</strong><p>${f.summary} ${f.action}</p></li>`).join("")}</ol>
  <h4>90 day plan</h4>

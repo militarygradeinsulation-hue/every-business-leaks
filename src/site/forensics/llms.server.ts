@@ -82,17 +82,7 @@ ${q.items.map(([n, d, p, k, t]) => `- ${n} (${k}, ${p}): ${d} Guaranteed target:
 ${services.map(([n, p, d]) => `- ${n} (${p}): ${d}`).join("\n")}`,
   `## Answer library
 
-${learnTerms.map(t => `### ${t.question}\
-\
-${t.answer}\
-\
-How to measure: ${t.measure}\
-\
-Example: ${t.example}\
-\
-Read more: ${root}/learn/${t.slug}`).join("\
-\
-")}`,
+${learnTerms.map(t => `### ${t.question}\n\n${t.answer}\n\nHow to measure: ${t.measure}\n\nExample: ${t.example}\n\nRead more: ${root}/learn/${t.slug}`).join("\n\n")}`,
   `## Guarantees
 
 ${guarantees.map((g) => `- ${g.name}: ${g.promise} ${g.detail}`).join("\n")}`,

@@ -649,3 +649,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ledger dt{color:var(--o);font-weight:600}.ledger dd{margin:4px 0 0;color:#c6c6c8;font-size:14px}
 @media (max-width:900px){.system .systemgrid,.watchgrid,.watchplans ul{grid-template-columns:1fr}.ledger dl{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#fixes .leakfixes li:nth-child(n+5){display:none}.leakfixes li,.system .systemgrid li,.watchplans li{padding:18px}.leakfixes{gap:10px}}
+/* Offer pages */
+.fixpage>p a,.ledgerpage>p a,.learn>p a{color:var(--o)}
+.ledgercols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 30px}
+.ledgercols div{padding:16px 18px;border-radius:14px}
+.ledgercols dt{color:var(--o);font-weight:600}.ledgercols dd{margin:6px 0 0;color:#c6c6c8;font-size:14px}
+.ledgertable{border-radius:16px;padding:6px 18px;overflow-x:auto;margin:18px 0}
+.ledgertable table{width:100%;border-collapse:collapse;min-width:560px}
+.ledgertable th,.ledgertable td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:400;color:#c6c6c8}
+.ledgertable thead th{color:#8a8a8f;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.ledgertable tbody th{color:#fff}.ledgertable td:nth-child(2){color:#fff;white-space:nowrap}
+.ledgertable td a{color:var(--o)}.ledgertable tfoot th,.ledgertable tfoot td{color:var(--o);font-weight:600;border-bottom:0}
+@media (max-width:760px){.ledgercols{grid-template-columns:1fr 1fr}}

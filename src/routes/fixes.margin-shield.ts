@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { marketingDocument } from "@/site/forensics/pages.server";
 
-export const Route = createFileRoute("/fixes")({
+export const Route = createFileRoute("/fixes/margin-shield")({
   staticData: { sitemap: true },
-  server: { handlers: { GET: () => marketingDocument("/fixes") } },
+  server: { handlers: { GET: () => marketingDocument("/fixes/margin-shield") } },
 });

@@ -91,7 +91,7 @@ export async function businessInquiry(request: Request) {
   const answered = Boolean(trade && revenue && problem && timeline);
   if (answered) next = priorityRevenue.includes(revenue!) && priorityTimeline.includes(timeline!) ? "book" : "tools";
   if (topic === "Owner Score results")
-    note = "Thanks. We will email your full results and the three fixes for your score within one business day.";
+    note = "Sent. Check your inbox for your results and three fixes. If you do not see it in a few minutes, check your spam folder.";
   const fitLines = answered
     ? [
         "Fit: " + (next === "book" ? "PRIORITY, book a call" : "Nurture, send tools"),
@@ -124,8 +124,64 @@ export async function businessInquiry(request: Request) {
       replyTo: email,
       idempotencyKey: "business-" + hash,
     });
+    if (result.sent) await sendLeadReply({ name, email, topic, trade, revenue, problem, timeline, raw: parsed.data.message, hash });
     return reply(result.sent ? 200 : 503);
   } catch (error) {
     return reply(503, error instanceof EmailDeliveryError ? error : undefined);
+  }
+}
+
+// Automatic reply to the visitor. Built only from fixed text and values parsed here,
+// never from free text the visitor typed. A failed reply never fails the request.
+const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
+const bands: [number, string][] = [
+  [100, "Your team can work independently"],
+  [70, "Built to run without you"],
+  [40, "Part asset, part job"],
+  [0, "Your team relies on you"],
+];
+const gaps: Record<string, string> = {
+  "Owner bottleneck": "owner-bottleneck",
+  "Subscription tax": "subscription-tax",
+  "Broken handoffs": "broken-handoffs",
+};
+export function bookingUrl(name: string, email: string, notes?: string) {
+  const u = new URL(calendar);
+  u.searchParams.set("name", name);
+  u.searchParams.set("email", email);
+  if (notes) u.searchParams.set("notes", notes);
+  return u.toString();
+}
+async function sendLeadReply(d: {
+  name: string;
+  email: string;
+  topic: string;
+  trade?: string | undefined;
+  revenue?: string | undefined;
+  problem?: string | undefined;
+  timeline?: string | undefined;
+  raw: string;
+  hash: string;
+}) {
+  const first = d.name.trim().split(/\s+/)[0] ?? "";
+  const greeting = /^[\p{L}'-]{1,30}$/u.test(first) ? `Hi ${first},` : "Hi there,";
+  const fitNote = d.trade ? [d.trade, d.revenue, d.problem, d.timeline].filter(Boolean).join(" · ") : d.topic;
+  const bookUrl = bookingUrl(d.name, d.email, fitNote);
+  let data: Record<string, unknown>;
+  if (d.topic === "Owner Score results") {
+    const m = /Owner Score:\s*(\d{1,3})\s*\/\s*100/.exec(d.raw);
+    if (!m) return;
+    const score = Math.min(100, Number(m[1]));
+    const band = bands.find(([min]) => score >= min)![1];
+    const gapName = Object.keys(gaps).find((g) => new RegExp("Biggest gap:[^\\n]*" + g, "i").test(d.raw));
+    data = { greeting, kind: "score", bookUrl, score, band, gap: gapName, gapUrl: gapName ? "https://businessforensics.tech/#" + gaps[gapName] : undefined };
+  } else {
+    const priority = d.revenue && d.timeline && priorityRevenue.includes(d.revenue) && priorityTimeline.includes(d.timeline);
+    data = { greeting, kind: priority ? "book" : "tools", bookUrl };
+  }
+  try {
+    await sendTemplateEmail("lead-reply", d.email, { templateData: data, idempotencyKey: "reply-" + d.hash });
+  } catch {
+    // The request already reached our inbox; a missed auto-reply is not a failure for the visitor.
   }
 }

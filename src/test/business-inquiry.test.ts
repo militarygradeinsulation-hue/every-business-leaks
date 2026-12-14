@@ -10,6 +10,8 @@ vi.mock("@lovable.dev/email-js", async (importOriginal) => ({
   sendLovableEmail: vi.fn(),
 }));
 const send = vi.mocked(sendLovableEmail);
+const toInbox = () => send.mock.calls.map((c) => c[0]).filter((m) => m.to === inbox);
+const toVisitor = () => send.mock.calls.map((c) => c[0]).filter((m) => m.to !== inbox);
 const origin = "https://businessforensics.tech";
 const inquiry = {
   name: "Example Contractor",
@@ -54,7 +56,7 @@ describe("Business contact form", () => {
       });
       expect(await r.json()).toMatchObject({ sent: true });
       expect(r.headers.get("cache-control")).toContain("no-store");
-      const message = send.mock.lastCall![0];
+      const message = toInbox().at(-1)!;
       expect(message.to).toBe(inbox);
       expect(message.reply_to).toBe(inquiry.email);
       expect(message.subject).toBe(
@@ -63,15 +65,17 @@ describe("Business contact form", () => {
       expect(message.html).toContain("&lt;test&gt;");
       expect(message.text).toContain("Test company");
     }
-    expect(send).toHaveBeenCalledTimes(subjects.length);
+    expect(toInbox()).toHaveLength(subjects.length);
+    expect(toVisitor()).toHaveLength(subjects.length);
+    for (const m of toVisitor()) expect(m.html).not.toContain("&lt;test&gt;");
   });
   it("supports native form posts and stable delivery keys", async () => {
     const html = await submit({}, { accept: "text/html" });
     expect(await html.text()).toContain("Request sent");
     await submit();
-    const key = send.mock.calls[0]![0].idempotency_key;
-    expect(key).toMatch(/^business-[0-9a-f]{64}$/);
-    expect(send.mock.calls[1]![0].idempotency_key).toBe(key);
+    const keys = toInbox().map((m) => m.idempotency_key);
+    expect(keys[0]).toMatch(/^business-[0-9a-f]{64}$/);
+    expect(keys[1]).toBe(keys[0]);
   });
   it("rejects invalid input, injection, oversized bodies and cross site requests", async () => {
     for (const data of [
@@ -104,22 +108,32 @@ describe("Business contact form", () => {
     const h = { "cf-connecting-ip": "192.0.2.13" };
     for (let i = 0; i < 4; i++) await submit({}, h);
     expect((await submit({}, h)).status).toBe(429);
-    expect(send).toHaveBeenCalledTimes(4);
+    expect(toInbox()).toHaveLength(4);
   });
   it("adds the fit check to the email and returns the next step", async () => {
     const book = await submit({ trade: "HVAC", revenue: "$5M to $15M", problem: "Lost between office and field", timeline: "Now", tried: "Hired an office manager" });
     expect(await book.json()).toMatchObject({ sent: true, next: "book" });
-    expect(send.mock.lastCall![0].text).toContain("Fit: PRIORITY, book a call");
-    expect(send.mock.lastCall![0].text).toContain("Already tried: Hired an office manager");
+    expect(toInbox().at(-1)!.text).toContain("Fit: PRIORITY, book a call");
+    expect(toInbox().at(-1)!.text).toContain("Already tried: Hired an office manager");
+    const reply = toVisitor().at(-1)!;
+    expect(reply.subject).toContain("Pick a time");
+    expect(reply.html).toContain("name=Example+Contractor");
+    expect(reply.html).not.toContain("Hired an office manager");
     const tools = await submit({ trade: "Roofing", revenue: "$1M to $5M", problem: "Not sure yet", timeline: "Just looking" });
     expect(await tools.json()).toMatchObject({ sent: true, next: "tools" });
     const bad = await submit({ revenue: "a billion" });
     expect(bad.status).toBe(400);
   });
   it("accepts Owner Score results without showing them in the dropdown", async () => {
-    const r = await submit({ topic: "Owner Score results", message: "Owner Score: 40 / 100" });
+    const r = await submit({ topic: "Owner Score results", message: "Owner Score: 40 / 100 (spam text)\nBiggest gap: Owner bottleneck\nBuy cheap pills" });
     const data = await r.json();
     expect(data).toMatchObject({ sent: true });
-    expect(data.message).toContain("one business day");
+    expect(data.message).toContain("Check your inbox");
+    const reply = toVisitor().at(-1)!;
+    expect(reply.subject).toContain("Owner Score");
+    expect(reply.html).toContain("40 / 100");
+    expect(reply.html).toContain("Part asset, part job");
+    expect(reply.html).toContain("#owner-bottleneck");
+    expect(reply.html).not.toContain("pills");
   });
 });

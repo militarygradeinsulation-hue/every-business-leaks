@@ -108,6 +108,17 @@ describe("Business forensics marketing pages", () => {
     expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
   });
 
+  it("puts contractor builds first on the homepage rail and /work", async () => {
+    for (const path of ["/", "/work"]) {
+      const doc = await page(path);
+      const cards = [...doc.querySelectorAll(path === "/" ? ".workrail .workcard" : ".workgrid .workcard")];
+      const pro = cards.filter((c) => c.classList.contains("pro")).length;
+      expect(pro).toBeGreaterThan(10);
+      expect(cards.slice(0, pro).every((c) => c.classList.contains("pro"))).toBe(true);
+    }
+    expect((await page("/work")).querySelector('.workfilters button[data-cat="contractors"]')).toBeTruthy();
+  });
+
   it("leads with the Margin Leak Audit right after the hero", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);

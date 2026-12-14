@@ -394,7 +394,7 @@ if(workAll){
  }
  const apply=()=>{
   const q=(input.value||'').trim().toLowerCase()
-  matches=cards.filter(c=>(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.q.includes(q)))
+  matches=cards.filter(c=>(cat==='all'||(cat==='contractors'?c.dataset.pro==='1':c.dataset.cat===cat))&&(!q||c.dataset.q.includes(q)))
   page=0;render()
  }
  const go=step=>{

@@ -345,7 +345,7 @@ const founderSection = `<section id="founder" class="wrap scene founder">
  <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
  <p>I led Marines in Iraq. Later, I ran construction crews and built two contracting companies. I wanted to know where the money went when everyone worked hard.</p>
  <p>That is why I started Aetheris. Bring me one job. We will follow the paperwork from the first call to the last payment.</p>
- <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO · <a href="#demo">Explore a published report</a></p></div></div>
+ <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO. Reviews every audit and owns the method. · <a ${external} href="${linkedin}">Joseph on LinkedIn</a> · <a href="#demo">Explore a published report</a></p></div></div>
 </section>`;
 
 const sampleSection = `<section class="band scene" id="reports">
@@ -403,18 +403,18 @@ const guaranteeSection = `<section id="guarantee" class="wrap scene">
   <div class="guarantee-intro"><div class="tag">Audit fee guarantee</div><h2>Three times <em>your fee.</em></h2>
    <p>${flagship.guarantee}</p>
    <p class="gtcounts">${flagship.counts}</p>
-   <p>We show you the records and the math. The guarantee covers what we can document. The amount you collect depends on the changes you make and what customers pay.</p>
+   <p>We show you the records and the math. The guarantee covers only verified unbilled work and avoidable costs you already paid. The amount you collect depends on the changes you make and what customers pay.</p>
   </div>
   <div class="thresholds">
     <table><caption>Refund thresholds for one business area</caption>
-    <thead><tr><th>Audit</th><th>Fee paid</th><th>Refund if annual<br>loss is below</th></tr></thead>
+    <thead><tr><th>Audit</th><th>Fee paid</th><th>Refund if verified annual<br>loss that qualifies is below</th></tr></thead>
     <tbody><tr><th scope="row">Standard</th><td>${flagship.price}</td><td>${flagship.threshold}</td></tr>
     <tr><th scope="row"><a href="#founding">Founding</a></th><td>${founding.price}</td><td>${founding.threshold}</td></tr></tbody></table>
     <p>Send the requested records within 10 days. Submit a written claim within 14 days of the target date. See the full conditions below.</p>
   </div>
   <details class="gtterms"><summary>Read the guarantee and claim terms</summary>
    <div class="gtgroups">
-    ${guarantees.map(({name,detail})=>`<div><h4>${name}</h4><p>${detail}</p></div>`).join("")}
+    ${guarantees.map(({name,promise,detail})=>`<div><h4>${name}</h4><p>${promise}</p><p>${detail}</p></div>`).join("")}
     ${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}
    </div>
   </details>
@@ -461,6 +461,7 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
  <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for more than 3,000 businesses, and systems built for manufacturing, construction and aerospace companies.</p>
  <div class="leadgrid">${leaders
+   .filter((leader) => !("story" in leader))
    .map(
      (leader) => `<figure class="leader glass reveal${"story" in leader ? " leadceo" : ""}">${"story" in leader ? "" : `<img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async">`}<figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
        "linkedin" in leader

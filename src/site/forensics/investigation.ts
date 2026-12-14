@@ -101,7 +101,7 @@ export const findings = [
     amount: 8 * 85,
     math: "8 licenses × $85",
     summary:
-      "The company paid for eight idle licenses this month. Check the renewal terms before counting savings.",
+      "The company paid $680 for eight idle licenses this month. This paid cost counts in the fictional example. Check the renewal terms before estimating future savings.",
     action: "Remove former staff from paid plans and confirm the next bill.",
   },
   {
@@ -127,7 +127,7 @@ export const findings = [
     amount: 2 * 3 * 50,
     math: "2 people × 3 hours × $50",
     summary:
-      "The crew spent six paid hours on the extra trip. The office changed the address in only one system.",
+      "The crew spent six paid hours on the extra trip. The $300 paid labor cost counts in the fictional example. The office changed the address in only one system.",
     action:
       "Use one dispatch record. Have the crew confirm address changes before leaving.",
   },
@@ -154,7 +154,7 @@ export const findings = [
     amount: ((180 * 8) / 60) * 40,
     math: "180 × 8 minutes ÷ 60 × $40",
     summary:
-      "The office spent 24 paid hours entering the same information twice. That time could go to other work.",
+      "The office spent 24 paid hours entering the same information twice. The $960 paid labor cost counts in the fictional example. That time could go to other work.",
     action:
       "Import the original work order into billing. Check the first ten for errors.",
   },
@@ -294,7 +294,7 @@ export const investigation = `
   <div id="case-live" class="sr" role="status" aria-live="polite"></div>
  </div>
  <noscript><p><a class="guideLink" href="#sample-sheet">Review all six findings in the sample audit</a></p></noscript>
- <div class="case-foot"><p>All figures cover May. Only unbilled work and avoidable costs already paid count toward our audit guarantee. Possible sales and owner time are shown for context only.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
+ <div class="case-foot"><p>All figures cover May. Only verified unbilled work and avoidable costs already paid count toward the guarantee. Possible sales and owner time do not count. No sign up required.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
  </div>
 </section>`;
 
@@ -305,7 +305,7 @@ export const sampleSheet = `<article id="sample-sheet" aria-label="Sample Margin
  <h3>${caseHeading}</h3>
  <p>Monthly review for a fictional $12 million contractor. These figures illustrate the method. They do not represent a client result or a forecast of savings.</p>
  <div class="sheet-values">${labels.map((k) => `<div>${measures[k]}<b>${fmt(k, total(k))}</b></div>`).join("")}</div>
- <p class="sheet-counts"><strong>Counts toward the guarantee:</strong> unbilled work and avoidable costs already paid (${fmt("unbilled", total("unbilled"))} + ${fmt("cost", total("cost"))}): the license fees, the wasted dispatch trip and the duplicate entry hours. Possible sales and owner time are shown for context only.</p>
+ <p class="sheet-counts"><strong>Counts toward the guarantee:</strong> unbilled work and avoidable costs already paid. Possible sales and owner time are shown for context only. In the fictional May records, $750 in unbilled work and $1,940 in paid costs ($680 idle licenses, $300 dispatch labor and $960 duplicate entry) qualify: $2,690 for May. This is not an annual total. Verify the annual amount from records before applying the refund threshold. Do not count future savings or the same cost twice.</p>
  <h4>Evidence and first actions</h4>
  <ol>${findings.map((f, i) => `<li><b>${number(i + 1)} &nbsp; ${f.title}</b><strong>${f.math} = ${fmt(f.category, f.amount)}</strong><p>${f.summary} ${f.action}</p></li>`).join("")}</ol>
  <h4>90 day plan</h4>

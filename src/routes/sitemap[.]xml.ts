@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
-import { siteUpdated } from "@/site/forensics/content";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 const BASE_URL = "https://businessforensics.tech";
@@ -11,7 +10,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path, lastmod: siteUpdated }));
+        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
         if (entries.length === 0) {
           return new Response("No pages are included in this sitemap. Check route decisions and ancestor exclusions.", {
             status: 404,

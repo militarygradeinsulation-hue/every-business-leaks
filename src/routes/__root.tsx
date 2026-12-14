@@ -85,12 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8" },
       { title: "Aetheris Technology | Every Business Leaks" },
       { name: "description", content: "Aetheris Business Forensics: find where time, leads, and revenue slip away." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Aetheris Technology" },
       { property: "og:title", content: "Aetheris Technology" },
       { property: "og:description", content: "Joseph Toney — systems that stop businesses leaking time, leads, and revenue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

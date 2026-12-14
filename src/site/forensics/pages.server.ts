@@ -126,12 +126,13 @@ function head(
   alt = "A human profile in copper light, Aetheris Business Forensics",
 ) {
   const url = root + slug;
+  const escapeAttr = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   return `<!doctype html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title.replaceAll("&", "&amp;")}</title>
-<meta name="description" content="${description}">
+<meta name="description" content="${escapeAttr(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:locale" content="en_US">
 <link rel="alternate" type="text/plain" href="${root}llms.txt" title="Aetheris summary for AI assistants">
@@ -142,23 +143,23 @@ function head(
 <link rel="icon" href="/forensics/favicon.png"><link rel="apple-touch-icon" href="/forensics/favicon.png">
 <meta property="og:type" content="${slug ? "article" : "website"}">
 <meta property="og:site_name" content="Aetheris Technology">
-<meta property="og:title" content="${title.replaceAll("&", "&amp;")}">
-<meta property="og:description" content="${description}">
+<meta property="og:title" content="${escapeAttr(title)}">
+<meta property="og:description" content="${escapeAttr(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${root + image}">
-<meta property="og:image:alt" content="${alt}">
+<meta property="og:image:alt" content="${escapeAttr(alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${title.replaceAll("&", "&amp;")}">
-<meta name="twitter:description" content="${description}">
+<meta name="twitter:title" content="${escapeAttr(title)}">
+<meta name="twitter:description" content="${escapeAttr(description)}">
 <meta name="twitter:image" content="${root + image}">
-<meta name="twitter:image:alt" content="${alt}">
+<meta name="twitter:image:alt" content="${escapeAttr(alt)}">
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
 <link rel="stylesheet" href="/forensics/futurist.css">
 <link rel="stylesheet" href="/forensics/contractors.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Sample audit</a><a href="/#audit">Pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -357,7 +358,7 @@ const sampleSection = `<section class="band scene" id="reports">
     <p>See the math, who can fix each problem and what to check over the next 90 days. All six findings use fictional records.</p>
     <div class="actions">
      <a class="btn" href="/forensics/sample-audit.pdf" download="Aetheris-Sample-Audit.pdf">${icon("file")}Download sample PDF</a>
-     <a class="guideLink" href="#sample-sheet" data-read>Read online</a>
+     <a class="guideLink" href="#sample-sheet" data-read>Read online</a><a class="guideLink" href="/sample-audit">Open full sample page</a>
     </div>
    </div>
    <a class="sample-preview" href="/forensics/sample-audit.pdf" ${external} aria-label="Open fictional sample audit PDF in a new tab">
@@ -386,7 +387,7 @@ const steps = [
 const flagshipSection = `<section id="audit" class="wrap scene audit-offer">
   <div class="opening">
    <div><div class="tag">Audit &amp; pricing</div><h2>The Margin<br><em>Leak Audit</em></h2></div>
-   <div><p>${flagship.promise}</p><p class="price-note"><b>${flagship.price}</b> · One business area · ${flagship.time}</p></div>
+   <div><p>${flagship.promise} <a href="/margin-leak-audit">See the full audit scope and price.</a></p><p class="price-note"><b>${flagship.price}</b> · One business area · ${flagship.time}</p></div>
   </div>
   <div id="how" class="servicegrid howsvc">
    <div class="core" role="img" aria-label="Four floating glass layers illuminate as you explore the audit.">
@@ -851,7 +852,7 @@ for (const t of learnTerms) {
  <div class="learngrid">
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
-  <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">${t.source ? `<a href="${t.source}" target="_blank" rel="noopener">Read the full report</a> · ` : "Run the same math on your own records. · "}<a href="/#demo">Open the investigation</a></p></section>
+  <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">${t.source ? `<a href="${t.source}" target="_blank" rel="noopener">Read the source example</a> · ` : "Run the same math on your own records. · "}<a href="/#demo">Open the investigation</a></p></section>
   <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We trace the problem in your own records, put a dollar figure on it and build the fix with your team.</p>${book()}</section>
  </div>
  <aside class="learnmore"><h2>Related questions</h2><ul>${related.map((o) => `<li><a href="/learn/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
@@ -875,6 +876,36 @@ documents.set(
 </section>
 ${contact}</main>${footer}`,
 );
+
+const auditUrl = root + "margin-leak-audit";
+const auditTitle = "Margin Leak Audit for Commercial Contractors | Aetheris";
+const auditDescription = "A fixed-price business process audit. Verify unbilled work and avoidable paid costs, trace evidence, and get a 90 day action plan.";
+documents.set("/margin-leak-audit", head(auditTitle, auditDescription, [
+  { "@type": "WebPage", "@id": auditUrl + "#page", url: auditUrl, name: auditTitle, description: auditDescription, isPartOf: { "@id": site["@id"] }, mainEntity: { "@id": root + "#audit" } },
+  { "@type": "Service", "@id": root + "#audit", url: auditUrl, name: flagship.name, description: auditDescription, provider: { "@id": org["@id"] }, areaServed: { "@type": "Country", name: "United States" }, offers: [{ "@type": "Offer", name: "Standard audit", price: 2500, priceCurrency: "USD", url: auditUrl }, { "@type": "Offer", name: "Founding audit", price: 1250, priceCurrency: "USD", url: root + "#founding", description: founding.ask }] },
+  crumbs("Margin Leak Audit", auditUrl)
+], "margin-leak-audit") + baseHeader + `
+<article class="wrap learn scene">
+<div class="crumbs"><a href="/">Home</a> / Margin Leak Audit</div>
+<div class="tag">Business process audit</div><h1>The Margin Leak Audit</h1>
+<p class="learnanswer">${auditDescription}</p>
+<p>For commercial HVAC, electrical, mechanical, roofing, plumbing and fire protection contractors. Start with one area: estimating and sales, field operations, or office and billing.</p>
+<div class="learngrid">
+<section class="glass"><h2>Price and delivery</h2><p>${flagship.price} for one business area. ${founding.spots} eligible founding contractors can apply for the ${founding.price} rate. Delivery takes ${flagship.time} after kickoff requirements are met.</p><a href="/#founding">Founding program</a></section>
+<section class="glass"><h2>What you receive</h2><ul>${flagship.gets.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+<section class="glass"><h2>Records we review</h2><p>For the selected area, we agree on a checklist. Examples include signed change orders, invoices, bid logs, timecards, software bills and access logs. Do not send passwords or private records before we agree on a secure transfer method.</p></section>
+<section class="glass"><h2>Audit fee guarantee</h2><p>${flagship.guarantee}</p><p>${flagship.counts}</p><p>Thresholds: ${flagship.threshold} standard, ${founding.threshold} founding. We cannot guarantee cash collection.</p><a href="/#guarantee">Read all conditions</a></section>
+</div><h2>See how it works</h2><p><a href="/sample-audit">Read the fictional sample audit</a> or <a href="/#investigation">try the interactive investigation</a>. Implementation is priced separately.</p>
+<div class="actions">${book()}</div><aside class="learnmore"><h2>Related questions</h2><ul>${learnTerms.filter(t=>["business-audit-cost","find-business-money-leaks","business-forensics"].includes(t.slug)).map(t=>`<li><a href="/learn/${t.slug}">${t.question}</a></li>`).join("")}</ul></aside></article>${contact}</main>${footer}`);
+
+const sampleUrl = root + "sample-audit";
+const sampleTitle = "Sample Margin Leak Audit: Ridgeway Mechanical | Aetheris";
+const sampleDescription = "Read a fictional contractor audit with six findings, evidence, calculations and a 90 day plan. Separate verified example costs from potential sales.";
+documents.set("/sample-audit", head(sampleTitle, sampleDescription, [
+  { "@type": "Article", "@id": sampleUrl + "#article", url: sampleUrl, headline: sampleTitle, description: sampleDescription, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] }, inLanguage: "en-US", isAccessibleForFree: true },
+  crumbs("Sample audit", sampleUrl)
+], "sample-audit") + baseHeader + `
+<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Margin Leak Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`);
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.

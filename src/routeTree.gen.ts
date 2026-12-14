@@ -9,6 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as MarginLeakAuditRouteImport } from './routes/margin-leak-audit'
+import { Route as LearnCostOfInactionRouteImport } from './routes/learn.cost-of-inaction'
+import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system-disconnect'
+import { Route as LearnHireOrAutomateRouteImport } from './routes/learn.hire-or-automate'
+import { Route as LearnBusinessAuditCostRouteImport } from './routes/learn.business-audit-cost'
+import { Route as LearnFindBusinessMoneyLeaksRouteImport } from './routes/learn.find-business-money-leaks'
+import { Route as LearnBusyButNotProfitableRouteImport } from './routes/learn.busy-but-not-profitable'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
@@ -33,6 +41,46 @@ import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.un
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
+const LearnBusyButNotProfitableRoute = LearnBusyButNotProfitableRouteImport.update({
+  id: '/learn/busy-but-not-profitable',
+  path: '/learn/busy-but-not-profitable',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnFindBusinessMoneyLeaksRoute = LearnFindBusinessMoneyLeaksRouteImport.update({
+  id: '/learn/find-business-money-leaks',
+  path: '/learn/find-business-money-leaks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnBusinessAuditCostRoute = LearnBusinessAuditCostRouteImport.update({
+  id: '/learn/business-audit-cost',
+  path: '/learn/business-audit-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnHireOrAutomateRoute = LearnHireOrAutomateRouteImport.update({
+  id: '/learn/hire-or-automate',
+  path: '/learn/hire-or-automate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSystemDisconnectRoute = LearnSystemDisconnectRouteImport.update({
+  id: '/learn/system-disconnect',
+  path: '/learn/system-disconnect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnCostOfInactionRoute = LearnCostOfInactionRouteImport.update({
+  id: '/learn/cost-of-inaction',
+  path: '/learn/cost-of-inaction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarginLeakAuditRoute = MarginLeakAuditRouteImport.update({
+  id: '/margin-leak-audit',
+  path: '/margin-leak-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SampleAuditRoute = SampleAuditRouteImport.update({
+  id: '/sample-audit',
+  path: '/sample-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -153,6 +201,14 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sample-audit': typeof SampleAuditRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
@@ -178,6 +234,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sample-audit': typeof SampleAuditRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
@@ -204,6 +268,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sample-audit': typeof SampleAuditRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
@@ -231,6 +303,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/sample-audit'
+    | '/margin-leak-audit'
+    | '/learn/cost-of-inaction'
+    | '/learn/system-disconnect'
+    | '/learn/hire-or-automate'
+    | '/learn/business-audit-cost'
+    | '/learn/find-business-money-leaks'
+    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
@@ -256,6 +336,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/sample-audit'
+    | '/margin-leak-audit'
+    | '/learn/cost-of-inaction'
+    | '/learn/system-disconnect'
+    | '/learn/hire-or-automate'
+    | '/learn/business-audit-cost'
+    | '/learn/find-business-money-leaks'
+    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
@@ -281,6 +369,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/sample-audit'
+    | '/margin-leak-audit'
+    | '/learn/cost-of-inaction'
+    | '/learn/system-disconnect'
+    | '/learn/hire-or-automate'
+    | '/learn/business-audit-cost'
+    | '/learn/find-business-money-leaks'
+    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
@@ -307,6 +403,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SampleAuditRoute: typeof SampleAuditRoute
+  MarginLeakAuditRoute: typeof MarginLeakAuditRoute
+  LearnCostOfInactionRoute: typeof LearnCostOfInactionRoute
+  LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
+  LearnHireOrAutomateRoute: typeof LearnHireOrAutomateRoute
+  LearnBusinessAuditCostRoute: typeof LearnBusinessAuditCostRoute
+  LearnFindBusinessMoneyLeaksRoute: typeof LearnFindBusinessMoneyLeaksRoute
+  LearnBusyButNotProfitableRoute: typeof LearnBusyButNotProfitableRoute
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
@@ -333,6 +437,62 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sample-audit': {
+      id: '/sample-audit'
+      path: '/sample-audit'
+      fullPath: '/sample-audit'
+      preLoaderRoute: typeof SampleAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/margin-leak-audit': {
+      id: '/margin-leak-audit'
+      path: '/margin-leak-audit'
+      fullPath: '/margin-leak-audit'
+      preLoaderRoute: typeof MarginLeakAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/cost-of-inaction': {
+      id: '/learn/cost-of-inaction'
+      path: '/learn/cost-of-inaction'
+      fullPath: '/learn/cost-of-inaction'
+      preLoaderRoute: typeof LearnCostOfInactionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/system-disconnect': {
+      id: '/learn/system-disconnect'
+      path: '/learn/system-disconnect'
+      fullPath: '/learn/system-disconnect'
+      preLoaderRoute: typeof LearnSystemDisconnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/hire-or-automate': {
+      id: '/learn/hire-or-automate'
+      path: '/learn/hire-or-automate'
+      fullPath: '/learn/hire-or-automate'
+      preLoaderRoute: typeof LearnHireOrAutomateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/business-audit-cost': {
+      id: '/learn/business-audit-cost'
+      path: '/learn/business-audit-cost'
+      fullPath: '/learn/business-audit-cost'
+      preLoaderRoute: typeof LearnBusinessAuditCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/find-business-money-leaks': {
+      id: '/learn/find-business-money-leaks'
+      path: '/learn/find-business-money-leaks'
+      fullPath: '/learn/find-business-money-leaks'
+      preLoaderRoute: typeof LearnFindBusinessMoneyLeaksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/busy-but-not-profitable': {
+      id: '/learn/busy-but-not-profitable'
+      path: '/learn/busy-but-not-profitable'
+      fullPath: '/learn/busy-but-not-profitable'
+      preLoaderRoute: typeof LearnBusyButNotProfitableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -499,6 +659,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SampleAuditRoute: SampleAuditRoute,
+  MarginLeakAuditRoute: MarginLeakAuditRoute,
+  LearnCostOfInactionRoute: LearnCostOfInactionRoute,
+  LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
+  LearnHireOrAutomateRoute: LearnHireOrAutomateRoute,
+  LearnBusinessAuditCostRoute: LearnBusinessAuditCostRoute,
+  LearnFindBusinessMoneyLeaksRoute: LearnFindBusinessMoneyLeaksRoute,
+  LearnBusyButNotProfitableRoute: LearnBusyButNotProfitableRoute,
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,

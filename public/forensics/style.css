@@ -558,3 +558,14 @@ a.workmore{display:inline-flex;margin-top:18px}
 @media (max-width:760px){.learn{padding-top:100px}.learngrid,.learnlist{grid-template-columns:1fr}.learnanswer{font-size:18px}}
 .learngrid a:not(.btn){color:var(--o)}
 #demo .opening a{color:var(--o)}
+.proofnote{font-size:13px;color:#a9a9ad;margin:8px 0 0;max-width:720px}
+.gtcounts{font-size:15px;color:#e6dfdb;border-left:2px solid var(--o);padding-left:12px}
+#leadership .leader.leadceo{justify-content:center}
+#leadership .leader.leadceo figcaption{padding-top:26px}
+#leadership .leader.leadceo figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center;padding:22px 28px}
+#leadership .leader.leadceo figcaption>*{grid-column:1}
+#leadership .leader.leadceo .show-links{grid-column:2;grid-row:1/span 3;margin:0}
+#leadership .leader.leadceo p{max-width:none;margin:6px 0 0}
+@media (max-width:760px){#leadership .leader.leadceo figcaption{grid-template-columns:1fr;padding:18px}#leadership .leader.leadceo .show-links{grid-column:1;grid-row:auto;margin-top:10px}}
+#leadership .leader.leadceo figcaption{width:100%;flex:1 1 auto;max-width:none}
+#leadership .leader.leadceo{display:block}

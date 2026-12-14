@@ -100,15 +100,30 @@ export function inspect(
 
 async function listCompanies(): Promise<Company[]> {
   const q = `[out:json][timeout:60];(nwr["craft"~"^(${CRAFTS})$"]["website"](${BBOX});nwr["office"~"^(construction_company|contractor)$"]["website"](${BBOX});nwr["shop"="trade"]["website"](${BBOX}););out tags center;`;
-  const res = await fetch("https://overpass-api.de/api/interpreter", {
-    method: "POST",
-    body: "data=" + encodeURIComponent(q),
-    headers: {
-      "user-agent": "AetherisResponseIndex/1.0 (+https://businessforensics.tech/response-index)",
-      "content-type": "application/x-www-form-urlencoded",
-    },
-  });
-  if (!res.ok) throw new Error("Overpass " + res.status);
+  let res: Response | null = null;
+  for (const host of [
+    "https://overpass-api.de",
+    "https://overpass.private.coffee",
+    "https://overpass.kumi.systems",
+    "https://maps.mail.ru/osm/tools/overpass",
+  ]) {
+    try {
+      res = await fetch(host + "/api/interpreter", {
+        method: "POST",
+        body: "data=" + encodeURIComponent(q),
+        headers: {
+          "user-agent":
+            "AetherisResponseIndex/1.0 (+https://businessforensics.tech/response-index)",
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        signal: AbortSignal.timeout(90000),
+      });
+      if (res.ok) break;
+    } catch {
+      res = null;
+    }
+  }
+  if (!res?.ok) throw new Error("All Overpass servers failed");
   const data = (await res.json()) as {
     elements: { type: string; id: number; tags: Record<string, string> }[];
   };

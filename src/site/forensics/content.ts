@@ -262,11 +262,63 @@ export const founding = {
   spots: 5,
   price: "$1,250",
   perks: [
-    "The Margin Leak Audit at half price: $1,250 instead of $2,500",
-    "A direct line to Joseph Toney, the founder, for the whole engagement",
-    "Your rate for quick fixes and support locked for 12 months",
+    "The Margin Leak Audit for $1,250, normally $2,500",
+    "Direct access to Joseph Toney for the whole engagement",
+    "Priority investigation and support",
+    "Your rates for quick fixes and support locked for 12 months",
+    "A 90-day action plan built for your company",
   ],
-  ask: "In return, you let us publish your results as a case study, with your approval, and you tell us what to make better.",
+  ask: "In exchange, we ask for honest feedback and permission to share findings you approve.",
+} as const;
+
+// Interactive demo: a fictional company. Every number is an example estimate, labeled as such on the page.
+export const demo = {
+  company: "Ridgeline Mechanical",
+  profile: "Commercial mechanical contractor · $12M a year · 58 people",
+  findings: [
+    {
+      file: "Change order log",
+      record: "Row 14: Add two fire dampers, level 3. Approved by the GC superintendent on March 14. Invoice search: no match.",
+      finding: "14 field change orders were approved and done, but nobody billed them.",
+      math: "14 change orders × $3,100 average",
+      impact: 43400,
+    },
+    {
+      file: "Bid inbox and call log",
+      record: "31 bid requests got no reply within 48 hours. Two GCs sent the same job to a competitor the next day.",
+      finding: "Bid requests sat in a shared inbox that nobody owned.",
+      math: "31 bids × $85,000 average × 18% win rate × 22% gross margin",
+      impact: 104346,
+    },
+    {
+      file: "Software invoices",
+      record: "9 subscriptions. 3 have no log-in in 6 months. 41 paid seats are not in use.",
+      finding: "The company paid for tools nobody opens.",
+      math: "Unused seats and idle tools, 12 months",
+      impact: 28600,
+    },
+    {
+      file: "Dispatch board",
+      record: "22 truck rolls went to the wrong site or left without the part they needed.",
+      finding: "Dispatch and the parts list did not talk to each other.",
+      math: "22 return trips × $640 in labor, fuel and truck time",
+      impact: 14080,
+    },
+    {
+      file: "Purchase orders",
+      record: "Each purchase order goes into the field app, the accounting system and a spreadsheet.",
+      finding: "The office typed the same purchase order three times.",
+      math: "4,100 POs × 12 extra minutes × $32 an hour",
+      impact: 26240,
+    },
+    {
+      file: "Owner's text messages",
+      record: "38% of approvals over $5,000 waited on the owner. The average wait was 1.6 days.",
+      finding: "Decisions a PM can make went to the owner.",
+      math: "312 owner hours a year × $150 an hour",
+      impact: 46800,
+    },
+  ],
 } as const;
 
 // Date of the last content review. Used for sitemap lastmod and article dateModified.

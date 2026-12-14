@@ -119,15 +119,24 @@ describe("Business forensics marketing pages", () => {
     expect((await page("/work")).querySelector('.workfilters button[data-cat="contractors"]')).toBeTruthy();
   });
 
-  it("leads with the Margin Leak Audit right after the hero", async () => {
+  it("builds the page toward the audit: founder, demo, reports, then the offer", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(order[0]).toBe("audit");
+    expect(order[0]).toBe("founder");
+    expect(order.indexOf("demo")).toBeLessThan(order.indexOf("reports"));
+    expect(order.indexOf("reports")).toBeLessThan(order.indexOf("audit"));
+    expect(order.indexOf("audit")).toBeLessThan(order.indexOf("quick-fixes"));
     const audit = home.querySelector("#audit");
     expect(audit?.textContent).toContain("Margin Leak Audit");
-    expect(audit?.querySelector('a[href^="https://cal.com/"]')).toBeTruthy();
+    expect(audit?.querySelectorAll(".gtable tbody tr")).toHaveLength(2);
     expect(audit?.querySelector('a[href="/owner-score"]')).toBeTruthy();
     expect(home.querySelector('nav a[href="#audit"]')).toBeTruthy();
+    const clues = home.querySelectorAll("#demo details.clue");
+    expect(clues.length).toBe(6);
+    const total = [...clues].reduce((a, c) => a + Number(c.getAttribute("data-impact")), 0);
+    expect(Number(home.querySelector("#demo .demosum")?.getAttribute("data-total"))).toBe(total);
+    expect(home.querySelector("#demo")?.textContent).toContain("fictional");
+    expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 
   it("shows the proof strip in How it works, with no separate trust section", async () => {

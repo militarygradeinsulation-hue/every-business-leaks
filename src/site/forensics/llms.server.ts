@@ -1,6 +1,6 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
-import { faq, flagship, guarantees, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { faq, flagship, founding, guarantees, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
 import { inbox } from "./contact";
 
 const root = "https://businessforensics.tech";
@@ -21,7 +21,9 @@ const flag = `## Flagship offer: ${flagship.name}
 
 ${flagship.price} for ${flagship.priceNote}, delivered in ${flagship.time}. ${flagship.promise} ${flagship.guarantee}
 
-${flagship.gets.map((g) => `- ${g}`).join("\n")}`;
+${flagship.gets.map((g) => `- ${g}`).join("\n")}
+
+Aetheris opened in 2026 and has no client case studies yet. It is taking ${founding.spots} founding contractors: ${founding.perks.join("; ")}. ${founding.ask}`;
 
 const pages = `## Pages
 

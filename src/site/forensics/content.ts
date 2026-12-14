@@ -97,7 +97,7 @@ export const guides = [
       "Time repeated steps in your order process. Convert minutes into labor hours and monthly costs, then test a fix without losing important quality checks.",
     headline: "One new address.<br><em>Two different screens.</em>",
     story:
-      "At six in the morning, the crew pulls up to a dark house. The customer changed the address yesterday. The invoice is right. The dispatch screen is wrong.",
+      "At six in the morning, the crew pulls up to the wrong job site. The GC changed the site address yesterday. The invoice is right. The dispatch screen is wrong.",
     trace:
       "We watch an order move from the office to the field. We find where someone has to type it twice and test a way to keep both screens in sync.",
     result: "Monthly labor cost",
@@ -192,7 +192,7 @@ export const faq = [
   ],
   [
     "What does the Margin Leak Audit cost?",
-    "The Margin Leak Audit costs $2,500 for one business area. Most owners start with one area. Three areas cost $7,500. You get written findings, a process map, a cost model, a priority fix list and a 90-day plan in 10 business days.",
+    "The Margin Leak Audit costs $2,500 for one business area. We suggest you start with one area. Three areas cost $7,500. You get written findings, a process map, a cost model, a priority fix list and a 90-day plan in 10 business days.",
   ],
   [
     "Do I need to share private records?",
@@ -255,6 +255,18 @@ export const flagship = {
   ],
   math: "Four missed bid requests a month at $40,000 and a 20% win rate is $32,000 a month in possible contracts. The audit is $2,500.",
   guarantee: "If the yearly leak we find is less than three times our fee, you get the fee back.",
+} as const;
+
+// Founding-client program. Aetheris is new in 2026: no client case studies yet, so we say so.
+export const founding = {
+  spots: 5,
+  price: "$1,250",
+  perks: [
+    "The Margin Leak Audit at half price: $1,250 instead of $2,500",
+    "A direct line to Joseph Toney, the founder, for the whole engagement",
+    "Your rate for quick fixes and support locked for 12 months",
+  ],
+  ask: "In return, you let us publish your results as a case study, with your approval, and you tell us what to make better.",
 } as const;
 
 // Date of the last content review. Used for sitemap lastmod and article dateModified.

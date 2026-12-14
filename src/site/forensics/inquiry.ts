@@ -1,12 +1,16 @@
-import { quickFixes } from "./content";
+import { leakFixes, quickFixes } from "./content";
+
+const quickFixNames = quickFixes.flatMap((group) => group.items.map((item) => item[0]));
 
 export const subjects = [
   "Business question",
   "Margin Leak Audit",
   "Founding contractor application",
   "Free Leak Scan",
+  "Leak Watch pilot",
   "Custom contract work",
-  ...quickFixes.flatMap((group) => group.items.map((item) => item[0])),
+  ...quickFixNames,
+  ...leakFixes.map(([name]) => name).filter((name) => !(quickFixNames as readonly string[]).includes(name)),
 ] as const;
 
 // Topics sent by other forms, not shown in the contact dropdown.

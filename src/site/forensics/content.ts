@@ -149,9 +149,9 @@ export const services = [
     "We connect the systems your team uses and extend the tested fix to other teams. Then we train the people who run it. We show them what to check when an exception occurs.",
   ],
   [
-    "Ongoing support",
+    "Leak Watch",
     "$1,500 to $5,000 per month",
-    "We monitor the process and maintain the software. If orders start to stall again, we trace the change and adjust the system with your team.",
+    "After a fix, we check your records on a schedule for new losses. If a leak comes back, you get the record, the amount and the person who needs to act.",
   ],
 ] as const;
 // These prompts point to reports already in the site's public PDF catalog.
@@ -182,6 +182,14 @@ export const reports = [
   },
 ] as const;
 export const faq = [
+  [
+    "What is Find, Fix, Watch?",
+    "It is how Aetheris works. Find: the Margin Leak Audit traces one area of your business through your records and shows where money leaves. Fix: a named Leak Fix corrects the cause at a fixed price. Watch: Leak Watch checks your records on a schedule so the leak does not come back. You can start at any step. If you already know the problem, you can buy the fix without an audit.",
+  ],
+  [
+    "What is Leak Watch?",
+    "Leak Watch is a monthly plan from $1,500. After a fix, we check your records on a schedule and compare jobs, invoices, purchases and payments. When two records disagree, you get one short alert with the record, the amount and who needs to act. A person on our team reviews each alert first. Leak Watch is in a pilot with our founding contractors.",
+  ],
   [
     "What is business forensics?",
     "Business forensics traces a job, sale or customer request through the records and people involved. Aetheris compares what should happen with what actually happened. We identify where the process broke, estimate the impact and recommend a fix.",
@@ -351,9 +359,9 @@ export const quickFixes = [
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
       ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
-      ["Quote Follow-Up Automation", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days."],
-      ["Missed-Call Text-Back", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 90 days."],
-      ["Lead Intake Form", "Every request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days."],
+      ["Quote Guardian", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days."],
+      ["Call Catcher", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 90 days."],
+      ["Bid Clock", "Every bid request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days."],
     ],
   },
   {
@@ -364,10 +372,10 @@ export const quickFixes = [
     body: "Your marketing agency sends a report every month, and nobody can tell you which ad won a job. The outreach tool sends emails that nobody tracks. Every renewal goes through because nobody has time to check it.",
     tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier", "Excel"],
     fix: "We list every subscription and campaign. We check what your team actually uses and what brings in signed contracts. Then we cut, merge or fix each one.",
-    cta: ["Audit my stack", "Software Stack Audit"],
+    cta: ["Cut my stack", "Stack Cut"],
     items: [
-      ["Marketing Analytics Audit", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
-      ["Software Stack Audit", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan", "Delivered within 7 business days of access."],
+      ["Revenue Trace", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
+      ["Stack Cut", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan", "Delivered within 7 business days of access."],
       ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan", "Delivered within 5 business days."],
       ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit", "Draft within 5 business days. Live within 2 business days of your approval."],
     ],
@@ -712,7 +720,7 @@ export const learnTerms = [
     measure: "List every subscription. For each one, count paid seats and log-ins in the last 90 days. Check paid invoices for the cost of unused seats and idle tools. Use renewal terms to estimate future savings separately.",
     example: "Example math: 41 unused seats and 3 idle tools at typical prices = about $28,600 a year.",
     source: "",
-    fix: ["Software Stack Audit, $950", "/#subscription-tax"],
+    fix: ["Stack Cut, $950", "/#subscription-tax"],
   },
   {
     slug: "owner-bottleneck",
@@ -861,4 +869,65 @@ export const industries = [
     ],
     builds: "NFPA|fire protection|fire command|deficien",
   },
+] as const;
+
+// Find. Fix. Watch. The one offer structure used across the site.
+export const promise = "Your business earns the money. We help you keep it.";
+export const system = [
+  { step: "Find", name: "Margin Leak Audit", line: "We trace one area of your business through your records and show where money leaves.", price: "$2,500", unit: "One area · 10 business days", href: "/margin-leak-audit" },
+  { step: "Fix", name: "Leak Fixes", line: "We correct the process or system that causes the loss. Each fix has a name, a target and a fixed price.", price: "Fixed price", unit: "Agreed before work starts", href: "/fixes" },
+  { step: "Watch", name: "Leak Watch", line: "We check your records on a schedule so a fixed leak does not come back.", price: "From $1,500", unit: "Per month · founding pilot", href: "/#leak-watch" },
+] as const;
+
+// Named Leak Fixes. Each is [name, the loss it stops, how we fix it, where to start].
+// "start" names a priced quick fix when one exists; otherwise the audit sets the price.
+export const leakFixes = [
+  ["Change Order Catcher", "Signed extra work that never reaches an invoice.", "We match each approved change to a line on the next invoice and flag the ones that are missing.", "Margin Leak Audit"],
+  ["Bid Clock", "Bid requests that wait too long for a reply.", "Every request gets one named owner, a backup and a reply deadline.", "Bid Clock"],
+  ["Quote Guardian", "Estimates that never get a follow-up.", "Each quote gets timed follow-ups until the buyer replies.", "Quote Guardian"],
+  ["Call Catcher", "Missed calls from buyers who then call the next shop.", "A missed call gets a text from your company within a minute and a named person gets an alert.", "Call Catcher"],
+  ["Stack Cut", "Software you pay for that nobody opens.", "We list every subscription, check real use and give you a keep, cut or fix list.", "Stack Cut"],
+  ["Revenue Trace", "Marketing spend with no link to signed contracts.", "We trace spend by channel to leads and signed work.", "Revenue Trace"],
+  ["Owner Offload", "Decisions that wait for the owner.", "We write who can approve what, up to which dollar amount, and route requests to them.", "Margin Leak Audit"],
+  ["Handoff Guard", "Information lost between the office and the field.", "We connect the tools so the job record moves with the job.", "Margin Leak Audit"],
+  ["Margin Shield", "Job costs that pass the estimate before anyone sees it.", "We compare cost to estimate during the job and alert the PM at a set limit.", "Margin Leak Audit"],
+  ["Payment Watch", "Invoices that go past due without a follow-up.", "Each open invoice gets a schedule of reminders and a named owner.", "Margin Leak Audit"],
+  ["Labor Leak", "Hours on timecards that no job or invoice explains.", "We match timecards to job tickets and show the hours with no home.", "Margin Leak Audit"],
+  ["Double Entry Detector", "The same data typed into two or three systems.", "We find each repeat entry and connect the systems so it is typed once.", "Margin Leak Audit"],
+] as const;
+
+export const leakWatch = {
+  status: "Leak Watch is in a pilot with our founding contractors. We connect it only to systems we can read reliably, and we confirm each check works before we turn on alerts.",
+  rule: "Rules and record matches do the checking. AI writes the plain explanation. A person on our team reviews each alert before it reaches you.",
+  alert: {
+    total: "$4,380",
+    items: [
+      ["Unbilled work", "Job 2086 · approved hours missing from the invoice", "$750"],
+      ["Unbilled materials", "Purchase records do not match the customer invoice", "$2,100"],
+      ["Duplicate payment", "Possible repeat payment to one supplier", "$850"],
+      ["Duplicate software", "Two subscriptions that do the same job", "$680"],
+    ],
+    note: "Example alert format. 4 findings need review. Amounts are not confirmed recoveries.",
+  },
+  tiers: [
+    ["Essential", "$1,500", "One business area. Scheduled checks. A monthly review with us."],
+    ["Advanced", "$2,500", "Several business areas. More frequent checks. Priority alerts. A weekly review."],
+    ["Command", "$5,000", "Company-wide checks across agreed systems. Custom rules. A report for your leadership team."],
+  ],
+} as const;
+
+// Leak Ledger columns. Each kind of money is kept separate for the whole relationship.
+export const ledgerColumns = [
+  ["Identified", "Verified losses we found in your records."],
+  ["Recovered", "Money you billed or collected after a fix."],
+  ["Avoided", "Costs you stopped paying."],
+  ["Open", "Findings that still need action."],
+] as const;
+
+export const compare = [
+  ["Marketing agency", "Brings in more leads."],
+  ["Consultant", "Recommends changes."],
+  ["Software company", "Sells a tool."],
+  ["Accountant", "Records what already happened."],
+  ["Aetheris", "Finds the loss in your records, fixes the cause and checks that it stays fixed."],
 ] as const;

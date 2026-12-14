@@ -271,52 +271,61 @@ export const founding = {
   ask: "In exchange, we ask for honest feedback and permission to share findings you approve.",
 } as const;
 
-// Interactive demo: a fictional company. Every number is an example estimate, labeled as such on the page.
+// Interactive investigation built from a real published Golden Report (Stay Dry Roofing).
+// Figures are the report's modeled annual exposure; the running total uses the low end of each range.
 export const demo = {
-  company: "Ridgeline Mechanical",
-  profile: "Commercial mechanical contractor · $12M a year · 58 people",
+  company: "Stay Dry Roofing",
+  profile: "Residential and commercial roofing · Golden Report, 21 pages, 12 priced leaks",
+  report: "/golden-reports/stay-dry-roofing.pdf",
+  reportTotal: "$865,835 to $1,862,291 a year",
   findings: [
     {
-      file: "Change order log",
-      record: "Row 14: Add two fire dampers, level 3. Approved by the GC superintendent on March 14. Invoice search: no match.",
-      finding: "14 field change orders were approved and done, but nobody billed them.",
-      math: "14 change orders × $3,100 average",
-      impact: 43400,
+      file: "Lead forms and phone line",
+      record: "One phone number and one contact form across 14 service-area pages and 8 service pages. No shared lead log. No response-time promise.",
+      finding: "Two forms from the same buyer had no shared owner or timestamp, so follow-up was doubled or dropped.",
+      math: "About 79 lost leads a year × $6,400 average job",
+      impact: 505600,
+      range: "$505,600 to $1,267,200 a year",
     },
     {
-      file: "Bid inbox and call log",
-      record: "31 bid requests got no reply within 48 hours. Two GCs sent the same job to a competitor the next day.",
-      finding: "Bid requests sat in a shared inbox that nobody owned.",
-      math: "31 bids × $85,000 average × 18% win rate × 22% gross margin",
-      impact: 104346,
+      file: "Visitor tracking",
+      record: "No tracking pixel, no CRM link and no retargeting tag on any of the 38 service and location pages.",
+      finding: "A buyer who read the financing page and left never came back into the funnel.",
+      math: "About 11 jobs a year × $6,400 average job",
+      impact: 70400,
+      range: "$70,400 to $140,800 a year",
     },
     {
-      file: "Software invoices",
-      record: "9 subscriptions. 3 have no log-in in 6 months. 41 paid seats are not in use.",
-      finding: "The company paid for tools nobody opens.",
-      math: "Unused seats and idle tools, 12 months",
-      impact: 28600,
+      file: "Menu and page labels",
+      record: "38 menu labels like Roof Replacement and Hail Damage Repair. None names the buyer's trigger or the result.",
+      finding: "A buyer with a storm or a leak had to translate every label before reaching the call button.",
+      math: "38 pages × 12 visits a month × 2% close × $6,400",
+      impact: 58368,
+      range: "$58,368 to $145,920 a year",
     },
     {
-      file: "Dispatch board",
-      record: "22 truck rolls went to the wrong site or left without the part they needed.",
-      finding: "Dispatch and the parts list did not talk to each other.",
-      math: "22 return trips × $640 in labor, fuel and truck time",
-      impact: 14080,
+      file: "Homepage and reviews",
+      record: "1,250+ reviews and a 4.8 rating on the homepage, but no structured data for search engines.",
+      finding: "The strongest proof never showed as stars in search results.",
+      math: "38 pages × 12 visits a month × 2% close × $6,400",
+      impact: 58368,
+      range: "$58,368 to $116,736 a year",
     },
     {
-      file: "Purchase orders",
-      record: "Each purchase order goes into the field app, the accounting system and a spreadsheet.",
-      finding: "The office typed the same purchase order three times.",
-      math: "4,100 POs × 12 extra minutes × $32 an hour",
-      impact: 26240,
+      file: "Pipeline path",
+      record: "One contact form and one booking button. No checklist, roof-age calculator or buyer guide on any page.",
+      finding: "Buyers who were warm but not ready to call left with no way back in.",
+      math: "About 4.2% of warm visitors never captured",
+      impact: 32349,
+      range: "$32,349 a year",
     },
     {
-      file: "Owner's text messages",
-      record: "38% of approvals over $5,000 waited on the owner. The average wait was 1.6 days.",
-      finding: "Decisions a PM can make went to the owner.",
-      math: "312 owner hours a year × $150 an hour",
-      impact: 46800,
+      file: "Owner inbox",
+      record: "Every inbound lead lands in one inbox. No triage role, no automatic reply and no scheduling calendar.",
+      finding: "Warm buyers who did not reach the owner in the first hour went to a faster competitor.",
+      math: "14 pages × 2% conversion × 40% lost to response lag",
+      impact: 25732,
+      range: "$25,732 a year",
     },
   ],
 } as const;
@@ -650,7 +659,7 @@ export const builds = [
 ] as const;
 
 // Answer pages for AI search (GEO). Each page answers one question in its first sentence,
-// shows how to measure it and links to the fix. Examples use the fictional demo company.
+// shows how to measure it and links to the fix. Examples come from published Golden Reports or are marked as example math.
 export const learnTerms = [
   {
     slug: "business-forensics",
@@ -659,7 +668,8 @@ export const learnTerms = [
     answer: "Business forensics is the practice of tracing a job, sale or customer request through a company's own records to find where money or time is lost, then proving the loss with those records.",
     signs: ["Revenue grows, but margin does not.", "Nobody can explain where a job went wrong.", "Two reports show different numbers for the same work."],
     measure: "Pick 20 recent jobs. For each job, compare what should have happened with what the records show. Count the breaks, then multiply each break by its cost.",
-    example: "In our demo, a fictional $12M mechanical contractor showed six leaks worth an estimated $263,466 a year.",
+    example: "Our published Golden Report for Stay Dry Roofing priced 12 leaks at an estimated $865,835 to $1,862,291 a year.",
+    source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["The Margin Leak Audit", "/#audit"],
   },
   {
@@ -669,7 +679,8 @@ export const learnTerms = [
     answer: "Revenue leakage is money a contractor earns but never collects, or spends but never needs to spend, such as unbilled change orders, missed bid requests and unused software.",
     signs: ["Work is done that never shows up on an invoice.", "Bid requests wait days for a reply.", "The company pays for tools the team does not open."],
     measure: "Add three numbers for the last 12 months: unbilled work, lost gross margin on missed bids and money spent on waste. That total is your yearly leakage.",
-    example: "In our demo company, unbilled change orders alone came to an estimated $43,400 a year.",
+    example: "In the Stay Dry Roofing report, scattered lead forms with no owner were modeled at $505,600 to $1,267,200 a year, about 79 lost leads.",
+    source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["The Margin Leak Audit", "/#audit"],
   },
   {
@@ -679,7 +690,8 @@ export const learnTerms = [
     answer: "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.",
     signs: ["Approvals happen by text or on the job site.", "The change order log is not tied to billing.", "Project managers close jobs before the paperwork is done."],
     measure: "Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.",
-    example: "14 unmatched change orders × $3,100 average = $43,400 a year in our demo company.",
+    example: "Example math: 14 unmatched change orders × $3,100 average = $43,400 a year.",
+    source: "",
     fix: ["Broken handoff fixes", "/#broken-handoffs"],
   },
   {
@@ -689,7 +701,8 @@ export const learnTerms = [
     answer: "Subscription tax is the money a company pays each month for software its team does not use, or uses only with spreadsheets on the side.",
     signs: ["Nobody can list every tool the company pays for.", "The team keeps a spreadsheet next to the system.", "Renewals go through because nobody checks them."],
     measure: "List every subscription. For each one, count paid seats and log-ins in the last 90 days. Multiply the unused seats and idle tools by their yearly price.",
-    example: "41 unused seats and 3 idle tools cost our demo company an estimated $28,600 a year.",
+    example: "Example math: 41 unused seats and 3 idle tools at typical prices = about $28,600 a year.",
+    source: "",
     fix: ["Software Stack Audit, $950", "/#subscription-tax"],
   },
   {
@@ -699,7 +712,8 @@ export const learnTerms = [
     answer: "An owner bottleneck is when approvals, pricing decisions and customer calls must go through the owner before work can continue.",
     signs: ["The owner approves change orders from the truck.", "Estimators wait for sign-off on bids.", "The best customers only call the owner's cell."],
     measure: "For one month, log every decision that waits on the owner and how long it waits. Multiply the owner's hours by the value of an owner hour.",
-    example: "312 owner hours a year × $150 an hour = $46,800 in our demo company.",
+    example: "In the Stay Dry Roofing report, every lead landed in one owner inbox with no triage role. That gap was modeled at $25,732 a year.",
+    source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["Free Owner Score", "/owner-score"],
   },
   {
@@ -709,7 +723,8 @@ export const learnTerms = [
     answer: "Bid response time is how long a contractor takes to reply to a new bid request. A request with no reply within 48 hours is a missed bid, because the buyer often moves to the next contractor.",
     signs: ["Bid requests land in a shared inbox that nobody owns.", "Calls go to voicemail on the job site.", "Nobody can say how many requests came in last month."],
     measure: "Take the timestamps from your call log and bid inbox. Count requests with no reply within 48 hours. Multiply that count by your average contract value, your win rate and your gross margin.",
-    example: "31 missed bids × $85,000 × 18% win rate × 22% margin = $104,346 in our demo company.",
+    example: "In the Stay Dry Roofing report, no page promised a response time and no shared log showed who replied. The first 24 hours with a warm lead were left to chance.",
+    source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["Missed-Call Scan, $950", "/#broken-handoffs"],
   },
 ] as const;

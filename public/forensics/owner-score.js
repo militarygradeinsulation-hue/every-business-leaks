@@ -1,4 +1,4 @@
-// Owner Dependency Score: runs in the browser only. Nothing is sent anywhere.
+// Owner Dependency Score: runs in the browser. Nothing is sent unless the visitor emails their results.
 const form = document.getElementById("owner-form");
 const result = document.getElementById("owner-result");
 const fixes = JSON.parse(document.getElementById("owner-fixes").textContent);
@@ -112,6 +112,16 @@ form.addEventListener("submit", (e) => {
     link.textContent = "Explore options for this issue";
     box.append(first, link);
   }
+  const summary = [
+    `Owner Score: ${score} / 100 (${band})`,
+    hours && rate ? `Time on work someone else could do: ${hours} h/week at ${money(rate)} = ${money(hours * rate * 52)} a year` : "",
+    tied.length ? "Biggest gap: " + tied.map((k) => fixes[k].category).join(", ") : "",
+    ...Object.values(gaps).flatMap((g) => g.answers.map(([q, a]) => `- ${q} ${a}`)),
+  ]
+    .filter(Boolean)
+    .join("\n")
+    .slice(0, 1500);
+  document.getElementById("owner-email-message").value = summary;
   result.hidden = false;
   result.focus({ preventScroll: true });
   result.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -120,3 +130,30 @@ form.addEventListener("change", (e) => {
   e.target.closest("li")?.classList.remove("oqmiss");
   result.hidden = true;
 });
+
+// Email my results: sends the score summary to Aetheris, which replies with the full results.
+const mail = document.getElementById("owner-email");
+if (mail) {
+  const status = document.getElementById("owner-email-status");
+  const button = mail.querySelector("button");
+  mail.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!mail.checkValidity()) return mail.reportValidity();
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const r = await fetch("/", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new URLSearchParams(new FormData(mail)),
+      });
+      const data = await r.json();
+      status.textContent = data.message;
+      if (r.ok && data.sent) mail.querySelectorAll("input,button").forEach((el) => (el.disabled = true));
+    } catch {
+      status.textContent = "We could not confirm delivery. Please email aetheris.technology@outlook.com.";
+    } finally {
+      if (!mail.querySelector("input[name=email]").disabled) button.disabled = false;
+    }
+  });
+}

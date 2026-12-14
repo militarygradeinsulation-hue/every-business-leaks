@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { inbox } from "@/site/forensics/contact";
-import { subjects } from "@/site/forensics/inquiry";
+import { subjects, formOnlySubjects, fit, priorityRevenue, priorityTimeline } from "@/site/forensics/inquiry";
 import { readForm, tooFrequent } from "./inquiry-guard.server";
 import {
   EmailDeliveryError,
@@ -16,8 +16,13 @@ const inquiry = z.object({
   name: line.min(1),
   email: z.string().trim().email().max(254),
   company: line.optional(),
-  topic: z.enum(subjects),
+  topic: z.enum([...subjects, ...formOnlySubjects]),
   message: z.string().trim().min(1).max(1500),
+  trade: z.enum(fit.trade).optional(),
+  revenue: z.enum(fit.revenue).optional(),
+  problem: z.enum(fit.problem).optional(),
+  timeline: z.enum(fit.timeline).optional(),
+  tried: z.string().trim().max(600).optional(),
   fax: z.literal("").optional(),
 });
 
@@ -31,6 +36,8 @@ const responses = {
 } as const;
 
 export async function businessInquiry(request: Request) {
+  let next: "book" | "tools" | undefined;
+  let note: string | undefined;
   function reply(
     status: keyof typeof responses,
     diagnostics?: EmailDeliveryError,
@@ -46,9 +53,9 @@ export async function businessInquiry(request: Request) {
       if (diagnostics.providerStatus)
         headers.set("X-Inquiry-Status", String(diagnostics.providerStatus));
     }
-    const message = responses[status];
+    const message = sent && note ? note : responses[status];
     if (request.headers.get("accept")?.includes("application/json")) {
-      return Response.json({ sent, message }, { status, headers });
+      return Response.json(sent && next ? { sent, message, next } : { sent, message }, { status, headers });
     }
     headers.set("Content-Type", "text/html; charset=utf-8");
     const heading = sent ? "Request sent" : "Check your request";
@@ -80,7 +87,22 @@ export async function businessInquiry(request: Request) {
   const parsed = inquiry.safeParse(Object.fromEntries(body));
   if (!parsed.success) return reply(400);
   if (tooFrequent(request.headers.get("cf-connecting-ip"))) return reply(429);
-  const { name, email, company, topic, message } = parsed.data;
+  const { name, email, company, topic, trade, revenue, problem, timeline, tried } = parsed.data;
+  const answered = Boolean(trade && revenue && problem && timeline);
+  if (answered) next = priorityRevenue.includes(revenue!) && priorityTimeline.includes(timeline!) ? "book" : "tools";
+  if (topic === "Owner Score results")
+    note = "Thanks. We will email your full results and the three fixes for your score within one business day.";
+  const fitLines = answered
+    ? [
+        "Fit: " + (next === "book" ? "PRIORITY, book a call" : "Nurture, send tools"),
+        "Trade: " + trade,
+        "Revenue: " + revenue,
+        "Biggest problem: " + problem,
+        "Timeline: " + timeline,
+        ...(tried ? ["Already tried: " + tried] : []),
+      ].join("\n") + "\n\n"
+    : "";
+  const message = fitLines + parsed.data.message;
   try {
     const key = JSON.stringify([
       name,

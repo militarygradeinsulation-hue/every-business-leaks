@@ -196,7 +196,7 @@ export const faq = [
   ],
   [
     "What does the audit guarantee cover?",
-    "We calculate annual losses from the records you supply. If that figure falls below three times the fee you paid, we refund the audit fee. The threshold is $7,500 for a standard audit or $3,750 for a founding audit. We cannot guarantee how much you will collect.",
+    "We add up the annual losses we can trace to your own records: work you did but never billed, and avoidable costs you already paid, such as idle software or duplicate entry. If that total is less than three times the audit fee, we refund the fee. Possible sales and the estimated value of your time are shown in the report but do not count toward the threshold. The threshold is $7,500 for a standard audit or $3,750 for a founding audit. We cannot guarantee how much you will collect.",
   ],
   [
     "Do I need to share private records?",
@@ -261,8 +261,8 @@ export const flagship = {
     "Three fixes ranked by cost and expected impact",
     "A 90 day plan and an hour with us to review it",
   ],
-  guarantee: "If the annual losses we document total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
-  counts: "What counts toward the 3× test: unbilled work, costs you can cut and staff or owner hours at a rate we agree on before kickoff. Lost sales count only as gross margin at your own win rate, never as contract value.",
+  guarantee: "If the verified annual losses we document total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
+  counts: "Only verified unbilled work and avoidable costs you have already paid count toward the 3× threshold. Possible sales and the estimated value of owner time do not count.",
 } as const;
 
 export const founding = {
@@ -446,13 +446,13 @@ export const guarantees = [
   {
     name: "First finding",
     promise: "We trace the first dollar amount to your records.",
-    detail: "We show you at least one dollar figure you lose now. You see it on the first business day after we get your records, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    detail: "We show you at least one verified dollar figure: unbilled work or an avoidable cost you already paid. You see it on the first business day after we get your records, traced line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
     cta: null,
   },
   {
     name: "Audit refund",
     promise: "The threshold is three times the audit fee you paid.",
-    detail: flagship.guarantee,
+    detail: flagship.guarantee + " " + flagship.counts,
     cta: null,
   },
   {
@@ -468,10 +468,10 @@ export const guaranteeTerms = [
   [
     "What counts toward the 3× test",
     [
-      "Unbilled work you can invoice or that you will stop missing.",
-      "Costs you can cut, such as unused software, rework and repeat trips.",
-      "Staff or owner hours, at an hourly rate we agree on before kickoff.",
-      "Lost sales, counted only as gross margin at your own win rate. Contract value never counts.",
+      "Work you did but never billed, verified in your records.",
+      "Avoidable costs you already paid, such as idle software, repeat trips and duplicate data entry by paid staff.",
+      "Possible sales are shown in the report but do not count.",
+      "The estimated value of owner time is shown in the report but does not count.",
     ],
   ],
   [

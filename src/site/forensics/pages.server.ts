@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, demo } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -335,18 +335,44 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
  <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
 </div>`;
+const founderSection = `<section id="founder" class="wrap scene founder">
+ <div class="founderwrap glass"><img src="/forensics/leader-joseph.webp" width="1000" height="750" alt="Joseph Toney with his family" loading="lazy" decoding="async">
+ <div><div class="tag">Why I built Aetheris</div>
+ <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
+ <p>I ran construction crews and built two contracting companies. I led Marines in Iraq. I studied psychology and marketing, and I build software and AI systems. One question followed me through all of it: where does the money go when everyone works hard?</p>
+ <p>Aetheris is my answer. We trace the work through your own records until we find the leak. Then we fix it.</p>
+ <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO · <a href="#leadership">Meet the team</a></p></div></div>
+</section>`;
+const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const demoTotal = demo.findings.reduce((a, f) => a + f.impact, 0);
+const demoSection = `<section id="demo" class="wrap scene demo">
+ <div class="opening reveal"><div><div class="tag">Try an investigation · demo</div><h2>Open the files.<br><em>Find the leaks.</em></h2></div>
+ <p>${demo.company} is a fictional company. ${demo.profile}. Open each file to see what an investigation finds. Every number is an example estimate.</p></div>
+ <div class="demogrid">
+  <div class="clues">${demo.findings
+    .map(
+      (f, i) => `<details class="clue glass" data-impact="${f.impact}"><summary><span class="cluefile">File ${i + 1}</span>${f.file}</summary><div class="cluebody"><p class="cluerecord">${f.record}</p><p class="cluefinding"><strong>Finding:</strong> ${f.finding}</p><p class="cluemath">${f.math} = <strong>${money(f.impact)} a year</strong></p></div></details>`,
+    )
+    .join("")}</div>
+  <aside class="demototal glass" aria-live="polite"><div class="tag">Leak found so far</div><output class="demosum" data-total="${demoTotal}">$0</output><div class="demometer"><i></i></div><p class="democount"><span>0</span> of ${demo.findings.length} files opened</p>
+   <div class="demoend" hidden><p>That is ${money(demoTotal)} a year in an example company. <strong>What would we find in yours?</strong></p>${book("Book a free call")}<a class="link" href="#audit">See the Margin Leak Audit</a></div>
+   <p class="demonote">Demo only. ${demo.company} is not a real company.</p></aside>
+ </div>
+</section>`;
 const flagshipSection = `<section id="audit" class="wrap scene flagship">
  <div class="flagcard glass">
   <div class="flagmain"><div class="tag">Start here</div><h2>${flagship.name}</h2><p class="flagpromise">${flagship.promise}</p>
    <ul class="flaggets">${flagship.gets.map((g) => `<li>${g}</li>`).join("")}</ul>
    <p class="flagmath">${flagship.math}</p></div>
   <div class="flagside"><div class="flagprice">${flagship.price}<span>${flagship.priceNote}</span></div><div class="flagtime">Delivered in ${flagship.time}</div>
-   <p class="flagguarantee"><strong>No leak, no fee.</strong> ${flagship.guarantee}</p>
+   <p class="flagguarantee"><strong>No leak, no fee.</strong> If the yearly leak we find is less than three times the fee you paid, you get the fee back.</p>
+   <table class="gtable"><thead><tr><th>Audit</th><th>Fee</th><th>We must find at least</th></tr></thead><tbody><tr><td>Founding contractor</td><td>${founding.price}</td><td>$3,750 a year</td></tr><tr><td>Standard</td><td>${flagship.price}</td><td>$7,500 a year</td></tr></tbody></table>
+   <p class="gtablenote">We count losses we find and prove in your records. Getting that money back depends on the fixes you choose.</p>
    ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
  </div>
- <div class="founding glass" id="founding"><div><div class="tag">Founding contractor program · ${founding.spots} spots</div><h3>Half the price. <em>A direct line to the founder.</em></h3>
-  <p>Joseph Toney leads every audit. He is a Marine Corps veteran who built and exited two contracting companies and has reviewed more than 3,000 businesses. Aetheris opened in 2026, and the first ${founding.spots} contractors get founding terms.</p></div>
-  <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Claim a founding spot")}</div>
+ <div class="founding glass" id="founding"><div><div class="tag">Founding contractor program</div><h3>Five companies. <em>Direct access to our founder.</em></h3>
+  <p>We are selecting ${founding.spots} commercial contractors to help shape the next generation of business forensics.</p></div>
+  <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Apply for a founding spot")}</div>
  </div>
 </section>`;
 const steps = [
@@ -427,7 +453,7 @@ const homepage =
   head(title, description, graph) +
   header +
   `
-${flagshipSection}
+${founderSection}
 ${howSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
@@ -450,6 +476,7 @@ ${howSection}
   </div>
  </div>
 </section>
+${demoSection}
 <section class="band scene" id="reports"><div class="wrap chapter">
  <div class="opening reveal"><div><div class="tag">Sample reports</div><h2>See what the<br><em>records reveal.</em></h2></div>
  <p>Open an original business forensics report. Check the evidence behind each recommendation. The financial figures are estimates. Use company records to check them.</p></div>
@@ -463,6 +490,7 @@ ${howSection}
    )
    .join("")}</div>
 </div></section>
+${flagshipSection}
 ${quickFixSection}
 ${guaranteeSection}
 ${leadershipSection}

@@ -426,3 +426,26 @@ if(rail){
  rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()
  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})
 }
+
+// Demo investigation: add up the leaks as each file opens.
+{
+ const demo=document.querySelector('#demo')
+ if(demo){
+  const clues=[...demo.querySelectorAll('details.clue')],sum=demo.querySelector('.demosum'),meter=demo.querySelector('.demometer i'),count=demo.querySelector('.democount span'),end=demo.querySelector('.demoend')
+  const total=Number(sum.dataset.total)||1
+  let shown=0,raf=0
+  const fmt=n=>'$'+Math.round(n).toLocaleString('en-US')
+  const update=()=>{
+   const open=clues.filter(c=>c.dataset.seen==='1')
+   const target=open.reduce((a,c)=>a+Number(c.dataset.impact),0)
+   count.textContent=open.length
+   meter.style.width=(target/total*100).toFixed(1)+'%'
+   end.hidden=open.length<clues.length
+   cancelAnimationFrame(raf)
+   const from=shown,start=performance.now()
+   const step=t=>{const k=Math.min(1,(t-start)/700);shown=from+(target-from)*(1-Math.pow(1-k,3));sum.textContent=fmt(shown);if(k<1)raf=requestAnimationFrame(step)}
+   raf=requestAnimationFrame(step)
+  }
+  clues.forEach(c=>c.addEventListener('toggle',()=>{if(c.open&&c.dataset.seen!=='1'){c.dataset.seen='1';update()}}))
+ }
+}

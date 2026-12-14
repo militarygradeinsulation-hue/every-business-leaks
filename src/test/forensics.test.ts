@@ -108,15 +108,13 @@ describe("Business forensics marketing pages", () => {
     expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
   });
 
-  it("shows competence and warmth near the top of the homepage", async () => {
+  it("shows the proof strip in How it works, with no separate trust section", async () => {
     const home = await page("/");
     expect(home.querySelector(".trustline")?.textContent).toContain("No leak, no fee");
-    const cols = home.querySelectorAll("#trust .trustcol");
-    expect(cols).toHaveLength(2);
-    expect(cols[0].querySelectorAll("li")).toHaveLength(trust.competence.length);
-    expect(cols[1].querySelectorAll("li")).toHaveLength(trust.warmth.length);
+    expect(home.querySelector("#trust")).toBeNull();
+    expect(home.querySelectorAll("#how .proofstrip li")).toHaveLength(trust.competence.length);
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(order.indexOf("trust")).toBeLessThan(order.indexOf("method"));
+    expect(order.indexOf("how")).toBeLessThan(order.indexOf("method"));
   });
 
   it("states the guarantee with conditions and keeps the systems count consistent", async () => {

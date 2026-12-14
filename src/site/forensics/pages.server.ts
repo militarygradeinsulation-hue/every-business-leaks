@@ -172,7 +172,7 @@ const contact = `<section id="contact" class="end scene">
 </section>`;
 const title = "Business Forensics for Commercial Trade Contractors | Aetheris";
 const description =
-  "For $5M to $50M mechanical, HVAC, electrical, roofing, plumbing and fire protection contractors: find where bids, spend and field work leak. Book a free 20 minute call.";
+  "Before you buy another tool or hire, talk to us first. We find where HVAC, electrical, mechanical and roofing contractors leak bids, spend and time. Free call.";
 const graph = [
   {
     "@type": "WebPage",
@@ -314,9 +314,9 @@ const workSection = `<div class="work reveal" id="work">
  <a class="link workall" href="/work">Search and filter all ${totalBuilds} builds</a>
 </div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
- <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>
- <p>Most of this work does not need a new employee or an open-ended hourly bill. One fixed price and one deadline. You stop paying when we finish.</p></div>
- <div class="hiregrid" role="table" aria-label="Full-time hire, freelance marketplace and Aetheris compared">
+ <div class="hirehead"><div class="tag">Before you spend</div><h3>Before you buy another tool or hire another person, talk to us first.</h3>
+ <p>Most of this work does not need a new salary, another subscription or an open-ended hourly bill. One fixed price and one deadline. Every fix has a target, and our guarantee covers it.</p></div>
+ <div class="hiregrid" role="table" aria-label="Full-time hire, freelance marketplace, another subscription and Aetheris compared">
   <div class="hirerow hirelabels" role="row"><span role="columnheader"></span>${hireCompare.options.map((o) => `<span role="columnheader" class="${o.name === "Aetheris" ? "us" : ""}">${o.name}</span>`).join("")}</div>
   ${hireCompare.rows
     .map(

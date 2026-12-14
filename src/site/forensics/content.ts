@@ -207,6 +207,10 @@ export const faq = [
     "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
   ],
   [
+    "Should I hire someone or buy new software first?",
+    "Talk to us first. Many owners already pay for tools that can do the job, or plan a hire that a simple system can cover. We check what your current tools and team can do. Then you buy or hire only what you still need. The first call and the first scan are free.",
+  ],
+  [
     "Who does Aetheris work with?",
     "Aetheris works with commercial trade contractors that do $5M to $50M a year. That includes mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
   ],
@@ -471,6 +475,15 @@ export const hireCompare = {
         "You do: you write the brief and check the work.",
         "Depends on who you find and when they are free.",
         "The hours are already billed.",
+      ],
+    },
+    {
+      name: "Another subscription",
+      cells: [
+        "A monthly fee that does not stop, plus setup and training.",
+        "You do: someone must set it up and get the team to use it.",
+        "Fast to buy. Slow to get your team to use it.",
+        "You keep paying until someone cancels it.",
       ],
     },
     {

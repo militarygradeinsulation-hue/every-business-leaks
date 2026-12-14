@@ -538,3 +538,22 @@ a.workmore{display:inline-flex;margin-top:18px}
 .gtable td{padding:7px 8px 7px 0;color:#f2f2f4;border-bottom:1px solid #ffffff10}
 .gtablenote{font-size:12px;color:#a9a9ad;margin:0}
 #nav a{white-space:nowrap}
+/* Learn: answer pages for AI search */
+.learn{padding:120px 0 40px;max-width:980px}
+.learn h1{font-size:clamp(32px,4vw,54px);margin:8px 0 16px}
+.learn h1 em{color:var(--o);font-style:normal}
+.crumbs{font-size:13px;color:#a9a9ad;margin-bottom:18px}.crumbs a{color:#c6c6c8}
+.learnanswer{font-size:20px;line-height:1.55;color:#f2f2f4;max-width:820px}
+.learnby{font-size:14px;color:#a9a9ad}.learnby a{color:var(--o)}
+.learngrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.learngrid section{padding:20px 22px;border-radius:16px}
+.learngrid h2{font-size:18px;margin:0 0 8px}
+.learngrid p,.learngrid li{color:#c6c6c8}
+.learngrid ul{margin:0;padding-left:18px}
+.learnnote{font-size:13px;color:#a9a9ad!important}.learnnote a{color:var(--o)}
+.learnmore{margin-top:30px}.learnmore h2{font-size:20px}.learnmore a{color:var(--o)}
+.learnlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.learnlist a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;color:#c6c6c8}
+.learnlist strong{color:#f2f2f4}
+@media (max-width:760px){.learn{padding-top:100px}.learngrid,.learnlist{grid-template-columns:1fr}.learnanswer{font-size:18px}}
+.learngrid a:not(.btn){color:var(--o)}

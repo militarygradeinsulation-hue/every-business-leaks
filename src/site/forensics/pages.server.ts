@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, demo } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, demo, learnTerms } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -156,7 +156,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -499,7 +499,7 @@ ${leadershipSection}
  <div class="knot" aria-hidden="true"><canvas></canvas></div></div>
  <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </section>
-<section class="wrap resources"><h2>Guides for your team</h2><div>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>
+<section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Glossary: where contractors lose margin</a>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>
 ${contact}</main>${footer}`;
 const documents = new Map<string, string>([["/", homepage]]);
 for (const [i, g] of guides.entries()) {
@@ -750,6 +750,83 @@ ${contact}</main>${footer}`,
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.
+// Answer pages for AI search: one question per page, answer first, measurable, cited author.
+const learnUrl = root + "learn";
+const learnSet = { "@type": "DefinedTermSet", "@id": learnUrl + "#terms", name: "Aetheris business forensics glossary", url: learnUrl };
+for (const t of learnTerms) {
+  const url = root + "learn/" + t.slug;
+  const graph = [
+    { "@type": "DefinedTerm", "@id": url + "#term", name: t.term, description: t.answer, url, inDefinedTermSet: { "@id": learnSet["@id"] } },
+    {
+      "@type": "Article",
+      "@id": url + "#article",
+      url,
+      headline: t.question,
+      description: t.answer,
+      about: { "@id": url + "#term" },
+      author: { "@id": root + "#founder" },
+      publisher: { "@id": org["@id"] },
+      dateModified: siteUpdated,
+      inLanguage: "en-US",
+      isPartOf: { "@id": site["@id"] },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      mainEntity: [
+        [t.question, t.answer],
+        ["How do you measure " + t.term.toLowerCase() + "?", t.measure],
+        ["How do you fix " + t.term.toLowerCase() + "?", "Start with " + t.fix[0] + ". Aetheris traces the problem in your own records, puts a dollar figure on it and builds the fix with your team."],
+      ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: root },
+        { "@type": "ListItem", position: 2, name: "Learn", item: learnUrl },
+        { "@type": "ListItem", position: 3, name: t.term, item: url },
+      ],
+    },
+  ];
+  const related = learnTerms.filter((o) => o.slug !== t.slug);
+  documents.set(
+    "/learn/" + t.slug,
+    head(t.question + " | Aetheris", t.answer, graph, "learn/" + t.slug) +
+      baseHeader +
+      `
+<article class="wrap learn scene">
+ <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learn">Learn</a> / <span>${t.term}</span></div>
+ <div class="tag">Business forensics glossary</div>
+ <h1>${t.question}</h1>
+ <p class="learnanswer">${t.answer}</p>
+ <p class="learnby">By <a href="/#leadership">Joseph Toney</a>, founder of Aetheris. Updated ${siteUpdated}.</p>
+ <div class="learngrid">
+  <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
+  <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
+  <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">The demo company is fictional. <a href="/#demo">Try the demo investigation</a>.</p></section>
+  <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We trace the problem in your own records, put a dollar figure on it and build the fix with your team.</p>${book()}</section>
+ </div>
+ <aside class="learnmore"><h2>Related questions</h2><ul>${related.map((o) => `<li><a href="/learn/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
+</article>
+${contact}</main>${footer}`,
+  );
+}
+documents.set(
+  "/learn",
+  head("Business forensics glossary for contractors | Aetheris", "Plain answers to the questions contractors ask about lost margin: business forensics, revenue leakage, unbilled change orders, subscription tax, owner bottleneck and bid response time.", [
+    { ...learnSet, hasDefinedTerm: learnTerms.map((t) => ({ "@id": root + "learn/" + t.slug + "#term" })) },
+    { "@type": "CollectionPage", "@id": learnUrl + "#page", url: learnUrl, name: "Business forensics glossary", isPartOf: { "@id": site["@id"] }, inLanguage: "en-US", dateModified: siteUpdated },
+    crumbs("Learn", learnUrl),
+  ], "learn") +
+    baseHeader +
+    `
+<section class="wrap learn scene">
+ <div class="tag">Learn</div><h1>Where contractors lose margin, <em>in plain words.</em></h1>
+ <p class="learnanswer">Each page answers one question, shows how to measure it with your own records and links to the fix.</p>
+ <div class="learnlist">${learnTerms.map((t) => `<a class="glass" href="/learn/${t.slug}"><strong>${t.question}</strong><span>${t.answer}</span></a>`).join("")}</div>
+</section>
+${contact}</main>${footer}`,
+);
 export function marketingDocument(path: string): Response {
   const html = documents.get(path);
   if (!html) return new Response("Not found", { status: 404 });

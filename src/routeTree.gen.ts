@@ -23,6 +23,13 @@ import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnBidResponseTimeRouteImport } from './routes/learn.bid-response-time'
+import { Route as LearnBusinessForensicsRouteImport } from './routes/learn.business-forensics'
+import { Route as LearnOwnerBottleneckRouteImport } from './routes/learn.owner-bottleneck'
+import { Route as LearnRevenueLeakageRouteImport } from './routes/learn.revenue-leakage'
+import { Route as LearnSubscriptionTaxRouteImport } from './routes/learn.subscription-tax'
+import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.unbilled-change-orders'
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -96,6 +103,42 @@ const AdminSeoRoute = AdminSeoRouteImport.update({
   path: '/admin/seo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnBidResponseTimeRoute = LearnBidResponseTimeRouteImport.update({
+  id: '/learn/bid-response-time',
+  path: '/learn/bid-response-time',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnBusinessForensicsRoute = LearnBusinessForensicsRouteImport.update({
+  id: '/learn/business-forensics',
+  path: '/learn/business-forensics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnOwnerBottleneckRoute = LearnOwnerBottleneckRouteImport.update({
+  id: '/learn/owner-bottleneck',
+  path: '/learn/owner-bottleneck',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRevenueLeakageRoute = LearnRevenueLeakageRouteImport.update({
+  id: '/learn/revenue-leakage',
+  path: '/learn/revenue-leakage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSubscriptionTaxRoute = LearnSubscriptionTaxRouteImport.update({
+  id: '/learn/subscription-tax',
+  path: '/learn/subscription-tax',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnUnbilledChangeOrdersRoute =
+  LearnUnbilledChangeOrdersRouteImport.update({
+    id: '/learn/unbilled-change-orders',
+    path: '/learn/unbilled-change-orders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MindprintSlugRoute = MindprintSlugRouteImport.update({
   id: '/mindprint/$slug',
   path: '/mindprint/$slug',
@@ -123,7 +166,14 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
+  '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -141,7 +191,14 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
+  '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/learn': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -160,7 +217,14 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
+  '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -180,7 +244,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/learn/bid-response-time'
+    | '/learn/business-forensics'
+    | '/learn/owner-bottleneck'
+    | '/learn/revenue-leakage'
+    | '/learn/subscription-tax'
+    | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/learn/'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -198,7 +269,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/learn/bid-response-time'
+    | '/learn/business-forensics'
+    | '/learn/owner-bottleneck'
+    | '/learn/revenue-leakage'
+    | '/learn/subscription-tax'
+    | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/learn'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -216,7 +294,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/learn/bid-response-time'
+    | '/learn/business-forensics'
+    | '/learn/owner-bottleneck'
+    | '/learn/revenue-leakage'
+    | '/learn/subscription-tax'
+    | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/learn/'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -235,7 +320,14 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
+  LearnBidResponseTimeRoute: typeof LearnBidResponseTimeRoute
+  LearnBusinessForensicsRoute: typeof LearnBusinessForensicsRoute
+  LearnOwnerBottleneckRoute: typeof LearnOwnerBottleneckRoute
+  LearnRevenueLeakageRoute: typeof LearnRevenueLeakageRoute
+  LearnSubscriptionTaxRoute: typeof LearnSubscriptionTaxRoute
+  LearnUnbilledChangeOrdersRoute: typeof LearnUnbilledChangeOrdersRoute
   MindprintSlugRoute: typeof MindprintSlugRoute
+  LearnIndexRoute: typeof LearnIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -339,6 +431,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/bid-response-time': {
+      id: '/learn/bid-response-time'
+      path: '/learn/bid-response-time'
+      fullPath: '/learn/bid-response-time'
+      preLoaderRoute: typeof LearnBidResponseTimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/business-forensics': {
+      id: '/learn/business-forensics'
+      path: '/learn/business-forensics'
+      fullPath: '/learn/business-forensics'
+      preLoaderRoute: typeof LearnBusinessForensicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/owner-bottleneck': {
+      id: '/learn/owner-bottleneck'
+      path: '/learn/owner-bottleneck'
+      fullPath: '/learn/owner-bottleneck'
+      preLoaderRoute: typeof LearnOwnerBottleneckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/revenue-leakage': {
+      id: '/learn/revenue-leakage'
+      path: '/learn/revenue-leakage'
+      fullPath: '/learn/revenue-leakage'
+      preLoaderRoute: typeof LearnRevenueLeakageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/subscription-tax': {
+      id: '/learn/subscription-tax'
+      path: '/learn/subscription-tax'
+      fullPath: '/learn/subscription-tax'
+      preLoaderRoute: typeof LearnSubscriptionTaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/unbilled-change-orders': {
+      id: '/learn/unbilled-change-orders'
+      path: '/learn/unbilled-change-orders'
+      fullPath: '/learn/unbilled-change-orders'
+      preLoaderRoute: typeof LearnUnbilledChangeOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mindprint/$slug': {
       id: '/mindprint/$slug'
       path: '/mindprint/$slug'
@@ -371,7 +512,14 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
+  LearnBidResponseTimeRoute: LearnBidResponseTimeRoute,
+  LearnBusinessForensicsRoute: LearnBusinessForensicsRoute,
+  LearnOwnerBottleneckRoute: LearnOwnerBottleneckRoute,
+  LearnRevenueLeakageRoute: LearnRevenueLeakageRoute,
+  LearnSubscriptionTaxRoute: LearnSubscriptionTaxRoute,
+  LearnUnbilledChangeOrdersRoute: LearnUnbilledChangeOrdersRoute,
   MindprintSlugRoute: MindprintSlugRoute,
+  LearnIndexRoute: LearnIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

@@ -144,7 +144,7 @@ function drawScroll(){
   el.style.setProperty('--phase',phase.toFixed(3))
   el.style.setProperty('--step',(phase*(innerWidth<760?20:47)).toFixed(2)+'px')
   el.style.setProperty('--turn',(phase*13).toFixed(2)+'deg')
-  if(el.id==='services')el.style.setProperty('--spread',motion?clamp(2.7+phase*4.5,0,5.6)+'%':'2%')
+  if(el.id==='how')el.style.setProperty('--spread',motion?clamp(2.7+phase*4.5,0,5.6)+'%':'2%')
  }
  sections.forEach(el=>{
   if(el.hash===current)el.setAttribute('aria-current','location')

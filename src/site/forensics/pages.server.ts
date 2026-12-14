@@ -327,15 +327,22 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
  <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
 </div>`;
-const howSection = `<section id="how" class="wrap how scene">
- <div class="howhead"><div class="tag">How it works</div><h2>Three steps. <em>No guesswork.</em></h2></div>
- <ol class="howsteps">
-  <li class="glass"><span class="hownum">1</span><h3>Talk to us</h3><p>Book a free 20-minute call. Bring one problem from your week.</p></li>
-  <li class="glass"><span class="hownum">2</span><h3>We find the leak</h3><p>We trace it through your own records. On day one, you see a dollar figure you lose now.</p></li>
-  <li class="glass"><span class="hownum">3</span><h3>We fix it</h3><p>We build the fix with your team. Each fix has a target. If we miss it, you get your money back.</p></li>
- </ol>
+const steps = [
+  ["Talk to us", "Free · 20 minutes", "Book a call and bring one problem from your week. You leave with a first step, even if you never hire us."],
+  ["We find the leak", "Day one: your first dollar figure", "We trace the problem through your own records. On the first business day, you see money you lose now."],
+  ["We fix it", "Fixed price · guaranteed target", "We build one fix with your team and measure it. If we miss the target, you get your money back."],
+  ["We keep it running", "Only if you want it", "We watch the numbers and adjust the system when work starts to stall again. Stop whenever you want."],
+] as const;
+const howSection = `<section id="how" class="wrap chapter scene howsvc">
+ <div class="opening reveal"><div><div class="tag">How it works</div><h2>Four steps.<br><em>No guesswork.</em></h2></div><p>Start with one problem. Take the plan back to your team, or have us build and test the fix with you.</p></div>
+ <div class="servicegrid">
+ <div class="core" role="img" aria-label="Four suspended glass layers light up as you open each step.">
+ <div class="assembly">${steps.map((_, i) => `<img class="slice s${i}" style="--z:${i - 1.5}" width="1050" height="1312" alt="" loading="lazy" decoding="async" src="/forensics/assembly.webp">`).join("")}<i class="beam"></i></div></div>
+ <div class="rates reveal">${steps.map(([name, when, body], i) => `<details name="steps" ${i === 0 ? "open" : ""}><summary><b class="stepnum">${i + 1}</b>${name}<span>${when}</span></summary><p>${body}</p></details>`).join("")}
  <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
+ </div>
+ </div>
  <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
 </section>`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
@@ -356,6 +363,7 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
    )
    .join("")}</div>
  <p class="fine fixfine">Prices cover our work. We bill software, text message and phone number fees at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Our <a href="#guarantee">results guarantee</a> covers every quick fix target.</p>
+ <div class="bigjobs" id="services"><h3>Need more than one fix?</h3><ul>${services.map(([name, price]) => `<li><strong>${name}</strong><span>${price}</span></li>`).join("")}</ul><p class="fine">Scope sets the price. We quote software, API usage and third party fees separately. <a href="#questions">See what an assessment includes</a>.</p></div>
 </section>
 <aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
  <button type="button" class="fixclose" aria-label="Close">×</button>
@@ -431,15 +439,6 @@ ${howSection}
    )
    .join("")}</div>
 </div></section>
-<section id="services" class="wrap chapter scene">
- <div class="opening reveal"><div><div class="tag">Services and pricing</div><h2>One fix at a time.</h2></div><p>Start with a single process. Take the plan back to your team, or have us build and test the change with you.</p></div>
- <div class="servicegrid">
- <div class="core" role="img" aria-label="Four suspended glass layers light up as you explore assessment, testing, implementation and support.">
- <div class="assembly">${services.map((s, i) => `<img class="slice s${i}" style="--z:${i - 1.5}" width="1050" height="1312" alt="" loading="lazy" decoding="async" src="/forensics/assembly.webp">`).join("")}<i class="beam"></i></div></div>
- <div class="rates reveal">${services.map(([name, price, body], i) => `<details name="services" ${i === 0 ? "open" : ""}><summary>${name}<span>${price}</span></summary><p>${body}</p></details>`).join("")}
- <p class="fine">Scope determines the price. We quote software, API usage, third party fees and additional work separately.</p></div>
- </div>
-</section>
 ${quickFixSection}
 ${guaranteeSection}
 ${leadershipSection}

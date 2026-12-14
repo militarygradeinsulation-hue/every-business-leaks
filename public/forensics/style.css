@@ -455,3 +455,18 @@ a.workmore{display:inline-flex;margin-top:18px}
 .proofstrip li{position:relative;padding-left:16px;font-size:15px;color:#f2f2f4}
 .proofstrip li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--o)}
 @media (max-width:760px){.proofstrip{display:grid;gap:8px}}
+/* How it works, merged with the layered graphic */
+.howsvc .rates summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.howsvc .rates summary span{flex-basis:100%;padding-left:40px}
+.stepnum{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--o);color:#111;font-size:14px;flex:none}
+.howsvc .howfoot{margin-top:18px}
+.howsvc .proofstrip{margin-top:20px}
+.howsvc .define{margin-top:26px;font-size:14px;color:#a9a9ad;max-width:640px}
+/* Larger engagements, one compact row */
+.bigjobs{margin-top:34px;padding-top:22px;border-top:1px solid #ffffff14}
+.bigjobs h3{margin:0 0 12px;font-size:20px}
+.bigjobs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bigjobs li{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #ffffff1a;border-radius:14px;background:#ffffff06}
+.bigjobs li span{color:var(--o);font-size:14px}
+@media (max-width:860px){.bigjobs ul{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.bigjobs ul{grid-template-columns:1fr}}

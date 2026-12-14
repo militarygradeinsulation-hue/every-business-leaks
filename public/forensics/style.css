@@ -419,3 +419,34 @@ a.workmore{display:inline-flex;margin-top:18px}
 @media (max-width:760px){.railbtn{display:none!important}.workrail .workcard{flex-basis:78vw}}
 .hero .firstline{color:#f2f2f4;font-weight:600}
 @media (max-width:480px){.hero .actions{flex-direction:column;align-items:stretch}.hero .actions .btn{justify-content:center;width:100%}}
+/* Hero: one clear line, then the ask */
+.hero .talkfirst{font-weight:600;color:#f2f2f4;margin:10px 0 4px}
+/* How it works: three steps right under the hero */
+.how{padding:64px 0 24px}
+.howhead h2{margin:6px 0 22px}
+.howsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.howsteps li{padding:22px 22px 20px;border-radius:18px;position:relative}
+.howsteps h3{margin:10px 0 6px;font-size:20px}
+.howsteps p{margin:0;color:#c6c6c8;font-size:15px;line-height:1.55}
+.hownum{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--o);color:#111;font-weight:700}
+.howfoot{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+.how .define{margin-top:18px;font-size:14px;color:#a9a9ad;max-width:640px}
+@media (max-width:760px){
+ .how{padding:44px 0 12px}
+ .howsteps{grid-template-columns:1fr;gap:10px}
+ .howsteps li{display:grid;grid-template-columns:32px 1fr;column-gap:14px;padding:16px}
+ .howsteps li .hownum{grid-row:span 2}
+ .howsteps h3{margin:4px 0 2px;font-size:18px}
+ .howfoot .btn{width:100%;justify-content:center}
+ /* Swipe rows instead of long stacks on phones */
+ .fixrow,.covers{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-right:-22px;padding-right:22px;scrollbar-width:none}
+ .fixrow::-webkit-scrollbar,.covers::-webkit-scrollbar{display:none}
+ .fixrow>.fixcard{flex:0 0 82%;scroll-snap-align:start}
+ .covers>*{flex:0 0 82%;scroll-snap-align:start}
+ .leader img{aspect-ratio:16/10;object-fit:cover;height:auto}
+}
+@media (max-width:640px){
+ #leadership .leadgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;align-items:flex-start;margin-right:-22px;padding:0 22px 10px 0;scrollbar-width:none}
+ #leadership .leadgrid::-webkit-scrollbar{display:none}
+ #leadership .leader{flex:0 0 86%;scroll-snap-align:start}
+}

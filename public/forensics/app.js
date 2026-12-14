@@ -25,7 +25,7 @@ const configs=[
 ]
 const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 function calculator(){
- const inputs=$('#inputs'), output=$('output'), scope=$('.scope')
+ const inputs=$('#inputs'), output=$('.model output'), scope=$('.scope')
  const saved=configs.map(fields=>fields.map(f=>f[1]))
  let current=-1
  function trace(value){
@@ -73,8 +73,8 @@ function calculator(){
  }
  // Keep bookmarks and referral links from the previous homepage useful.
  const sectionsByOldHash=new Map([
-  ['#top','home'],['#leak','method'],['#fix','services'],['#proof','reports'],
-  ['#work','reports'],['#pricing','services'],['#deliverables','services'],
+  ['#top','home'],['#leak','method'],['#fix','quick-fixes'],['#proof','reports'],
+  ['#pricing','audit'],['#deliverables','services'],
   ['#experience','leadership'],['#about','leadership'],['#book','contact'],
   ['#cost-of-existing','subscription-tax'],['#lying-dashboards','broken-handoffs']
  ])
@@ -82,6 +82,12 @@ function calculator(){
   // The podcast moved to its own page.
   if(location.hash==='#podcast'){location.replace('/podcast');return}
   const target=sectionsByOldHash.get(location.hash)
+  const element=document.getElementById(target||location.hash.slice(1))
+  const holder=element?.closest('details')
+  if(holder && !holder.open){
+   holder.open=true
+   element.scrollIntoView({behavior:'instant'})
+  }
   if(target){
    history.replaceState(history.state,'','#'+target)
    document.getElementById(target).scrollIntoView({behavior:'instant'})
@@ -89,6 +95,7 @@ function calculator(){
   }
   const i=estimates.findIndex(g=>location.hash==='#'+g.area.toLowerCase())
   if(i<0)return
+  $('#calculator-panel').open=true
   select(i)
   $('#method').scrollIntoView({behavior:'instant'})
  }
@@ -114,6 +121,11 @@ function calculator(){
 }
 if(home){
  calculator()
+ const reader=$('#reader')
+ $('[data-read]').onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  reader.open=true
+ }
  import('./motion.js')
  const rateItems=all('.rates details')
  const illuminate=()=>{
@@ -144,7 +156,7 @@ function drawScroll(){
   el.style.setProperty('--phase',phase.toFixed(3))
   el.style.setProperty('--step',(phase*(innerWidth<760?20:47)).toFixed(2)+'px')
   el.style.setProperty('--turn',(phase*13).toFixed(2)+'deg')
-  if(el.id==='how')el.style.setProperty('--spread',motion?clamp(2.7+phase*4.5,0,5.6)+'%':'2%')
+  if(el.id==='audit')el.style.setProperty('--spread',motion?clamp(2.7+phase*4.5,0,5.6)+'%':'2%')
  }
  sections.forEach(el=>{
   if(el.hash===current)el.setAttribute('aria-current','location')
@@ -179,7 +191,7 @@ all('.choices a,.glass,.btn,details').forEach(tile=>{
   const rect=tile.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
   tile.style.setProperty('--mx',x+'px')
   tile.style.setProperty('--my',y+'px')
-  const angle=tile.hasAttribute('data-area')?9:tile.classList.contains('casefile')?6:tile.classList.contains('model')?1.6:0
+  const angle=tile.closest('.choices')?9:tile.classList.contains('casefile')?6:tile.classList.contains('model')?1.6:0
   if(!angle)return
   tile.style.setProperty('--rx',angle*(.5-y/rect.height)+'deg')
   tile.style.setProperty('--ry',angle*(x/rect.width-.5)+'deg')
@@ -339,40 +351,6 @@ function soundWave(canvas){
 }
 if($('.voice canvas'))soundWave($('.voice canvas'))
 
-// Show the quick-fix card once per visitor: after 60% scroll or on exit intent.
-const nudge=$('#fixnudge')
-if(nudge){
- const key='aetheris-fixnudge'
- let seen=false
- try{seen=localStorage.getItem(key)==='1'}catch{}
- const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
- const fixes=$('#quick-fixes')
- const show=()=>{
-  if(seen)return
-  const r=fixes.getBoundingClientRect()
-  if(r.top<innerHeight&&r.bottom>0)return
-  seen=true
-  remember()
-  nudge.hidden=false
-  requestAnimationFrame(()=>nudge.classList.add('show'))
-  removeEventListener('scroll',onScroll)
-  document.removeEventListener('mouseout',onExit)
- }
- const hide=()=>{nudge.classList.remove('show');setTimeout(()=>nudge.hidden=true,350)}
- const onScroll=()=>{
-  const max=document.documentElement.scrollHeight-innerHeight
-  if(max>0&&scrollY/max>=.6)show()
- }
- const onExit=e=>{if(!e.relatedTarget&&e.clientY<=0)show()}
- if(!seen){
-  addEventListener('scroll',onScroll,{passive:true})
-  document.addEventListener('mouseout',onExit)
- }
- nudge.querySelector('.fixclose').addEventListener('click',hide)
- nudge.querySelector('a').addEventListener('click',hide)
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
-}
-
 // Work page: filter, search and pages of 25 that replace each other.
 const workAll=$('#work-all')
 if(workAll){
@@ -414,38 +392,4 @@ if(toTop){
  const onS=()=>{toTop.hidden=scrollY<900}
  addEventListener('scroll',onS,{passive:true});onS()
  toTop.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=document.getElementById('home');if(h)h.focus({preventScroll:true})})
-}
-
-// Homepage build rail: arrow buttons scroll one screen of cards.
-const rail=$('#work .workrail')
-if(rail){
- const prev=$('#work .railbtn.prev'),next=$('#work .railbtn.next')
- const upd=()=>{const max=rail.scrollWidth-rail.clientWidth-4;prev.hidden=rail.scrollLeft<=4;next.hidden=rail.scrollLeft>=max}
- const step=d=>rail.scrollBy({left:d*Math.max(300,rail.clientWidth-80),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
- prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1))
- rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()
- rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})
-}
-
-// Demo investigation: add up the leaks as each file opens.
-{
- const demo=document.querySelector('#demo')
- if(demo){
-  const clues=[...demo.querySelectorAll('details.clue')],sum=demo.querySelector('.demosum'),meter=demo.querySelector('.demometer i'),count=demo.querySelector('.democount span'),end=demo.querySelector('.demoend')
-  const total=Number(sum.dataset.total)||1
-  let shown=0,raf=0
-  const fmt=n=>'$'+Math.round(n).toLocaleString('en-US')
-  const update=()=>{
-   const open=clues.filter(c=>c.dataset.seen==='1')
-   const target=open.reduce((a,c)=>a+Number(c.dataset.impact),0)
-   count.textContent=open.length
-   meter.style.width=(target/total*100).toFixed(1)+'%'
-   end.hidden=open.length<clues.length
-   cancelAnimationFrame(raf)
-   const from=shown,start=performance.now()
-   const step=t=>{const k=Math.min(1,(t-start)/700);shown=from+(target-from)*(1-Math.pow(1-k,3));sum.textContent=fmt(shown);if(k<1)raf=requestAnimationFrame(step)}
-   raf=requestAnimationFrame(step)
-  }
-  clues.forEach(c=>c.addEventListener('toggle',()=>{if(c.open&&c.dataset.seen!=='1'){c.dataset.seen='1';update()}}))
- }
 }

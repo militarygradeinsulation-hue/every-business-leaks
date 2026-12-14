@@ -1,3 +1,4 @@
+import { inquiryTemplate } from "./business-inquiry"
 import type { ComponentType } from 'react'
 import { guestTemplate } from './podcast-guest'
 
@@ -20,4 +21,5 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'podcast-guest': guestTemplate,
+  'business-inquiry': inquiryTemplate,
 }

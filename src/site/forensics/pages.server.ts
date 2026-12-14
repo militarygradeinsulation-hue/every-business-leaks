@@ -1,6 +1,7 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, demo, learnTerms } from "./content";
-import { goldenReports } from "@/site/portfolio-enhancements";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms } from "./content";
+import { investigation, sampleSheet, caseIntro } from "./investigation";
+import { subjects } from "./inquiry";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
 
@@ -77,7 +78,7 @@ const org = {
   hasMap: googleProfile,
   sameAs: [googleProfile, showUrl, linkedin],
   description:
-    "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak. It proves the loss with the company's own records. Then it builds AI and automation fixes with guaranteed targets.",
+    "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak. It estimates losses using the company's own records. Then it builds AI and automation fixes with guaranteed targets.",
 };
 const founder = {
   "@type": "Person",
@@ -153,10 +154,11 @@ function head(
 <meta name="twitter:image:alt" content="${alt}">
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
 <link rel="stylesheet" href="/forensics/futurist.css">
+<link rel="stylesheet" href="/forensics/contractors.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Sample audit</a><a href="/#audit">Pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -172,7 +174,7 @@ const contact = `<section id="contact" class="end scene">
 </section>`;
 const title = "Business Forensics for Commercial Trade Contractors | Aetheris";
 const description =
-  "Before you buy another tool or hire, talk to us first. We find where HVAC, electrical, mechanical and roofing contractors leak bids, spend and time. Free call.";
+  "Trace missed bids, unbilled changes and wasted costs with Aetheris. Try a sample contractor investigation or book a free call about your business.";
 const graph = [
   {
     "@type": "WebPage",
@@ -191,8 +193,33 @@ const graph = [
     speakable: { "@type": "SpeakableSpecification", cssSelector: [".hero h1", "#questions summary", "#questions details p"] },
     hasPart: [
       { "@id": root + "#questions" },
+      { "@id": root + "#investigation" },
+      { "@id": root + "#reports" },
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
+  },
+  {
+    "@type": "Service",
+    "@id": root + "#audit",
+    url: root + "#audit",
+    name: flagship.name,
+    provider: { "@id": org["@id"] },
+    description: flagship.promise + " " + flagship.guarantee,
+    offers: [
+      { "@type": "Offer", name: "Standard audit", url: root + "#audit", price: 2500, priceCurrency: "USD" },
+      { "@type": "Offer", name: "Founding contractor audit", url: root + "#founding", price: 1250, priceCurrency: "USD", description: founding.ask },
+    ],
+  },
+  {
+    "@type": "WebApplication", "@id": root + "#investigation",
+    url: root + "#investigation", name: "Interactive contractor investigation",
+    description: caseIntro + " Compare six sets of records and check each calculation.",
+    applicationCategory: "BusinessApplication", operatingSystem: "Any", isAccessibleForFree: true,
+  },
+  {
+    "@type": "DigitalDocument", "@id": root + "#reports",
+    name: "Sample Margin Leak Audit", description: caseIntro, encodingFormat: "application/pdf",
+    url: root + "forensics/sample-audit.pdf",
   },
   {
     "@type": "Service",
@@ -261,19 +288,8 @@ const graph = [
     })),
   },
 ];
-const sampleReports = reports.map((entry) => {
-  const source = goldenReports.find((report) => report.area === entry.area);
-  if (!source) throw new Error("Missing sample PDF for " + entry.area);
-  return {
-    ...entry,
-    company: source.company,
-    href: source.href,
-    len: source.pages,
-  };
-});
-
-const fixMail = (name: string) =>
-  `mailto:${email}?subject=${encodeURIComponent("Quick fix: " + name)}&body=${encodeURIComponent("Company:\nWebsite:\nWhat I need:\n")}`;
+const request = (topic: string, label: string, className = "btn") =>
+  `<a class="${className}" href="#contact" data-topic="${topic}">${label}</a>`;
 export const fixFrom =
   "$" +
   Math.min(
@@ -288,7 +304,7 @@ function ctaButton(
   if (target.startsWith("/")) return `<a class="btn" href="${target}">${label}</a>`;
   const item = items.find(([name]) => name === target);
   if (!item) throw new Error("Unknown quick fix for CTA: " + target);
-  return `<a class="btn" href="${fixMail(item[0])}">${icon("mail")}${label} · ${item[2]}</a>`;
+  return request(item[0], `${label} · ${item[2]}`);
 }
 const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "AI tools"];
 const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
@@ -300,7 +316,6 @@ const tradeWords = /HVAC|roof|contractor|field service|field work|crew|dispatch|
 export const forContractors = (name: string, what: string, live: boolean) => (live ? contractorLive.has(name) : tradeWords.test(name + " " + what));
 const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string, pro = false) =>
   `<a class="workcard glass${pro ? " pro" : ""}" data-cat="${cat}"${pro ? ' data-pro="1"' : ""} data-q="${(name + " " + what + " " + cat + (pro ? " contractor" : "")).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${pro ? '<b class="probadge">For contractors</b> ' : ""}${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
-const railOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "Games & labs", "AI tools"];
 const orderedCards = (order: readonly string[]) => {
   const live = sortedBuilds.map(([n, w, c, u, t]) => ({ html: workCard(n, w, c, u, t, "Live app", forContractors(n, w, true)), pro: forContractors(n, w, true) }));
   const shared = [...sharedBuilds]
@@ -310,17 +325,6 @@ const orderedCards = (order: readonly string[]) => {
   return [...all.filter((x) => x.pro), ...all.filter((x) => !x.pro)].map((x) => x.html);
 };
 const contractorCount = [...builds.map((b) => forContractors(b[0], b[1], true)), ...sharedBuilds.map((b) => forContractors(b[0], b[1], false))].filter(Boolean).length;
-const railBuilds = orderedCards(railOrder);
-const workSection = `<div class="work reveal" id="work">
- <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. The ${contractorCount} made for contractors come first.</h3>
- <p>Field service, dispatch, quoting, fire protection and electrical tools first. Then everything else we build. Use the arrows or swipe. Each card opens the live build in a new tab.</p></div>
- <div class="railwrap">
-  <button type="button" class="railbtn prev" aria-label="Scroll builds left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="workrail" tabindex="0" role="region" aria-label="All builds, scroll sideways">${railBuilds.join("")}</div>
-  <button type="button" class="railbtn next" aria-label="Scroll builds right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
- </div>
- <a class="link workall" href="/work">Search and filter all ${totalBuilds} builds</a>
-</div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirehead"><div class="tag">Before you spend</div><h3>Before you buy another tool or hire another person, talk to us first.</h3>
  <p>Most of this work does not need a new salary, another subscription or an open-ended hourly bill. One fixed price and one deadline. Every fix has a target, and our guarantee covers it.</p></div>
@@ -332,72 +336,106 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
     )
     .join("")}
  </div>
- <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
+ <div class="hirecta">${book("Talk to us first")}${request("Custom contract work", "Ask about custom work", "btn outline")}</div>
  <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
 </div>`;
 const founderSection = `<section id="founder" class="wrap scene founder">
  <div class="founderwrap glass"><img src="/forensics/leader-joseph.webp" width="1000" height="750" alt="Joseph Toney with his family" loading="lazy" decoding="async">
  <div><div class="tag">Why I built Aetheris</div>
  <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
- <p>I ran construction crews and built two contracting companies. I led Marines in Iraq. I studied psychology and marketing, and I build software and AI systems. One question followed me through all of it: where does the money go when everyone works hard?</p>
- <p>Aetheris is my answer. We trace the work through your own records until we find the leak. Then we fix it.</p>
- <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO · <a href="#leadership">Meet the team</a></p></div></div>
+ <p>I led Marines in Iraq. Later, I ran construction crews and built two contracting companies. I wanted to know where the money went when everyone worked hard.</p>
+ <p>That is why I started Aetheris. Bring me one job. We will follow the paperwork from the first call to the last payment.</p>
+ <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO · <a href="#demo">Explore a published report</a></p></div></div>
 </section>`;
-const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
-const demoTotal = demo.findings.reduce((a, f) => a + f.impact, 0);
-const demoSection = `<section id="demo" class="wrap scene demo">
- <div class="opening reveal"><div><div class="tag">Try an investigation · real report</div><h2>Open the files.<br><em>Find the leaks.</em></h2></div>
- <p>These are real findings from the Golden Report we published for ${demo.company}. ${demo.profile}. Open each file to see what the investigation found. <a href="${demo.report}" target="_blank" rel="noopener">Read the full report</a>.</p></div>
- <div class="demogrid">
-  <div class="clues">${demo.findings
-    .map(
-      (f, i) => `<details class="clue glass" data-impact="${f.impact}"><summary><span class="cluefile">File ${i + 1}</span>${f.file}</summary><div class="cluebody"><p class="cluerecord">${f.record}</p><p class="cluefinding"><strong>Finding:</strong> ${f.finding}</p><p class="cluemath">${f.math} = <strong>${f.range}</strong></p></div></details>`,
-    )
-    .join("")}</div>
-  <aside class="demototal glass" aria-live="polite"><div class="tag">Leak found so far</div><output class="demosum" data-total="${demoTotal}">$0</output><div class="demometer"><i></i></div><p class="democount"><span>0</span> of ${demo.findings.length} files opened</p>
-   <div class="demoend" hidden><p>Six of 12 leaks add up to at least ${money(demoTotal)} a year. The full report found ${demo.reportTotal}. <strong>What would we find in yours?</strong></p>${book("Book a free call")}<a class="link" href="#audit">See the Margin Leak Audit</a></div>
-   <p class="demonote">Low end of each modeled range. Estimates from the published report, not audited losses.</p></aside>
+
+const sampleSection = `<section class="band scene" id="reports">
+ <div class="wrap sample-wrap">
+   <div class="sample-intro reveal">
+    <div class="tag">Sample audit · One page</div>
+    <h2>Start with the <em>signed ticket.</em></h2>
+    <p>Six hours at $125 per hour. The customer approved $750 of work that never reached the invoice. That is the first item to check with billing.</p>
+    <p>See the math, who can fix each problem and what to check over the next 90 days. All six findings use fictional records.</p>
+    <div class="actions">
+     <a class="btn" href="/forensics/sample-audit.pdf" download="Aetheris-Sample-Audit.pdf">${icon("file")}Download sample PDF</a>
+     <a class="guideLink" href="#sample-sheet" data-read>Read online</a>
+    </div>
+   </div>
+   <a class="sample-preview" href="/forensics/sample-audit.pdf" ${external} aria-label="Open fictional sample audit PDF in a new tab">
+    <div class="paper-back"></div>
+    <div class="sample-page">
+     <div class="sample-stamp">AETHERIS <span>01 / 01</span></div>
+     <small>Illustrative audit · May</small>
+     <strong>Ridgeway Mechanical</strong>
+     <div class="paper-figure">$750 <span>Unbilled work</span></div>
+     <div class="paper-lines"><span>Field ticket 2086 <b>6 hours</b></span><span>Approved rate <b>$125 / h</b></span><span>Invoiced extras <b>$0</b></span></div>
+     <i></i><i></i><i></i>
+    </div>
+    <span class="seal"><img src="/forensics/seal.jpg" alt="" loading="lazy" width="1390" height="1536"></span>
+   </a>
  </div>
+ <details class="wrap sheet-holder" id="reader"><summary>Read the full sample audit</summary>${sampleSheet}</details>
 </section>`;
-const flagshipSection = `<section id="audit" class="wrap scene flagship">
- <div class="flagcard glass">
-  <div class="flagmain"><div class="tag">Start here</div><h2>${flagship.name}</h2><p class="flagpromise">${flagship.promise}</p>
-   <ul class="flaggets">${flagship.gets.map((g) => `<li>${g}</li>`).join("")}</ul>
-   <p class="flagmath">${flagship.math}</p></div>
-  <div class="flagside"><div class="flagprice">${flagship.price}<span>${flagship.priceNote}</span></div><div class="flagtime">Delivered in ${flagship.time}</div>
-   <p class="flagguarantee"><strong>No leak, no fee.</strong> If the yearly leak we find is less than three times the fee you paid, you get the fee back.</p>
-   <table class="gtable"><thead><tr><th>Audit</th><th>Fee</th><th>We must find at least</th></tr></thead><tbody><tr><td>Founding contractor</td><td>${founding.price}</td><td>$3,750 a year</td></tr><tr><td>Standard</td><td>${flagship.price}</td><td>$7,500 a year</td></tr></tbody></table>
-   <p class="gtablenote">We count losses we find and prove in your records. Getting that money back depends on the fixes you choose.</p>
-   ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
- </div>
- <div class="founding glass" id="founding"><div><div class="tag">Founding contractor program</div><h3>Five companies. <em>Direct access to our founder.</em></h3>
-  <p>We are selecting ${founding.spots} commercial contractors to help shape the next generation of business forensics.</p></div>
-  <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Apply for a founding spot")}</div>
- </div>
-</section>`;
+
 const steps = [
-  ["Talk to us", "Free · 20 minutes", "Book a call and bring one problem from your week. You leave with a first step, even if you never hire us."],
-  ["We find the leak", "The Margin Leak Audit · $2,500", "We trace the problem through your own records. On the first business day, you see money you lose now. In 10 business days, you get the full audit."],
-  ["We fix it", "Fixed price · guaranteed target", "We build one fix with your team and measure it. If we miss the target, you get your money back."],
-  ["We keep it running", "Only if you want it", "We watch the numbers and adjust the system when work starts to stall again. Stop whenever you want."],
+ ["Trace the job", "Your records", "We compare a quote, job ticket, change order and invoice. We show you where the records disagree."],
+ ["Check the cost", "Your numbers", "You can check each formula and the assumptions behind it. We keep unbilled work, cash costs, time and possible sales separate."],
+ ["Choose the first fix", "Three priorities", "We rank three fixes by cost and likely impact. You see who needs to act and how to check the result."],
+ ["Put the plan to work", "90 days", "We review the plan with you for an hour. You can run it with your team or ask us to price a separate build."],
 ] as const;
-const howSection = `<section id="how" class="wrap chapter scene howsvc">
- <div class="opening reveal"><div><div class="tag">How it works</div><h2>Four steps.<br><em>No guesswork.</em></h2></div><p>Start with one problem. Take the plan back to your team, or have us build and test the fix with you.</p></div>
- <div class="servicegrid">
- <div class="core" role="img" aria-label="Four suspended glass layers light up as you open each step.">
- <div class="assembly">${steps.map((_, i) => `<img class="slice s${i}" style="--z:${i - 1.5}" width="1050" height="1312" alt="" loading="lazy" decoding="async" src="/forensics/assembly.webp">`).join("")}<i class="beam"></i></div></div>
- <div class="rates reveal">${steps.map(([name, when, body], i) => `<details name="steps" ${i === 0 ? "open" : ""}><summary><b class="stepnum">${i + 1}</b>${name}<span>${when}</span></summary><p>${body}</p></details>`).join("")}
- <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
- <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
- </div>
- </div>
- <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
+
+const flagshipSection = `<section id="audit" class="wrap scene audit-offer">
+  <div class="opening">
+   <div><div class="tag">Audit &amp; pricing</div><h2>The Margin<br><em>Leak Audit</em></h2></div>
+   <div><p>${flagship.promise}</p><p class="price-note"><b>${flagship.price}</b> · One business area · ${flagship.time}</p></div>
+  </div>
+  <div id="how" class="servicegrid howsvc">
+   <div class="core" role="img" aria-label="Four floating glass layers illuminate as you explore the audit.">
+    <div class="assembly">${steps.map((_, i) => `<img class="slice s${i}" style="--z:${i - 1.5}" width="1050" height="1312" alt="" loading="lazy" decoding="async" src="/forensics/assembly.webp">`).join("")}<i class="beam"></i></div></div>
+    <div class="rates">
+     ${steps.map(([name, when, body], i) => `<details name="steps" ${i === 0 ? "open" : ""}><summary><b class="stepnum">${i + 1}</b>${name}<span>${when}</span></summary><p>${body}</p></details>`).join("")}
+     <div class="howfoot">${book()}${request("Margin Leak Audit", "Ask about an audit", "guideLink")}</div>
+    </div>
+  </div>
 </section>`;
+
+const guaranteeSection = `<section id="guarantee" class="wrap scene">
+ <div class="guarantee-panel glass">
+  <div class="guarantee-intro"><div class="tag">Audit fee guarantee</div><h2>Three times <em>your fee.</em></h2>
+   <p>${flagship.guarantee}</p>
+   <p>We show you the records and the math. The guarantee covers what we can document. The amount you collect depends on the changes you make and what customers pay.</p>
+  </div>
+  <div class="thresholds">
+    <table><caption>Refund thresholds for one business area</caption>
+    <thead><tr><th>Audit</th><th>Fee paid</th><th>Refund if annual<br>loss is below</th></tr></thead>
+    <tbody><tr><th scope="row">Standard</th><td>${flagship.price}</td><td>${flagship.threshold}</td></tr>
+    <tr><th scope="row"><a href="#founding">Founding</a></th><td>${founding.price}</td><td>${founding.threshold}</td></tr></tbody></table>
+    <p>Send the requested records within 10 days. Submit a written claim within 14 days of the target date. See the full conditions below.</p>
+  </div>
+  <details class="gtterms"><summary>Read the guarantee and claim terms</summary>
+   <div class="gtgroups">
+    ${guarantees.map(({name,detail})=>`<div><h4>${name}</h4><p>${detail}</p></div>`).join("")}
+    ${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}
+   </div>
+  </details>
+ </div>
+</section>`;
+
+const foundingSection = `<section class="wrap scene" id="founding">
+ <div class="founding glass">
+  <div><div class="tag">Founding contractor program</div>
+   <h2>Five companies.<br><em>Direct access to Joseph.</em></h2>
+   <p>We are selecting five commercial contractors for a Margin Leak Audit at <strong>${founding.price}</strong>, half the standard fee. We want your feedback on how the plan works in the field.</p>
+  </div>
+  <div><ul class="flaggets">${founding.perks.map((perk) => `<li>${perk}</li>`).join("")}</ul>
+   <p class="foundask">${founding.ask}</p>
+   ${request("Founding contractor application","Apply for a founding position")}
+  </div>
+ </div>
+</section>`;
+
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
- <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Already know the leak?<br><em>Fix it now.</em></h2></div>
- <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one sounds like your week, pick a fix. Fixed price. No contract. Not sure where the leak is? <a href="#audit">Start with the Margin Leak Audit</a>.</p></div>
- ${workSection}
- ${hireSection}
+ <div class="opening"><div><div class="tag">Optional services</div><h2>Quick fixes <em>from ${fixFrom}.</em></h2></div>
+ <p>Choose one task. We agree on the price, deadline and target before work begins. You can also <a href="/work">browse our work</a>.</p></div>
  <div class="fixgroups">${quickFixes
    .map(
      ({ problem, category, slug, headline, body, tools, fix, cta, items }) => `<div class="fixgroup reveal" id="${slug}"><h3>${category}</h3><p class="fixquote">“${problem}.”</p><p class="fixlead"><strong>${headline}</strong> ${body}</p>
@@ -405,36 +443,20 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="fixhow glass"><p><strong>How we fix it.</strong> ${fix}</p>${ctaButton(cta, items)}</div>
  <div class="fixrow">${items
        .map(
-         ([name, text, price, kind, target]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><p class="fixtarget"><strong>Guaranteed:</strong> ${target}</p><div class="fixfoot"><span class="fixprice">${price}</span><a class="link" href="${fixMail(name)}">${icon("mail")}Order now</a></div></div>`,
+         ([name, text, price, kind, target]) => `<div class="fixcard glass"><span class="fixkind">${kind}</span><h4>${name}</h4><p>${text}</p><p class="fixtarget"><strong>Guaranteed:</strong> ${target}</p><div class="fixfoot"><span class="fixprice">${price}</span>${request(name, "Request this", "link")}</div></div>`,
        )
        .join("")}</div></div>`,
    )
    .join("")}</div>
  <p class="fine fixfine">Prices cover our work. We bill software, text message and phone number fees at cost. If you start a larger engagement within 30 days, we credit the full price of your quick fix. Our <a href="#guarantee">results guarantee</a> covers every quick fix target.</p>
  <div class="bigjobs" id="services"><h3>Need more than one fix?</h3><ul>${services.map(([name, price]) => `<li><strong>${name}</strong><span>${price}</span></li>`).join("")}</ul><p class="fine">Scope sets the price. We quote software, API usage and third party fees separately. <a href="#questions">See what an assessment includes</a>.</p></div>
-</section>
-<aside id="fixnudge" class="glass" hidden aria-labelledby="fixnudge-title">
- <button type="button" class="fixclose" aria-label="Close">×</button>
- <div class="tag">Quick fixes</div>
- <h3 id="fixnudge-title">Not ready for a full investigation?</h3>
- <p>We can fix one small problem now. From ${fixFrom}. Fixed price. No contract.</p>
- <a class="btn" href="#quick-fixes">See quick fixes</a>
-</aside>`;
-
-const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
- <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
- <p>We put our fee behind our work. You see money you are losing on day one. Every promise has a number and a clock, and logs settle every claim. If we miss, you get your money back.</p></div>
- <div class="gtgrid">${guarantees
-   .map(
-     ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
-   )
-   .join("")}</div>
- <div class="gtyourpart"><strong>Your part is short.</strong> Send the records on your checklist within 10 days. Use the system we build. Leave the tracking on for 90 days. That is it. The full terms are below.</div>
- <details class="gtterms"><summary>The fine print, in plain words</summary><div class="gtgroups">${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}</div></details>
+ ${hireSection}
 </section>`;
+
 const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
- <p>We know what it costs when work comes home with you. That is why we fix the system, not just the symptom.</p></div>
+ <p>Aetheris opened in 2026 in Noblesville, Indiana. We work with commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
+ <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
  <div class="leadgrid">${leaders
    .map(
      (leader) => `<figure class="leader glass reveal"><img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async"><figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
@@ -449,12 +471,52 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
    )
    .join("")}</div>
 </section>`;
+const businessContact = `<section id="contact" class="end scene">
+ <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>
+ <div class="wrap contact-grid">
+  <div>
+   <div class="tag">Talk to Aetheris</div>
+   <h2>Which job still <em>bothers you?</em></h2>
+   <p>Bring one example. In 20 minutes, we will help you choose the first record to check. The call is free.</p>
+   <div class="actions">${book()}</div>
+   <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a id="direct-email" href="mailto:${email}">${icon("mail")}${email}</a></div>
+   <a class="guideLink" href="/podcast">Want to be a podcast guest?</a>
+  </div>
+  <form id="business-form" class="glass" action="/#contact" method="post">
+   <h3 id="request-title">Send a question</h3>
+   <div id="request-fields">
+    <label>What can we help with?<select name="topic">${subjects.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+    <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
+    <label><span id="message-label">What happened?</span><textarea name="message" rows="3" maxlength="1500" required aria-describedby="request-note"></textarea></label>
+    <label hidden>Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+    <p id="request-note">A short description is enough. Leave out customer names and private records. We use your email to reply.</p>
+    <button class="btn" type="submit">${icon("mail")}<span>Send request</span></button>
+   </div>
+   <p id="request-status" role="status" tabindex="-1"></p>
+   <a class="guideLink" id="request-fallback" href="mailto:${email}" hidden>Open a draft in your email app</a>
+  </form>
+ </div>
+</section>`;
 const homepage =
   head(title, description, graph) +
   header +
   `
 ${founderSection}
-${howSection}
+${investigation}
+${sampleSection}
+${flagshipSection}
+${guaranteeSection}
+${foundingSection}
+${leadershipSection}
+<section class="wrap resources buyer-tools" id="tools">
+ <h2>Tools for your team</h2>
+ <div><a class="guideLink" href="/owner-score">Free Owner Score</a>${request("Free Leak Scan","Request a free scan","guideLink")}<a class="guideLink" href="/work" id="work">Browse our work</a></div>
+</section>
+<div class="wrap more-services">
+ <details id="fix-catalog"><summary>Quick fixes and other services from ${fixFrom}</summary>${quickFixSection}</details>
+ <details id="calculator-panel"><summary>Estimate missed sales, ad spend or office time</summary>
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
   <div class="tag">How business forensics works</div>
@@ -476,31 +538,16 @@ ${howSection}
   </div>
  </div>
 </section>
-${demoSection}
-<section class="band scene" id="reports"><div class="wrap chapter">
- <div class="opening reveal"><div><div class="tag">Sample reports</div><h2>See what the<br><em>records reveal.</em></h2></div>
- <p>Open an original business forensics report. Check the evidence behind each recommendation. The financial figures are estimates. Use company records to check them.</p></div>
- <div class="covers">${sampleReports
-   .map(
-     ({ company, field, href, len, question, summary, alt }, i) => `
-  <div class="float reveal"><a class="casefile glass" ${external} href="${href}">
-  <div class="photo"><img loading="lazy" decoding="async" width="682" height="682" src="${asset(i)}" alt="${alt}"><span>${field}</span></div>
-  <div class="paper"><div class="firm">${company}</div><h3>${question}</h3><p>${summary}</p><strong>${icon("file")}Read report <small>PDF · ${len} pages</small></strong></div>
-  </a></div>`,
-   )
-   .join("")}</div>
-</div></section>
-${flagshipSection}
-${quickFixSection}
-${guaranteeSection}
-${leadershipSection}
+
+ </details>
+</div>
 <section id="questions" class="wrap split scene">
  <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
  <div class="knot" aria-hidden="true"><canvas></canvas></div></div>
  <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </section>
-<section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Glossary: where contractors lose margin</a>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>
-${contact}</main>${footer}`;
+<section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>
+${businessContact}</main><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
 const documents = new Map<string, string>([["/", homepage]]);
 for (const [i, g] of guides.entries()) {
   const path = g.slug,
@@ -654,7 +701,7 @@ documents.set(
 <section class="wrap scene owner-score">
  <div class="opening"><div><div class="tag">Owner Dependency Score · 2 minutes</div>
  <h1>Could your company run<br><em>three months without you?</em></h1></div>
- <p>Buyers, lenders and partners ask this first. Answer ten questions. You get a score, the problem that costs you most and the first fix to make. We do not see your answers unless you choose to book a call.</p></div>
+ <p>Answer ten questions. See where decisions depend on you and what to check first. Your answers stay in this browser.</p></div>
  <form id="owner-form" class="glass" novalidate>
   <ol class="oq">${ownerQuestions
     .map(
@@ -666,8 +713,8 @@ documents.set(
     )
     .join("")}</ol>
   <div class="oqcost">
-   <label>Hours per week you spend on work someone else could do<input type="number" name="hours" min="0" max="100" step="1" value="20" inputmode="numeric"></label>
-   <label>What one hour of your time is worth ($)<input type="number" name="rate" min="0" max="2000" step="5" value="150" inputmode="numeric"></label>
+   <label>Hours per week you spend on work someone else could do<input type="number" name="hours" min="0" max="100" step="1" placeholder="0" inputmode="numeric"></label>
+   <label>What one hour of your time is worth ($)<input type="number" name="rate" min="0" max="2000" step="5" placeholder="0" inputmode="numeric"></label>
   </div>
   <button type="submit" class="btn">${icon("focus")}Show my score</button>
   <noscript><p>Enable JavaScript to see your score. Or book a free call and we walk through it with you.</p></noscript>
@@ -686,9 +733,9 @@ documents.set(
 ${contact}</main>
 <script type="application/json" id="owner-fixes">${JSON.stringify(
       Object.fromEntries(
-        quickFixes.map(({ slug, problem, headline, items }) => [
+        quickFixes.map(({ slug, category }) => [
           slug,
-          { problem, headline, fix: items[0][0], price: items[0][2] },
+          { category },
         ]),
       ),
     )}</script>
@@ -748,8 +795,6 @@ documents.set(
 ${contact}</main>${footer}`,
 );
 
-// The marketing pages are complete HTML documents. Keep the portal and all
-// application routes on the existing React shell, without sharing global CSS.
 // Answer pages for AI search: one question per page, answer first, measurable, cited author.
 const learnUrl = root + "learn";
 const learnSet = { "@type": "DefinedTermSet", "@id": learnUrl + "#terms", name: "Aetheris business forensics glossary", url: learnUrl };
@@ -827,6 +872,9 @@ documents.set(
 </section>
 ${contact}</main>${footer}`,
 );
+
+// The marketing pages are complete HTML documents. Keep the portal and all
+// application routes on the existing React shell, without sharing global CSS.
 export function marketingDocument(path: string): Response {
   const html = documents.get(path);
   if (!html) return new Response("Not found", { status: 404 });

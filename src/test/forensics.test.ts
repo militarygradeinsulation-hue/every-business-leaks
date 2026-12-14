@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixFrom, marketingDocument } from "@/site/forensics/pages.server";
+import { subjects } from "@/site/forensics/inquiry";
+import { findings, fmt } from "@/site/forensics/investigation";
 import { sharedBuilds } from "@/site/forensics/shared-builds";
 import { builds, guarantees, guides, hireCompare, leaders, ownerQuestions, quickFixes, trust } from "@/site/forensics/content";
 
@@ -57,47 +59,56 @@ describe("Business forensics marketing pages", () => {
     },
   );
 
-  it("links all guides, three sample PDFs and each calculator on the homepage", async () => {
+  it("connects every guide to the appropriate calculator and glossary", async () => {
     const home = await page("/");
-    expect(home.querySelector("h1")?.textContent).toContain("Your margin still leaks.");
-    expect(home.body.textContent).toContain("Chaos Theory Forensics");
-    expect(home.body.textContent).not.toContain("Discuss my numbers");
-    expect(home.querySelector("#motion")).toBeTruthy();
-    expect(
-      home.querySelectorAll('#reports a[href^="/golden-reports/"][href$=".pdf"]'),
-    ).toHaveLength(3);
-    for (const guide of guides) {
+    expect(home.querySelector('a[href="/learn"]')).toBeTruthy();
+    for (const [i, guide] of guides.entries()) {
       const path = "/" + guide.slug;
       expect(home.querySelector('a[href="' + path + '"]')).toBeTruthy();
       const hash = "#" + guide.area.toLowerCase();
-      expect(
-        home.querySelector('a[data-area][href="' + hash + '"]'),
-      ).toBeTruthy();
-      expect(
-        (await page(path)).querySelector('a[href="/' + hash + '"]'),
-      ).toBeTruthy();
+      expect(home.querySelector('#calculator-panel button[data-area="' + i + '"]')?.textContent).toBe(guide.area);
+      expect((await page(path)).querySelector('a[href="/' + hash + '"]')).toBeTruthy();
     }
     expect(marketingDocument("/portal").status).toBe(404);
   });
 
-  it("groups quick fixes by the three problems and links the owner score", async () => {
+  it("connects the glass tiles and all six practice records to the same audit", async () => {
+    const home = await page("/");
+    expect(home.querySelector("#motion")).toBeTruthy();
+    expect(home.querySelector(".hero h1")?.textContent).toContain("Where’s the profit?");
+    expect(home.querySelectorAll(".choices a")).toHaveLength(3);
+    for (const tile of home.querySelectorAll(".choices a")) {
+      expect(home.querySelector(tile.getAttribute("href")!)?.matches(".case-pane")).toBe(true);
+    }
+    expect(home.querySelectorAll(".case-pane")).toHaveLength(6);
+    expect(home.querySelector("#practice")?.textContent).toContain("fictional");
+    expect(home.querySelectorAll("#sample-sheet li")).toHaveLength(6);
+    expect(home.querySelector('#reports a[download][href="/forensics/sample-audit.pdf"]')).toBeTruthy();
+    for (const record of findings) {
+      const pane = home.getElementById(record.id)!;
+      expect(pane.querySelectorAll(".evidence")).toHaveLength(2);
+      expect(pane.querySelectorAll("[data-answer=true]")).toHaveLength(1);
+      expect(pane.querySelector("[data-answer=true]")?.textContent).toBe(record.choices[record.correct]);
+      expect(pane.dataset["measure"]).toBe(record.category);
+      expect(Number(pane.dataset["amount"])).toBe(record.amount);
+      const formula = record.math + " = " + fmt(record.category,record.amount);
+      expect(pane.textContent).toContain(formula);
+      expect(home.querySelector("#sample-sheet")?.textContent).toContain(formula);
+    }
+    expect([...home.querySelectorAll(".sheet-values b")].map(n => n.textContent)).toEqual(["$750","$1,940","$32,000","10 h"]);
+  });
+
+  it("keeps each group of fixes and links the owner score", async () => {
     const home = await page("/");
     for (const group of quickFixes) {
-      expect(home.querySelectorAll("#" + group.slug + " .fixcard")).toHaveLength(group.items.length);
-    }
-    expect(home.querySelector('.hero a[href="/owner-score"]')).toBeTruthy();
-    const tiles = [...home.querySelectorAll(".choices a[data-area] > div")].map(
-      (d) => d.childNodes[0]?.textContent?.trim(),
-    );
-    expect([...tiles].sort()).toEqual(quickFixes.map((g) => g.problem).sort());
-    for (const group of quickFixes) {
       const section = home.querySelector("#" + group.slug);
+      expect(section?.querySelectorAll(".fixcard")).toHaveLength(group.items.length);
       expect(section?.querySelectorAll(".fixtools i")).toHaveLength(group.tools.length);
       const cta = section?.querySelector(".fixhow a.btn");
       expect(cta?.textContent).toContain(group.cta[0]);
-      if (group.cta[1].startsWith("/")) expect(cta?.getAttribute("href")).toBe(group.cta[1]);
-      else expect(cta?.getAttribute("href")).toContain(encodeURIComponent("Quick fix: " + group.cta[1]));
+      expect(cta?.getAttribute(group.cta[1].startsWith("/") ? "href" : "data-topic")).toBe(group.cta[1]);
     }
+    expect(home.querySelector('#tools a[href="/owner-score"]')).toBeTruthy();
     const score = await page("/owner-score");
     expect(score.querySelectorAll("#owner-form .oq li")).toHaveLength(ownerQuestions.length);
     for (const [, area] of ownerQuestions) {
@@ -106,17 +117,6 @@ describe("Business forensics marketing pages", () => {
     const fixes = JSON.parse(score.getElementById("owner-fixes")?.textContent || "{}");
     expect(Object.keys(fixes).sort()).toEqual(quickFixes.map((g) => g.slug).sort());
     expect(score.querySelector('script[src="/forensics/owner-score.js"]')).toBeTruthy();
-  });
-
-  it("puts contractor builds first on the homepage rail and /work", async () => {
-    for (const path of ["/", "/work"]) {
-      const doc = await page(path);
-      const cards = [...doc.querySelectorAll(path === "/" ? ".workrail .workcard" : ".workgrid .workcard")];
-      const pro = cards.filter((c) => c.classList.contains("pro")).length;
-      expect(pro).toBeGreaterThan(10);
-      expect(cards.slice(0, pro).every((c) => c.classList.contains("pro"))).toBe(true);
-    }
-    expect((await page("/work")).querySelector('.workfilters button[data-cat="contractors"]')).toBeTruthy();
   });
 
   it("serves answer pages for AI search with the answer first and full schema", async () => {
@@ -134,53 +134,42 @@ describe("Business forensics marketing pages", () => {
     }
   });
 
-  it("builds the page toward the audit: founder, demo, reports, then the offer", async () => {
+  it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
-    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(order[0]).toBe("founder");
-    expect(order.indexOf("demo")).toBeLessThan(order.indexOf("reports"));
-    expect(order.indexOf("reports")).toBeLessThan(order.indexOf("audit"));
-    expect(order.indexOf("audit")).toBeLessThan(order.indexOf("quick-fixes"));
-    const audit = home.querySelector("#audit");
-    expect(audit?.textContent).toContain("Margin Leak Audit");
-    expect(audit?.querySelectorAll(".gtable tbody tr")).toHaveLength(2);
-    expect(audit?.querySelector('a[href="/owner-score"]')).toBeTruthy();
-    expect(home.querySelector('nav a[href="#audit"]')).toBeTruthy();
+    const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
+    const sequence = ["founder","investigation","demo","reports","audit","guarantee","founding","leadership","quick-fixes","contact"];
+    expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
+    expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
+    expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();
+    expect(home.querySelector("#demo")?.textContent).toContain("estimates");
     const clues = home.querySelectorAll("#demo details.clue");
     expect(clues.length).toBe(6);
     const total = [...clues].reduce((a, c) => a + Number(c.getAttribute("data-impact")), 0);
     expect(Number(home.querySelector("#demo .demosum")?.getAttribute("data-total"))).toBe(total);
     expect(home.querySelector("#demo")?.textContent).toContain("Stay Dry Roofing");
-    expect(home.body.textContent).not.toMatch(/fictional/i);
+    expect(home.querySelector("#demo")?.textContent).not.toMatch(/fictional/i);
     expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 
-  it("shows the proof strip in How it works, with no separate trust section", async () => {
+  it("names the program benefits and states the three times condition at both prices", async () => {
     const home = await page("/");
-    expect(home.querySelector(".trustline")?.textContent).toContain("No leak, no fee");
-    expect(home.querySelector("#trust")).toBeNull();
-    expect(home.querySelectorAll("#how .proofstrip li")).toHaveLength(trust.competence.length);
-    expect(home.querySelectorAll("#how .rates details")).toHaveLength(home.querySelectorAll("#how .slice").length);
+    expect(home.querySelector('.hero a[href="#guarantee"]')?.parentElement?.textContent).toContain("3×");
+    expect(home.querySelector('#audit a[href^="https://cal.com/"]')).toBeTruthy();
+    expect(home.querySelectorAll("#audit .rates details")).toHaveLength(home.querySelectorAll("#how .slice").length);
+    expect(home.querySelectorAll("#leadership .proofstrip li")).toHaveLength(trust.competence.length);
     expect(home.querySelectorAll("#quick-fixes #services li")).toHaveLength(4);
-    const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);
-    expect(order.indexOf("how")).toBeLessThan(order.indexOf("method"));
-  });
-
-  it("states the guarantee with conditions and keeps the systems count consistent", async () => {
-    const home = await page("/");
-    expect(home.querySelectorAll("#guarantee .gtcard")).toHaveLength(guarantees.length);
+    expect(home.querySelector("#founding")?.textContent).toContain("12 months");
+    expect(home.querySelector('#founding a[data-topic="Founding contractor application"]')).toBeTruthy();
+    expect([...home.querySelectorAll("#guarantee tbody td")].map(cell=>cell.textContent)).toEqual(["$2,500","$7,500","$1,250","$3,750"]);
     expect(home.querySelector("#guarantee .gtterms li")).toBeTruthy();
+    for (const term of guarantees) expect(home.querySelector(".gtterms")?.textContent).toContain(term.name);
     expect(home.querySelector(".fixfine")?.textContent).toContain("covers every quick fix target");
     for (const group of quickFixes) {
       for (const [name, , , , target] of group.items) {
         expect(target, name).toMatch(/within \d+ (business )?(days|minutes|seconds|hours)|measured for 90 days/);
       }
     }
-    expect(home.querySelectorAll("#quick-fixes .fixtarget")).toHaveLength(
-      quickFixes.reduce((n, g) => n + g.items.length, 0),
-    );
-    expect(home.querySelector('nav a[href="#guarantee"]')).toBeTruthy();
-    expect(home.querySelector('#guarantee a[href*="Free%20Leak%20Scan"]')).toBeTruthy();
+    expect(home.querySelectorAll("#quick-fixes .fixtarget")).toHaveLength(quickFixes.reduce((n,g)=>n+g.items.length,0));
     const archive = readFileSync("src/site/body.html", "utf8");
     const built = archive.match(/<b>(\d+\+)<\/b><span>AI and business systems built/)?.[1];
     expect(built).toBeTruthy();
@@ -194,7 +183,7 @@ describe("Business forensics marketing pages", () => {
     for (const card of cards) expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
     expect(home.querySelector("#about")).toBeNull();
     expect(home.querySelector('nav a[href="#leadership"]')).toBeTruthy();
-    const joseph = cards[0];
+    const joseph = cards[0]!;
     expect(joseph.textContent).toContain("Where did the work go?");
     expect(joseph.querySelector('a[href="/podcast"]')).toBeTruthy();
     expect(joseph.querySelector('a[href*="youtube.com"]')).toBeTruthy();
@@ -213,53 +202,47 @@ describe("Business forensics marketing pages", () => {
     expect(box).toBeTruthy();
     expect(box?.querySelectorAll(".hirerow")).toHaveLength(hireCompare.rows.length + 1);
     expect(box?.textContent).toContain("$50 to $200 an hour");
-    expect(box?.querySelector('a[href*="Custom%20contract%20work"]')).toBeTruthy();
+    expect(box?.querySelector('a[data-topic="Custom contract work"]')).toBeTruthy();
   });
 
-  it("shows live builds as proof at the top of quick fixes", async () => {
+  it("keeps all published builds on /work with contractor builds first", async () => {
     const home = await page("/");
-    const cards = home.querySelectorAll("#quick-fixes #work .workcard");
-    expect(cards).toHaveLength(builds.length + sharedBuilds.length);
-    expect(home.querySelector("#work .workrail")).toBeTruthy();
-    expect(home.querySelectorAll("#work .railbtn")).toHaveLength(2);
-    expect(home.querySelector('#work a[href="/work"]')).toBeTruthy();
+    expect(home.querySelector('a#work[href="/work"]')).toBeTruthy();
     const work = await page("/work");
-    const all = work.querySelectorAll("#work-all .workcard");
-    expect(all).toHaveLength(builds.length + sharedBuilds.length);
-    for (const card of all) expect(card.getAttribute("href")).toMatch(/^https:\/\//);
+    const cards = [...work.querySelectorAll("#work-all .workcard")];
+    expect(cards).toHaveLength(builds.length + sharedBuilds.length);
+    const pro = cards.filter(c => c.classList.contains("pro")).length;
+    expect(pro).toBeGreaterThan(10);
+    expect(cards.slice(0, pro).every(c=>c.classList.contains("pro"))).toBe(true);
+    expect(work.querySelector('.workfilters button[data-cat="contractors"]')).toBeTruthy();
     expect(work.querySelectorAll("#work-all .workpager button")).toHaveLength(2);
     expect(work.querySelector("a.totop[href='#home']")).toBeTruthy();
-    for (const [, , , , thumb] of sharedBuilds) expect(existsSync("public" + thumb)).toBe(true);
     for (const card of cards) {
       expect(card.getAttribute("href")).toMatch(/^https:\/\//);
       expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
     }
-    for (const [, , , , thumb] of builds) expect(existsSync("public" + thumb)).toBe(true);
-    const order = [...home.querySelectorAll("#quick-fixes > *")].map((e) => e.id);
-    expect(order.indexOf("work")).toBeLessThan(order.indexOf("before-you-hire"));
+    for (const [, , , , thumb] of [...sharedBuilds,...builds]) expect(existsSync("public" + thumb)).toBe(true);
   });
 
-  it("lists quick fixes with a request link and a closable nudge on the homepage", async () => {
+  it("routes every service to a form topic and retains direct contact links", async () => {
     const home = await page("/");
-    expect(home.querySelector('nav a[href="#quick-fixes"]')).toBeTruthy();
-    const cards = home.querySelectorAll("#quick-fixes .fixcard");
-    expect(cards.length).toBe(
-      quickFixes.reduce((n, group) => n + group.items.length, 0),
-    );
-    for (const card of cards) {
-      expect(
-        card.querySelector('a[href^="mailto:aetheris.technology@outlook.com?subject=Quick%20fix"]'),
-      ).toBeTruthy();
+    const form = home.querySelector('form#business-form[action="/#contact"][method="post"]')!;
+    expect([...form.querySelectorAll("option")].map(n=>n.textContent)).toEqual(subjects);
+    for (const name of ["email","name","message"]) expect(form.querySelector('[name="'+name+'"][required]')).toBeTruthy();
+    for(const a of home.querySelectorAll("a[data-topic]")){
+      expect(subjects).toContain(a.getAttribute("data-topic"));
+      expect(a.getAttribute("href")).toBe("#contact");
     }
+    const cards = home.querySelectorAll("#quick-fixes .fixcard");
+    expect(cards).toHaveLength(quickFixes.reduce((n,g)=>n+g.items.length,0));
     for (const card of cards) {
+      expect(card.querySelector("a[data-topic]")?.getAttribute("data-topic")).toBe(card.querySelector("h4")?.textContent);
       expect(card.querySelector(".fixprice")?.textContent).toMatch(/^\$\d/);
     }
-    const nudge = home.querySelector("#fixnudge");
-    expect(nudge?.hasAttribute("hidden")).toBe(true);
+    expect(form.querySelector('a[href^="mailto:aetheris.technology@outlook.com"]')).toBeTruthy();
+    expect(home.querySelector('#contact a[href^="tel:"]')).toBeTruthy();
+    expect(home.querySelector("#fixnudge")).toBeNull();
     expect(fixFrom).toBe("$495");
-    expect(nudge?.textContent).toContain("From " + fixFrom);
-    expect(nudge?.querySelector("button.fixclose")).toBeTruthy();
-    expect(nudge?.querySelector('a[href="#quick-fixes"]')).toBeTruthy();
   });
 
   it("invites podcast guests on /podcast and links to it from every page", async () => {

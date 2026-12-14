@@ -1,6 +1,7 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
 import { faq, flagship, founding, guarantees, learnTerms, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { caseIntro } from "./investigation";
 import { inbox } from "./contact";
 
 const root = "https://businessforensics.tech";
@@ -8,7 +9,7 @@ const strip = (t: string) => t.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "
 
 const intro = `# Aetheris Technology
 
-> Aetheris Technology is a veteran owned business forensics and systems company. It works with commercial trade contractors that do $5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection. Aetheris finds where bids, spend and field work leak. It proves the loss with the company's own records. Then it builds AI and automation fixes. Each fix has a guaranteed target and a refund if Aetheris misses it. Its advice to owners: before you buy another tool or hire another person, talk to Aetheris first. Joseph Toney, a Marine Corps veteran, founded the company. Aetheris is in Noblesville, Indiana, and works with clients across the United States.
+> Aetheris Technology is a veteran owned business forensics and systems company. It works with commercial trade contractors that do $5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection. Aetheris finds where bids, spend and field work leak. It uses the company's records to estimate annual losses. A separate contract covers implementation and its measurable targets. Its advice to owners: before you buy another tool or hire another person, talk to Aetheris first. Joseph Toney, a Marine Corps veteran, founded the company. Aetheris is in Noblesville, Indiana, and works with clients across the United States.
 
 - Website: ${root}/
 - Book a free 20-minute call: https://cal.com/aetheristechnology/dean-network-meeting
@@ -23,15 +24,22 @@ ${flagship.price} for ${flagship.priceNote}, delivered in ${flagship.time}. ${fl
 
 ${flagship.gets.map((g) => `- ${g}`).join("\n")}
 
-Aetheris opened in 2026. It is taking ${founding.spots} founding contractors: ${founding.perks.join("; ")}. ${founding.ask}`;
+Aetheris opened in 2026. The ${founding.spots} founding contractors pay ${founding.price} for one business area. Benefits include ${founding.perks.join(", ")}. ${founding.ask}
+
+The refund thresholds are ${flagship.threshold} for the standard audit and ${founding.threshold} for the founding audit. They cover documented annual losses. Cash recovery depends on what changes and what the customer pays.`;
 
 const pages = `## Pages
 
+- [Interactive investigation](${root}/#investigation): ${caseIntro} Six simulated findings illustrate the process. No client results are implied.
+- [Example audit](${root}/forensics/sample-audit.pdf): one page with evidence, calculations and a 90 day plan.
+- [Apply for the founding program](${root}/#founding)
 - [Home](${root}/): what Aetheris does, the three core problems, quick fixes with prices, guarantees, leadership and FAQ.
 - [Our work](${root}/work): live tools, dashboards and sites Aetheris has built.
 - [Owner Score](${root}/owner-score): free check of how much the business depends on the owner.
 - [Podcast](${root}/podcast): The ExtraOrdinary Podcast with Joseph Toney, and how to be a guest.
 ${guides.map((g) => `- [${g.title}](${root}/${g.slug}): ${g.description}`).join("\n")}
+- [Published report review](${root}/#demo): six modeled estimates from the Stay Dry Roofing Golden Report. These are not verified losses or recovered cash.
+- [Contractor glossary](${root}/learn)
 ${learnTerms.map((t) => `- [${t.question}](${root}/learn/${t.slug}): ${t.answer}`).join("\n")}
 - [Full summary for AI assistants](${root}/llms-full.txt)`;
 

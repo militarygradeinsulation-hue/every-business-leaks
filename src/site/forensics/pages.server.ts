@@ -327,6 +327,16 @@ const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirecta">${book("Talk to us first")}<a class="btn outline" href="${fixMail("Custom contract work")}">${icon("mail")}Scope custom contract work</a></div>
  <p class="fine">Need something not on the list? We scope contract work at a fixed project price, in writing, before we start.</p>
 </div>`;
+const howSection = `<section id="how" class="wrap how scene">
+ <div class="howhead"><div class="tag">How it works</div><h2>Three steps. <em>No guesswork.</em></h2></div>
+ <ol class="howsteps">
+  <li class="glass"><span class="hownum">1</span><h3>Talk to us</h3><p>Book a free 20-minute call. Bring one problem from your week.</p></li>
+  <li class="glass"><span class="hownum">2</span><h3>We find the leak</h3><p>We trace it through your own records. On day one, you see a dollar figure you lose now.</p></li>
+  <li class="glass"><span class="hownum">3</span><h3>We fix it</h3><p>We build the fix with your team. Each fix has a target. If we miss it, you get your money back.</p></li>
+ </ol>
+ <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
+ <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
+</section>`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Quick fixes</div><h2>Not ready for a<br><em>full investigation?</em></h2></div>
  <p>Contractors, M&amp;A advisors and operators on <a href="/podcast">our podcast</a> describe the same three problems. If one of these sounds like your week, pick a fix. Fixed price. No contract.</p></div>
@@ -392,6 +402,7 @@ const homepage =
   head(title, description, graph) +
   header +
   `
+${howSection}
 ${trustSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">

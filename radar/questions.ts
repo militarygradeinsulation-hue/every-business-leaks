@@ -25,6 +25,10 @@ export const feeds = [
 // Each topic: words that signal the problem, and the glossary page that answers it.
 export const topics: [RegExp, string][] = [
   [
+    /what (should|do) (i|you) charge|not charging enough|how (do|should) (i|you) price|mark ?up|cash ?flow|getting paid|slow pay/i,
+    "busy-but-not-profitable",
+  ],
+  [
     /change orders?|extra work|unbilled|didn'?t (get )?bill|forgot to bill/i,
     "unbilled-change-orders",
   ],
@@ -91,7 +95,12 @@ function parse(xml: string, source: string) {
   });
 }
 
+// Vendors and promoters post too. They are not buyers, so skip them.
+export const vendor =
+  /\b(i|we)('ve| have)? (built|build|am building|are building|made|developed|launched)\b|\bour (app|tool|software|platform|product|service)\b|free (tool|template|trial)|looking for (beta|feedback|testers)|for sale|\bdm me\b|why most (trade|contractor)|here'?s (how|why) i/i;
+
 export function match(text: string) {
+  if (vendor.test(text)) return null;
   let best: { slug: string; score: number } | null = null;
   for (const [re, slug] of topics) {
     const n = (text.match(new RegExp(re.source, "gi")) ?? []).length;
@@ -123,7 +132,7 @@ export async function businessFeeds(): Promise<string[]> {
     const links = new Set(
       [
         ...r.text.matchAll(
-          /href="(\/forums\/[a-z0-9-]*(business|bid|estimat|office|management|marketing|money|pricing|software|contract)[a-z0-9-]*\.\d+\/)"/gi,
+          /href="(\/forums\/[a-z0-9-]*(business|bid|estimat|office|management|marketing|money|pricing|software|general-contractor|technology)[a-z0-9-]*\.\d+\/)"/gi,
         ),
       ].map((m) => m[1]),
     );

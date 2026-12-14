@@ -15,6 +15,14 @@ describe("lead radar", () => {
       )?.slug,
     ).toBe("unbilled-change-orders");
     expect(match("Best boots for winter work?")).toBeNull();
+    expect(
+      match(
+        "We built a missed call app for contractors, looking for feedback. How do you handle missed calls?",
+      ),
+    ).toBeNull();
+    expect(
+      match("Are my guys slow or am I not charging enough? How do you price jobs?")?.slug,
+    ).toBe("busy-but-not-profitable");
     const draftText = draft("unbilled-change-orders", "https://example.com");
     expect(draftText).toContain("Disclosure: I run Aetheris");
     expect(draftText).toContain("https://businessforensics.tech/learn/unbilled-change-orders");

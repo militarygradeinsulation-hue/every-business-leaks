@@ -373,29 +373,39 @@ if(nudge){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nudge.hidden)hide()})
 }
 
-// Work page: filter by category and search, 25 at a time.
+// Work page: filter, search and pages of 25 that replace each other.
 const workAll=$('#work-all')
 if(workAll){
  const PAGE=25
- const cards=[...workAll.querySelectorAll('.workcard')],input=workAll.querySelector('input[type=search]'),count=workAll.querySelector('.workcount'),none=workAll.querySelector('.worknone'),more=workAll.querySelector('.workpage-more')
- let cat='all',shown=PAGE,matches=[]
+ const cards=[...workAll.querySelectorAll('.workcard')],input=workAll.querySelector('input[type=search]'),count=workAll.querySelector('.workcount'),none=workAll.querySelector('.worknone'),pager=workAll.querySelector('.workpager'),of=workAll.querySelector('.workpageof'),grid=workAll.querySelector('.workgrid')
+ const [prev,next]=pager.querySelectorAll('button')
+ let cat='all',page=0,matches=[]
+ const pages=()=>Math.max(1,Math.ceil(matches.length/PAGE))
  const render=()=>{
   cards.forEach(c=>{c.hidden=true})
-  matches.slice(0,shown).forEach(c=>{c.hidden=false})
-  const n=matches.length,v=Math.min(shown,n)
-  count.textContent=n?('Showing '+v+' of '+n+(n===1?' build':' builds')):'0 builds'
+  const start=page*PAGE,slice=matches.slice(start,start+PAGE)
+  slice.forEach(c=>{c.hidden=false})
+  const n=matches.length
+  count.textContent=n?((start+1)+'–'+(start+slice.length)+' of '+n+(n===1?' build':' builds')):'0 builds'
   none.hidden=n>0
-  const left=n-v;more.hidden=left<=0
-  more.textContent='Show '+Math.min(PAGE,left)+' more'
+  pager.hidden=n<=PAGE
+  of.textContent='Page '+(page+1)+' of '+pages()
+  prev.disabled=page===0;next.disabled=page>=pages()-1
  }
  const apply=()=>{
   const q=(input.value||'').trim().toLowerCase()
   matches=cards.filter(c=>(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.q.includes(q)))
-  shown=PAGE;render()
+  page=0;render()
  }
+ const go=step=>{
+  page=Math.min(pages()-1,Math.max(0,page+step));render()
+  const top=grid.getBoundingClientRect().top+scrollY-140
+  scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+  const first=matches[page*PAGE];if(first)first.focus({preventScroll:true})
+ }
+ prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1))
  workAll.querySelectorAll('.workfilters button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;workAll.querySelectorAll('.workfilters button').forEach(x=>x.classList.toggle('on',x===b));apply()}))
  input.addEventListener('input',apply)
- more.addEventListener('click',()=>{const first=matches[shown];shown+=PAGE;render();if(first)first.focus({preventScroll:true})})
  apply()
 }
 // Back to top: appears after scrolling down.

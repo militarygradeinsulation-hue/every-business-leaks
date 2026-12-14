@@ -399,3 +399,10 @@ a.workmore{display:inline-flex;margin-top:18px}
 @media (max-width:760px){.totop{right:14px;bottom:14px;padding:10px 13px}.totop span{display:none}}
 .totop{z-index:2147483002}
 @media (max-width:760px){footer .wrap{flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:12px 18px!important}footer .wrap>span{flex:1 0 100%;margin-right:0}}
+
+.workpager{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.workpager[hidden]{display:none}
+.workpager button:disabled{opacity:.35;cursor:default}
+.workpageof{font:600 13px/1 monospace;letter-spacing:.1em;text-transform:uppercase;color:#c6c6c8;min-width:120px;text-align:center}
+.workpage .workgrid{content-visibility:visible}
+@media (max-width:760px){.workpager{flex-wrap:nowrap;gap:8px}.workpager .btn{padding:0 12px;height:44px;font-size:14px;flex:none}.workpageof{min-width:0;font-size:11px}}

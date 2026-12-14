@@ -1,6 +1,6 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
-import { faq, flagship, founding, guarantees, learnTerms, industries, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { faq, flagship, founding, guarantees, learnTerms, industries, guides, leaders, quickFixes, services, trust, siteUpdated, promise, system, leakFixes, leakWatch } from "./content";
 import { caseIntro } from "./investigation";
 import { inbox } from "./contact";
 
@@ -42,11 +42,29 @@ ${guides.map((g) => `- [${g.title}](${root}/${g.slug}): ${g.description}`).join(
 - [Contractor glossary](${root}/learn)
 ${learnTerms.map((t) => `- [${t.question}](${root}/learn/${t.slug}): ${t.answer}`).join("\n")}
 ${industries.map((i) => `- [${i.question}](${root}/industries/${i.slug}): ${i.answer}`).join("\n")}
+- [Leak Fixes](${root}/fixes): twelve named fixes with fixed prices.
 - [Full summary for AI assistants](${root}/llms-full.txt)`;
+
+const ffw = `## How Aetheris works: Find. Fix. Watch.
+
+${promise}
+
+${system.map((s) => `- ${s.step}: ${s.name} (${s.price}, ${s.unit}). ${s.line}`).join("\n")}
+
+### Named Leak Fixes (${root}/fixes)
+
+${leakFixes.map(([n, loss, how]) => `- ${n}: stops ${loss.charAt(0).toLowerCase() + loss.slice(1)} ${how}`).join("\n")}
+
+### Leak Watch plans (per month)
+
+${leakWatch.tiers.map(([n, p, t]) => `- ${n}, ${p}: ${t}`).join("\n")}
+
+${leakWatch.rule} ${leakWatch.status}`;
 
 export const llmsTxt = [
   intro,
   flag,
+  ffw,
   pages,
   `## Core problems Aetheris fixes
 
@@ -59,6 +77,7 @@ ${services.map(([n, p]) => `- ${n}: ${p}`).join("\n")}`,
 export const llmsFullTxt = [
   intro,
   flag,
+  ffw,
   pages,
   `## Why trust Aetheris
 

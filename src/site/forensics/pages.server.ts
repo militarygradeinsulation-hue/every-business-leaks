@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms, industries } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms, industries, promise, system, leakFixes, leakWatch, ledgerColumns, compare } from "./content";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
 import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
@@ -159,7 +159,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/fixes">Leak Fixes</a><a href="/#leak-watch">Leak Watch</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -386,7 +386,7 @@ const steps = [
 
 const flagshipSection = `<section id="audit" class="wrap scene audit-offer">
   <div class="opening">
-   <div><div class="tag">Audit &amp; pricing</div><h2>The Margin<br><em>Leak Audit</em></h2></div>
+   <div><div class="tag">Step 1 · Find</div><h2>The Margin<br><em>Leak Audit</em></h2></div>
    <div><p>${flagship.promise} <a href="/margin-leak-audit">See the full audit scope and price.</a></p><p class="price-note"><b>${flagship.price}</b> · One business area · ${flagship.time}</p></div>
   </div>
   <div id="how" class="servicegrid howsvc">
@@ -456,6 +456,39 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  ${hireSection}
 </section>`;
 
+
+const fixPrice = new Map<string, string>(quickFixes.flatMap(({ items }) => items.map(([name, , price]) => [name, price] as const)));
+const fixSlug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
+const systemSection = `<section id="system" class="wrap scene system">
+ <div class="opening"><div><div class="tag">How we work</div><h2>Find. Fix. <em>Watch.</em></h2></div>
+ <p>${promise} Start at any step. If you already know the problem, buy the fix.</p></div>
+ <ol class="systemgrid">${system.map(({ step, name, line, price, unit, href }, i) => `<li class="glass"><span class="stepnum">${i + 1}</span><h3>${step}</h3><p class="sysname">${name}</p><p>${line}</p><p class="sysprice"><b>${price}</b><span>${unit}</span></p><a class="guideLink" href="${href}">See ${name}</a></li>`).join("")}</ol>
+ <details class="compare"><summary>How this differs from an agency, consultant or software</summary><table><tbody>${compare.map(([who, does]) => `<tr${who === "Aetheris" ? ' class="us"' : ""}><th scope="row">${who}</th><td>${does}</td></tr>`).join("")}</tbody></table></details>
+</section>`;
+const fixCard = ([name, loss, how, start]: (typeof leakFixes)[number]) => `<li class="glass" id="${fixSlug(name)}"><h3>${name}</h3><p class="fixloss">${loss}</p><p>${how}</p><p class="fixstart">${fixPrice.has(start) ? `Fixed price: <b>${fixPrice.get(start)}</b>` : "Price set by the audit"}</p>${request(name, "Ask about this fix", "link")}</li>`;
+const fixesSection = `<section id="fixes" class="wrap scene fixes">
+ <div class="opening"><div><div class="tag">Step 2 · Fix</div><h2>Named fixes.<br><em>Fixed prices.</em></h2></div>
+ <p>Each fix is named for the loss it stops. We agree on the price, deadline and target before work begins. <a href="/fixes">See all fixes and prices</a>.</p></div>
+ <ul class="leakfixes">${leakFixes.slice(0, 6).map(fixCard).join("")}</ul>
+ <p class="fine"><a href="/fixes">See all ${leakFixes.length} fixes</a> · Larger builds: pilot projects from $10,000. We quote software and third party fees separately.</p>
+</section>`;
+const leakWatchSection = `<section id="leak-watch" class="wrap scene leakwatch">
+ <div class="opening"><div><div class="tag">Step 3 · Watch</div><h2>Leak Watch.<br><em>So it stays fixed.</em></h2></div>
+ <p>After a fix, we check your records on a schedule. When a job, an invoice and a purchase do not agree, you get one short alert: the record, the amount and who needs to act. No new dashboard to learn.</p></div>
+ <div class="watchgrid">
+  <figure class="watchalert glass" aria-label="Example Leak Watch alert"><figcaption><span class="tag">Leak Watch alert</span><b>${leakWatch.alert.total}</b><span>possible exposure to review</span></figcaption>
+   <ul>${leakWatch.alert.items.map(([kind, detail, amt]) => `<li><div><strong>${kind}</strong><span>${detail}</span></div><b>${amt}</b></li>`).join("")}</ul>
+   <p class="fine">${leakWatch.alert.note}</p></figure>
+  <div class="watchplans">
+   <ul>${leakWatch.tiers.map(([name, price, text]) => `<li class="glass"><h3>${name}</h3><p class="sysprice"><b>${price}</b><span>per month</span></p><p>${text}</p></li>`).join("")}</ul>
+   <p class="fine">${leakWatch.rule} ${leakWatch.status}</p>
+   ${request("Leak Watch pilot", "Ask about the Leak Watch pilot")}
+  </div>
+ </div>
+ <div class="ledger glass" id="leak-ledger"><h3>Your Leak Ledger</h3><p>One page that grows for as long as we work together. Each kind of money stays in its own column, so nothing is counted twice.</p>
+  <dl>${ledgerColumns.map(([h, t]) => `<div><dt>${h}</dt><dd>${t}</dd></div>`).join("")}</dl>
+  <p class="fine">Every line links to the record behind it. Your ledger becomes the case study only if you approve it.</p></div>
+</section>`;
 const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
  <p>Aetheris opened in 2026 in Noblesville, Indiana. We built it for commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
@@ -518,11 +551,14 @@ const homepage =
   head(title, description, graph) +
   header +
   `
+${systemSection}
 ${founderSection}
 ${investigation}
 ${sampleSection}
 ${flagshipSection}
 ${guaranteeSection}
+${fixesSection}
+${leakWatchSection}
 ${foundingSection}
 ${leadershipSection}
 <section class="wrap resources buyer-tools" id="tools">
@@ -530,7 +566,7 @@ ${leadershipSection}
  <div><a class="guideLink" href="/owner-score">Free Owner Score</a>${request("Free Leak Scan","Request a free scan","guideLink")}<a class="guideLink" href="/work" id="work">Browse our work</a></div>
 </section>
 <div class="wrap more-services">
- <details id="fix-catalog"><summary>Quick fixes and other services from ${fixFrom}</summary>${quickFixSection}</details>
+ <details id="fix-catalog"><summary>Full fix catalog and other services from ${fixFrom}</summary>${quickFixSection}</details>
  <details id="calculator-panel"><summary>Estimate missed sales, ad spend or office time</summary>
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
@@ -919,6 +955,25 @@ documents.set("/margin-leak-audit", head(auditTitle, auditDescription, [
 <section class="glass"><h2>Audit fee guarantee</h2><p>${flagship.guarantee}</p><p>${flagship.counts}</p><p>Thresholds: ${flagship.threshold} standard, ${founding.threshold} founding. We cannot guarantee cash collection.</p><a href="/#guarantee">Read all conditions</a></section>
 </div><h2>See how it works</h2><p><a href="/sample-audit">Read the fictional sample audit</a> or <a href="/#investigation">try the interactive investigation</a>. Implementation is priced separately.</p>
 <div class="actions">${book()}</div><aside class="learnmore"><h2>Related questions</h2><ul>${learnTerms.filter(t=>["business-audit-cost","find-business-money-leaks","business-forensics"].includes(t.slug)).map(t=>`<li><a href="/learn/${t.slug}">${t.question}</a></li>`).join("")}</ul></aside></article>${contact}</main>${footer}`);
+
+const fixesUrl = root + "fixes";
+const fixesTitle = "Leak Fixes for Contractors: Named Fixes, Fixed Prices | Aetheris";
+const fixesDescription = "Twelve named fixes for commercial contractors, from Change Order Catcher to Payment Watch. Each stops one loss, with a fixed price, a deadline and a measured target.";
+documents.set("/fixes", head(fixesTitle, fixesDescription, [
+  { "@type": "WebPage", "@id": fixesUrl + "#page", url: fixesUrl, name: fixesTitle, description: fixesDescription, isPartOf: { "@id": site["@id"] } },
+  { "@type": "ItemList", "@id": fixesUrl + "#list", name: "Aetheris Leak Fixes", itemListElement: leakFixes.map(([name, loss], i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Service", name, description: loss, url: fixesUrl + "#" + fixSlug(name), provider: { "@id": org["@id"] } } })) },
+  crumbs("Leak Fixes", fixesUrl)
+], "fixes") + baseHeader + `
+<section class="wrap learn scene fixes">
+<div class="crumbs"><a href="/">Home</a> / Leak Fixes</div>
+<div class="tag">Find · Fix · Watch</div><h1>Leak Fixes</h1>
+<p class="learnanswer">Each fix is named for the loss it stops. We agree on the price, deadline and target before work begins. If you already know the problem, you can buy the fix without an audit. If you do not, the <a href="/margin-leak-audit">Margin Leak Audit</a> finds it first.</p>
+<ul class="leakfixes">${leakFixes.map(fixCard).join("")}</ul>
+<p>After a fix, <a href="/#leak-watch">Leak Watch</a> checks your records so the leak does not come back.</p>
+<div class="actions">${book()}</div>
+</section>
+<div class="wrap more-services"><details open id="fix-catalog"><summary>Fix catalog with prices and guaranteed targets</summary>${quickFixSection}</details></div>
+${contact}</main>${footer}`);
 
 const sampleUrl = root + "sample-audit";
 const sampleTitle = "Sample Margin Leak Audit: Ridgeway Mechanical | Aetheris";

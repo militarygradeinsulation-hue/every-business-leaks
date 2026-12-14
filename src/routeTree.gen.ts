@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
+import { Route as FixesRouteImport } from './routes/fixes'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MarginLeakAuditRouteImport } from './routes/margin-leak-audit'
@@ -70,6 +71,11 @@ const ArchiveRoute = ArchiveRouteImport.update({
 const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
   id: '/duplicate-data-entry-cost',
   path: '/duplicate-data-entry-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesRoute = FixesRouteImport.update({
+  id: '/fixes',
+  path: '/fixes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/fixes': typeof FixesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -321,6 +328,7 @@ export interface FileRoutesByTo {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/fixes': typeof FixesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -366,6 +374,7 @@ export interface FileRoutesById {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/fixes': typeof FixesRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -412,6 +421,7 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/fixes'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/fixes'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -500,6 +511,7 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/fixes'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -545,6 +557,7 @@ export interface RootRouteChildren {
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
+  FixesRoute: typeof FixesRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MarginLeakAuditRoute: typeof MarginLeakAuditRoute
@@ -613,6 +626,13 @@ declare module '@tanstack/react-router' {
       path: '/duplicate-data-entry-cost'
       fullPath: '/duplicate-data-entry-cost'
       preLoaderRoute: typeof DuplicateDataEntryCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes': {
+      id: '/fixes'
+      path: '/fixes'
+      fullPath: '/fixes'
+      preLoaderRoute: typeof FixesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms-full.txt': {
@@ -889,6 +909,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
+  FixesRoute: FixesRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MarginLeakAuditRoute: MarginLeakAuditRoute,

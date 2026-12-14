@@ -11,6 +11,7 @@ describe("Public sitemap", () => {
       "/",
       "/ad-spend-to-invoices",
       "/duplicate-data-entry-cost",
+      "/fixes",
       "/industries",
       "/industries/electrical",
       "/industries/fire-protection",

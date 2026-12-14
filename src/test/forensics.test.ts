@@ -276,6 +276,15 @@ describe("Business forensics marketing pages", () => {
 });
 
 describe("SEO and answer-engine signals", () => {
+  it("publishes standalone audit and sample pages with canonical URLs", async () => {
+    for (const slug of ["margin-leak-audit", "sample-audit"]) {
+      const doc = await page("/" + slug);
+      expect(doc.querySelector("h1")).toBeTruthy();
+      expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://businessforensics.tech/" + slug);
+    }
+    const sample = await page("/sample-audit");
+    expect(sample.querySelector("#sample-sheet")?.textContent).toContain("$2,690 for May");
+  });
   it("serves llms.txt and llms-full.txt built from page content", async () => {
     const { llmsTxt, llmsFullTxt } = await import("@/site/forensics/llms.server");
     const { faq, quickFixes, leaders } = await import("@/site/forensics/content");

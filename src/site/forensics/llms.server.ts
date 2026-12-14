@@ -31,7 +31,7 @@ The refund thresholds are ${flagship.threshold} for the standard audit and ${fou
 const pages = `## Pages
 
 - [Interactive investigation](${root}/#investigation): ${caseIntro} Six simulated findings illustrate the process. No client results are implied.
-- [Example audit](${root}/forensics/sample-audit.pdf): one page with evidence, calculations and a 90 day plan.
+- [Example audit](${root}/sample-audit): fictional records, evidence, calculations and a 90 day plan.\n- [Margin Leak Audit](${root}/margin-leak-audit): scope, price, record checklist and refund conditions.
 - [Apply for the founding program](${root}/#founding)
 - [Home](${root}/): what Aetheris does, the three core problems, quick fixes with prices, guarantees, leadership and FAQ.
 - [Our work](${root}/work): live tools, dashboards and sites Aetheris has built.
@@ -80,6 +80,19 @@ ${q.items.map(([n, d, p, k, t]) => `- ${n} (${k}, ${p}): ${d} Guaranteed target:
   `## Services and prices
 
 ${services.map(([n, p, d]) => `- ${n} (${p}): ${d}`).join("\n")}`,
+  `## Answer library
+
+${learnTerms.map(t => `### ${t.question}\
+\
+${t.answer}\
+\
+How to measure: ${t.measure}\
+\
+Example: ${t.example}\
+\
+Read more: ${root}/learn/${t.slug}`).join("\
+\
+")}`,
   `## Guarantees
 
 ${guarantees.map((g) => `- ${g.name}: ${g.promise} ${g.detail}`).join("\n")}`,

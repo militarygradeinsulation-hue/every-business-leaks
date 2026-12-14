@@ -77,14 +77,15 @@ type Hit = {
 function parse(xml: string, source: string) {
   const items = [...xml.matchAll(/<(entry|item)\b[\s\S]*?<\/\1>/g)].map((m) => m[0]);
   return items.map((it) => {
-    const tag = (t: string) => it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1] ?? "";
+    const tag = (t: string) =>
+      it.match(new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`))?.[1] ?? "";
     const link = it.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? strip(tag("link"));
     return {
       source,
       title: strip(tag("title")),
       url: decode(link),
       date: tag("updated") || tag("pubDate"),
-      body: strip(tag("content") || tag("description")).slice(0, 1500),
+      body: strip(tag("content:encoded") || tag("content") || tag("description")).slice(0, 1500),
       id: strip(tag("id") || tag("guid")) || link,
     };
   });
@@ -113,19 +114,46 @@ export function draft(slug: string, url: string) {
   ].join("\n");
 }
 
+// Business sections hold the owner questions; the forum-wide feed is mostly repair threads.
+export async function businessFeeds(): Promise<string[]> {
+  const found: string[] = [];
+  for (const feed of feeds.filter((f) => f.endsWith("/forums/-/index.rss"))) {
+    const base = feed.replace("/forums/-/index.rss", "");
+    const r = await get(base + "/forums/");
+    const links = new Set(
+      [
+        ...r.text.matchAll(
+          /href="(\/forums\/[a-z0-9-]*(business|bid|estimat|office|management|marketing|money|pricing|software|contract)[a-z0-9-]*\.\d+\/)"/gi,
+        ),
+      ].map((m) => m[1]),
+    );
+    for (const l of links) found.push(base + l + "index.rss");
+    await new Promise((res) => setTimeout(res, 1500));
+  }
+  return found;
+}
+
 if (import.meta.main) {
+  const sources = [...feeds, ...(await businessFeeds())];
   const seen = new Set(readJson<string[]>("seen-questions.json", []));
   const hits: Hit[] = [];
   const sample: string[] = [];
   const status: string[] = [];
-  for (const feed of feeds) {
+  for (const feed of sources) {
     const r = await get(feed);
-    const items = r.status === 200 ? parse(r.text, new URL(feed).hostname) : [];
+    const items =
+      r.status === 200
+        ? parse(
+            r.text,
+            new URL(feed).hostname +
+              (feed.includes("/forums/-/") ? "" : " " + feed.split("/forums/")[1].split(".")[0]),
+          )
+        : [];
     status.push(`${feed} → ${r.status} (${items.length} posts)`);
     for (const it of items) {
+      sample.push(`${it.source} | ${it.title} | ${it.body.slice(0, 160)}`);
       if (!it.id || seen.has(it.id)) continue;
       seen.add(it.id);
-      sample.push(`${it.source} | ${it.title} | ${it.body.slice(0, 160)}`);
       const m = match(`${it.title} ${it.body}`);
       if (m && m.score >= 2)
         hits.push({

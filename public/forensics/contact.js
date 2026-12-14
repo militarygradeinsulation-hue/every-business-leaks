@@ -6,6 +6,7 @@ const topic = form.elements.namedItem("topic");
 const feedback = form.querySelector("#request-status");
 const fallback = form.querySelector("#request-fallback");
 const direct = document.getElementById("direct-email");
+const next = form.querySelector("#request-next");
 const inbox = direct.href;
 function updateTopic() {
   const application = topic.value === "Founding contractor application";
@@ -30,6 +31,7 @@ document.querySelectorAll("a[data-topic]").forEach((link) =>
       return;
     event.preventDefault();
     fields.hidden = false;
+    if (next) next.hidden = true;
     topic.value = link.dataset.topic;
     updateTopic();
     feedback.textContent = "";
@@ -87,6 +89,10 @@ form.addEventListener("submit", async (event) => {
           : "Request sent";
       form.reset();
       fields.hidden = true;
+      if (next && (data.next === "book" || data.next === "tools")) {
+        next.querySelectorAll("[data-next]").forEach((el) => (el.hidden = el.dataset.next !== data.next));
+        next.hidden = false;
+      }
       direct.href = inbox;
     } else {
       fallback.hidden = false;

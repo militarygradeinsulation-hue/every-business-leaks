@@ -583,3 +583,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .indaudit p{color:#c6c6c8;max-width:760px}
 .indbuilds{margin-top:30px}
 .indbuilds .workgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+/* Contact form fit check and next step */
+.fitcheck{border:1px solid #ffffff1a;border-radius:14px;padding:12px 14px 4px;margin:0 0 12px}
+.fitcheck legend{padding:0 6px;font-size:13px;color:#a9a9ad}
+.fitcheck select{width:100%}
+.request-next{margin-top:12px;padding:16px;border-radius:14px;border:1px solid #ea611955;background:#ea61190d}
+.request-next p{margin:0 0 10px}
+/* Owner Score email capture */
+.owner-email{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff1a}
+.owner-email h3{margin:0 0 6px}
+.owner-email label{display:block;margin-bottom:10px}
+.owner-email input:not([type=hidden]){width:100%}
+.owner-email label{font:500 15px/1.4 Arial;color:#f1ece9;margin:14px 0 0}
+.owner-email input:not([type=hidden]){display:block;width:100%;border:1px solid #ffdcc734;background:#0f0f12ce;color:#fff;font:16px/1.4 Arial;margin:6px 0 0;border-radius:10px;padding:11px 12px}
+.owner-email input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.owner-email label span{font-size:14px;color:#c6bfbb}
+.owner-email .btn{margin-top:14px}

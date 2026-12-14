@@ -106,4 +106,20 @@ describe("Business contact form", () => {
     expect((await submit({}, h)).status).toBe(429);
     expect(send).toHaveBeenCalledTimes(4);
   });
+  it("adds the fit check to the email and returns the next step", async () => {
+    const book = await submit({ trade: "HVAC", revenue: "$5M to $15M", problem: "Lost between office and field", timeline: "Now", tried: "Hired an office manager" });
+    expect(await book.json()).toMatchObject({ sent: true, next: "book" });
+    expect(send.mock.lastCall![0].text).toContain("Fit: PRIORITY, book a call");
+    expect(send.mock.lastCall![0].text).toContain("Already tried: Hired an office manager");
+    const tools = await submit({ trade: "Roofing", revenue: "$1M to $5M", problem: "Not sure yet", timeline: "Just looking" });
+    expect(await tools.json()).toMatchObject({ sent: true, next: "tools" });
+    const bad = await submit({ revenue: "a billion" });
+    expect(bad.status).toBe(400);
+  });
+  it("accepts Owner Score results without showing them in the dropdown", async () => {
+    const r = await submit({ topic: "Owner Score results", message: "Owner Score: 40 / 100" });
+    const data = await r.json();
+    expect(data).toMatchObject({ sent: true });
+    expect(data.message).toContain("one business day");
+  });
 });

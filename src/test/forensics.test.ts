@@ -229,7 +229,9 @@ describe("Business forensics marketing pages", () => {
   it("routes every service to a form topic and retains direct contact links", async () => {
     const home = await page("/");
     const form = home.querySelector('form#business-form[action="/#contact"][method="post"]')!;
-    expect([...form.querySelectorAll("option")].map(n=>n.textContent)).toEqual(subjects);
+    expect([...form.querySelectorAll('select[name="topic"] option')].map(n=>n.textContent)).toEqual(subjects);
+    for (const name of ["trade","revenue","problem","timeline"]) expect(form.querySelector('select[name="'+name+'"][required]')).toBeTruthy();
+    expect(form.querySelector('textarea[name="tried"]')).toBeTruthy();
     for (const name of ["email","name","message"]) expect(form.querySelector('[name="'+name+'"][required]')).toBeTruthy();
     for(const a of home.querySelectorAll("a[data-topic]")){
       expect(subjects).toContain(a.getAttribute("data-topic"));

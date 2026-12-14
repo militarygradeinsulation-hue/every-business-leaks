@@ -1,7 +1,7 @@
 import { sharedBuilds } from "./shared-builds";
 import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms, industries } from "./content";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
-import { subjects } from "./inquiry";
+import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
 
@@ -493,12 +493,23 @@ const businessContact = `<section id="contact" class="end scene">
     <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
     <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
+    <fieldset class="fitcheck"><legend>Quick fit check</legend>
+     <div class="contact-row"><label>Trade<select name="trade" required><option value="">Choose one</option>${fit.trade.map((o) => `<option>${o}</option>`).join("")}</select></label>
+     <label>Yearly revenue<select name="revenue" required><option value="">Choose one</option>${fit.revenue.map((o) => `<option>${o}</option>`).join("")}</select></label></div>
+     <div class="contact-row"><label>Biggest problem<select name="problem" required><option value="">Choose one</option>${fit.problem.map((o) => `<option>${o}</option>`).join("")}</select></label>
+     <label>How soon?<select name="timeline" required><option value="">Choose one</option>${fit.timeline.map((o) => `<option>${o}</option>`).join("")}</select></label></div>
+    </fieldset>
+    <label>What have you already tried that did not work? <span>(optional)</span><textarea name="tried" rows="2" maxlength="600"></textarea></label>
     <label><span id="message-label">What happened?</span><textarea name="message" rows="3" maxlength="1500" required aria-describedby="request-note"></textarea></label>
     <label hidden>Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
     <p id="request-note">A short description is enough. Leave out customer names and private records. We use your email to reply.</p>
     <button class="btn" type="submit">${icon("mail")}<span>Send request</span></button>
    </div>
    <p id="request-status" role="status" tabindex="-1"></p>
+   <div id="request-next" class="request-next" hidden>
+    <div data-next="book"><p><strong>You are a fit for a call.</strong> Pick a time with Dean now so your request does not wait for a reply.</p>${book("Pick a time now")}</div>
+    <div data-next="tools"><p><strong>Start with the free tools.</strong> They show where to look first. We will still reply by email.</p><div class="actions"><a class="btn" href="/owner-score">Take the Owner Score</a><a class="btn outline" href="/learn">Read the answers</a></div></div>
+   </div>
    <a class="guideLink" id="request-fallback" href="mailto:${email}" hidden>Open a draft in your email app</a>
   </form>
  </div>
@@ -705,7 +716,7 @@ documents.set(
 <section class="wrap scene owner-score">
  <div class="opening"><div><div class="tag">Owner Dependency Score · 2 minutes</div>
  <h1>Could your company run<br><em>three months without you?</em></h1></div>
- <p>Answer ten questions. See where decisions depend on you and what to check first. Your answers stay in this browser.</p></div>
+ <p>Answer ten questions. See where decisions depend on you and what to check first. Your answers stay in this browser unless you choose to email your results.</p></div>
  <form id="owner-form" class="glass" novalidate>
   <ol class="oq">${ownerQuestions
     .map(
@@ -731,6 +742,16 @@ documents.set(
   <p id="owner-cost"></p>
   <div id="owner-fix"></div>
   <div class="actions">${book()}<a class="btn outline" href="/#audit">See the Margin Leak Audit</a></div>
+  <form id="owner-email" class="owner-email" action="/" method="post">
+   <h3>Email me my full results</h3>
+   <p>Get your score, your answers and the three fixes for your score in your inbox. One email. No list.</p>
+   <input type="hidden" name="topic" value="Owner Score results"><input type="hidden" name="message" id="owner-email-message" value="">
+   <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+   <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
+   <label hidden>Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+   <button class="btn" type="submit">${icon("mail")}<span>Email my results</span></button>
+   <p id="owner-email-status" role="status"></p>
+  </form>
   <p class="fine">The time cost is your hours multiplied by your rate over 52 weeks. It values your time. It is not a forecast of savings.</p>
  </div>
 </section>

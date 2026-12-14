@@ -557,8 +557,9 @@ ${leadershipSection}
  </details>
 </div>
 <section id="questions" class="wrap split scene">
- <div><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
- <div class="knot" aria-hidden="true"><canvas></canvas></div></div>
+ <div class="faqside"><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
+ <div class="knot" aria-hidden="true"><canvas></canvas></div>
+ <div class="faqask glass"><h3>Still have a question?</h3><p>Ask it on a free 20-minute call. Bring one job that still bothers you.</p><div class="actions">${book()}</div><p class="faqmore"><a href="tel:${phone}">(317) 376-2110</a> · <a href="/learn">Read ${learnTerms.length} more answers</a></p></div></div>
  <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </section>
 <section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g, i) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>

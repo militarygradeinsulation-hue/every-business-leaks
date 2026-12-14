@@ -599,3 +599,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .owner-email input:focus{outline:2px solid var(--amber);outline-offset:1px}
 .owner-email label span{font-size:14px;color:#c6bfbb}
 .owner-email .btn{margin-top:14px}
+/* FAQ: the left column stays in view while the answers scroll */
+#questions{align-items:start}
+#questions .faqside{position:sticky;top:104px;align-self:start}
+#questions .faqside .knot{max-height:220px}
+.faqask{margin-top:18px;padding:20px 22px;border-radius:18px}
+.faqask h3{margin:0 0 6px;font-size:20px}
+.faqask p{color:#c6c6c8;margin:0 0 12px}
+.faqask .faqmore{margin:12px 0 0;font-size:14px}
+.faqask .faqmore a{color:var(--o)}
+@media (max-width:900px){#questions .faqside{position:static}#questions .faqside .knot{display:none}}

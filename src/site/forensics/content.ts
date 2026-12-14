@@ -134,9 +134,9 @@ export const guides = [
 ] as const;
 export const services = [
   [
-    "Business forensic assessment",
-    "$2,500 to $7,500",
-    "Choose one area. We map the work, document the evidence and estimate the cost. You get a report, a process map, a cost model, a ranked fix list and a 90-day plan. We review it with you for an hour.",
+    "Margin Leak Audit",
+    "$2,500 per business area",
+    "Our flagship. Choose one area. We map the work, document the evidence and estimate the cost. You get a report, a process map, a cost model, a ranked fix list and a 90-day plan. We review it with you for an hour.",
   ],
   [
     "Pilot project",
@@ -191,8 +191,8 @@ export const faq = [
     "Bring one example of work that stalled. In 20 minutes, we walk through what happened and find the records that can explain it. Then we suggest a first check. You decide whether to go further.",
   ],
   [
-    "What does a business forensic assessment cost?",
-    "An Aetheris assessment of one business area costs $2,500 to $7,500. The price depends on the scope. You get written findings, a process map, a cost model, a priority fix list and a 90-day plan.",
+    "What does the Margin Leak Audit cost?",
+    "The Margin Leak Audit costs $2,500 for one business area. Most owners start with one area. Three areas cost $7,500. You get written findings, a process map, a cost model, a priority fix list and a 90-day plan in 10 business days.",
   ],
   [
     "Do I need to share private records?",
@@ -239,6 +239,23 @@ export const faq = [
     "We show you at least one dollar figure you lose now, on the first business day after we get your records. We measure most system fixes over 90 days. A healthy change takes about that long when your team uses the system.",
   ],
 ] as const;
+
+// The flagship offer. Every other offer is what a client buys after it.
+export const flagship = {
+  name: "The Margin Leak Audit",
+  price: "$2,500",
+  priceNote: "one business area",
+  time: "10 business days",
+  promise: "Find the dollar figure your company loses, where it leaks and the first three fixes.",
+  gets: [
+    "The yearly dollar figure your company loses in one area, from your own records",
+    "A map of where the work breaks: bids, office handoffs or field work",
+    "Your top three fixes, ranked by money back per dollar spent",
+    "A 90-day plan your team can run with or without us",
+  ],
+  math: "Four missed bid requests a month at $40,000 and a 20% win rate is $32,000 a month in possible contracts. The audit is $2,500.",
+  guarantee: "If the yearly leak we find is less than three times our fee, you get the fee back.",
+} as const;
 
 // Date of the last content review. Used for sitemap lastmod and article dateModified.
 export const siteUpdated = "2026-12-13";
@@ -361,7 +378,7 @@ export const guarantees = [
   {
     name: "No leak, no fee",
     promise: "If we do not find a problem worth fixing, you do not pay.",
-    detail: "On an assessment or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee. You give us every record on your kickoff checklist.",
+    detail: "On a Margin Leak Audit or investigation, we calculate yearly leakage from your own records with the formulas shown in the report. If the total is less than three times our fee, we refund our fee. You give us every record on your kickoff checklist.",
     cta: null,
   },
   {

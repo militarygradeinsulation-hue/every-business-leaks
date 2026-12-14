@@ -470,3 +470,19 @@ a.workmore{display:inline-flex;margin-top:18px}
 .bigjobs li span{color:var(--o);font-size:14px}
 @media (max-width:860px){.bigjobs ul{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.bigjobs ul{grid-template-columns:1fr}}
+/* Flagship offer: the one thing to buy first */
+.flagship{padding:56px 0 8px}
+.flagcard{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;padding:34px;border-radius:22px;border:1px solid #ea611955}
+.flagmain h2{margin:6px 0 10px;font-size:clamp(30px,3.4vw,46px)}
+.flagpromise{font-size:18px;color:#f2f2f4;margin:0 0 16px}
+.flaggets{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.flaggets li{position:relative;padding-left:24px;color:#c6c6c8}
+.flaggets li:before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--o);border-bottom:2px solid var(--o);transform:rotate(-45deg)}
+.flagmath{font-size:14px;color:#a9a9ad;border-left:2px solid var(--o);padding-left:12px;margin:0}
+.flagside{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.flagprice{font-size:52px;font-weight:700;line-height:1;color:#f2f2f4}
+.flagprice span{display:block;font-size:14px;font-weight:400;color:#a9a9ad;margin-top:6px}
+.flagtime{color:var(--o);font-weight:600}
+.flagguarantee{font-size:14px;color:#c6c6c8;margin:0}
+.flagside .btn{justify-content:center}
+@media (max-width:860px){.flagcard{grid-template-columns:1fr;padding:22px;gap:22px}.flagprice{font-size:44px}}

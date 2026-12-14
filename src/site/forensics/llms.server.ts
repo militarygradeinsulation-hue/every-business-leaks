@@ -1,6 +1,6 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
-import { faq, guarantees, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { faq, flagship, guarantees, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
 import { inbox } from "./contact";
 
 const root = "https://businessforensics.tech";
@@ -17,6 +17,12 @@ const intro = `# Aetheris Technology
 - Google Business Profile: https://maps.google.com/?cid=9951649666115871135
 - Last updated: ${siteUpdated}`;
 
+const flag = `## Flagship offer: ${flagship.name}
+
+${flagship.price} for ${flagship.priceNote}, delivered in ${flagship.time}. ${flagship.promise} ${flagship.guarantee}
+
+${flagship.gets.map((g) => `- ${g}`).join("\n")}`;
+
 const pages = `## Pages
 
 - [Home](${root}/): what Aetheris does, the three core problems, quick fixes with prices, guarantees, leadership and FAQ.
@@ -28,6 +34,7 @@ ${guides.map((g) => `- [${g.title}](${root}/${g.slug}): ${g.description}`).join(
 
 export const llmsTxt = [
   intro,
+  flag,
   pages,
   `## Core problems Aetheris fixes
 
@@ -39,6 +46,7 @@ ${services.map(([n, p]) => `- ${n}: ${p}`).join("\n")}`,
 
 export const llmsFullTxt = [
   intro,
+  flag,
   pages,
   `## Why trust Aetheris
 

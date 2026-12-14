@@ -325,4 +325,21 @@ describe("SEO and answer-engine signals", () => {
     const list = work.find((n) => n["@type"] === "ItemList") as { numberOfItems: number; itemListElement: unknown[] };
     expect(list.itemListElement).toHaveLength(list.numberOfItems);
   });
+  it("serves one industry page per trade with answer, leaks, schema and the audit", async () => {
+    const { industries } = await import("@/site/forensics/content");
+    const index = await page("/industries");
+    expect(index.querySelectorAll(".learnlist a")).toHaveLength(industries.length);
+    for (const ind of industries) {
+      const doc = await page("/industries/" + ind.slug);
+      expect(doc.querySelector("h1")?.textContent).toBe(ind.question);
+      expect(doc.querySelector(".learnanswer")?.textContent).toBe(ind.answer);
+      expect(doc.querySelectorAll(".learngrid section").length).toBeGreaterThanOrEqual(ind.leaks.length);
+      const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"] as { "@type": string | string[] }[];
+      const types = graph.flatMap((n) => [n["@type"]].flat());
+      for (const type of ["Service", "FAQPage", "BreadcrumbList"]) expect(types).toContain(type);
+      for (const a of doc.querySelectorAll('.learngrid a[href^="/learn/"]')) {
+        expect((await import("@/site/forensics/content")).learnTerms.some((t) => "/learn/" + t.slug === a.getAttribute("href"))).toBe(true);
+      }
+    }
+  });
 });

@@ -283,7 +283,7 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
    .map(
      (leader) => `<figure class="leader glass reveal"><img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async"><figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
        "linkedin" in leader
-         ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">Luka on LinkedIn</a></div>`
+         ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">${leader.name.split(" ")[0]} on LinkedIn</a></div>`
          : ""
      }${
        "story" in leader

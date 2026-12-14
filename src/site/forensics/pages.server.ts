@@ -744,7 +744,7 @@ documents.set(
   <div class="actions">${book()}<a class="btn outline" href="/#audit">See the Margin Leak Audit</a></div>
   <form id="owner-email" class="owner-email" action="/" method="post">
    <h3>Email me my full results</h3>
-   <p>Get your score, your answers and the three fixes for your score in your inbox. One email. No list.</p>
+   <p>Get your score, your biggest gap and three fixes in your inbox now. One email. No list.</p>
    <input type="hidden" name="topic" value="Owner Score results"><input type="hidden" name="message" id="owner-email-message" value="">
    <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
    <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>

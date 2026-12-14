@@ -87,6 +87,13 @@ form.addEventListener("submit", async (event) => {
         topic.value === "Founding contractor application"
           ? "Application sent"
           : "Request sent";
+      const who = new FormData(form);
+      next?.querySelectorAll('a[href^="https://cal.com/"]').forEach((a) => {
+        const u = new URL(a.href);
+        u.searchParams.set("name", String(who.get("name") || ""));
+        u.searchParams.set("email", String(who.get("email") || ""));
+        a.href = u.toString();
+      });
       form.reset();
       fields.hidden = true;
       if (next && (data.next === "book" || data.next === "tools")) {

@@ -4,18 +4,22 @@ import { learnTerms } from "../src/site/forensics/content";
 import { decode, get, readJson, strip, today, writeJson } from "./lib";
 
 const site = "https://businessforensics.tech";
+// Reddit blocks GitHub's servers, so the radar reads open trade forums.
+// Add more feeds (for example Google Alerts RSS links) one per line in radar/feeds.txt.
+import { existsSync, readFileSync } from "node:fs";
 export const feeds = [
-  ...[
-    "Construction",
-    "HVAC",
-    "electricians",
-    "Plumbing",
-    "Roofing",
-    "Contractor",
-    "smallbusiness",
-    "sweatystartup",
-  ].map((r) => `https://www.reddit.com/r/${r}/new/.rss?limit=50`),
   "https://www.contractortalk.com/forums/-/index.rss",
+  "https://www.electriciantalk.com/forums/-/index.rss",
+  "https://www.plumbingzone.com/forums/-/index.rss",
+  "https://www.hvac-talk.com/forums/-/index.rss",
+  "https://forums.mikeholt.com/forums/-/index.rss",
+  "https://www.roofingtalk.com/forums/-/index.rss",
+  ...(existsSync("radar/feeds.txt")
+    ? readFileSync("radar/feeds.txt", "utf8")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith("http"))
+    : []),
 ];
 
 // Each topic: words that signal the problem, and the glossary page that answers it.
@@ -115,10 +119,7 @@ if (import.meta.main) {
   const status: string[] = [];
   for (const feed of feeds) {
     const r = await get(feed);
-    const items =
-      r.status === 200
-        ? parse(r.text, new URL(feed).hostname + new URL(feed).pathname.split("/new")[0])
-        : [];
+    const items = r.status === 200 ? parse(r.text, new URL(feed).hostname) : [];
     status.push(`${feed} → ${r.status} (${items.length} posts)`);
     for (const it of items) {
       if (!it.id || seen.has(it.id)) continue;

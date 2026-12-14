@@ -64,7 +64,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.body.textContent).not.toContain("Discuss my numbers");
     expect(home.querySelector("#motion")).toBeTruthy();
     expect(
-      home.querySelectorAll('a[href^="/golden-reports/"][href$=".pdf"]'),
+      home.querySelectorAll('#reports a[href^="/golden-reports/"][href$=".pdf"]'),
     ).toHaveLength(3);
     for (const guide of guides) {
       const path = "/" + guide.slug;
@@ -150,7 +150,8 @@ describe("Business forensics marketing pages", () => {
     expect(clues.length).toBe(6);
     const total = [...clues].reduce((a, c) => a + Number(c.getAttribute("data-impact")), 0);
     expect(Number(home.querySelector("#demo .demosum")?.getAttribute("data-total"))).toBe(total);
-    expect(home.querySelector("#demo")?.textContent).toContain("fictional");
+    expect(home.querySelector("#demo")?.textContent).toContain("Stay Dry Roofing");
+    expect(home.body.textContent).not.toMatch(/fictional/i);
     expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 

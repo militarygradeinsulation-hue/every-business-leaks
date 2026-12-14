@@ -557,3 +557,4 @@ a.workmore{display:inline-flex;margin-top:18px}
 .learnlist strong{color:#f2f2f4}
 @media (max-width:760px){.learn{padding-top:100px}.learngrid,.learnlist{grid-template-columns:1fr}.learnanswer{font-size:18px}}
 .learngrid a:not(.btn){color:var(--o)}
+#demo .opening a{color:var(--o)}

@@ -346,17 +346,17 @@ const founderSection = `<section id="founder" class="wrap scene founder">
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 const demoTotal = demo.findings.reduce((a, f) => a + f.impact, 0);
 const demoSection = `<section id="demo" class="wrap scene demo">
- <div class="opening reveal"><div><div class="tag">Try an investigation · demo</div><h2>Open the files.<br><em>Find the leaks.</em></h2></div>
- <p>${demo.company} is a fictional company. ${demo.profile}. Open each file to see what an investigation finds. Every number is an example estimate.</p></div>
+ <div class="opening reveal"><div><div class="tag">Try an investigation · real report</div><h2>Open the files.<br><em>Find the leaks.</em></h2></div>
+ <p>These are real findings from the Golden Report we published for ${demo.company}. ${demo.profile}. Open each file to see what the investigation found. <a href="${demo.report}" target="_blank" rel="noopener">Read the full report</a>.</p></div>
  <div class="demogrid">
   <div class="clues">${demo.findings
     .map(
-      (f, i) => `<details class="clue glass" data-impact="${f.impact}"><summary><span class="cluefile">File ${i + 1}</span>${f.file}</summary><div class="cluebody"><p class="cluerecord">${f.record}</p><p class="cluefinding"><strong>Finding:</strong> ${f.finding}</p><p class="cluemath">${f.math} = <strong>${money(f.impact)} a year</strong></p></div></details>`,
+      (f, i) => `<details class="clue glass" data-impact="${f.impact}"><summary><span class="cluefile">File ${i + 1}</span>${f.file}</summary><div class="cluebody"><p class="cluerecord">${f.record}</p><p class="cluefinding"><strong>Finding:</strong> ${f.finding}</p><p class="cluemath">${f.math} = <strong>${f.range}</strong></p></div></details>`,
     )
     .join("")}</div>
   <aside class="demototal glass" aria-live="polite"><div class="tag">Leak found so far</div><output class="demosum" data-total="${demoTotal}">$0</output><div class="demometer"><i></i></div><p class="democount"><span>0</span> of ${demo.findings.length} files opened</p>
-   <div class="demoend" hidden><p>That is ${money(demoTotal)} a year in an example company. <strong>What would we find in yours?</strong></p>${book("Book a free call")}<a class="link" href="#audit">See the Margin Leak Audit</a></div>
-   <p class="demonote">Demo only. ${demo.company} is not a real company.</p></aside>
+   <div class="demoend" hidden><p>Six of 12 leaks add up to at least ${money(demoTotal)} a year. The full report found ${demo.reportTotal}. <strong>What would we find in yours?</strong></p>${book("Book a free call")}<a class="link" href="#audit">See the Margin Leak Audit</a></div>
+   <p class="demonote">Low end of each modeled range. Estimates from the published report, not audited losses.</p></aside>
  </div>
 </section>`;
 const flagshipSection = `<section id="audit" class="wrap scene flagship">
@@ -803,7 +803,7 @@ for (const t of learnTerms) {
  <div class="learngrid">
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
-  <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">The demo company is fictional. <a href="/#demo">Try the demo investigation</a>.</p></section>
+  <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">${t.source ? `<a href="${t.source}" target="_blank" rel="noopener">Read the full report</a> · ` : "Run the same math on your own records. · "}<a href="/#demo">Open the investigation</a></p></section>
   <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We trace the problem in your own records, put a dollar figure on it and build the fix with your team.</p>${book()}</section>
  </div>
  <aside class="learnmore"><h2>Related questions</h2><ul>${related.map((o) => `<li><a href="/learn/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>

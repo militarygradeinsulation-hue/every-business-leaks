@@ -1,15 +1,24 @@
 // Contractor Response Index: scores how easy a contractor's public website makes it
 // for a buyer to reach them. Public data only: OpenStreetMap listings and each company's own homepage.
+import { existsSync, readFileSync } from "node:fs";
 import { allowed, get, readJson, today, writeJson } from "./lib";
 
-// Indianapolis metro, including Carmel, Fishers and Noblesville.
-const BBOX = "39.55,-86.45,40.15,-85.75";
+// Indiana. Indianapolis metro companies come first in each batch.
+const BBOX = "37.77,-88.10,41.77,-84.78";
+const METRO = { s: 39.55, w: -86.45, n: 40.15, e: -85.75 };
 const CRAFTS =
   "hvac|electrician|plumber|roofer|insulation|sprinkler|metal_construction|builder|hvac_contractor|scaffolder|glazier";
 const PER_RUN = Number(process.env.INDEX_PER_RUN ?? 40);
 const RECHECK_DAYS = 90;
 
-export type Company = { id: string; name: string; trade: string; website: string; city?: string };
+export type Company = {
+  id: string;
+  name: string;
+  trade: string;
+  website: string;
+  city?: string;
+  metro?: boolean;
+};
 export type Card = Company & {
   checked: string;
   score: number;
@@ -90,7 +99,7 @@ export function inspect(
 }
 
 async function listCompanies(): Promise<Company[]> {
-  const q = `[out:json][timeout:60];(nwr["craft"~"^(${CRAFTS})$"]["website"](${BBOX});nwr["office"="construction_company"]["website"](${BBOX}););out tags center;`;
+  const q = `[out:json][timeout:60];(nwr["craft"~"^(${CRAFTS})$"]["website"](${BBOX});nwr["office"~"^(construction_company|contractor)$"]["website"](${BBOX});nwr["shop"="trade"]["website"](${BBOX}););out tags center;`;
   const res = await fetch("https://overpass-api.de/api/interpreter", {
     method: "POST",
     body: "data=" + encodeURIComponent(q),
@@ -124,7 +133,17 @@ async function listCompanies(): Promise<Company[]> {
         city: t["addr:city"],
       });
   }
-  return [...byHost.values()];
+  // Companies you add by hand: radar/companies.txt, one "Name | https://site | trade" per line.
+  const extra = existsSync("radar/companies.txt")
+    ? readFileSync("radar/companies.txt", "utf8").split(/\r?\n/)
+    : [];
+  for (const line of extra) {
+    const [name, website, trade = "contractor"] = line.split("|").map((x) => x.trim());
+    if (!name || !website?.startsWith("http")) continue;
+    const host = new URL(website).hostname.replace(/^www\./, "");
+    byHost.set(host, { id: "manual/" + host, name, trade, website, metro: true });
+  }
+  return [...byHost.values()].sort((a, b) => Number(!!b.metro) - Number(!!a.metro));
 }
 
 if (import.meta.main) {

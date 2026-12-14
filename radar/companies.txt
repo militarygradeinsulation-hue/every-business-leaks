@@ -1,0 +1,2 @@
+# Companies to add to the Response Index by hand, one per line:
+# Name | https://website | trade

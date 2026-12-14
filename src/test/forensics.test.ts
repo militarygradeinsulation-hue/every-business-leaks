@@ -123,7 +123,7 @@ describe("Business forensics marketing pages", () => {
     const home = await page("/");
     expect(home.querySelectorAll("#guarantee .gtcard")).toHaveLength(guarantees.length);
     expect(home.querySelector("#guarantee .gtterms li")).toBeTruthy();
-    expect(home.querySelector(".fixfine")?.textContent).toContain("Every quick fix target is covered");
+    expect(home.querySelector(".fixfine")?.textContent).toContain("covers every quick fix target");
     for (const group of quickFixes) {
       for (const [name, , , , target] of group.items) {
         expect(target, name).toMatch(/within \d+ (business )?(days|minutes|seconds|hours)|measured for 90 days/);

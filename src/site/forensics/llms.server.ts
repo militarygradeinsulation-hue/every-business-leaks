@@ -8,7 +8,7 @@ const strip = (t: string) => t.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "
 
 const intro = `# Aetheris Technology
 
-> Aetheris Technology is a veteran owned business forensics and systems company for commercial trade contractors ($5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection). Aetheris finds where bids, spend and field work leak, proves the loss with the company's own records, then builds AI and automation fixes. Each fix has a guaranteed target and a refund if missed. Founded by Joseph Toney, a Marine Corps veteran. Based in Noblesville, Indiana, and works with clients across the United States.
+> Aetheris Technology is a veteran owned business forensics and systems company. It works with commercial trade contractors that do $5M to $50M a year: mechanical, HVAC, electrical, roofing, plumbing and fire protection. Aetheris finds where bids, spend and field work leak. It proves the loss with the company's own records. Then it builds AI and automation fixes. Each fix has a guaranteed target and a refund if Aetheris misses it. Joseph Toney, a Marine Corps veteran, founded the company. Aetheris is in Noblesville, Indiana, and works with clients across the United States.
 
 - Website: ${root}/
 - Book a free 20-minute call: https://cal.com/aetheristechnology/dean-network-meeting

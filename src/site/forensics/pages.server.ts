@@ -345,7 +345,7 @@ const founderSection = `<section id="founder" class="wrap scene founder">
  <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
  <p>I led Marines in Iraq. Later, I ran construction crews and built two contracting companies. I wanted to know where the money went when everyone worked hard.</p>
  <p>That is why I started Aetheris. Bring me one job. We will follow the paperwork from the first call to the last payment.</p>
- <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO · <a href="#demo">Explore a published report</a></p></div></div>
+ <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO. Reviews every audit and owns the method. · <a ${external} href="${linkedin}">Joseph on LinkedIn</a> · <a href="#demo">Explore a published report</a></p></div></div>
 </section>`;
 
 const sampleSection = `<section class="band scene" id="reports">
@@ -461,6 +461,7 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
  <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for more than 3,000 businesses, and systems built for manufacturing, construction and aerospace companies.</p>
  <div class="leadgrid">${leaders
+   .filter((leader) => !("story" in leader))
    .map(
      (leader) => `<figure class="leader glass reveal${"story" in leader ? " leadceo" : ""}">${"story" in leader ? "" : `<img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async">`}<figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
        "linkedin" in leader

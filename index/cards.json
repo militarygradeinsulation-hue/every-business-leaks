@@ -1,0 +1,497 @@
+{
+  "node/4599341225": {
+    "id": "node/4599341225",
+    "name": "Blythe Heating & Cooling",
+    "trade": "hvac",
+    "website": "https://blytheheating.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 2066,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/5727326745": {
+    "id": "node/5727326745",
+    "name": "M&J Roofing And Exteriors",
+    "trade": "roofer",
+    "website": "https://roofingindianahomes.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 1104,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 90,
+    "gaps": [
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/6408419181": {
+    "id": "node/6408419181",
+    "name": "Steg Plumbing",
+    "trade": "plumber",
+    "website": "https://www.stegplumbing.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 1212,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/8901921337": {
+    "id": "node/8901921337",
+    "name": "Blue Ladder Roofing",
+    "trade": "roofer",
+    "website": "https://www.blueladderroofingindy.com/",
+    "city": "Fishers",
+    "checked": "2026-12-14",
+    "loadMs": 12011,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/9674193096": {
+    "id": "node/9674193096",
+    "name": "Munson’s Water Works",
+    "trade": "plumber",
+    "website": "https://munsonswaterworksin.com",
+    "city": "Anderson",
+    "checked": "2026-12-14",
+    "loadMs": 17,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 75,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No after-hours or emergency option shown."
+    ]
+  },
+  "node/10289258944": {
+    "id": "node/10289258944",
+    "name": "Watertight Roofing and Exteriors",
+    "trade": "roofer",
+    "website": "https://www.watertightroofingindy.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 1570,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 75,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/10770676232": {
+    "id": "node/10770676232",
+    "name": "Lathrop Contracting, Inc.",
+    "trade": "roofer",
+    "website": "https://lathropcontracting.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 471,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 90,
+    "gaps": [
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11381308711": {
+    "id": "node/11381308711",
+    "name": "All Star Roofing",
+    "trade": "roofer",
+    "website": "https://www.allstarroofingsiding.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 4,
+    "checks": {
+      "reachable": false,
+      "fast": true,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 10,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11500247823": {
+    "id": "node/11500247823",
+    "name": "Indy Roof Company",
+    "trade": "roofer",
+    "website": "https://indyroofcompany.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 334,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/11524150544": {
+    "id": "node/11524150544",
+    "name": "Trojan Roofing",
+    "trade": "roofer",
+    "website": "https://indytrojanroofing.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 31,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/12615550687": {
+    "id": "node/12615550687",
+    "name": "STAR Heating Cooling Plumbing",
+    "trade": "hvac",
+    "website": "https://starheatcool.com",
+    "city": "Fishers",
+    "checked": "2026-12-14",
+    "loadMs": 12009,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/13310847567": {
+    "id": "node/13310847567",
+    "name": "Altstadt Hoffman Plumbing Services",
+    "trade": "plumber",
+    "website": "https://www.altstadtplumbing.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 121,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 65,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/13645264374": {
+    "id": "node/13645264374",
+    "name": "Bone Dry Roofing",
+    "trade": "roofer",
+    "website": "https://bonedry.com/indianapolis/service-areas/noblesville-in/",
+    "city": "Noblesville",
+    "checked": "2026-12-14",
+    "loadMs": 66,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/13908765960": {
+    "id": "node/13908765960",
+    "name": "ARAC Roof It Forward",
+    "trade": "roofer",
+    "website": "https://www.roofitforward.com/indianapolis",
+    "city": "Noblesville",
+    "checked": "2026-12-14",
+    "loadMs": 40,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 70,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/13961663994": {
+    "id": "node/13961663994",
+    "name": "Quality Roofing Services",
+    "trade": "roofer",
+    "website": "https://www.myroofcare.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 794,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 75,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/14373902419": {
+    "id": "node/14373902419",
+    "name": "Western Sky Heating, Cooling & Plumbing",
+    "trade": "plumber",
+    "website": "https://westernskyindiana.com/",
+    "city": "Fishers",
+    "checked": "2026-12-14",
+    "loadMs": 22,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": true,
+      "instant": true,
+      "proof": false,
+      "maintained": true
+    },
+    "score": 95,
+    "gaps": [
+      "No reviews or testimonials on the homepage."
+    ]
+  },
+  "way/554311229": {
+    "id": "way/554311229",
+    "name": "Impact Roofing",
+    "trade": "roofer",
+    "website": "https://impactroofing.com/",
+    "city": "Carmel",
+    "checked": "2026-12-14",
+    "loadMs": 45,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 65,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown."
+    ]
+  },
+  "way/961956436": {
+    "id": "way/961956436",
+    "name": "Vital Heating & Air",
+    "trade": "hvac",
+    "website": "https://www.vitalheatingandair.com/",
+    "city": "Indianapolis",
+    "checked": "2026-12-14",
+    "loadMs": 13,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 90,
+    "gaps": [
+      "No clear 'request a bid or quote' path."
+    ]
+  }
+}

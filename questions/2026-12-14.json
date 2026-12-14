@@ -1,0 +1,14 @@
+{
+  "status": [
+    "https://www.reddit.com/r/Construction/new/.rss?limit=50 → 404 (0 posts)",
+    "https://www.reddit.com/r/HVAC/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.reddit.com/r/electricians/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.reddit.com/r/Plumbing/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.reddit.com/r/Roofing/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.reddit.com/r/Contractor/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.reddit.com/r/smallbusiness/new/.rss?limit=50 → 404 (0 posts)",
+    "https://www.reddit.com/r/sweatystartup/new/.rss?limit=50 → 429 (0 posts)",
+    "https://www.contractortalk.com/forums/-/index.rss → 200 (35 posts)"
+  ],
+  "hits": []
+}

@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-14",
+  "companies": 18,
+  "listed": 19,
+  "averageScore": 68,
+  "share": {
+    "reachable": 83,
+    "fast": 89,
+    "mobile": 83,
+    "tapToCall": 83,
+    "form": 61,
+    "bidPath": 22,
+    "afterHours": 61,
+    "instant": 33,
+    "proof": 78,
+    "maintained": 56
+  }
+}

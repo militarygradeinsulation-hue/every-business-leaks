@@ -116,6 +116,7 @@ export function draft(slug: string, url: string) {
 if (import.meta.main) {
   const seen = new Set(readJson<string[]>("seen-questions.json", []));
   const hits: Hit[] = [];
+  const sample: string[] = [];
   const status: string[] = [];
   for (const feed of feeds) {
     const r = await get(feed);
@@ -124,6 +125,7 @@ if (import.meta.main) {
     for (const it of items) {
       if (!it.id || seen.has(it.id)) continue;
       seen.add(it.id);
+      sample.push(`${it.source} | ${it.title} | ${it.body.slice(0, 160)}`);
       const m = match(`${it.title} ${it.body}`);
       if (m && m.score >= 2)
         hits.push({
@@ -145,5 +147,6 @@ if (import.meta.main) {
     hits: hits.slice(0, 15).map((h) => ({ ...h, draft: draft(h.slug, h.url) })),
   });
   writeJson("seen-questions.json", [...seen].slice(-5000));
+  writeJson("questions/latest-posts.json", sample);
   console.log(status.join("\n"), `\n${hits.length} matching posts`);
 }

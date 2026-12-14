@@ -176,17 +176,17 @@ describe("Business forensics marketing pages", () => {
     expect(trust.competence.some(([h]) => h.startsWith(built + " systems built"))).toBe(true);
   });
 
-  it("shows Aetheris leadership with the founder story in the CEO card", async () => {
+  it("shows Aetheris leadership without repeating the founder story", async () => {
     const home = await page("/");
     const cards = home.querySelectorAll("#leadership .leader");
     expect(cards).toHaveLength(leaders.length);
-    for (const card of cards) expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
+    for (const card of [...cards].slice(1)) expect(card.querySelector("img")?.getAttribute("alt")).toBeTruthy();
     expect(home.querySelector("#about")).toBeNull();
     expect(home.querySelector('nav a[href="#leadership"]')).toBeTruthy();
     const joseph = cards[0]!;
-    expect(joseph.textContent).toContain("Where did the work go?");
-    expect(joseph.querySelector('a[href="/podcast"]')).toBeTruthy();
-    expect(joseph.querySelector('a[href*="youtube.com"]')).toBeTruthy();
+    expect(joseph.querySelector("img")).toBeNull();
+    expect(joseph.querySelector('a[href="#founder"]')).toBeTruthy();
+    expect(home.querySelector("#founder")?.textContent).toContain("payroll on Friday");
     const luka = [...cards].find((c) => c.textContent?.includes("Luka Salerno"));
     expect(luka?.textContent).toContain("Head of Media");
     expect(luka?.querySelector('a[href="https://www.linkedin.com/in/lukasalerno/"]')).toBeTruthy();

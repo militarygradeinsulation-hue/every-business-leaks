@@ -402,6 +402,7 @@ const guaranteeSection = `<section id="guarantee" class="wrap scene">
  <div class="guarantee-panel glass">
   <div class="guarantee-intro"><div class="tag">Audit fee guarantee</div><h2>Three times <em>your fee.</em></h2>
    <p>${flagship.guarantee}</p>
+   <p class="gtcounts">${flagship.counts}</p>
    <p>We show you the records and the math. The guarantee covers what we can document. The amount you collect depends on the changes you make and what customers pay.</p>
   </div>
   <div class="thresholds">
@@ -425,6 +426,7 @@ const foundingSection = `<section class="wrap scene" id="founding">
   <div><div class="tag">Founding contractor program</div>
    <h2>Five companies.<br><em>Direct access to Joseph.</em></h2>
    <p>We are selecting five commercial contractors for a Margin Leak Audit at <strong>${founding.price}</strong>, half the standard fee. We want your feedback on how the plan works in the field.</p>
+   <p>Joseph reviews every audit. Braden Roberts, our COO, runs scheduling, delivery and each system build, so five audits at once stay on time.</p>
   </div>
   <div><ul class="flaggets">${founding.perks.map((perk) => `<li>${perk}</li>`).join("")}</ul>
    <p class="foundask">${founding.ask}</p>
@@ -455,17 +457,18 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
 
 const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
- <p>Aetheris opened in 2026 in Noblesville, Indiana. We work with commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
+ <p>Aetheris opened in 2026 in Noblesville, Indiana. We built it for commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
+ <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for more than 3,000 businesses, and systems built for manufacturing, construction and aerospace companies.</p>
  <div class="leadgrid">${leaders
    .map(
-     (leader) => `<figure class="leader glass reveal"><img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async"><figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
+     (leader) => `<figure class="leader glass reveal${"story" in leader ? " leadceo" : ""}">${"story" in leader ? "" : `<img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async">`}<figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
        "linkedin" in leader
          ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">${leader.name.split(" ")[0]} on LinkedIn</a></div>`
          : ""
      }${
        "story" in leader
-         ? `${leader.story.map((p) => `<p>${p}</p>`).join("")}<p class="leadstatement">Both did their jobs. <em>Where did the work go?</em></p><div class="show-links"><a class="guideLink" ${external} href="${showUrl}">${icon("play")}Watch The ExtraOrdinary Podcast</a><a class="guideLink" href="/podcast">${icon("mail")}Be a guest</a></div>`
+         ? `<div class="show-links"><a class="guideLink" href="#founder">Read Joseph's story</a><a class="guideLink" ${external} href="${linkedin}">Joseph on LinkedIn</a></div>`
          : ""
      }</figcaption></figure>`,
    )
@@ -480,12 +483,11 @@ const businessContact = `<section id="contact" class="end scene">
    <p>Bring one example. In 20 minutes, we will help you choose the first record to check. The call is free.</p>
    <div class="actions">${book()}</div>
    <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a id="direct-email" href="mailto:${email}">${icon("mail")}${email}</a></div>
-   <a class="guideLink" href="/podcast">Want to be a podcast guest?</a>
   </div>
   <form id="business-form" class="glass" action="/#contact" method="post">
    <h3 id="request-title">Send a question</h3>
    <div id="request-fields">
-    <label>What can we help with?<select name="topic">${subjects.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <label>What can we help with?<select name="topic"><optgroup label="Start here">${subjects.slice(0, 5).map(s=>`<option>${s}</option>`).join("")}</optgroup><optgroup label="A specific quick fix">${subjects.slice(5).map(s=>`<option>${s}</option>`).join("")}</optgroup></select></label>
     <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
     <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>

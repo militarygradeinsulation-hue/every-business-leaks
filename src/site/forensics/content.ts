@@ -215,8 +215,8 @@ export const faq = [
     "Talk to us first. Many owners already pay for tools that can do the job, or plan a hire that a simple system can cover. We check what your current tools and team can do. Then you buy or hire only what you still need. The first call and the first scan are free.",
   ],
   [
-    "Who does Aetheris work with?",
-    "Aetheris works with commercial trade contractors that do $5M to $50M a year. That includes mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
+    "Who is Aetheris for?",
+    "Aetheris is built for commercial trade contractors that do $5M to $50M a year. That includes mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
   ],
   [
     "How is Aetheris different from a marketing agency or a consultant?",
@@ -236,7 +236,7 @@ export const faq = [
   ],
   [
     "Is Aetheris veteran owned?",
-    "Yes. Joseph Toney, a Marine Corps veteran, founded Aetheris. He built and sold two contracting companies before Aetheris. The company is in Noblesville, Indiana, and works with clients across the United States.",
+    "Yes. Joseph Toney, a Marine Corps veteran, founded Aetheris. He built and sold two contracting companies before Aetheris. The company is in Noblesville, Indiana, and serves contractors across the United States.",
   ],
   [
     "How fast will I see results?",
@@ -262,6 +262,7 @@ export const flagship = {
     "A 90 day plan and an hour with us to review it",
   ],
   guarantee: "If the annual losses we document total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
+  counts: "What counts toward the 3× test: unbilled work, costs you can cut and staff or owner hours at a rate we agree on before kickoff. Lost sales count only as gross margin at your own win rate, never as contract value.",
 } as const;
 
 export const founding = {
@@ -438,7 +439,7 @@ export const trust = {
 export const guarantees = [
   {
     name: "Free to start",
-    promise: "The 20-minute call and a first-pass Leak Scan cost nothing.",
+    promise: "The 20-minute call and a first-pass website scan cost nothing.",
     detail: "One free scan per company. We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
     cta: ["Request a free Leak Scan", "Free Leak Scan"],
   },
@@ -464,6 +465,15 @@ export const guarantees = [
 // Plain-language terms, grouped so a client can find their part fast.
 // Fair to the client, and every claim is settled by logs, not opinion.
 export const guaranteeTerms = [
+  [
+    "What counts toward the 3× test",
+    [
+      "Unbilled work you can invoice or that you will stop missing.",
+      "Costs you can cut, such as unused software, rework and repeat trips.",
+      "Staff or owner hours, at an hourly rate we agree on before kickoff.",
+      "Lost sales, counted only as gross margin at your own win rate. Contract value never counts.",
+    ],
+  ],
   [
     "What we promise",
     [
@@ -513,7 +523,7 @@ export const leaders = [
     role: "Chief Executive Officer",
     photo: "/forensics/leader-joseph.webp",
     alt: "Joseph Toney at home with his wife and three children",
-    bio: "Marine Corps veteran. Built and exited two contracting companies. Leads every investigation and the method behind it.",
+    bio: "Marine Corps veteran. Built and exited two contracting companies. Reviews every audit and owns the method behind it.",
     story: [
       "My background in psychology and marketing shapes how I investigate. I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.",
     ],
@@ -523,7 +533,7 @@ export const leaders = [
     role: "Chief Operating Officer",
     photo: "/forensics/leader-braden.webp",
     alt: "Braden Roberts with his wife and baby on a farm wagon ride",
-    bio: "Runs operations and client delivery, so every fix ships on time and does what we promised.",
+    bio: "Runs scheduling, delivery and every system build, so each fix ships on time and does what we promised.",
     linkedin: "https://www.linkedin.com/in/braden-roberts-5515563a6/",
   },
   {

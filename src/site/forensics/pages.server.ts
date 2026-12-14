@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding } from "./content";
 import { goldenReports } from "@/site/portfolio-enhancements";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -336,6 +336,10 @@ const flagshipSection = `<section id="audit" class="wrap scene flagship">
    <p class="flagguarantee"><strong>No leak, no fee.</strong> ${flagship.guarantee}</p>
    ${book("Start with a free call")}<a class="btn outline" href="/owner-score">Take the free Owner Score first</a></div>
  </div>
+ <div class="founding glass" id="founding"><div><div class="tag">Founding clients · ${founding.spots} spots</div><h3>We are new. <em>Your results become our proof.</em></h3>
+  <p>Aetheris opened in 2026. We do not have client case studies yet, and we will not fake them. So we are taking ${founding.spots} founding contractors on better terms than anyone after them.</p></div>
+  <div><ul class="flaggets">${founding.perks.map((p) => `<li>${p}</li>`).join("")}</ul><p class="foundask">${founding.ask}</p>${book("Claim a founding spot")}</div>
+ </div>
 </section>`;
 const steps = [
   ["Talk to us", "Free · 20 minutes", "Book a call and bring one problem from your week. You leave with a first step, even if you never hire us."],
@@ -391,6 +395,7 @@ const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
      ({ name, promise, detail, cta }) => `<div class="gtcard glass reveal"><h3>${name}</h3><p class="gtpromise">${promise}</p><p>${detail}</p>${cta ? `<a class="btn" href="${fixMail(cta[1])}">${icon("mail")}${cta[0]}</a>` : ""}</div>`,
    )
    .join("")}</div>
+ <div class="gtyourpart"><strong>Your part is short.</strong> Send the records on your checklist within 10 days. Use the system we build. Leave the tracking on for 90 days. That is it. The full terms are below.</div>
  <details class="gtterms"><summary>The fine print, in plain words</summary><div class="gtgroups">${guaranteeTerms.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map((t) => `<li>${t}</li>`).join("")}</ul></div>`).join("")}</div></details>
 </section>`;
 const leadershipSection = `<section id="leadership" class="wrap chapter scene">

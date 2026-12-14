@@ -486,3 +486,15 @@ a.workmore{display:inline-flex;margin-top:18px}
 .flagguarantee{font-size:14px;color:#c6c6c8;margin:0}
 .flagside .btn{justify-content:center}
 @media (max-width:860px){.flagcard{grid-template-columns:1fr;padding:22px;gap:22px}.flagprice{font-size:44px}}
+/* Founding-client program */
+.hero .newtag{display:inline-block;padding:2px 8px;margin-right:6px;border:1px solid var(--o);border-radius:999px;color:var(--o);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero .founderline{margin:14px 0 0;font-size:14px;color:#a9a9ad}
+.hero .founderline a{color:#f2f2f4;text-decoration:underline;text-underline-offset:3px}
+.founding{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px 34px;border-radius:22px}
+.founding h3{margin:6px 0 10px;font-size:clamp(22px,2.2vw,30px)}
+.founding h3 em{color:var(--o);font-style:normal}
+.founding p{color:#c6c6c8;margin:0}
+.founding .foundask{font-size:14px;color:#a9a9ad;margin:0 0 14px}
+.gtyourpart{margin:18px 0 0;padding:16px 20px;border-left:2px solid var(--o);color:#c6c6c8;background:#ffffff06;border-radius:0 12px 12px 0}
+.gtyourpart strong{color:#f2f2f4}
+@media (max-width:860px){.founding{grid-template-columns:1fr;padding:22px;gap:16px}}

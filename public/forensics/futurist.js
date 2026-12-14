@@ -257,18 +257,10 @@
         el('span', 'fx-annot a1', 'EVIDENCE LAYER 01'),
         el('span', 'fx-annot a2', 'SIGNAL FIELD // ACTIVE')
       );
+      hero.querySelectorAll('.fx-frame-v,.fx-annot').forEach((n) => n.setAttribute('aria-hidden', 'true'));
     }
 
-    /* telemetry strip */
-    const actions = hero.querySelector('.actions');
-    if (actions && !hero.querySelector('.fx-tel')) {
-      const tel = el('div', 'fx-tel', `
-        <span><i class="dot"></i><b>Signal live</b></span>
-        <span>Mode <b>Observe</b></span>
-        <span>Depth <b class="fx-hero-depth">0%</b></span>
-      `);
-      actions.insertAdjacentElement('afterend', tel);
-    }
+    /* The telemetry strip was removed: the founder line sits under the buttons. */
 
   }
 

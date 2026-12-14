@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MissedCallAuditRouteImport } from './routes/missed-call-audit'
 import { Route as OwnerScoreRouteImport } from './routes/owner-score'
 import { Route as PodcastRouteImport } from './routes/podcast'
@@ -42,6 +44,16 @@ const ArchiveRoute = ArchiveRouteImport.update({
 const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
   id: '/duplicate-data-entry-cost',
   path: '/duplicate-data-entry-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissedCallAuditRoute = MissedCallAuditRouteImport.update({
@@ -101,6 +113,8 @@ export interface FileRoutesByFullPath {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
@@ -117,6 +131,8 @@ export interface FileRoutesByTo {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
@@ -134,6 +150,8 @@ export interface FileRoutesById {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
@@ -152,6 +170,8 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
@@ -168,6 +188,8 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
@@ -184,6 +206,8 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
@@ -201,6 +225,8 @@ export interface RootRouteChildren {
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MissedCallAuditRoute: typeof MissedCallAuditRoute
   OwnerScoreRoute: typeof OwnerScoreRoute
   PodcastRoute: typeof PodcastRoute
@@ -241,6 +267,20 @@ declare module '@tanstack/react-router' {
       path: '/duplicate-data-entry-cost'
       fullPath: '/duplicate-data-entry-cost'
       preLoaderRoute: typeof DuplicateDataEntryCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/missed-call-audit': {
@@ -321,6 +361,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MissedCallAuditRoute: MissedCallAuditRoute,
   OwnerScoreRoute: OwnerScoreRoute,
   PodcastRoute: PodcastRoute,

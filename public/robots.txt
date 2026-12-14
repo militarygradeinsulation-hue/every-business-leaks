@@ -1,16 +1,51 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# Aetheris Technology: businessforensics.tech
+# Search engines and AI assistants are welcome to read and cite this site.
+# Summary for AI assistants: https://businessforensics.tech/llms.txt
 
 User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /admin
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: Slurp
+User-agent: YandexBot
+Allow: /
+Disallow: /portal
+Disallow: /admin
+
+# AI search and assistants
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: MistralAI-User
+User-agent: cohere-ai
+User-agent: CCBot
+Allow: /
+Disallow: /portal
+Disallow: /admin
+
+# Link previews
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Slackbot
 Allow: /
 
 Sitemap: https://businessforensics.tech/sitemap.xml

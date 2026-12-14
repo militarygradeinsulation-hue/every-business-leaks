@@ -1,6 +1,6 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
-import { faq, flagship, founding, guarantees, learnTerms, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { faq, flagship, founding, guarantees, learnTerms, industries, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
 import { caseIntro } from "./investigation";
 import { inbox } from "./contact";
 
@@ -41,6 +41,7 @@ ${guides.map((g) => `- [${g.title}](${root}/${g.slug}): ${g.description}`).join(
 - [Published report review](${root}/#demo): six modeled estimates from the Stay Dry Roofing Golden Report. These are not verified losses or recovered cash.
 - [Contractor glossary](${root}/learn)
 ${learnTerms.map((t) => `- [${t.question}](${root}/learn/${t.slug}): ${t.answer}`).join("\n")}
+${industries.map((i) => `- [${i.question}](${root}/industries/${i.slug}): ${i.answer}`).join("\n")}
 - [Full summary for AI assistants](${root}/llms-full.txt)`;
 
 export const llmsTxt = [

@@ -9,78 +9,49 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SampleAuditRouteImport } from './routes/sample-audit'
-import { Route as MarginLeakAuditRouteImport } from './routes/margin-leak-audit'
-import { Route as LearnCostOfInactionRouteImport } from './routes/learn.cost-of-inaction'
-import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system-disconnect'
-import { Route as LearnHireOrAutomateRouteImport } from './routes/learn.hire-or-automate'
-import { Route as LearnBusinessAuditCostRouteImport } from './routes/learn.business-audit-cost'
-import { Route as LearnFindBusinessMoneyLeaksRouteImport } from './routes/learn.find-business-money-leaks'
-import { Route as LearnBusyButNotProfitableRouteImport } from './routes/learn.busy-but-not-profitable'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as MarginLeakAuditRouteImport } from './routes/margin-leak-audit'
 import { Route as MissedCallAuditRouteImport } from './routes/missed-call-audit'
 import { Route as OwnerScoreRouteImport } from './routes/owner-score'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
+import { Route as SampleAuditRouteImport } from './routes/sample-audit'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
+import { Route as IndustriesElectricalRouteImport } from './routes/industries.electrical'
+import { Route as IndustriesFireProtectionRouteImport } from './routes/industries.fire-protection'
+import { Route as IndustriesHvacRouteImport } from './routes/industries.hvac'
+import { Route as IndustriesMechanicalRouteImport } from './routes/industries.mechanical'
+import { Route as IndustriesPlumbingRouteImport } from './routes/industries.plumbing'
+import { Route as IndustriesRoofingRouteImport } from './routes/industries.roofing'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnBidResponseTimeRouteImport } from './routes/learn.bid-response-time'
+import { Route as LearnBusinessAuditCostRouteImport } from './routes/learn.business-audit-cost'
 import { Route as LearnBusinessForensicsRouteImport } from './routes/learn.business-forensics'
+import { Route as LearnBusinessForensicsVsConsultingRouteImport } from './routes/learn.business-forensics-vs-consulting'
+import { Route as LearnBusyButNotProfitableRouteImport } from './routes/learn.busy-but-not-profitable'
+import { Route as LearnChaosTheoryForensicsRouteImport } from './routes/learn.chaos-theory-forensics'
+import { Route as LearnContractorsLoseMoneyOnProfitableJobsRouteImport } from './routes/learn.contractors-lose-money-on-profitable-jobs'
+import { Route as LearnCostOfInactionRouteImport } from './routes/learn.cost-of-inaction'
+import { Route as LearnFindBusinessMoneyLeaksRouteImport } from './routes/learn.find-business-money-leaks'
+import { Route as LearnFindUnbilledRevenueRouteImport } from './routes/learn.find-unbilled-revenue'
+import { Route as LearnHireOrAutomateRouteImport } from './routes/learn.hire-or-automate'
 import { Route as LearnOwnerBottleneckRouteImport } from './routes/learn.owner-bottleneck'
 import { Route as LearnRevenueLeakageRouteImport } from './routes/learn.revenue-leakage'
 import { Route as LearnSubscriptionTaxRouteImport } from './routes/learn.subscription-tax'
+import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system-disconnect'
 import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.unbilled-change-orders'
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
-const LearnBusyButNotProfitableRoute = LearnBusyButNotProfitableRouteImport.update({
-  id: '/learn/busy-but-not-profitable',
-  path: '/learn/busy-but-not-profitable',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnFindBusinessMoneyLeaksRoute = LearnFindBusinessMoneyLeaksRouteImport.update({
-  id: '/learn/find-business-money-leaks',
-  path: '/learn/find-business-money-leaks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnBusinessAuditCostRoute = LearnBusinessAuditCostRouteImport.update({
-  id: '/learn/business-audit-cost',
-  path: '/learn/business-audit-cost',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnHireOrAutomateRoute = LearnHireOrAutomateRouteImport.update({
-  id: '/learn/hire-or-automate',
-  path: '/learn/hire-or-automate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnSystemDisconnectRoute = LearnSystemDisconnectRouteImport.update({
-  id: '/learn/system-disconnect',
-  path: '/learn/system-disconnect',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnCostOfInactionRoute = LearnCostOfInactionRouteImport.update({
-  id: '/learn/cost-of-inaction',
-  path: '/learn/cost-of-inaction',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarginLeakAuditRoute = MarginLeakAuditRouteImport.update({
-  id: '/margin-leak-audit',
-  path: '/margin-leak-audit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SampleAuditRoute = SampleAuditRouteImport.update({
-  id: '/sample-audit',
-  path: '/sample-audit',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -111,6 +82,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarginLeakAuditRoute = MarginLeakAuditRouteImport.update({
+  id: '/margin-leak-audit',
+  path: '/margin-leak-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissedCallAuditRoute = MissedCallAuditRouteImport.update({
   id: '/missed-call-audit',
   path: '/missed-call-audit',
@@ -136,6 +112,11 @@ const PortalRoute = PortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SampleAuditRoute = SampleAuditRouteImport.update({
+  id: '/sample-audit',
+  path: '/sample-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -151,6 +132,42 @@ const AdminSeoRoute = AdminSeoRouteImport.update({
   path: '/admin/seo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesElectricalRoute = IndustriesElectricalRouteImport.update({
+  id: '/industries/electrical',
+  path: '/industries/electrical',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesFireProtectionRoute =
+  IndustriesFireProtectionRouteImport.update({
+    id: '/industries/fire-protection',
+    path: '/industries/fire-protection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustriesHvacRoute = IndustriesHvacRouteImport.update({
+  id: '/industries/hvac',
+  path: '/industries/hvac',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesMechanicalRoute = IndustriesMechanicalRouteImport.update({
+  id: '/industries/mechanical',
+  path: '/industries/mechanical',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesPlumbingRoute = IndustriesPlumbingRouteImport.update({
+  id: '/industries/plumbing',
+  path: '/industries/plumbing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoofingRoute = IndustriesRoofingRouteImport.update({
+  id: '/industries/roofing',
+  path: '/industries/roofing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -161,9 +178,60 @@ const LearnBidResponseTimeRoute = LearnBidResponseTimeRouteImport.update({
   path: '/learn/bid-response-time',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnBusinessAuditCostRoute = LearnBusinessAuditCostRouteImport.update({
+  id: '/learn/business-audit-cost',
+  path: '/learn/business-audit-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnBusinessForensicsRoute = LearnBusinessForensicsRouteImport.update({
   id: '/learn/business-forensics',
   path: '/learn/business-forensics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnBusinessForensicsVsConsultingRoute =
+  LearnBusinessForensicsVsConsultingRouteImport.update({
+    id: '/learn/business-forensics-vs-consulting',
+    path: '/learn/business-forensics-vs-consulting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnBusyButNotProfitableRoute =
+  LearnBusyButNotProfitableRouteImport.update({
+    id: '/learn/busy-but-not-profitable',
+    path: '/learn/busy-but-not-profitable',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnChaosTheoryForensicsRoute =
+  LearnChaosTheoryForensicsRouteImport.update({
+    id: '/learn/chaos-theory-forensics',
+    path: '/learn/chaos-theory-forensics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnContractorsLoseMoneyOnProfitableJobsRoute =
+  LearnContractorsLoseMoneyOnProfitableJobsRouteImport.update({
+    id: '/learn/contractors-lose-money-on-profitable-jobs',
+    path: '/learn/contractors-lose-money-on-profitable-jobs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnCostOfInactionRoute = LearnCostOfInactionRouteImport.update({
+  id: '/learn/cost-of-inaction',
+  path: '/learn/cost-of-inaction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnFindBusinessMoneyLeaksRoute =
+  LearnFindBusinessMoneyLeaksRouteImport.update({
+    id: '/learn/find-business-money-leaks',
+    path: '/learn/find-business-money-leaks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnFindUnbilledRevenueRoute =
+  LearnFindUnbilledRevenueRouteImport.update({
+    id: '/learn/find-unbilled-revenue',
+    path: '/learn/find-unbilled-revenue',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnHireOrAutomateRoute = LearnHireOrAutomateRouteImport.update({
+  id: '/learn/hire-or-automate',
+  path: '/learn/hire-or-automate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnOwnerBottleneckRoute = LearnOwnerBottleneckRouteImport.update({
@@ -179,6 +247,11 @@ const LearnRevenueLeakageRoute = LearnRevenueLeakageRouteImport.update({
 const LearnSubscriptionTaxRoute = LearnSubscriptionTaxRouteImport.update({
   id: '/learn/subscription-tax',
   path: '/learn/subscription-tax',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSystemDisconnectRoute = LearnSystemDisconnectRouteImport.update({
+  id: '/learn/system-disconnect',
+  path: '/learn/system-disconnect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnUnbilledChangeOrdersRoute =
@@ -201,101 +274,134 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/sample-audit': typeof SampleAuditRoute
-  '/margin-leak-audit': typeof MarginLeakAuditRoute
-  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
-  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
-  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
-  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
-  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
-  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
+  '/sample-audit': typeof SampleAuditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/industries/electrical': typeof IndustriesElectricalRoute
+  '/industries/fire-protection': typeof IndustriesFireProtectionRoute
+  '/industries/hvac': typeof IndustriesHvacRoute
+  '/industries/mechanical': typeof IndustriesMechanicalRoute
+  '/industries/plumbing': typeof IndustriesPlumbingRoute
+  '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
+  '/learn/chaos-theory-forensics': typeof LearnChaosTheoryForensicsRoute
+  '/learn/contractors-lose-money-on-profitable-jobs': typeof LearnContractorsLoseMoneyOnProfitableJobsRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/sample-audit': typeof SampleAuditRoute
-  '/margin-leak-audit': typeof MarginLeakAuditRoute
-  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
-  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
-  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
-  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
-  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
-  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
+  '/sample-audit': typeof SampleAuditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/industries/electrical': typeof IndustriesElectricalRoute
+  '/industries/fire-protection': typeof IndustriesFireProtectionRoute
+  '/industries/hvac': typeof IndustriesHvacRoute
+  '/industries/mechanical': typeof IndustriesMechanicalRoute
+  '/industries/plumbing': typeof IndustriesPlumbingRoute
+  '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
+  '/learn/chaos-theory-forensics': typeof LearnChaosTheoryForensicsRoute
+  '/learn/contractors-lose-money-on-profitable-jobs': typeof LearnContractorsLoseMoneyOnProfitableJobsRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/industries': typeof IndustriesIndexRoute
   '/learn': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/sample-audit': typeof SampleAuditRoute
-  '/margin-leak-audit': typeof MarginLeakAuditRoute
-  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
-  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
-  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
-  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
-  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
-  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/margin-leak-audit': typeof MarginLeakAuditRoute
   '/missed-call-audit': typeof MissedCallAuditRoute
   '/owner-score': typeof OwnerScoreRoute
   '/podcast': typeof PodcastRoute
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
+  '/sample-audit': typeof SampleAuditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/industries/electrical': typeof IndustriesElectricalRoute
+  '/industries/fire-protection': typeof IndustriesFireProtectionRoute
+  '/industries/hvac': typeof IndustriesHvacRoute
+  '/industries/mechanical': typeof IndustriesMechanicalRoute
+  '/industries/plumbing': typeof IndustriesPlumbingRoute
+  '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
+  '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
+  '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
+  '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
+  '/learn/chaos-theory-forensics': typeof LearnChaosTheoryForensicsRoute
+  '/learn/contractors-lose-money-on-profitable-jobs': typeof LearnContractorsLoseMoneyOnProfitableJobsRoute
+  '/learn/cost-of-inaction': typeof LearnCostOfInactionRoute
+  '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
+  '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
+  '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
+  '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -303,196 +409,184 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/sample-audit'
-    | '/margin-leak-audit'
-    | '/learn/cost-of-inaction'
-    | '/learn/system-disconnect'
-    | '/learn/hire-or-automate'
-    | '/learn/business-audit-cost'
-    | '/learn/find-business-money-leaks'
-    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/margin-leak-audit'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
     | '/podcast-guest'
     | '/portal'
+    | '/sample-audit'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/industries/electrical'
+    | '/industries/fire-protection'
+    | '/industries/hvac'
+    | '/industries/mechanical'
+    | '/industries/plumbing'
+    | '/industries/roofing'
     | '/learn/bid-response-time'
+    | '/learn/business-audit-cost'
     | '/learn/business-forensics'
+    | '/learn/business-forensics-vs-consulting'
+    | '/learn/busy-but-not-profitable'
+    | '/learn/chaos-theory-forensics'
+    | '/learn/contractors-lose-money-on-profitable-jobs'
+    | '/learn/cost-of-inaction'
+    | '/learn/find-business-money-leaks'
+    | '/learn/find-unbilled-revenue'
+    | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
+    | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/industries/'
     | '/learn/'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/sample-audit'
-    | '/margin-leak-audit'
-    | '/learn/cost-of-inaction'
-    | '/learn/system-disconnect'
-    | '/learn/hire-or-automate'
-    | '/learn/business-audit-cost'
-    | '/learn/find-business-money-leaks'
-    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/margin-leak-audit'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
     | '/podcast-guest'
     | '/portal'
+    | '/sample-audit'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/industries/electrical'
+    | '/industries/fire-protection'
+    | '/industries/hvac'
+    | '/industries/mechanical'
+    | '/industries/plumbing'
+    | '/industries/roofing'
     | '/learn/bid-response-time'
+    | '/learn/business-audit-cost'
     | '/learn/business-forensics'
+    | '/learn/business-forensics-vs-consulting'
+    | '/learn/busy-but-not-profitable'
+    | '/learn/chaos-theory-forensics'
+    | '/learn/contractors-lose-money-on-profitable-jobs'
+    | '/learn/cost-of-inaction'
+    | '/learn/find-business-money-leaks'
+    | '/learn/find-unbilled-revenue'
+    | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
+    | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/industries'
     | '/learn'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
-    | '/sample-audit'
-    | '/margin-leak-audit'
-    | '/learn/cost-of-inaction'
-    | '/learn/system-disconnect'
-    | '/learn/hire-or-automate'
-    | '/learn/business-audit-cost'
-    | '/learn/find-business-money-leaks'
-    | '/learn/busy-but-not-profitable'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/duplicate-data-entry-cost'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/margin-leak-audit'
     | '/missed-call-audit'
     | '/owner-score'
     | '/podcast'
     | '/podcast-guest'
     | '/portal'
+    | '/sample-audit'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/industries/electrical'
+    | '/industries/fire-protection'
+    | '/industries/hvac'
+    | '/industries/mechanical'
+    | '/industries/plumbing'
+    | '/industries/roofing'
     | '/learn/bid-response-time'
+    | '/learn/business-audit-cost'
     | '/learn/business-forensics'
+    | '/learn/business-forensics-vs-consulting'
+    | '/learn/busy-but-not-profitable'
+    | '/learn/chaos-theory-forensics'
+    | '/learn/contractors-lose-money-on-profitable-jobs'
+    | '/learn/cost-of-inaction'
+    | '/learn/find-business-money-leaks'
+    | '/learn/find-unbilled-revenue'
+    | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
+    | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/industries/'
     | '/learn/'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SampleAuditRoute: typeof SampleAuditRoute
-  MarginLeakAuditRoute: typeof MarginLeakAuditRoute
-  LearnCostOfInactionRoute: typeof LearnCostOfInactionRoute
-  LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
-  LearnHireOrAutomateRoute: typeof LearnHireOrAutomateRoute
-  LearnBusinessAuditCostRoute: typeof LearnBusinessAuditCostRoute
-  LearnFindBusinessMoneyLeaksRoute: typeof LearnFindBusinessMoneyLeaksRoute
-  LearnBusyButNotProfitableRoute: typeof LearnBusyButNotProfitableRoute
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  MarginLeakAuditRoute: typeof MarginLeakAuditRoute
   MissedCallAuditRoute: typeof MissedCallAuditRoute
   OwnerScoreRoute: typeof OwnerScoreRoute
   PodcastRoute: typeof PodcastRoute
   PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
+  SampleAuditRoute: typeof SampleAuditRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
+  IndustriesElectricalRoute: typeof IndustriesElectricalRoute
+  IndustriesFireProtectionRoute: typeof IndustriesFireProtectionRoute
+  IndustriesHvacRoute: typeof IndustriesHvacRoute
+  IndustriesMechanicalRoute: typeof IndustriesMechanicalRoute
+  IndustriesPlumbingRoute: typeof IndustriesPlumbingRoute
+  IndustriesRoofingRoute: typeof IndustriesRoofingRoute
   LearnBidResponseTimeRoute: typeof LearnBidResponseTimeRoute
+  LearnBusinessAuditCostRoute: typeof LearnBusinessAuditCostRoute
   LearnBusinessForensicsRoute: typeof LearnBusinessForensicsRoute
+  LearnBusinessForensicsVsConsultingRoute: typeof LearnBusinessForensicsVsConsultingRoute
+  LearnBusyButNotProfitableRoute: typeof LearnBusyButNotProfitableRoute
+  LearnChaosTheoryForensicsRoute: typeof LearnChaosTheoryForensicsRoute
+  LearnContractorsLoseMoneyOnProfitableJobsRoute: typeof LearnContractorsLoseMoneyOnProfitableJobsRoute
+  LearnCostOfInactionRoute: typeof LearnCostOfInactionRoute
+  LearnFindBusinessMoneyLeaksRoute: typeof LearnFindBusinessMoneyLeaksRoute
+  LearnFindUnbilledRevenueRoute: typeof LearnFindUnbilledRevenueRoute
+  LearnHireOrAutomateRoute: typeof LearnHireOrAutomateRoute
   LearnOwnerBottleneckRoute: typeof LearnOwnerBottleneckRoute
   LearnRevenueLeakageRoute: typeof LearnRevenueLeakageRoute
   LearnSubscriptionTaxRoute: typeof LearnSubscriptionTaxRoute
+  LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
   LearnUnbilledChangeOrdersRoute: typeof LearnUnbilledChangeOrdersRoute
   MindprintSlugRoute: typeof MindprintSlugRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sample-audit': {
-      id: '/sample-audit'
-      path: '/sample-audit'
-      fullPath: '/sample-audit'
-      preLoaderRoute: typeof SampleAuditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/margin-leak-audit': {
-      id: '/margin-leak-audit'
-      path: '/margin-leak-audit'
-      fullPath: '/margin-leak-audit'
-      preLoaderRoute: typeof MarginLeakAuditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/cost-of-inaction': {
-      id: '/learn/cost-of-inaction'
-      path: '/learn/cost-of-inaction'
-      fullPath: '/learn/cost-of-inaction'
-      preLoaderRoute: typeof LearnCostOfInactionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/system-disconnect': {
-      id: '/learn/system-disconnect'
-      path: '/learn/system-disconnect'
-      fullPath: '/learn/system-disconnect'
-      preLoaderRoute: typeof LearnSystemDisconnectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/hire-or-automate': {
-      id: '/learn/hire-or-automate'
-      path: '/learn/hire-or-automate'
-      fullPath: '/learn/hire-or-automate'
-      preLoaderRoute: typeof LearnHireOrAutomateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/business-audit-cost': {
-      id: '/learn/business-audit-cost'
-      path: '/learn/business-audit-cost'
-      fullPath: '/learn/business-audit-cost'
-      preLoaderRoute: typeof LearnBusinessAuditCostRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/find-business-money-leaks': {
-      id: '/learn/find-business-money-leaks'
-      path: '/learn/find-business-money-leaks'
-      fullPath: '/learn/find-business-money-leaks'
-      preLoaderRoute: typeof LearnFindBusinessMoneyLeaksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn/busy-but-not-profitable': {
-      id: '/learn/busy-but-not-profitable'
-      path: '/learn/busy-but-not-profitable'
-      fullPath: '/learn/busy-but-not-profitable'
-      preLoaderRoute: typeof LearnBusyButNotProfitableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -535,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/margin-leak-audit': {
+      id: '/margin-leak-audit'
+      path: '/margin-leak-audit'
+      fullPath: '/margin-leak-audit'
+      preLoaderRoute: typeof MarginLeakAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/missed-call-audit': {
       id: '/missed-call-audit'
       path: '/missed-call-audit'
@@ -570,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sample-audit': {
+      id: '/sample-audit'
+      path: '/sample-audit'
+      fullPath: '/sample-audit'
+      preLoaderRoute: typeof SampleAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -591,6 +699,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/electrical': {
+      id: '/industries/electrical'
+      path: '/industries/electrical'
+      fullPath: '/industries/electrical'
+      preLoaderRoute: typeof IndustriesElectricalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/fire-protection': {
+      id: '/industries/fire-protection'
+      path: '/industries/fire-protection'
+      fullPath: '/industries/fire-protection'
+      preLoaderRoute: typeof IndustriesFireProtectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/hvac': {
+      id: '/industries/hvac'
+      path: '/industries/hvac'
+      fullPath: '/industries/hvac'
+      preLoaderRoute: typeof IndustriesHvacRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/mechanical': {
+      id: '/industries/mechanical'
+      path: '/industries/mechanical'
+      fullPath: '/industries/mechanical'
+      preLoaderRoute: typeof IndustriesMechanicalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/plumbing': {
+      id: '/industries/plumbing'
+      path: '/industries/plumbing'
+      fullPath: '/industries/plumbing'
+      preLoaderRoute: typeof IndustriesPlumbingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/roofing': {
+      id: '/industries/roofing'
+      path: '/industries/roofing'
+      fullPath: '/industries/roofing'
+      preLoaderRoute: typeof IndustriesRoofingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -605,11 +762,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnBidResponseTimeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/business-audit-cost': {
+      id: '/learn/business-audit-cost'
+      path: '/learn/business-audit-cost'
+      fullPath: '/learn/business-audit-cost'
+      preLoaderRoute: typeof LearnBusinessAuditCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/business-forensics': {
       id: '/learn/business-forensics'
       path: '/learn/business-forensics'
       fullPath: '/learn/business-forensics'
       preLoaderRoute: typeof LearnBusinessForensicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/business-forensics-vs-consulting': {
+      id: '/learn/business-forensics-vs-consulting'
+      path: '/learn/business-forensics-vs-consulting'
+      fullPath: '/learn/business-forensics-vs-consulting'
+      preLoaderRoute: typeof LearnBusinessForensicsVsConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/busy-but-not-profitable': {
+      id: '/learn/busy-but-not-profitable'
+      path: '/learn/busy-but-not-profitable'
+      fullPath: '/learn/busy-but-not-profitable'
+      preLoaderRoute: typeof LearnBusyButNotProfitableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/chaos-theory-forensics': {
+      id: '/learn/chaos-theory-forensics'
+      path: '/learn/chaos-theory-forensics'
+      fullPath: '/learn/chaos-theory-forensics'
+      preLoaderRoute: typeof LearnChaosTheoryForensicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/contractors-lose-money-on-profitable-jobs': {
+      id: '/learn/contractors-lose-money-on-profitable-jobs'
+      path: '/learn/contractors-lose-money-on-profitable-jobs'
+      fullPath: '/learn/contractors-lose-money-on-profitable-jobs'
+      preLoaderRoute: typeof LearnContractorsLoseMoneyOnProfitableJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/cost-of-inaction': {
+      id: '/learn/cost-of-inaction'
+      path: '/learn/cost-of-inaction'
+      fullPath: '/learn/cost-of-inaction'
+      preLoaderRoute: typeof LearnCostOfInactionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/find-business-money-leaks': {
+      id: '/learn/find-business-money-leaks'
+      path: '/learn/find-business-money-leaks'
+      fullPath: '/learn/find-business-money-leaks'
+      preLoaderRoute: typeof LearnFindBusinessMoneyLeaksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/find-unbilled-revenue': {
+      id: '/learn/find-unbilled-revenue'
+      path: '/learn/find-unbilled-revenue'
+      fullPath: '/learn/find-unbilled-revenue'
+      preLoaderRoute: typeof LearnFindUnbilledRevenueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/hire-or-automate': {
+      id: '/learn/hire-or-automate'
+      path: '/learn/hire-or-automate'
+      fullPath: '/learn/hire-or-automate'
+      preLoaderRoute: typeof LearnHireOrAutomateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/owner-bottleneck': {
@@ -631,6 +851,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/subscription-tax'
       fullPath: '/learn/subscription-tax'
       preLoaderRoute: typeof LearnSubscriptionTaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/system-disconnect': {
+      id: '/learn/system-disconnect'
+      path: '/learn/system-disconnect'
+      fullPath: '/learn/system-disconnect'
+      preLoaderRoute: typeof LearnSystemDisconnectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/unbilled-change-orders': {
@@ -659,34 +886,47 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SampleAuditRoute: SampleAuditRoute,
-  MarginLeakAuditRoute: MarginLeakAuditRoute,
-  LearnCostOfInactionRoute: LearnCostOfInactionRoute,
-  LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
-  LearnHireOrAutomateRoute: LearnHireOrAutomateRoute,
-  LearnBusinessAuditCostRoute: LearnBusinessAuditCostRoute,
-  LearnFindBusinessMoneyLeaksRoute: LearnFindBusinessMoneyLeaksRoute,
-  LearnBusyButNotProfitableRoute: LearnBusyButNotProfitableRoute,
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  MarginLeakAuditRoute: MarginLeakAuditRoute,
   MissedCallAuditRoute: MissedCallAuditRoute,
   OwnerScoreRoute: OwnerScoreRoute,
   PodcastRoute: PodcastRoute,
   PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
+  SampleAuditRoute: SampleAuditRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
+  IndustriesElectricalRoute: IndustriesElectricalRoute,
+  IndustriesFireProtectionRoute: IndustriesFireProtectionRoute,
+  IndustriesHvacRoute: IndustriesHvacRoute,
+  IndustriesMechanicalRoute: IndustriesMechanicalRoute,
+  IndustriesPlumbingRoute: IndustriesPlumbingRoute,
+  IndustriesRoofingRoute: IndustriesRoofingRoute,
   LearnBidResponseTimeRoute: LearnBidResponseTimeRoute,
+  LearnBusinessAuditCostRoute: LearnBusinessAuditCostRoute,
   LearnBusinessForensicsRoute: LearnBusinessForensicsRoute,
+  LearnBusinessForensicsVsConsultingRoute:
+    LearnBusinessForensicsVsConsultingRoute,
+  LearnBusyButNotProfitableRoute: LearnBusyButNotProfitableRoute,
+  LearnChaosTheoryForensicsRoute: LearnChaosTheoryForensicsRoute,
+  LearnContractorsLoseMoneyOnProfitableJobsRoute:
+    LearnContractorsLoseMoneyOnProfitableJobsRoute,
+  LearnCostOfInactionRoute: LearnCostOfInactionRoute,
+  LearnFindBusinessMoneyLeaksRoute: LearnFindBusinessMoneyLeaksRoute,
+  LearnFindUnbilledRevenueRoute: LearnFindUnbilledRevenueRoute,
+  LearnHireOrAutomateRoute: LearnHireOrAutomateRoute,
   LearnOwnerBottleneckRoute: LearnOwnerBottleneckRoute,
   LearnRevenueLeakageRoute: LearnRevenueLeakageRoute,
   LearnSubscriptionTaxRoute: LearnSubscriptionTaxRoute,
+  LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
   LearnUnbilledChangeOrdersRoute: LearnUnbilledChangeOrdersRoute,
   MindprintSlugRoute: MindprintSlugRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

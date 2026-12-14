@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms } from "./content";
+import { guides, services, reports, faq, quickFixes, ownerQuestions, trust, guarantees, guaranteeTerms, leaders, hireCompare, builds, siteUpdated, flagship, founding, learnTerms, industries } from "./content";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
 import { subjects } from "./inquiry";
 import header from "./hero.html?raw";
@@ -159,7 +159,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/#guarantee">Guarantee</a><a href="/owner-score">Owner Score</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -909,6 +909,87 @@ documents.set("/sample-audit", head(sampleTitle, sampleDescription, [
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.
+// Industry pages: one per trade. Answer first, the usual leaks, matching builds, the audit.
+const industriesUrl = root + "industries";
+const termFor = (slug: string) => learnTerms.find((t) => t.slug === slug);
+for (const ind of industries) {
+  const url = industriesUrl + "/" + ind.slug;
+  const rx = new RegExp(ind.builds, "i");
+  const matched = [
+    ...sortedBuilds.filter(([n, w]) => rx.test(n + " " + w)).map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app", true)),
+    ...sharedBuilds.filter(([n, w]) => rx.test(n + " " + w)).map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build", true)),
+  ].slice(0, 6);
+  const example = "example" in ind ? ind.example : "";
+  const source = "source" in ind ? ind.source : "";
+  const graph = [
+    {
+      "@type": "Service",
+      "@id": url + "#service",
+      name: "Margin Leak Audit for " + ind.trade.toLowerCase(),
+      serviceType: "Business process audit",
+      description: ind.answer,
+      provider: { "@id": org["@id"] },
+      areaServed: { "@type": "Country", name: "United States" },
+      audience: { "@type": "BusinessAudience", audienceType: ind.trade },
+      offers: { "@type": "Offer", price: 2500, priceCurrency: "USD", url: root + "#audit" },
+      url,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      mainEntity: [
+        [ind.question, ind.answer],
+        ...ind.leaks.map(([name, detail]) => ["What is " + name.toLowerCase() + " for " + ind.trade.toLowerCase() + "?", detail]),
+      ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: root },
+        { "@type": "ListItem", position: 2, name: "Industries", item: industriesUrl },
+        { "@type": "ListItem", position: 3, name: ind.trade, item: url },
+      ],
+    },
+  ];
+  documents.set(
+    "/industries/" + ind.slug,
+    head(ind.question + " | Aetheris", ind.answer, graph, "industries/" + ind.slug) +
+      baseHeader +
+      `
+<article class="wrap learn scene">
+ <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/industries">Industries</a> / <span>${ind.trade}</span></div>
+ <div class="tag">For ${ind.trade.toLowerCase()}</div>
+ <h1>${ind.question}</h1>
+ <p class="learnanswer">${ind.answer}</p>
+ <p class="learnby">By <a href="/#founder">Joseph Toney</a>, founder of Aetheris. Built and exited two contracting companies.</p>
+ <div class="learngrid">${ind.leaks
+   .map(([name, detail, slug]) => {
+     const t = termFor(slug);
+     return `<section class="glass"><h2>${name}</h2><p>${detail}</p>${t ? `<p class="learnnote"><a href="/learn/${t.slug}">${t.question}</a></p>` : ""}</section>`;
+   })
+   .join("")}${example ? `<section class="glass"><h2>From a published report</h2><p>${example}</p>${source ? `<p class="learnnote"><a href="${source}" target="_blank" rel="noopener">Read the full report</a></p>` : ""}</section>` : ""}</div>
+ <section class="indaudit glass"><h2>Start with one area</h2><p>The Margin Leak Audit costs $2,500 for one business area and is delivered in 10 business days. You get the yearly dollar figure from your own records, where it leaks and the first three fixes. If the verified annual losses we find total less than three times the fee, we refund the fee.</p><div class="actions">${book()}<a class="btn outline" href="/#audit">See the audit</a></div></section>
+ ${matched.length ? `<section class="indbuilds"><h2>Tools we have built for this trade</h2><div class="workgrid">${matched.join("")}</div><p class="learnnote"><a href="/work">See all builds</a></p></section>` : ""}
+ <aside class="learnmore"><h2>Other trades</h2><ul>${industries.filter((o) => o.slug !== ind.slug).map((o) => `<li><a href="/industries/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
+</article>
+${contact}</main>${footer}`,
+  );
+}
+documents.set(
+  "/industries",
+  head("Business forensics by trade: HVAC, electrical, roofing, plumbing, mechanical, fire protection | Aetheris", "Where each commercial trade loses margin, how to measure it in your own records and how the Margin Leak Audit finds it.", [
+    { "@type": "CollectionPage", "@id": industriesUrl + "#page", url: industriesUrl, name: "Industries we serve", isPartOf: { "@id": site["@id"] }, inLanguage: "en-US" },
+    crumbs("Industries", industriesUrl),
+  ], "industries") +
+    baseHeader +
+    `
+<section class="wrap learn scene">
+ <div class="tag">Industries</div><h1>Where your trade <em>loses margin.</em></h1>
+ <p class="learnanswer">Each page shows the leaks we see most often in one commercial trade, how to measure them in your own records and the tools we have built for that trade.</p>
+ <div class="learnlist">${industries.map((i) => `<a class="glass" href="/industries/${i.slug}"><strong>${i.trade}</strong><span>${i.answer}</span></a>`).join("")}</div>
+</section>
+${contact}</main>${footer}`,
+);
 export function marketingDocument(path: string): Response {
   const html = documents.get(path);
   if (!html) return new Response("Not found", { status: 404 });

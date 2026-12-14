@@ -578,3 +578,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #leadership .leadgrid .leader:first-child p{font-size:15px}
 @media (max-width:900px){#leadership .leadgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){#leadership .leadgrid .leader:first-child{display:flex}}
+.indaudit{margin-top:18px;padding:24px 26px;border-radius:18px}
+.indaudit h2,.indbuilds h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 10px;letter-spacing:-.03em}
+.indaudit p{color:#c6c6c8;max-width:760px}
+.indbuilds{margin-top:30px}
+.indbuilds .workgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}

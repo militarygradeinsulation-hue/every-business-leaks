@@ -119,6 +119,21 @@ describe("Business forensics marketing pages", () => {
     expect((await page("/work")).querySelector('.workfilters button[data-cat="contractors"]')).toBeTruthy();
   });
 
+  it("serves answer pages for AI search with the answer first and full schema", async () => {
+    const { learnTerms } = await import("@/site/forensics/content");
+    const index = await page("/learn");
+    expect(index.querySelectorAll(".learnlist a")).toHaveLength(learnTerms.length);
+    for (const t of learnTerms) {
+      const doc = await page("/learn/" + t.slug);
+      expect(doc.querySelector("h1")?.textContent).toBe(t.question);
+      expect(doc.querySelector(".learnanswer")?.textContent).toBe(t.answer);
+      const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"] as { "@type": string | string[] }[];
+      const types = graph.flatMap((n) => [n["@type"]].flat());
+      for (const type of ["DefinedTerm", "Article", "FAQPage", "BreadcrumbList"]) expect(types).toContain(type);
+      expect(doc.querySelector('a[href="/#leadership"]')).toBeTruthy();
+    }
+  });
+
   it("builds the page toward the audit: founder, demo, reports, then the offer", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map((s) => s.id);

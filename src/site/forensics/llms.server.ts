@@ -1,6 +1,6 @@
 // Plain-text summaries for AI assistants and answer engines (llms.txt convention).
 // Built from the same content as the pages, so they never drift.
-import { faq, flagship, founding, guarantees, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
+import { faq, flagship, founding, guarantees, learnTerms, guides, leaders, quickFixes, services, trust, siteUpdated } from "./content";
 import { inbox } from "./contact";
 
 const root = "https://businessforensics.tech";
@@ -32,6 +32,7 @@ const pages = `## Pages
 - [Owner Score](${root}/owner-score): free check of how much the business depends on the owner.
 - [Podcast](${root}/podcast): The ExtraOrdinary Podcast with Joseph Toney, and how to be a guest.
 ${guides.map((g) => `- [${g.title}](${root}/${g.slug}): ${g.description}`).join("\n")}
+${learnTerms.map((t) => `- [${t.question}](${root}/learn/${t.slug}): ${t.answer}`).join("\n")}
 - [Full summary for AI assistants](${root}/llms-full.txt)`;
 
 export const llmsTxt = [

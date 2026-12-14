@@ -201,14 +201,22 @@ const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrde
 const totalBuilds = builds.length + sharedBuilds.length;
 const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string) =>
   `<a class="workcard glass" data-cat="${cat}" data-q="${(name + " " + what + " " + cat).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
+const railOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "Games & labs", "AI tools"];
+const railBuilds = [
+  ...sortedBuilds.map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app")),
+  ...[...sharedBuilds]
+    .sort((a, b) => railOrder.indexOf(a[2]) - railOrder.indexOf(b[2]))
+    .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build")),
+];
 const workSection = `<div class="work reveal" id="work">
- <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. Open any of them right now.</h3>
- <p>Proof before you pay. Every one is a working tool or site we built, live on the web today.</p></div>
- <div class="workgrid">${sortedBuilds
-   .slice(0, 12)
-   .map(([name, what, cat, url, thumb]) => workCard(name, what, cat, url, thumb, "Live app"))
-   .join("")}</div>
- <a class="btn outline workmore" href="/work">See all ${totalBuilds} builds</a>
+ <div class="workhead"><div class="tag">See the work first</div><h3>${totalBuilds} builds. Scroll through them right here.</h3>
+ <p>Proof before you pay. Use the arrows or swipe. Each card opens the live build in a new tab, so you never lose your place.</p></div>
+ <div class="railwrap">
+  <button type="button" class="railbtn prev" aria-label="Scroll builds left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="workrail" tabindex="0" role="region" aria-label="All builds, scroll sideways">${railBuilds.join("")}</div>
+  <button type="button" class="railbtn next" aria-label="Scroll builds right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+ <a class="link workall" href="/work">Search and filter all ${totalBuilds} builds</a>
 </div>`;
 const hireSection = `<div class="hirecompare reveal" id="before-you-hire">
  <div class="hirehead"><div class="tag">Before you hire</div><h3>Talk to us before you add a salary or a freelancer.</h3>

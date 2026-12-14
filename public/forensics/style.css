@@ -406,3 +406,14 @@ a.workmore{display:inline-flex;margin-top:18px}
 .workpageof{font:600 13px/1 monospace;letter-spacing:.1em;text-transform:uppercase;color:#c6c6c8;min-width:120px;text-align:center}
 .workpage .workgrid{content-visibility:visible}
 @media (max-width:760px){.workpager{flex-wrap:nowrap;gap:8px}.workpager .btn{padding:0 12px;height:44px;font-size:14px;flex:none}.workpageof{min-width:0;font-size:11px}}
+
+.railwrap{position:relative;margin-top:6px}
+.workrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;overscroll-behavior-x:contain}
+.workrail:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+.workrail .workcard{flex:0 0 300px;scroll-snap-align:start}
+.railbtn{position:absolute;top:calc(50% - 34px);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff3a;background:#111113ee;color:#f2f2f4;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px #000a}
+.railbtn[hidden]{display:none}.railbtn:hover{border-color:var(--o);color:var(--o)}
+.railbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.railbtn.prev{left:-18px}.railbtn.next{right:-18px}
+.workall{display:inline-block;margin-top:10px;color:var(--o);font-weight:600}
+@media (max-width:760px){.railbtn{display:none!important}.workrail .workcard{flex-basis:78vw}}

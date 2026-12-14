@@ -169,7 +169,9 @@ describe("Business forensics marketing pages", () => {
   it("shows live builds as proof at the top of quick fixes", async () => {
     const home = await page("/");
     const cards = home.querySelectorAll("#quick-fixes #work .workcard");
-    expect(cards).toHaveLength(12);
+    expect(cards).toHaveLength(builds.length + sharedBuilds.length);
+    expect(home.querySelector("#work .workrail")).toBeTruthy();
+    expect(home.querySelectorAll("#work .railbtn")).toHaveLength(2);
     expect(home.querySelector('#work a[href="/work"]')).toBeTruthy();
     const work = await page("/work");
     const all = work.querySelectorAll("#work-all .workcard");

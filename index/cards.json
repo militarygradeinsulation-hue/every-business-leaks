@@ -493,5 +493,1167 @@
     "gaps": [
       "No clear 'request a bid or quote' path."
     ]
+  },
+  "manual/website": {
+    "id": "manual/website",
+    "name": "# Name",
+    "trade": "trade",
+    "website": "https://website",
+    "metro": true,
+    "checked": "2026-12-14",
+    "loadMs": 5,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/3364217697": {
+    "id": "node/3364217697",
+    "name": "Unisource Roofing",
+    "trade": "construction",
+    "website": "https://www.unisourceroofing.com/",
+    "city": "Louisville",
+    "checked": "2026-12-14",
+    "loadMs": 216,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 70,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/4131225500": {
+    "id": "node/4131225500",
+    "name": "DuAll Heating & Cooling",
+    "trade": "hvac",
+    "website": "https://www.duallheating.com/",
+    "city": "Bolingbrook",
+    "checked": "2026-12-14",
+    "loadMs": 340,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": true,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No contact form found on the homepage or contact page."
+    ]
+  },
+  "node/4165654794": {
+    "id": "node/4165654794",
+    "name": "Earl's Heating & Air Conditioning",
+    "trade": "hvac",
+    "website": "https://www.earlsheating.com/",
+    "city": "Schererville",
+    "checked": "2026-12-14",
+    "loadMs": 23,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 80,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown."
+    ]
+  },
+  "node/4558317805": {
+    "id": "node/4558317805",
+    "name": "Addit Heating & Air Conditioning",
+    "trade": "hvac",
+    "website": "https://additheating.com/",
+    "city": "Crete",
+    "checked": "2026-12-14",
+    "loadMs": 525,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 40,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/4586515441": {
+    "id": "node/4586515441",
+    "name": "Air Source 1 Heating & Air Conditioning",
+    "trade": "hvac",
+    "website": "https://as1air.com/",
+    "city": "Frankfort",
+    "checked": "2026-12-14",
+    "loadMs": 99,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/5794972539": {
+    "id": "node/5794972539",
+    "name": "All Season Inc",
+    "trade": "hvac",
+    "website": "https://allseasonheatingandcooling.com/",
+    "city": "Plymouth",
+    "checked": "2026-12-14",
+    "loadMs": 133,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/5917779305": {
+    "id": "node/5917779305",
+    "name": "SWS Roofing",
+    "trade": "roofer",
+    "website": "https://swsroofing.com/orland-park-il/",
+    "city": "Orland Park",
+    "checked": "2026-12-14",
+    "loadMs": 684,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/5971656822": {
+    "id": "node/5971656822",
+    "name": "M D Plumbing",
+    "trade": "plumber",
+    "website": "https://www.mdplumbingin.com/",
+    "city": "Seymour",
+    "checked": "2026-12-14",
+    "loadMs": 71,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/6038233654": {
+    "id": "node/6038233654",
+    "name": "Cornerstone Roofing",
+    "trade": "roofer",
+    "website": "https://cstoneroof.com/",
+    "city": "Bloomington",
+    "checked": "2026-12-14",
+    "loadMs": 1303,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/6048860090": {
+    "id": "node/6048860090",
+    "name": "Heritage Contractors",
+    "trade": "roofer",
+    "website": "https://www.heritagecontractors.net/",
+    "city": "Chicago",
+    "checked": "2026-12-14",
+    "loadMs": 29,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/6390471409": {
+    "id": "node/6390471409",
+    "name": "A1 Redi Rooter",
+    "trade": "plumber",
+    "website": "https://a1redirooter.org/",
+    "city": "Evansville",
+    "checked": "2026-12-14",
+    "loadMs": 105,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/6974103710": {
+    "id": "node/6974103710",
+    "name": "Cassady Electrical Contractors",
+    "trade": "electrician",
+    "website": "http://www.cassadyelectric.com/",
+    "city": "Bloomington",
+    "checked": "2026-12-14",
+    "loadMs": 208,
+    "checks": {
+      "reachable": false,
+      "fast": true,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 10,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/7026760694": {
+    "id": "node/7026760694",
+    "name": "HAS Services",
+    "trade": "hvac",
+    "website": "https://www.hasservs.com/",
+    "city": "Frankfort",
+    "checked": "2026-12-14",
+    "loadMs": 90,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/7590577316": {
+    "id": "node/7590577316",
+    "name": "John Deere",
+    "trade": "construction",
+    "website": "https://westsidetractorsales.com/",
+    "city": "Terre Haute",
+    "checked": "2026-12-14",
+    "loadMs": 1567,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 45,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/8004858640": {
+    "id": "node/8004858640",
+    "name": "Poplar Roofing & Construction LLC",
+    "trade": "roofer",
+    "website": "https://www.terrehauteroofingcompany.com/",
+    "checked": "2026-12-14",
+    "loadMs": 366,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/8504227875": {
+    "id": "node/8504227875",
+    "name": "Linde Welding Gas & Equipment Center",
+    "trade": "construction",
+    "website": "https://stores.lindedirect.com/in/terrehaute/industrial-supply-70617.html",
+    "city": "Terre Haute",
+    "checked": "2026-12-14",
+    "loadMs": 497,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/9006856932": {
+    "id": "node/9006856932",
+    "name": "RC Szabo Plumbing Richton Park IL",
+    "trade": "plumber",
+    "website": "https://richton-park-il.rcszaboplumbing.blog/",
+    "city": "Richton Park",
+    "checked": "2026-12-14",
+    "loadMs": 163,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/9035768316": {
+    "id": "node/9035768316",
+    "name": "LeLaren",
+    "trade": "construction",
+    "website": "https://lelarenfence.com",
+    "city": "Valparaiso",
+    "checked": "2026-12-14",
+    "loadMs": 73,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/9697403596": {
+    "id": "node/9697403596",
+    "name": "Ike's Sewer Service Inc.",
+    "trade": "plumber",
+    "website": "https://ikessewerservice.com",
+    "city": "West Lafayette",
+    "checked": "2026-12-14",
+    "loadMs": 236,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 80,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/9774267059": {
+    "id": "node/9774267059",
+    "name": "Price Electric Inc.",
+    "trade": "electrician",
+    "website": "https://price-electricinc.com",
+    "city": "Bloomington",
+    "checked": "2026-12-14",
+    "loadMs": 268,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 70,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/9956737055": {
+    "id": "node/9956737055",
+    "name": "M & J Underground, Inc.",
+    "trade": "plumber",
+    "website": "https://mjunderground.com",
+    "city": "Monee",
+    "checked": "2026-12-14",
+    "loadMs": 176,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 65,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/10024104472": {
+    "id": "node/10024104472",
+    "name": "Cornett Roofing Systems",
+    "trade": "roofer",
+    "website": "https://cornettroofing.com/",
+    "city": "Franklin",
+    "checked": "2026-12-14",
+    "loadMs": 119,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/10726109916": {
+    "id": "node/10726109916",
+    "name": "Oscar Roofing",
+    "trade": "roofer",
+    "website": "https://oscaroofing.com/",
+    "city": "Bloomington",
+    "checked": "2026-12-14",
+    "loadMs": 153,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 40,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11011835796": {
+    "id": "node/11011835796",
+    "name": "Perfection Heating, Air Conditioning & Refrigeration",
+    "trade": "hvac",
+    "website": "https://www.perfectionhvac.com",
+    "city": "Evansville",
+    "checked": "2026-12-14",
+    "loadMs": 137,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11199469905": {
+    "id": "node/11199469905",
+    "name": "Altstadt Hoffman Plumbing Services",
+    "trade": "plumber",
+    "website": "https://www.altstadtplumbing.com",
+    "city": "Evansville",
+    "checked": "2026-12-14",
+    "loadMs": 67,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": false,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 65,
+    "gaps": [
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11332524535": {
+    "id": "node/11332524535",
+    "name": "Excel Roofing and Restoration",
+    "trade": "roofer",
+    "website": "https://www.roofingexcel.com",
+    "checked": "2026-12-14",
+    "loadMs": 150,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 40,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11335450229": {
+    "id": "node/11335450229",
+    "name": "S.D. Barnes Construction Company",
+    "trade": "roofer",
+    "website": "https://www.sdbarnesconstruction.com/",
+    "city": "Greensburg",
+    "checked": "2026-12-14",
+    "loadMs": 31,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": true,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 60,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/11519022956": {
+    "id": "node/11519022956",
+    "name": "Embry's Roofing",
+    "trade": "roofer",
+    "website": "https://embrysroofing.com/",
+    "city": "Newburgh",
+    "checked": "2026-12-14",
+    "loadMs": 1091,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 80,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11524374153": {
+    "id": "node/11524374153",
+    "name": "Alamo Roofing Contractors",
+    "trade": "roofer",
+    "website": "https://alamoroofingcontractors.com/",
+    "city": "Portage",
+    "checked": "2026-12-14",
+    "loadMs": 333,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 85,
+    "gaps": [
+      "No clear 'request a bid or quote' path.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11573453987": {
+    "id": "node/11573453987",
+    "name": "Indiana Industrial Services",
+    "trade": "electrician",
+    "website": "https://www.indianaindustrial.com/",
+    "checked": "2026-12-14",
+    "loadMs": 1415,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/11625397744": {
+    "id": "node/11625397744",
+    "name": "John Deere",
+    "trade": "construction",
+    "website": "https://www.wstsusedequipment.com/lafayette.htm",
+    "city": "Lafayette",
+    "checked": "2026-12-14",
+    "loadMs": 12,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/11959387758": {
+    "id": "node/11959387758",
+    "name": "Clemens Home Solutions",
+    "trade": "roofer",
+    "website": "https://clemenshomesolutions.com",
+    "city": "Muncie",
+    "checked": "2026-12-14",
+    "loadMs": 177,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 80,
+    "gaps": [
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/12000016058": {
+    "id": "node/12000016058",
+    "name": "Huntingburg Machine Works",
+    "trade": "hvac",
+    "website": "https://www.huntingburgmachineworks.com/",
+    "city": "Huntingburg",
+    "checked": "2026-12-14",
+    "loadMs": 163,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": false,
+      "afterHours": true,
+      "instant": true,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 90,
+    "gaps": [
+      "No clear 'request a bid or quote' path."
+    ]
+  },
+  "node/12009320735": {
+    "id": "node/12009320735",
+    "name": "Buckeye Construction",
+    "trade": "roofer",
+    "website": "https://buckeyeconstructionoh.com",
+    "city": "Willshire",
+    "checked": "2026-12-14",
+    "loadMs": 857,
+    "checks": {
+      "reachable": false,
+      "fast": false,
+      "mobile": false,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": false
+    },
+    "score": 0,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "The homepage took over 3 seconds to load.",
+      "The site is not set up for phones.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/12054127615": {
+    "id": "node/12054127615",
+    "name": "The Kings Mitigator, Inc.",
+    "trade": "roofer",
+    "website": "https://www.thekingsmitigator.com",
+    "city": "Lanesville",
+    "checked": "2026-12-14",
+    "loadMs": 172,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 40,
+    "gaps": [
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/12073644668": {
+    "id": "node/12073644668",
+    "name": "Industrial Metal Fab, Inc.",
+    "trade": "metal_construction",
+    "website": "https://www.imfonline.com/",
+    "city": "South Bend",
+    "checked": "2026-12-14",
+    "loadMs": 798,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": false,
+      "proof": false,
+      "maintained": true
+    },
+    "score": 80,
+    "gaps": [
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "No reviews or testimonials on the homepage."
+    ]
+  },
+  "node/12080267634": {
+    "id": "node/12080267634",
+    "name": "Ideal Consolidated",
+    "trade": "hvac",
+    "website": "https://www.idealconsolidated.com/",
+    "city": "South Bend",
+    "checked": "2026-12-14",
+    "loadMs": 395,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": true,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 85,
+    "gaps": [
+      "No after-hours or emergency option shown.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
+  },
+  "node/12080278602": {
+    "id": "node/12080278602",
+    "name": "Imagineering Finishing Technologies",
+    "trade": "metal_construction",
+    "website": "https://iftworldwide.com/",
+    "city": "South Bend",
+    "checked": "2026-12-14",
+    "loadMs": 1026,
+    "checks": {
+      "reachable": true,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": true,
+      "form": true,
+      "bidPath": true,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": true
+    },
+    "score": 85,
+    "gaps": [
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call."
+    ]
+  },
+  "node/12081683195": {
+    "id": "node/12081683195",
+    "name": "Dudeck Roofing & Sheet Metal",
+    "trade": "roofer",
+    "website": "http://www.dudeckroofing.com/",
+    "city": "South Bend",
+    "checked": "2026-12-14",
+    "loadMs": 108,
+    "checks": {
+      "reachable": false,
+      "fast": true,
+      "mobile": true,
+      "tapToCall": false,
+      "form": false,
+      "bidPath": false,
+      "afterHours": false,
+      "instant": false,
+      "proof": true,
+      "maintained": false
+    },
+    "score": 25,
+    "gaps": [
+      "The website did not load over HTTPS.",
+      "No tap-to-call phone number, so a buyer on a phone has to copy it.",
+      "No contact form found on the homepage or contact page.",
+      "No clear 'request a bid or quote' path.",
+      "No after-hours or emergency option shown.",
+      "No booking, chat or text option for a buyer who will not call.",
+      "The copyright year is out of date, so the site may not be maintained."
+    ]
   }
 }

@@ -290,7 +290,6 @@ export const sharedBuilds = [
   ["Storyforge", "Interactive Storytelling Platform", "AI tools", "https://obsidianvibe.live/api/public/share/381t5f3h4l0f3n", "/forensics/work/ov/327.webp"],
   ["Strategic Knowledge Architect", "", "Websites & brands", "https://obsidianvibe.live/api/public/share/6m2g2z3d2u1j5w", "/forensics/work/ov/328.webp"],
   ["Super Synth Land", "2D Retro HTML5 Platformer Engine", "Games & labs", "https://obsidianvibe.live/api/public/share/0i0h6z605s6r3i", "/forensics/work/ov/329.webp"],
-  ["Sweet Blooms Calendar", "", "AI tools", "https://obsidianvibe.live/api/public/share/521w4x04041x6k", "/forensics/work/ov/330.webp"],
   ["The Cartographer of Ash", "Global Campaign", "Games & labs", "https://obsidianvibe.live/api/public/share/2m0w184n3m7026", "/forensics/work/ov/331.webp"],
   ["The Gilded Grimoire", "Dungeon Master Toolkit", "Games & labs", "https://obsidianvibe.live/api/public/share/2z5r5s3w69431e", "/forensics/work/ov/332.webp"],
   ["The Ledger Desk", "Editorial Post Creator and Study Dashboard", "Trades & operations", "https://obsidianvibe.live/api/public/share/2w1v373r574h1s", "/forensics/work/ov/333.webp"],

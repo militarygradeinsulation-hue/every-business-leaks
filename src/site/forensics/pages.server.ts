@@ -555,7 +555,7 @@ documents.set(
       .sort((a, b) => allCats.indexOf(a[2]) - allCats.indexOf(b[2]))
       .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build"))
       .join("")}</div>
- <button type="button" class="btn outline workpage-more" hidden>Show 25 more</button>
+ <div class="workpager" role="navigation" aria-label="Build pages" hidden><button type="button" class="btn outline" data-step="-1">← Previous</button><span class="workpageof" aria-live="polite"></span><button type="button" class="btn outline" data-step="1">Next →</button></div>
  <p class="worknone" hidden>No builds match. Try another word, or <a href="${calendar}" ${external}>tell us what you need</a>.</p>
  <div class="actions">${book()}<a class="btn outline" href="/#quick-fixes">See quick fixes</a></div>
 </section>

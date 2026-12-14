@@ -175,7 +175,7 @@ describe("Business forensics marketing pages", () => {
     const all = work.querySelectorAll("#work-all .workcard");
     expect(all).toHaveLength(builds.length + sharedBuilds.length);
     for (const card of all) expect(card.getAttribute("href")).toMatch(/^https:\/\//);
-    expect(work.querySelector("#work-all .workpage-more")).toBeTruthy();
+    expect(work.querySelectorAll("#work-all .workpager button")).toHaveLength(2);
     expect(work.querySelector("a.totop[href='#home']")).toBeTruthy();
     for (const [, , , , thumb] of sharedBuilds) expect(existsSync("public" + thumb)).toBe(true);
     for (const card of cards) {

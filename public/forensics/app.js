@@ -95,7 +95,7 @@ function calculator(){
   }
   const i=estimates.findIndex(g=>location.hash==='#'+g.area.toLowerCase())
   if(i<0)return
-  $('#calculator-panel').open=true
+  const panel=$('#calculator-panel');if(panel)panel.open=true
   select(i)
   $('#method').scrollIntoView({behavior:'instant'})
  }
@@ -119,8 +119,8 @@ function calculator(){
  restore()
  window.addEventListener('hashchange',restore)
 }
+if($('#inputs'))calculator()
 if(home){
- calculator()
  const reader=$('#reader')
  $('[data-read]').onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return

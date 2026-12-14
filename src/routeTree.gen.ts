@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
-import { Route as FixesRouteImport } from './routes/fixes'
+import { Route as LeakLedgerRouteImport } from './routes/leak-ledger'
+import { Route as LeakWatchRouteImport } from './routes/leak-watch'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MarginLeakAuditRouteImport } from './routes/margin-leak-audit'
@@ -23,9 +25,23 @@ import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as FixesIndexRouteImport } from './routes/fixes.index'
+import { Route as FixesBidClockRouteImport } from './routes/fixes.bid-clock'
+import { Route as FixesCallCatcherRouteImport } from './routes/fixes.call-catcher'
+import { Route as FixesChangeOrderCatcherRouteImport } from './routes/fixes.change-order-catcher'
+import { Route as FixesDoubleEntryDetectorRouteImport } from './routes/fixes.double-entry-detector'
+import { Route as FixesHandoffGuardRouteImport } from './routes/fixes.handoff-guard'
+import { Route as FixesLaborLeakRouteImport } from './routes/fixes.labor-leak'
+import { Route as FixesMarginShieldRouteImport } from './routes/fixes.margin-shield'
+import { Route as FixesOwnerOffloadRouteImport } from './routes/fixes.owner-offload'
+import { Route as FixesPaymentWatchRouteImport } from './routes/fixes.payment-watch'
+import { Route as FixesQuoteGuardianRouteImport } from './routes/fixes.quote-guardian'
+import { Route as FixesRevenueTraceRouteImport } from './routes/fixes.revenue-trace'
+import { Route as FixesStackCutRouteImport } from './routes/fixes.stack-cut'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesElectricalRouteImport } from './routes/industries.electrical'
 import { Route as IndustriesFireProtectionRouteImport } from './routes/industries.fire-protection'
@@ -68,14 +84,24 @@ const ArchiveRoute = ArchiveRouteImport.update({
   path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculatorRoute = CalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
   id: '/duplicate-data-entry-cost',
   path: '/duplicate-data-entry-cost',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FixesRoute = FixesRouteImport.update({
-  id: '/fixes',
-  path: '/fixes',
+const LeakLedgerRoute = LeakLedgerRouteImport.update({
+  id: '/leak-ledger',
+  path: '/leak-ledger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeakWatchRoute = LeakWatchRouteImport.update({
+  id: '/leak-watch',
+  path: '/leak-watch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
@@ -123,6 +149,11 @@ const SampleAuditRoute = SampleAuditRouteImport.update({
   path: '/sample-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -136,6 +167,72 @@ const WorkRoute = WorkRouteImport.update({
 const AdminSeoRoute = AdminSeoRouteImport.update({
   id: '/admin/seo',
   path: '/admin/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesIndexRoute = FixesIndexRouteImport.update({
+  id: '/fixes/',
+  path: '/fixes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesBidClockRoute = FixesBidClockRouteImport.update({
+  id: '/fixes/bid-clock',
+  path: '/fixes/bid-clock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesCallCatcherRoute = FixesCallCatcherRouteImport.update({
+  id: '/fixes/call-catcher',
+  path: '/fixes/call-catcher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesChangeOrderCatcherRoute = FixesChangeOrderCatcherRouteImport.update({
+  id: '/fixes/change-order-catcher',
+  path: '/fixes/change-order-catcher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesDoubleEntryDetectorRoute =
+  FixesDoubleEntryDetectorRouteImport.update({
+    id: '/fixes/double-entry-detector',
+    path: '/fixes/double-entry-detector',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FixesHandoffGuardRoute = FixesHandoffGuardRouteImport.update({
+  id: '/fixes/handoff-guard',
+  path: '/fixes/handoff-guard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesLaborLeakRoute = FixesLaborLeakRouteImport.update({
+  id: '/fixes/labor-leak',
+  path: '/fixes/labor-leak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesMarginShieldRoute = FixesMarginShieldRouteImport.update({
+  id: '/fixes/margin-shield',
+  path: '/fixes/margin-shield',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesOwnerOffloadRoute = FixesOwnerOffloadRouteImport.update({
+  id: '/fixes/owner-offload',
+  path: '/fixes/owner-offload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesPaymentWatchRoute = FixesPaymentWatchRouteImport.update({
+  id: '/fixes/payment-watch',
+  path: '/fixes/payment-watch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesQuoteGuardianRoute = FixesQuoteGuardianRouteImport.update({
+  id: '/fixes/quote-guardian',
+  path: '/fixes/quote-guardian',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesRevenueTraceRoute = FixesRevenueTraceRouteImport.update({
+  id: '/fixes/revenue-trace',
+  path: '/fixes/revenue-trace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FixesStackCutRoute = FixesStackCutRouteImport.update({
+  id: '/fixes/stack-cut',
+  path: '/fixes/stack-cut',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
@@ -282,8 +379,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
+  '/calculator': typeof CalculatorRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
-  '/fixes': typeof FixesRoute
+  '/leak-ledger': typeof LeakLedgerRoute
+  '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -293,9 +392,22 @@ export interface FileRoutesByFullPath {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/fixes/bid-clock': typeof FixesBidClockRoute
+  '/fixes/call-catcher': typeof FixesCallCatcherRoute
+  '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
+  '/fixes/double-entry-detector': typeof FixesDoubleEntryDetectorRoute
+  '/fixes/handoff-guard': typeof FixesHandoffGuardRoute
+  '/fixes/labor-leak': typeof FixesLaborLeakRoute
+  '/fixes/margin-shield': typeof FixesMarginShieldRoute
+  '/fixes/owner-offload': typeof FixesOwnerOffloadRoute
+  '/fixes/payment-watch': typeof FixesPaymentWatchRoute
+  '/fixes/quote-guardian': typeof FixesQuoteGuardianRoute
+  '/fixes/revenue-trace': typeof FixesRevenueTraceRoute
+  '/fixes/stack-cut': typeof FixesStackCutRoute
   '/industries/electrical': typeof IndustriesElectricalRoute
   '/industries/fire-protection': typeof IndustriesFireProtectionRoute
   '/industries/hvac': typeof IndustriesHvacRoute
@@ -319,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -327,8 +440,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
+  '/calculator': typeof CalculatorRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
-  '/fixes': typeof FixesRoute
+  '/leak-ledger': typeof LeakLedgerRoute
+  '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -338,9 +453,22 @@ export interface FileRoutesByTo {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/fixes/bid-clock': typeof FixesBidClockRoute
+  '/fixes/call-catcher': typeof FixesCallCatcherRoute
+  '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
+  '/fixes/double-entry-detector': typeof FixesDoubleEntryDetectorRoute
+  '/fixes/handoff-guard': typeof FixesHandoffGuardRoute
+  '/fixes/labor-leak': typeof FixesLaborLeakRoute
+  '/fixes/margin-shield': typeof FixesMarginShieldRoute
+  '/fixes/owner-offload': typeof FixesOwnerOffloadRoute
+  '/fixes/payment-watch': typeof FixesPaymentWatchRoute
+  '/fixes/quote-guardian': typeof FixesQuoteGuardianRoute
+  '/fixes/revenue-trace': typeof FixesRevenueTraceRoute
+  '/fixes/stack-cut': typeof FixesStackCutRoute
   '/industries/electrical': typeof IndustriesElectricalRoute
   '/industries/fire-protection': typeof IndustriesFireProtectionRoute
   '/industries/hvac': typeof IndustriesHvacRoute
@@ -364,6 +492,7 @@ export interface FileRoutesByTo {
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/fixes': typeof FixesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/learn': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -373,8 +502,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
+  '/calculator': typeof CalculatorRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
-  '/fixes': typeof FixesRoute
+  '/leak-ledger': typeof LeakLedgerRoute
+  '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/margin-leak-audit': typeof MarginLeakAuditRoute
@@ -384,9 +515,22 @@ export interface FileRoutesById {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/fixes/bid-clock': typeof FixesBidClockRoute
+  '/fixes/call-catcher': typeof FixesCallCatcherRoute
+  '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
+  '/fixes/double-entry-detector': typeof FixesDoubleEntryDetectorRoute
+  '/fixes/handoff-guard': typeof FixesHandoffGuardRoute
+  '/fixes/labor-leak': typeof FixesLaborLeakRoute
+  '/fixes/margin-shield': typeof FixesMarginShieldRoute
+  '/fixes/owner-offload': typeof FixesOwnerOffloadRoute
+  '/fixes/payment-watch': typeof FixesPaymentWatchRoute
+  '/fixes/quote-guardian': typeof FixesQuoteGuardianRoute
+  '/fixes/revenue-trace': typeof FixesRevenueTraceRoute
+  '/fixes/stack-cut': typeof FixesStackCutRoute
   '/industries/electrical': typeof IndustriesElectricalRoute
   '/industries/fire-protection': typeof IndustriesFireProtectionRoute
   '/industries/hvac': typeof IndustriesHvacRoute
@@ -410,6 +554,7 @@ export interface FileRoutesById {
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
+  '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -420,8 +565,10 @@ export interface FileRouteTypes {
     | '/'
     | '/ad-spend-to-invoices'
     | '/archive'
+    | '/calculator'
     | '/duplicate-data-entry-cost'
-    | '/fixes'
+    | '/leak-ledger'
+    | '/leak-watch'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -431,9 +578,22 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/security'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/fixes/bid-clock'
+    | '/fixes/call-catcher'
+    | '/fixes/change-order-catcher'
+    | '/fixes/double-entry-detector'
+    | '/fixes/handoff-guard'
+    | '/fixes/labor-leak'
+    | '/fixes/margin-shield'
+    | '/fixes/owner-offload'
+    | '/fixes/payment-watch'
+    | '/fixes/quote-guardian'
+    | '/fixes/revenue-trace'
+    | '/fixes/stack-cut'
     | '/industries/electrical'
     | '/industries/fire-protection'
     | '/industries/hvac'
@@ -457,6 +617,7 @@ export interface FileRouteTypes {
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/fixes/'
     | '/industries/'
     | '/learn/'
     | '/lovable/email/transactional/preview'
@@ -465,8 +626,10 @@ export interface FileRouteTypes {
     | '/'
     | '/ad-spend-to-invoices'
     | '/archive'
+    | '/calculator'
     | '/duplicate-data-entry-cost'
-    | '/fixes'
+    | '/leak-ledger'
+    | '/leak-watch'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -476,9 +639,22 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/security'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/fixes/bid-clock'
+    | '/fixes/call-catcher'
+    | '/fixes/change-order-catcher'
+    | '/fixes/double-entry-detector'
+    | '/fixes/handoff-guard'
+    | '/fixes/labor-leak'
+    | '/fixes/margin-shield'
+    | '/fixes/owner-offload'
+    | '/fixes/payment-watch'
+    | '/fixes/quote-guardian'
+    | '/fixes/revenue-trace'
+    | '/fixes/stack-cut'
     | '/industries/electrical'
     | '/industries/fire-protection'
     | '/industries/hvac'
@@ -502,6 +678,7 @@ export interface FileRouteTypes {
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/fixes'
     | '/industries'
     | '/learn'
     | '/lovable/email/transactional/preview'
@@ -510,8 +687,10 @@ export interface FileRouteTypes {
     | '/'
     | '/ad-spend-to-invoices'
     | '/archive'
+    | '/calculator'
     | '/duplicate-data-entry-cost'
-    | '/fixes'
+    | '/leak-ledger'
+    | '/leak-watch'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/margin-leak-audit'
@@ -521,9 +700,22 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/security'
     | '/sitemap.xml'
     | '/work'
     | '/admin/seo'
+    | '/fixes/bid-clock'
+    | '/fixes/call-catcher'
+    | '/fixes/change-order-catcher'
+    | '/fixes/double-entry-detector'
+    | '/fixes/handoff-guard'
+    | '/fixes/labor-leak'
+    | '/fixes/margin-shield'
+    | '/fixes/owner-offload'
+    | '/fixes/payment-watch'
+    | '/fixes/quote-guardian'
+    | '/fixes/revenue-trace'
+    | '/fixes/stack-cut'
     | '/industries/electrical'
     | '/industries/fire-protection'
     | '/industries/hvac'
@@ -547,6 +739,7 @@ export interface FileRouteTypes {
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
     | '/mindprint/$slug'
+    | '/fixes/'
     | '/industries/'
     | '/learn/'
     | '/lovable/email/transactional/preview'
@@ -556,8 +749,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
+  CalculatorRoute: typeof CalculatorRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
-  FixesRoute: typeof FixesRoute
+  LeakLedgerRoute: typeof LeakLedgerRoute
+  LeakWatchRoute: typeof LeakWatchRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MarginLeakAuditRoute: typeof MarginLeakAuditRoute
@@ -567,9 +762,22 @@ export interface RootRouteChildren {
   PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
   SampleAuditRoute: typeof SampleAuditRoute
+  SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
+  FixesBidClockRoute: typeof FixesBidClockRoute
+  FixesCallCatcherRoute: typeof FixesCallCatcherRoute
+  FixesChangeOrderCatcherRoute: typeof FixesChangeOrderCatcherRoute
+  FixesDoubleEntryDetectorRoute: typeof FixesDoubleEntryDetectorRoute
+  FixesHandoffGuardRoute: typeof FixesHandoffGuardRoute
+  FixesLaborLeakRoute: typeof FixesLaborLeakRoute
+  FixesMarginShieldRoute: typeof FixesMarginShieldRoute
+  FixesOwnerOffloadRoute: typeof FixesOwnerOffloadRoute
+  FixesPaymentWatchRoute: typeof FixesPaymentWatchRoute
+  FixesQuoteGuardianRoute: typeof FixesQuoteGuardianRoute
+  FixesRevenueTraceRoute: typeof FixesRevenueTraceRoute
+  FixesStackCutRoute: typeof FixesStackCutRoute
   IndustriesElectricalRoute: typeof IndustriesElectricalRoute
   IndustriesFireProtectionRoute: typeof IndustriesFireProtectionRoute
   IndustriesHvacRoute: typeof IndustriesHvacRoute
@@ -593,6 +801,7 @@ export interface RootRouteChildren {
   LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
   LearnUnbilledChangeOrdersRoute: typeof LearnUnbilledChangeOrdersRoute
   MindprintSlugRoute: typeof MindprintSlugRoute
+  FixesIndexRoute: typeof FixesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -621,6 +830,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calculator': {
+      id: '/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/duplicate-data-entry-cost': {
       id: '/duplicate-data-entry-cost'
       path: '/duplicate-data-entry-cost'
@@ -628,11 +844,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DuplicateDataEntryCostRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fixes': {
-      id: '/fixes'
-      path: '/fixes'
-      fullPath: '/fixes'
-      preLoaderRoute: typeof FixesRouteImport
+    '/leak-ledger': {
+      id: '/leak-ledger'
+      path: '/leak-ledger'
+      fullPath: '/leak-ledger'
+      preLoaderRoute: typeof LeakLedgerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leak-watch': {
+      id: '/leak-watch'
+      path: '/leak-watch'
+      fullPath: '/leak-watch'
+      preLoaderRoute: typeof LeakWatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms-full.txt': {
@@ -698,6 +921,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SampleAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -717,6 +947,97 @@ declare module '@tanstack/react-router' {
       path: '/admin/seo'
       fullPath: '/admin/seo'
       preLoaderRoute: typeof AdminSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/': {
+      id: '/fixes/'
+      path: '/fixes'
+      fullPath: '/fixes/'
+      preLoaderRoute: typeof FixesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/bid-clock': {
+      id: '/fixes/bid-clock'
+      path: '/fixes/bid-clock'
+      fullPath: '/fixes/bid-clock'
+      preLoaderRoute: typeof FixesBidClockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/call-catcher': {
+      id: '/fixes/call-catcher'
+      path: '/fixes/call-catcher'
+      fullPath: '/fixes/call-catcher'
+      preLoaderRoute: typeof FixesCallCatcherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/change-order-catcher': {
+      id: '/fixes/change-order-catcher'
+      path: '/fixes/change-order-catcher'
+      fullPath: '/fixes/change-order-catcher'
+      preLoaderRoute: typeof FixesChangeOrderCatcherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/double-entry-detector': {
+      id: '/fixes/double-entry-detector'
+      path: '/fixes/double-entry-detector'
+      fullPath: '/fixes/double-entry-detector'
+      preLoaderRoute: typeof FixesDoubleEntryDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/handoff-guard': {
+      id: '/fixes/handoff-guard'
+      path: '/fixes/handoff-guard'
+      fullPath: '/fixes/handoff-guard'
+      preLoaderRoute: typeof FixesHandoffGuardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/labor-leak': {
+      id: '/fixes/labor-leak'
+      path: '/fixes/labor-leak'
+      fullPath: '/fixes/labor-leak'
+      preLoaderRoute: typeof FixesLaborLeakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/margin-shield': {
+      id: '/fixes/margin-shield'
+      path: '/fixes/margin-shield'
+      fullPath: '/fixes/margin-shield'
+      preLoaderRoute: typeof FixesMarginShieldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/owner-offload': {
+      id: '/fixes/owner-offload'
+      path: '/fixes/owner-offload'
+      fullPath: '/fixes/owner-offload'
+      preLoaderRoute: typeof FixesOwnerOffloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/payment-watch': {
+      id: '/fixes/payment-watch'
+      path: '/fixes/payment-watch'
+      fullPath: '/fixes/payment-watch'
+      preLoaderRoute: typeof FixesPaymentWatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/quote-guardian': {
+      id: '/fixes/quote-guardian'
+      path: '/fixes/quote-guardian'
+      fullPath: '/fixes/quote-guardian'
+      preLoaderRoute: typeof FixesQuoteGuardianRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/revenue-trace': {
+      id: '/fixes/revenue-trace'
+      path: '/fixes/revenue-trace'
+      fullPath: '/fixes/revenue-trace'
+      preLoaderRoute: typeof FixesRevenueTraceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fixes/stack-cut': {
+      id: '/fixes/stack-cut'
+      path: '/fixes/stack-cut'
+      fullPath: '/fixes/stack-cut'
+      preLoaderRoute: typeof FixesStackCutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/': {
@@ -908,8 +1229,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
+  CalculatorRoute: CalculatorRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
-  FixesRoute: FixesRoute,
+  LeakLedgerRoute: LeakLedgerRoute,
+  LeakWatchRoute: LeakWatchRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MarginLeakAuditRoute: MarginLeakAuditRoute,
@@ -919,9 +1242,22 @@ const rootRouteChildren: RootRouteChildren = {
   PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
   SampleAuditRoute: SampleAuditRoute,
+  SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
+  FixesBidClockRoute: FixesBidClockRoute,
+  FixesCallCatcherRoute: FixesCallCatcherRoute,
+  FixesChangeOrderCatcherRoute: FixesChangeOrderCatcherRoute,
+  FixesDoubleEntryDetectorRoute: FixesDoubleEntryDetectorRoute,
+  FixesHandoffGuardRoute: FixesHandoffGuardRoute,
+  FixesLaborLeakRoute: FixesLaborLeakRoute,
+  FixesMarginShieldRoute: FixesMarginShieldRoute,
+  FixesOwnerOffloadRoute: FixesOwnerOffloadRoute,
+  FixesPaymentWatchRoute: FixesPaymentWatchRoute,
+  FixesQuoteGuardianRoute: FixesQuoteGuardianRoute,
+  FixesRevenueTraceRoute: FixesRevenueTraceRoute,
+  FixesStackCutRoute: FixesStackCutRoute,
   IndustriesElectricalRoute: IndustriesElectricalRoute,
   IndustriesFireProtectionRoute: IndustriesFireProtectionRoute,
   IndustriesHvacRoute: IndustriesHvacRoute,
@@ -947,6 +1283,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
   LearnUnbilledChangeOrdersRoute: LearnUnbilledChangeOrdersRoute,
   MindprintSlugRoute: MindprintSlugRoute,
+  FixesIndexRoute: FixesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

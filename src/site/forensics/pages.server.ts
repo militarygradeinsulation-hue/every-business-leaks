@@ -7,6 +7,7 @@ import { guestMailto, inbox as email } from "./contact";
 const root = "https://businessforensics.tech/";
 const showUrl = "https://www.youtube.com/@BusinessForensicArchitect";
 const linkedin = "https://www.linkedin.com/in/thejosephtoney";
+const googleProfile = "https://maps.google.com/?cid=9951649666115871135";
 const phone = "+13173762110";
 const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
 const external = 'target="_blank" rel="noopener"';
@@ -73,7 +74,8 @@ const org = {
   employee: leaders.map((l) => ({ "@id": l.name === person ? root + "#founder" : leaderId(l.name) })),
   knowsAbout: topics,
   award: "Lovable Expert Partner 2026",
-  sameAs: [showUrl, linkedin],
+  hasMap: googleProfile,
+  sameAs: [googleProfile, showUrl, linkedin],
   description:
     "Veteran owned business forensics and systems company for commercial trade contractors. Aetheris finds where bids, spend and field work leak. It proves the loss with the company's own records. Then it builds AI and automation fixes with guaranteed targets.",
 };
@@ -154,7 +156,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/#method">Calculator</a><a href="/#reports">Reports</a><a href="/#services">Pricing</a><a href="/#quick-fixes">Quick fixes</a><a href="/work">Our work</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;

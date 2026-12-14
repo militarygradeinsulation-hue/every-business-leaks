@@ -14,6 +14,7 @@ const intro = `# Aetheris Technology
 - Book a free 20-minute call: https://cal.com/aetheristechnology/dean-network-meeting
 - Email: ${inbox}
 - Phone: +1 (317) 376-2110
+- Google Business Profile: https://maps.google.com/?cid=9951649666115871135
 - Last updated: ${siteUpdated}`;
 
 const pages = `## Pages

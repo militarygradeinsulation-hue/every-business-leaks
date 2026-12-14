@@ -335,6 +335,7 @@ const howSection = `<section id="how" class="wrap how scene">
   <li class="glass"><span class="hownum">3</span><h3>We fix it</h3><p>We build the fix with your team. Each fix has a target. If we miss it, you get your money back.</p></li>
  </ol>
  <div class="howfoot">${book()}<a class="link" href="#quick-fixes">See fixes and prices</a></div>
+ <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
  <p class="define"><strong>Chaos Theory Forensics:</strong> a small break in one handoff grows into a large loss downstream. We find the first break.</p>
 </section>`;
 const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
@@ -364,13 +365,6 @@ const quickFixSection = `<section id="quick-fixes" class="wrap chapter scene">
  <a class="btn" href="#quick-fixes">See quick fixes</a>
 </aside>`;
 
-const trustSection = `<section id="trust" class="wrap scene trust">
- <div class="tag">Why owners trust Aetheris</div>
- <div class="trustgrid">
-  <div class="trustcol reveal"><h2>We know the work.</h2><ul>${trust.competence.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul><div class="partnerline"><img src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"><span>We build and fix systems on Lovable.</span></div></div>
-  <div class="trustcol reveal"><h2>We are on your side.</h2><ul>${trust.warmth.map(([h, p]) => `<li><strong>${h}</strong><span>${p}</span></li>`).join("")}</ul></div>
- </div>
-</section>`;
 const guaranteeSection = `<section id="guarantee" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Our guarantee</div><h2>You do not carry<br><em>the risk.</em></h2></div>
  <p>We put our fee behind our work. You see money you are losing on day one. Every promise has a number and a clock, and logs settle every claim. If we miss, you get your money back.</p></div>
@@ -403,7 +397,6 @@ const homepage =
   header +
   `
 ${howSection}
-${trustSection}
 <section id="method" class="wrap split scene">
  <div class="copy reveal">
   <div class="tag">How business forensics works</div>

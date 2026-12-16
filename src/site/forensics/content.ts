@@ -474,7 +474,7 @@ export const leaders = [
     role: "Chief Operating Officer",
     photo: "/forensics/leader-braden.webp",
     alt: "Braden Roberts with his wife and baby on a farm wagon ride",
-    bio: "Runs scheduling, delivery and every system build, so each fix ships on time and does what we promised.",
+    bio: "Coordinates audit delivery, training sessions and advisory engagements.",
     linkedin: "https://www.linkedin.com/in/braden-roberts-5515563a6/",
   },
   {
@@ -482,7 +482,7 @@ export const leaders = [
     role: "Chief of Sales",
     photo: "/forensics/leader-dean.webp",
     alt: "Dean Young, far right, out with friends",
-    bio: "Leads sales and the first conversation with every owner. Straight answers, no pitch.",
+    bio: "Helps owners choose the right audit or training engagement. Straight answers, no pitch.",
     linkedin: "https://www.linkedin.com/in/-deanyoung/",
   },
   {

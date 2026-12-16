@@ -1,3 +1,5 @@
+import { advisoryFaq } from "./advisory";
+
 export const guides = [
   {
     area: "Sales",
@@ -181,76 +183,7 @@ export const reports = [
     alt: "Sunset reflected on a glass office tower",
   },
 ] as const;
-export const faq = [
-  [
-    "What is Find, Fix, Watch?",
-    "It is how Aetheris works. Find: the Margin Leak Audit traces one area of your business through your records and shows where money leaves. Fix: a named Leak Fix corrects the cause at a fixed price. Watch: Leak Watch checks your records on a schedule so the leak does not come back. You can start at any step. If you already know the problem, you can buy the fix without an audit.",
-  ],
-  [
-    "What is Leak Watch?",
-    "Leak Watch is a monthly plan from $1,500. After a fix, we check your records on a schedule and compare jobs, invoices, purchases and payments. When two records disagree, you get one short alert with the record, the amount and who needs to act. A person on our team reviews each alert first. Leak Watch is in a pilot with our founding contractors.",
-  ],
-  [
-    "What is business forensics?",
-    "Business forensics traces a job, sale or customer request through the records and people involved. Aetheris compares what should happen with what actually happened. We identify where the process broke, estimate the impact and recommend a fix.",
-  ],
-  [
-    "What happens on the free call?",
-    "Bring one example of work that stalled. In 20 minutes, we walk through what happened and find the records that can explain it. Then we suggest a first check. You decide whether to go further.",
-  ],
-  [
-    "What does the Margin Leak Audit cost?",
-    "The Margin Leak Audit costs $2,500 for one business area. We suggest you start with one area. Three areas cost $7,500. Five founding contractors can apply for the $1,250 rate for one area. You get written findings, a process map, a cost model, a priority fix list and a 90 day plan in 10 business days. The audit fee guarantee counts only verified unbilled work and avoidable costs you already paid.",
-  ],
-  [
-    "What does the audit guarantee cover?",
-    "We add up the annual losses we can trace to your own records: work you did but never billed, and avoidable costs you already paid, such as idle software or duplicate entry. If that total is less than three times the audit fee, we refund the fee. Possible sales and the estimated value of your time are shown in the report but do not count toward the threshold. The threshold is $7,500 for a standard audit and $3,750 for a founding audit. We cannot guarantee how much you will collect.",
-  ],
-  [
-    "Do I need to share private records?",
-    "You can describe the problem on the first call without sharing customer names, passwords or private files. For an assessment, we agree on which records to review. Before you share files, agree with us on who can see them, how to transfer them and when to delete them. We need your approval to publish a case study.",
-  ],
-  [
-    "Can my team use the plan on its own?",
-    "Yes. You keep the report and the action plan. Your team can use them directly. If you want help, Aetheris can build and test one change before you invest in a wider rollout.",
-  ],
-  [
-    "How reliable are the dollar estimates?",
-    "They depend on the information available and the assumptions in the model. The calculator gives you a starting point. To confirm a change, compare actual sales, hours or expenses before and after the fix.",
-  ],
-  [
-    "Should I hire someone or buy new software first?",
-    "Talk to us first. Many owners already pay for tools that can do the job, or plan a hire that a simple system can cover. We check what your current tools and team can do. Then you buy or hire only what you still need. The first call and the first scan are free.",
-  ],
-  [
-    "Who is Aetheris for?",
-    "Aetheris is built for commercial trade contractors that do $5M to $50M a year. That includes mechanical, HVAC, electrical, roofing, plumbing and fire protection. We also work with other established businesses that lose time, leads or money between the office and the field.",
-  ],
-  [
-    "How is Aetheris different from a marketing agency or a consultant?",
-    "An agency sells more leads. A consultant sells advice. Aetheris finds where your company loses work and money, proves it with your own records and then builds the fix. Each fix has a target and a refund if we miss it.",
-  ],
-  [
-    "Can I hire Aetheris for one small job?",
-    "Yes. Quick fixes are fixed-price jobs with no contract, from $495. Examples are a missed-call text-back, a software stack audit, quote follow-up automation and analytics reports. Each one lists its price and its target.",
-  ],
-  [
-    "What is an owner bottleneck?",
-    "An owner bottleneck is when decisions, approvals and customer calls must go through the owner before work can continue. Jobs wait, and the owner cannot step away. We set approval limits and route requests so only the decisions that need the owner reach the owner.",
-  ],
-  [
-    "What is subscription tax?",
-    "Subscription tax is the money you pay each month for software your team does not use. It also covers tools your team works around with spreadsheets. A software stack audit lists each tool, who uses it and what to keep, cut or fix.",
-  ],
-  [
-    "Is Aetheris veteran owned?",
-    "Yes. Joseph Toney, a Marine Corps veteran, founded Aetheris. He built and sold two contracting companies before Aetheris. The company is in Noblesville, Indiana, and serves contractors across the United States.",
-  ],
-  [
-    "How fast will I see results?",
-    "We show you a documented dollar amount on the first business day after we receive all the required records. The full audit takes 10 business days. We measure most system changes over 90 days.",
-  ],
-] as const;
+export const faq = advisoryFaq;
 
 // The refund threshold follows the audit fee the contractor actually pays.
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
@@ -340,7 +273,7 @@ export const demo = {
 } as const;
 
 // Date of the last content review. Used for sitemap lastmod and article dateModified.
-export const siteUpdated = "2026-12-13";
+export const siteUpdated = "2026-12-16";
 
 // Fixed-scope work a buyer can order without a contract, grouped by the three
 // problems owners name most. Each item: [name, description, price, kind, guaranteed target].
@@ -437,7 +370,7 @@ export const trust = {
   warmth: [
     ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],
     ["We show our work", "Each number comes with the records behind it, so you can check it yourself."],
-    ["No contract on quick fixes", "Pay for one piece of work. Stop whenever you want."],
+    ["Your team owns the work", "We teach your team to run its own tools."],
     ["Plain answers", "We talk in jobs, quotes and crews, not jargon."],
   ],
 } as const;
@@ -687,7 +620,7 @@ export const learnTerms = [
     measure: "Pick 20 recent jobs. For each job, compare what should have happened with what the records show. Count the breaks, then multiply each break by its cost.",
     example: "Our published Golden Report for Stay Dry Roofing priced 12 leaks at an estimated $865,835 to $1,862,291 a year.",
     source: "/golden-reports/stay-dry-roofing.pdf",
-    fix: ["The Margin Leak Audit", "/#audit"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },
   {
     slug: "revenue-leakage",
@@ -698,7 +631,7 @@ export const learnTerms = [
     measure: "Review the last 12 months of signed work, invoices and paid expenses. Report verified unbilled work and avoidable paid costs separately. Estimate possible sales separately; do not include them in verified losses.",
     example: "The Stay Dry Roofing report estimates $505,600 to $1,267,200 in potential annual sales at risk from missed inquiries. Check the actual reply log before using a sales estimate.",
     source: "/golden-reports/stay-dry-roofing.pdf",
-    fix: ["The Margin Leak Audit", "/#audit"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },
   {
     slug: "unbilled-change-orders",
@@ -709,7 +642,7 @@ export const learnTerms = [
     measure: "Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.",
     example: "Example math: 14 unmatched change orders × $3,100 average = $43,400 a year.",
     source: "",
-    fix: ["Broken handoff fixes", "/#broken-handoffs"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },
   {
     slug: "subscription-tax",
@@ -720,7 +653,7 @@ export const learnTerms = [
     measure: "List every subscription. For each one, count paid seats and log-ins in the last 90 days. Check paid invoices for the cost of unused seats and idle tools. Use renewal terms to estimate future savings separately.",
     example: "Example math: 41 unused seats and 3 idle tools at typical prices = about $28,600 a year.",
     source: "",
-    fix: ["Stack Cut, $950", "/#subscription-tax"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },
   {
     slug: "owner-bottleneck",
@@ -742,14 +675,14 @@ export const learnTerms = [
     measure: "Take the timestamps from your call log and bid inbox. Count requests with no reply within 48 hours. Multiply that count by your average contract value, your win rate and your gross margin.",
     example: "The Stay Dry Roofing review found no response time promise on the public pages. Check actual reply times in the inbox.",
     source: "/golden-reports/stay-dry-roofing.pdf",
-    fix: ["Missed-Call Scan, $950", "/#broken-handoffs"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },
-  {"slug":"busy-but-not-profitable","term":"Low profit despite high revenue","question":"Why is my contracting business busy but not profitable?","answer":"A full schedule does not guarantee a profit. Jobs can lose margin when labor costs exceed estimates, approved extra work goes unbilled, or the office pays for work that adds no value.","signs":["Revenue rises while gross margin falls.","Actual labor hours exceed the estimate.","Completed jobs still have open change orders."],"measure":"Select completed jobs. Subtract actual direct costs from invoiced revenue for each job. Compare that margin with the estimate. Reconcile signed extra work with invoice lines. Check paid expenses separately.","example":"Fictional example: a $40,000 job with $36,000 in direct costs earns $4,000 gross profit, or 10%. If the estimate assumed $30,000 in direct costs, the gross profit gap is $6,000. Trace the gap before assigning a cause.","source":"","fix":["Margin Leak Audit","/margin-leak-audit"]},
-  {"slug":"find-business-money-leaks","term":"Business money leaks","question":"How do I find where my business is losing money?","answer":"Trace completed jobs from the first request to the final payment. Compare signed work with invoices, paid expenses with actual use, and timecards with the work performed. Separate verified losses from possible sales.","signs":["No one checks signed tickets against invoices.","Software renews without an access review.","The same information is entered in two systems."],"measure":"Review the last 12 months of records. Add verified completed work not billed and verified avoidable costs already paid. Remove duplicate findings. Report possible sales, owner time and future savings separately.","example":"The fictional Ridgeway Mechanical sample has $750 of unbilled work and $1,940 of paid costs in May. The total is $2,690 for that month, not an annual total.","source":"/sample-audit","fix":["Margin Leak Audit","/margin-leak-audit"]},
-  {"slug":"business-audit-cost","term":"Business audit cost","question":"How much does a business process audit cost?","answer":"Aetheris charges $2,500 to audit one business area. Five eligible founding contractors can apply for a $1,250 rate. The audit takes 10 business days after kickoff requirements are met. Implementation is separate.","signs":["You need a fixed price before work starts.","You need evidence from your own records.","You want to decide which fix to fund first."],"measure":"Compare the audit fee with verified annual losses. Aetheris refunds the audit fee if qualifying verified losses are below three times the fee, subject to the published terms. Possible sales and estimated owner time do not count.","example":"The standard refund threshold is $7,500. The founding threshold is $3,750. The audit does not guarantee that you will collect the amounts found.","source":"","fix":["Full audit scope and price","/margin-leak-audit"]},
+  {"slug":"busy-but-not-profitable","term":"Low profit despite high revenue","question":"Why is my contracting business busy but not profitable?","answer":"A full schedule does not guarantee a profit. Jobs can lose margin when labor costs exceed estimates, approved extra work goes unbilled, or the office pays for work that adds no value.","signs":["Revenue rises while gross margin falls.","Actual labor hours exceed the estimate.","Completed jobs still have open change orders."],"measure":"Select completed jobs. Subtract actual direct costs from invoiced revenue for each job. Compare that margin with the estimate. Reconcile signed extra work with invoice lines. Check paid expenses separately.","example":"Fictional example: a $40,000 job with $36,000 in direct costs earns $4,000 gross profit, or 10%. If the estimate assumed $30,000 in direct costs, the gross profit gap is $6,000. Trace the gap before assigning a cause.","source":"","fix":["AI Business Audit","/margin-leak-audit"]},
+  {"slug":"find-business-money-leaks","term":"Business money leaks","question":"How do I find where my business is losing money?","answer":"Trace completed jobs from the first request to the final payment. Compare signed work with invoices, paid expenses with actual use, and timecards with the work performed. Separate verified losses from possible sales.","signs":["No one checks signed tickets against invoices.","Software renews without an access review.","The same information is entered in two systems."],"measure":"Review the last 12 months of records. Add verified completed work not billed and verified avoidable costs already paid. Remove duplicate findings. Report possible sales, owner time and future savings separately.","example":"The fictional Ridgeway Mechanical sample has $750 of unbilled work and $1,940 of paid costs in May. The total is $2,690 for that month, not an annual total.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
+  {"slug":"business-audit-cost","term":"Business audit cost","question":"How much does a business process audit cost?","answer":"Aetheris charges $1,200 for a 90-minute AI Business Audit or AI Setup Audit. Payment comes before booking. Training and ongoing advice are quoted separately.","signs":["You need a fixed price before work starts.","You need evidence from your own records.","You want to decide which fix to fund first."],"measure":"Compare the fee with the value of the decisions and expected return. Keep verified losses separate from forecasts, owner time and potential sales. No recovery or savings guarantee applies to the new advisory offers.","example":"For example, a documented recurring cost can inform the roadmap, but only actual records prove realized savings.","source":"","fix":["Full audit scope and price","/margin-leak-audit"]},
   {"slug":"hire-or-automate","term":"Hire or automate","question":"Should I hire another employee or automate the work?","answer":"First identify the tasks that cause the workload. Automate repeatable steps with clear rules. Hire when the work needs judgment, customer relationships, physical skill or capacity that a system cannot supply.","signs":["Staff enter the same data more than once.","Employees wait for routine approvals.","The owner plans to hire before measuring the workload."],"measure":"List tasks for two weeks. Record time, frequency, exceptions and error rates. Compare the annual cost of the tasks with the full cost of a system and its maintenance. Keep estimated capacity gains separate from actual cash savings.","example":"Fictional example: 24 hours of duplicate entry each month at $40 per paid hour costs $960 in labor capacity. Removing the duplicate task does not automatically reduce payroll by $960.","source":"","fix":["Free Owner Score","/owner-score"]},
-  {"slug":"system-disconnect","term":"System disconnect","question":"What is a system disconnect in a business?","answer":"A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.","signs":["Dispatch and billing have different job addresses.","An approved change order does not reach accounting.","A sales lead has no assigned owner."],"measure":"Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.","example":"In the fictional Ridgeway sample, two technicians drove to an old job address. Six paid labor hours at $50 per hour cost $300.","source":"/sample-audit","fix":["Margin Leak Audit","/margin-leak-audit"]},
-  {"slug":"cost-of-inaction","term":"Cost of inaction","question":"How do you calculate the cost of inaction in a business?","answer":"The cost of inaction estimates what a known problem could cost if it continues. Start with a documented baseline, define a time period and show the assumptions. Keep the forecast separate from losses that already occurred.","signs":["A known process problem repeats each month.","Management delays a fix without measuring the impact.","A forecast is presented as money already lost."],"measure":"Calculate the verified cost for the observed period. For a scenario, multiply the recurring cost by the number of periods you expect the problem to continue. Adjust for changes in volume or price. Label the result as a forecast.","example":"Fictional example: eight unused licenses cost $680 in May. If the same cost continues for 12 months, the projected cost is $8,160. The May invoice alone does not verify a $8,160 annual loss.","source":"/sample-audit","fix":["Margin Leak Audit","/margin-leak-audit"]},
+  {"slug":"system-disconnect","term":"System disconnect","question":"What is a system disconnect in a business?","answer":"A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.","signs":["Dispatch and billing have different job addresses.","An approved change order does not reach accounting.","A sales lead has no assigned owner."],"measure":"Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.","example":"In the fictional Ridgeway sample, two technicians drove to an old job address. Six paid labor hours at $50 per hour cost $300.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
+  {"slug":"cost-of-inaction","term":"Cost of inaction","question":"How do you calculate the cost of inaction in a business?","answer":"The cost of inaction estimates what a known problem could cost if it continues. Start with a documented baseline, define a time period and show the assumptions. Keep the forecast separate from losses that already occurred.","signs":["A known process problem repeats each month.","Management delays a fix without measuring the impact.","A forecast is presented as money already lost."],"measure":"Calculate the verified cost for the observed period. For a scenario, multiply the recurring cost by the number of periods you expect the problem to continue. Adjust for changes in volume or price. Label the result as a forecast.","example":"Fictional example: eight unused licenses cost $680 in May. If the same cost continues for 12 months, the projected cost is $8,160. The May invoice alone does not verify a $8,160 annual loss.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
   {
     slug: "contractors-lose-money-on-profitable-jobs",
     term: "Margin fade",
@@ -759,7 +692,7 @@ export const learnTerms = [
     measure: "For each finished job, subtract actual labor, material and trip costs from the final invoice. Compare that margin with the bid margin. The difference is margin fade.",
     example: "Example math: 2 people × 3 hours × $50 = $300 for one wasted dispatch trip, paid and never recovered.",
     source: "",
-    fix: ["Broken handoff fixes", "/#broken-handoffs"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },  {
     slug: "find-unbilled-revenue",
     term: "Unbilled revenue",
@@ -769,7 +702,7 @@ export const learnTerms = [
     measure: "Export signed tickets and change orders for the last 90 days. Export invoice lines for the same jobs. Count tickets with no match and add up their value.",
     example: "Example math: field ticket 2086, 6 approved hours at $125, invoiced extras $0. That is $750 still owed.",
     source: "",
-    fix: ["The Margin Leak Audit", "/#audit"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },  {
     slug: "business-forensics-vs-consulting",
     term: "Business forensics vs consulting",
@@ -777,9 +710,9 @@ export const learnTerms = [
     answer: "Consulting usually starts with advice. Business forensics starts with evidence: it traces real jobs through your own records, puts a dollar figure on each break and ranks the fixes by money back.",
     signs: ["You got a slide deck but no dollar figures.", "Recommendations were not tied to your records.", "Nobody measured the result after the change."],
     measure: "Ask any adviser three questions: which records will you check, how will you price each problem, and how will we measure the fix after 90 days?",
-    example: "Every Aetheris finding shows the record, the math and who can fix it. The guarantee counts only verified unbilled work and avoidable costs already paid.",
+    example: "Every Aetheris finding shows the record, the math and who can fix it. Verified unbilled work and avoidable costs already paid are separate from forecasts and estimated capacity.",
     source: "",
-    fix: ["The Margin Leak Audit", "/#audit"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },  {
     slug: "chaos-theory-forensics",
     term: "Chaos Theory Forensics",
@@ -789,7 +722,7 @@ export const learnTerms = [
     measure: "Start at the loss and walk backward through each handoff until two records disagree. That first disagreement is the break to fix first.",
     example: "In the Stay Dry Roofing report, scattered forms with no owner (the first break) fed a modeled $505,600 to $1,267,200 a year in lost leads.",
     source: "/golden-reports/stay-dry-roofing.pdf",
-    fix: ["The Margin Leak Audit", "/#audit"],
+    fix: ["AI Business Audit", "/margin-leak-audit"],
   },] as const;
 
 // Industry pages: one per trade we serve. Leaks link to answer pages; builds match by keyword.

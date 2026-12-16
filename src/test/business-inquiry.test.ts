@@ -126,8 +126,9 @@ describe("Business contact form", () => {
   });
   it("requires structured audit intake and retains explicit consent", async () => {
     expect((await submit({topic:"Audit intake"})).status).toBe(400);
-    const r = await submit({topic:"Audit intake", company:"Example Co", auditType:"AI Business Audit",receipt:"INV-123",businessModel:"Services",tools:"ChatGPT",timeSinks:"Invoices",aiConcerns:"Privacy",priorAttempts:"None",recordConsent:"yes"});
+    const r = await submit({topic:"Audit intake", company:"Example Co", auditType:"Combined AI Audit",receipt:"INV-123",businessModel:"Services",tools:"ChatGPT",timeSinks:"Invoices",aiConcerns:"Privacy",priorAttempts:"None",recordConsent:"yes"});
     expect(r.status).toBe(200);
+    expect(toInbox().at(-1)!.text).toContain("Audit: Combined AI Audit");
     expect(toInbox().at(-1)!.text).toContain("AI processing consent: NO");
     expect(toVisitor()).toHaveLength(0);
   });

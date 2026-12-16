@@ -661,3 +661,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ledgertable tbody th{color:#fff}.ledgertable td:nth-child(2){color:#fff;white-space:nowrap}
 .ledgertable td a{color:var(--o)}.ledgertable tfoot th,.ledgertable tfoot td{color:var(--o);font-weight:600;border-bottom:0}
 @media (max-width:760px){.ledgercols{grid-template-columns:1fr 1fr}}
+
+/* Audit comparison: three equal cards; the combined package uses the existing accent. */
+.audit-options{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.audit-options>section{display:flex;flex-direction:column;gap:10px}
+.audit-options>section>.btn{align-self:flex-start;margin-top:auto}
+.audit-options .audit-combined{border-color:var(--o);box-shadow:0 0 24px rgba(251,112,36,.12)}
+@media(max-width:900px){.audit-options{grid-template-columns:1fr}}

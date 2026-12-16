@@ -1,6 +1,6 @@
 import { sharedBuilds } from "./shared-builds";
 import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, builds, siteUpdated, learnTerms, industries, ledgerColumns } from "./content";
-import { auditOffers, followOns, auditFee, auditPrice } from "./advisory";
+import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, combinedOffer } from "./advisory";
 import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
 import { demo } from "./content";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
@@ -13,7 +13,7 @@ const showUrl = "https://www.youtube.com/@BusinessForensicArchitect";
 const linkedin = "https://www.linkedin.com/in/thejosephtoney";
 const googleProfile = "https://maps.google.com/?cid=9951649666115871135";
 const phone = "+13173762110";
-const calendar = "/margin-leak-audit";
+const calendar = "/#audit";
 const external = 'target="_blank" rel="noopener"';
 const logo = "/forensics/seal.jpg";
 const brand = "Aetheris Technology";
@@ -62,7 +62,7 @@ const org = {
   slogan: "Every business leaks.",
   email,
   telephone: phone,
-  priceRange: auditPrice + " per audit; training and advisory by quote",
+  priceRange: auditPrice + " per individual audit; " + combinedPrice + " for both; training and advisory by quote",
   address: { "@type": "PostalAddress", addressLocality: "Noblesville", addressRegion: "IN", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
   contactPoint: {
@@ -162,7 +162,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/margin-leak-audit#combined-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -202,7 +202,7 @@ const graph = [
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
-  ...auditOffers.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] }, offers: { "@type": "Offer", price: auditFee, priceCurrency: "USD", url: root + o.slug } })),
+  ...auditOffers.map(o => ({ "@type": "Service", "@id": root + o.slug + (o.id === "combined" ? "-service" : "#service"), url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] }, offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug } })),
   ...followOns.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] } })),
   {
     "@type": "WebApplication", "@id": root + "#investigation",
@@ -721,9 +721,9 @@ ${contact}</main>${footer}`,
 );
 
 // Simple content pages share one shell.
-const simplePage = (path: string, title: string, description: string, crumb: string, body: string, graph: object[] = [], extra = "") => {
+const simplePage = (path: string, title: string, description: string, crumb: string, body: string, graph: object[] = [], extra = "", mapKey = path) => {
   const url = root + path.slice(1);
-  documents.set(path, head(title, description, [
+  documents.set(mapKey, head(title, description, [
     { "@type": "WebPage", "@id": url + "#page", url, name: title, description, isPartOf: { "@id": site["@id"] } },
     ...graph,
     crumbs(crumb, url),
@@ -736,9 +736,11 @@ simplePage("/calculator", "Contractor Loss Calculator: Missed Bids, Ad Spend, Of
 <section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>`);
 
 for (const o of auditOffers) {
+  if (o.id === "combined") continue;
   const url = root + o.slug;
   simplePage("/" + o.slug, o.name + " | Aetheris", o.summary, o.name, auditPageBody(o), [
-    { "@type": "Service", "@id": url+"#service", url, name:o.name, description:o.summary, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:auditFee,priceCurrency:"USD",url} }
+    { "@type": "Service", "@id": url+"#service", url, name:o.name, description:o.summary, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:o.fee,priceCurrency:"USD",url} },
+    ...(o.id === "business" ? [{ "@type":"Service", "@id":root+combinedOffer.slug+"-service", url:root+combinedOffer.slug, name:combinedOffer.name, description:combinedOffer.summary, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:combinedOffer.fee,priceCurrency:"USD",url:root+combinedOffer.slug} }] : [])
   ]);
 }
 for (const o of followOns) {
@@ -747,7 +749,8 @@ for (const o of followOns) {
     {"@type":"Service","@id":url+"#service",url,name:o.name,description:o.summary,provider:{"@id":org["@id"]}}
   ]);
 }
-simplePage("/audit-payment","Arrange audit payment | Aetheris","Payment comes before booking. Request an invoice if online checkout is not available.","Audit payment",paymentBody);
+simplePage("/audit-payment","Arrange audit payment | Aetheris","Payment comes before booking. Request an invoice if online checkout is not available.","Audit payment",paymentBody());
+for (const o of auditOffers) simplePage("/audit-payment","Arrange audit payment | Aetheris","Payment comes before booking. Request an invoice if online checkout is not available.","Audit payment",paymentBody(o), [], "", "/audit-payment?type="+o.id);
 simplePage("/audit-intake","Paid audit intake | Aetheris","Complete the intake after payment confirmation.","Audit intake",intakeBody);
 
 const ledgerFix: Record<string, string> = { "Lead forms and phone line": "Bid Clock", "Visitor tracking": "Revenue Trace", "Menu and page labels": "Booking Fix", "Homepage and reviews": "Website Leak Scan", "Pipeline path": "Quote Guardian", "Owner inbox": "Owner Offload" };
@@ -885,12 +888,13 @@ export function marketingDocument(path: string): Response {
   if (path === "/fixes" || path.startsWith("/fixes/")) return new Response(null, { status: 301, headers: { Location: "/enterprise-training" } });
   if (path === "/leak-watch") return new Response(null, { status: 301, headers: { Location: "/strategic-advisory" } });
   const html = documents.get(path);
+  const privatePage = path === "/audit-intake" || path === "/audit-payment" || path.startsWith("/audit-payment?type=");
   if (!html) return new Response("Not found", { status: 404 });
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": path === "/audit-intake" || path === "/audit-payment" ? "private, no-store" : "public, max-age=0, must-revalidate",
-      ...(path === "/audit-intake" || path === "/audit-payment" ? { "X-Robots-Tag": "noindex, nofollow" } : {}),
+      "Cache-Control": privatePage ? "private, no-store" : "public, max-age=0, must-revalidate",
+      ...(privatePage ? { "X-Robots-Tag": "noindex, nofollow" } : {}),
     },
   });
 }

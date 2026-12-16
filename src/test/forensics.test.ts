@@ -142,9 +142,20 @@ describe("Business forensics marketing pages", () => {
     expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 
-  it("shows both paid audits, the four-node sequence and the three follow-on offers", async () => {
+  it("shows all three paid audit options, the four-node sequence and the three follow-on offers", async () => {
     const home = await page("/");
     expect(home.querySelector("#audit")?.textContent).toContain("$1,200");
+    expect(home.querySelectorAll("#audit .audit-options > section")).toHaveLength(3);
+    const combo = home.querySelector("#audit .audit-combined")!;
+    expect(combo.textContent).toContain("$2,000 flat");
+    expect(combo.textContent).toContain("Save $400");
+    expect(combo.querySelector('a[href="/margin-leak-audit#combined-audit"]')).toBeTruthy();
+    const detail = (await page("/margin-leak-audit")).querySelector("#combined-audit")!;
+    expect(detail.textContent).toContain("Two 90-minute sessions");
+    expect(detail.textContent).toContain("Privacy and model-training settings");
+    expect(detail.textContent).toContain("Business model and revenue flow");
+    expect(detail.querySelector('a[href="/audit-payment?type=combined"]')).toBeTruthy();
+    expect((await page("/audit-intake")).querySelector('select[name="auditType"]')?.textContent).toContain("Combined AI Audit");
     expect(home.querySelector("#money-leak-check")?.textContent).toMatch(/Found[\s\S]*Chosen[\s\S]*Delivered[\s\S]*Back/);
     expect(home.querySelector("#training")?.textContent).toContain("Monthly AI Strategic Advisory");
     expect(home.querySelectorAll("#fixes, #leak-watch, #founding, #guarantee, #quick-fixes")).toHaveLength(0);
@@ -260,6 +271,8 @@ describe("SEO and answer-engine signals", () => {
     for (const [q] of faq) expect(llmsFullTxt).toContain(q);
     for (const l of leaders) expect(llmsFullTxt).toContain(l.name);
     expect(llmsFullTxt).toContain("AI Setup Audit");
+    expect(llmsTxt).toContain("Combined AI Audit");
+    expect(llmsTxt).toContain("$2,000 flat");
     expect(llmsFullTxt).not.toMatch(/Leak Watch|quick fixes|\$2,500|\$1,250/);
     expect(llmsFullTxt).not.toMatch(/<[a-z]+[ >]/);
   });
@@ -284,6 +297,8 @@ describe("SEO and answer-engine signals", () => {
     expect(org.hasMap).toBe("https://maps.google.com/?cid=9951649666115871135");
     expect(org.sameAs).toContain(org.hasMap);
     expect(home.some(n=>n["@id"] === origin+"/ai-setup-audit#service")).toBe(true);
+    const combo = home.find(n=>n["@id"] === origin+"/margin-leak-audit#combined-audit-service");
+    expect(combo?.offers).toMatchObject({ price: 2000, priceCurrency: "USD" });
     const work = await graphOf("/work");
     const list = work.find((n) => n["@type"] === "ItemList") as { numberOfItems: number; itemListElement: unknown[] };
     expect(list.itemListElement).toHaveLength(list.numberOfItems);

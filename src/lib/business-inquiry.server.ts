@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { auditNames, auditOffers } from "@/site/forensics/advisory";
 import { inbox } from "@/site/forensics/contact";
 import { subjects, formOnlySubjects, fit, priorityRevenue, priorityTimeline } from "@/site/forensics/inquiry";
 import { readForm, tooFrequent } from "./inquiry-guard.server";
@@ -23,7 +24,7 @@ const inquiry = z.object({
   problem: z.enum(fit.problem).optional(),
   timeline: z.enum(fit.timeline).optional(),
   tried: z.string().trim().max(600).optional(),
-  auditType: z.enum(["AI Business Audit","AI Setup Audit"]).optional(),
+  auditType: z.enum(auditNames).optional(),
   receipt: line.optional(),
   businessModel: z.string().trim().max(1000).optional(),
   tools: z.string().trim().max(1000).optional(),
@@ -174,7 +175,8 @@ async function sendLeadReply(d: {
   const first = d.name.trim().split(/\s+/)[0] ?? "";
   const greeting = /^[\p{L}'-]{1,30}$/u.test(first) ? `Hi ${first},` : "Hi there,";
   const fitNote = d.trade ? [d.trade, d.revenue, d.problem, d.timeline].filter(Boolean).join(" · ") : d.topic;
-  const bookUrl = bookingUrl(d.name, d.email, fitNote);
+  const offer = auditOffers.find(o => o.name === d.topic);
+  const bookUrl = offer ? "https://businessforensics.tech/" + offer.slug : bookingUrl(d.name, d.email, fitNote);
   let data: Record<string, unknown>;
   if (d.topic === "Owner Score results") {
     const m = /Owner Score:\s*(\d{1,3})\s*\/\s*100/.exec(d.raw);

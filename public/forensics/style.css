@@ -706,3 +706,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #research-proof .research-actions .guideLink{color:var(--o)}
 @media(max-width:1000px){#research-proof .research-grid,#research-proof .research-method{grid-template-columns:1fr}}
 @media(max-width:560px){#research-proof .research-summary{grid-template-columns:1fr;padding:10px 16px}#research-proof .research-summary>div{padding:15px 4px}#research-proof .research-summary>div+div{border-left:0;border-top:1px solid #ffffff20}#research-proof .research-summary span{max-width:none}#research-proof .research-table th:first-child{width:53%;padding-right:8px}#research-proof .research-meter{grid-template-columns:minmax(0,1fr) 42px;gap:4px}#research-proof .research-chart,#research-proof .research-method{padding:16px}#research-proof .research-actions .btn{white-space:normal;text-align:center}}
+
+/* Research evidence: readable, accessible dashboard charts and original captures. */
+#research-proof .research-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#research-proof .research-wide{grid-column:1/-1}
+#research-proof .research-table th:first-child{width:52%}
+#research-proof .research-meter{grid-template-columns:minmax(0,1fr) 68px}
+#research-proof .research-rank .research-table tbody th{font-size:15px}
+#research-proof .research-grade-note{margin-top:28px;padding:18px;border:1px solid #ff9a4a40;border-left:3px solid var(--o);border-radius:8px;background:#ff9a4a09}
+#research-proof .research-grade-note strong{display:block;color:#ffba90;font-size:16px;margin-bottom:8px}
+#research-proof .research-heat-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain;margin-top:16px;padding-bottom:9px;scrollbar-color:#d38140 #19191d}
+#research-proof .research-heat-scroll:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+#research-proof .research-heat{width:100%;min-width:985px;border-collapse:separate;border-spacing:5px;table-layout:fixed;font-variant-numeric:tabular-nums}
+#research-proof .research-heat caption{text-align:left;color:#b2b0b1;font-size:12px;margin-bottom:9px}
+#research-proof .research-heat th{font-size:12px;line-height:1.4;text-align:center;padding:8px 5px;color:#d1c9c3;vertical-align:bottom;overflow-wrap:anywhere;font-weight:550}
+#research-proof .research-heat th:first-child{width:185px;text-align:left;padding-left:5px}
+#research-proof .research-heat tbody th{vertical-align:middle;font-size:14px;color:#f6f0ec}
+#research-proof .research-heat td{height:57px;text-align:center;padding:6px 4px;border-radius:8px;border:1px solid #e8a2593f;background:#bd803b;background:color-mix(in srgb,#ed9f45 var(--heat),#594526);color:#100e0d;font-size:14px;font-weight:750;white-space:nowrap}
+#research-proof .research-note{color:#c2bcb7;font-size:12px;line-height:1.5;margin:10px 0 0}
+#research-proof .research-source-image{display:block;min-width:0;border-radius:10px}
+#research-proof .research-spread .research-source-image{margin-top:16px}
+#research-proof .research-source-image img{display:block;width:100%;height:auto;border:1px solid #ffffff20;border-radius:8px}
+#research-proof .research-source-image:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+@media(max-width:1000px){#research-proof .research-grid{grid-template-columns:1fr}}
+@media(max-width:560px){#research-proof .research-rank .research-table tbody th{font-size:13px}#research-proof .research-meter{grid-template-columns:minmax(0,1fr) 57px;gap:4px}#research-proof .research-heat th:first-child{width:165px}#research-proof .research-grade-note{margin-top:18px;padding:14px}}

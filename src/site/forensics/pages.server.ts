@@ -3,7 +3,7 @@ import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, build
 import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, auditPageFaq } from "./advisory";
 import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
 import { demo } from "./content";
-import { researchProofSection, researchProofDescription, researchProofImage } from "./research-proof";
+import { researchProofSection, researchProofDescription, researchProofImage, researchProofMedia } from "./research-proof";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
 import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
@@ -217,7 +217,7 @@ const graph = [
     "@type": "CreativeWork", "@id": root + "#research-proof",
     url: root + "#research-proof", name: "Aetheris research evidence",
     description: researchProofDescription, publisher: { "@id": org["@id"] },
-    associatedMedia: { "@type": "ImageObject", contentUrl: root + researchProofImage.slice(1), caption: "Research dashboard snapshot" },
+    associatedMedia: [{ "@type": "ImageObject", contentUrl: root + researchProofImage.slice(1), caption: "Earlier research dashboard snapshot" }, ...researchProofMedia.map(media => ({ "@type": "ImageObject", contentUrl: root + media.path.slice(1), caption: media.title, width: media.width, height: media.height }))],
   },
   {
     "@type": "DigitalDocument", "@id": root + "#reports",

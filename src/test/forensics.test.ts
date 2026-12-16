@@ -64,11 +64,27 @@ describe("Business forensics marketing pages", () => {
     const proof = home.querySelector("#research-proof")!;
     expect(proof).toBeTruthy();
     const tables = proof.querySelectorAll("table");
-    expect(tables).toHaveLength(2);
-    expect([...tables[0].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["1,195","1,149","1,144","1,083","1,031","899"]);
-    expect([...tables[1].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["10","5","3","2","2","2"]);
+    expect(tables).toHaveLength(4);
+    expect([...tables[0].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["1,250","1,210","1,200","1,163","1,160","1,158","1,157","1,097"]);
+    expect([...tables[1].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["14,045","6,290","1,983"]);
+    expect([...tables[3].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["10","5","3","2","2","2"]);
+    expect(tables[2].querySelectorAll("tbody tr")).toHaveLength(6);
+    expect([...tables[2].querySelectorAll("tbody td")].map(n => n.textContent)).toEqual([
+      "76.9%","67.3%","61.5%","59.6%","59.6%","59.6%","59.6%",
+      "88.9%","100.0%","66.7%","77.8%","66.7%","77.8%","66.7%",
+      "100.0%","100.0%","100.0%","100.0%","100.0%","100.0%","100.0%",
+      "88.9%","88.9%","77.8%","55.6%","55.6%","55.6%","55.6%",
+      "100.0%","100.0%","100.0%","100.0%","100.0%","100.0%","100.0%",
+      "100.0%","97.2%","97.2%","97.2%","97.2%","97.2%","97.2%",
+    ]);
+    for (const name of ["persistent-patterns","industry-pattern-heatmap","pattern-spread-evidence"]) {
+      expect(proof.querySelector('img[src="/forensics/' + name + '.webp"]')).toBeTruthy();
+      expect(existsSync("public/forensics/" + name + ".webp")).toBe(true);
+    }
     expect(tables[0].querySelector("thead")?.textContent).toContain("Reports");
-    expect(tables[1].querySelector("thead")?.textContent).toContain("Companies");
+    expect(tables[1].querySelector("thead")?.textContent).toContain("Evidence grades");
+    expect(tables[3].querySelector("thead")?.textContent).toContain("Companies");
+    expect(proof.textContent).toContain("Industry sample sizes are not shown");
     expect(proof.textContent).toContain("not client testimonials, verified losses or results from paid audits");
     expect(proof.textContent).toContain("does not establish the total sample size");
     expect(proof.querySelector('img[src="/forensics/research-proof-snapshot.webp"]')).toBeTruthy();

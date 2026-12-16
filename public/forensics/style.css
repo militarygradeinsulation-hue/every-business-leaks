@@ -670,3 +670,39 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:900px){.audit-options{grid-template-columns:1fr}}
 
 .tabs button[id]{scroll-margin-top:110px}
+
+/* Research proof: native, indexable charts with the original evidence capture. */
+#research-proof{padding-block:clamp(58px,7vw,108px);scroll-margin-top:100px}
+#research-proof h2{max-width:850px;margin-bottom:14px}
+#research-proof>p{max-width:76ch;color:#c6c6c8}
+.research-hero-link{font-size:14px!important;margin-top:10px!important}
+.research-hero-link a{color:var(--o);text-decoration:underline;text-underline-offset:4px}
+#research-proof .research-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 16px;padding:22px;border-radius:18px}
+#research-proof .research-summary>div{display:flex;flex-direction:column;gap:8px;padding:8px 20px;min-width:0}
+#research-proof .research-summary>div+div{border-left:1px solid #ffffff20}
+#research-proof .research-summary strong{font-size:clamp(34px,4.5vw,60px);font-weight:650;line-height:1;color:var(--o);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#research-proof .research-summary span{font-size:15px;line-height:1.4;color:#e4e0dd;max-width:30ch}
+#research-proof .research-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+#research-proof .research-chart{border-radius:18px;margin:0;padding:clamp(16px,2vw,28px);min-width:0;background:radial-gradient(ellipse at 90% 0%,#ff70280d,transparent 60%),#111113;border:1px solid #ffffff17}
+#research-proof .research-chart h3,#research-proof .research-method h3{font-size:clamp(20px,2vw,25px);margin:0 0 8px;letter-spacing:-.025em}
+#research-proof .research-chart p,#research-proof .research-method p{font-size:14px;color:#c6c6c8;line-height:1.6;max-width:none}
+#research-proof .research-table{border-collapse:collapse;width:100%;margin-top:18px;table-layout:fixed;font-variant-numeric:tabular-nums}
+#research-proof .research-table caption{text-align:left;font-size:12px;color:#b2b0b1;line-height:1.4;margin-bottom:10px}
+#research-proof .research-table th,#research-proof .research-table td{padding:11px 0;border-bottom:1px solid #ffffff13;vertical-align:middle;text-align:left;overflow-wrap:anywhere}
+#research-proof .research-table th:first-child{width:49%;padding-right:12px}
+#research-proof .research-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#bfb9b7;font-weight:600}
+#research-proof .research-table thead th:last-child{text-align:right}
+#research-proof .research-table tbody th{font-size:14px;color:#f2eeeb;font-weight:500;line-height:1.4}
+#research-proof .research-stage{display:block;font-size:11px;margin-top:3px;color:#ffb385}
+#research-proof .research-meter{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:8px}
+#research-proof .research-bar{height:14px;background:linear-gradient(to right,#f27a2c,#ffb26a);width:var(--bar);max-width:100%;border-radius:3px;box-shadow:0 0 14px #ff702817;display:block}
+#research-proof .research-meter strong{font-size:14px;text-align:right;color:#fff;font-weight:650;white-space:nowrap}
+#research-proof .research-method{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:24px;margin-top:16px;border-radius:18px}
+#research-proof .research-capture{padding:12px 0 0;border:0;margin:0}
+#research-proof .research-capture summary{color:var(--o);cursor:pointer;font-size:14px;font-weight:600}
+#research-proof .research-capture img{display:block;width:100%;height:auto;max-width:100%;border:1px solid #ffffff20;border-radius:8px;margin:14px 0 8px}
+#research-proof .research-capture .research-note{font-size:12px;color:#b9b7b6}
+#research-proof .research-actions{flex-wrap:wrap;gap:16px;margin-top:22px}
+#research-proof .research-actions .guideLink{color:var(--o)}
+@media(max-width:1000px){#research-proof .research-grid,#research-proof .research-method{grid-template-columns:1fr}}
+@media(max-width:560px){#research-proof .research-summary{grid-template-columns:1fr;padding:10px 16px}#research-proof .research-summary>div{padding:15px 4px}#research-proof .research-summary>div+div{border-left:0;border-top:1px solid #ffffff20}#research-proof .research-summary span{max-width:none}#research-proof .research-table th:first-child{width:53%;padding-right:8px}#research-proof .research-meter{grid-template-columns:minmax(0,1fr) 42px;gap:4px}#research-proof .research-chart,#research-proof .research-method{padding:16px}#research-proof .research-actions .btn{white-space:normal;text-align:center}}

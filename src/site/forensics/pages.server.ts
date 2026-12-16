@@ -3,6 +3,7 @@ import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, build
 import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, auditPageFaq } from "./advisory";
 import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
 import { demo } from "./content";
+import { researchProofSection, researchProofDescription, researchProofImage } from "./research-proof";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
 import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
@@ -163,7 +164,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -200,6 +201,7 @@ const graph = [
       { "@id": root + "#questions" },
       { "@id": root + "#investigation" },
       { "@id": root + "#reports" },
+      { "@id": root + "#research-proof" },
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
@@ -210,6 +212,12 @@ const graph = [
     url: root + "#investigation", name: "Interactive contractor investigation",
     description: caseIntro + " Compare six sets of records and check each calculation.",
     applicationCategory: "BusinessApplication", operatingSystem: "Any", isAccessibleForFree: true,
+  },
+  {
+    "@type": "CreativeWork", "@id": root + "#research-proof",
+    url: root + "#research-proof", name: "Aetheris research evidence",
+    description: researchProofDescription, publisher: { "@id": org["@id"] },
+    associatedMedia: { "@type": "ImageObject", contentUrl: root + researchProofImage.slice(1), caption: "Research dashboard snapshot" },
   },
   {
     "@type": "DigitalDocument", "@id": root + "#reports",
@@ -369,6 +377,7 @@ const homepage =
 ${systemSection}
 ${auditSection}
 ${moneySection}
+${researchProofSection}
 ${processSection}
 ${trainingSection}
 ${founderSection}

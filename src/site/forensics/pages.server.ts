@@ -250,7 +250,7 @@ const founderSection = `<section id="founder" class="wrap scene founder">
  <div><div class="tag">Why I built Aetheris</div>
  <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
  <p>I led Marines in Iraq. Later, I ran construction crews and built two contracting companies. I wanted to know where the money went when everyone worked hard.</p>
- <p>That is why I started Aetheris. Bring me one job. We will follow the paperwork from the first call to the last payment.</p>
+ <p>That is why I started Aetheris. Start with an audit. We will identify the first problem, review the evidence and give your team a plan.</p>
  <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO. Reviews every audit and owns the method. · <a ${external} href="${linkedin}">Joseph on LinkedIn</a> · <a href="#demo">Explore a published report</a></p></div></div>
 </section>`;
 
@@ -328,7 +328,7 @@ const businessContact = `<section id="contact" class="end scene">
  <div class="wrap contact-grid">
   <div>
    <div class="tag">Talk to Aetheris</div>
-   <h2>Which job still <em>bothers you?</em></h2>
+   <h2>What does your team <em>need next?</em></h2>
    <p>Send a question about a paid audit or an enterprise training engagement. We confirm payment before booking an individual audit. Introductory calls are for qualified enterprise opportunities only.</p>
    <div class="actions">${book()}</div>
    <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a id="direct-email" href="mailto:${email}">${icon("mail")}${email}</a></div>

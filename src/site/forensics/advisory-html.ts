@@ -1,4 +1,4 @@
-import { auditOffers, combinedOffer, combinedPrice, combinedSavingsLabel, auditNames, followOns, auditPrice, auditDuration, moneyLeak, resourcePack, auditTerms } from "./advisory";
+import { auditOffers, combinedOffer, combinedPrice, combinedSavingsLabel, auditNames, followOns, auditPrice, auditDuration, moneyLeak, resourcePack, auditTerms, auditPageFaq } from "./advisory";
 
 type Audit = (typeof auditOffers)[number];
 type Training = (typeof followOns)[number];
@@ -37,30 +37,32 @@ export const processSection = section("process","Four-step audit process","From 
  ].join("")));
 const article = (name:string, label:string, summary:string, body:string) => '<article class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / '+name+'</div><div class="tag">'+label+'</div><h1>'+name+'</h1><p class="learnanswer">'+summary+'</p>'+body+'</article>';
 
+const auditFaqSection = (o:Audit) => '<section class="wrap learn scene" id="audit-faq"><h2>Frequently asked questions</h2><div class="answers">'+
+ auditPageFaq(o).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join("")+'</div></section>';
+// Keep the former fragment URL available for existing links and bookmarks.
+const combinedSection = section("combined-audit","Business + Setup","Need both reviews?",p(combinedOffer.summary)+
+ '<p class="sysprice"><b>'+combinedOffer.price+'</b><span>'+combinedOffer.duration+' · Save '+combinedSavingsLabel+'</span></p>'+
+ '<div class="actions">'+link("/"+combinedOffer.slug,"See the combined audit")+link("/audit-payment?type=combined","Pay and book both","btn outline")+'</div>');
 export function auditPageBody(o:Audit) {
+ const combined = o.id==="combined";
+ const checks = combined
+   ? card("AI Business Audit",list(auditOffers[0].checks))+card("AI Setup Audit",list(auditOffers[1].checks))
+   : card("What we review",list(o.checks));
  return article(o.name,"Paid diagnostic engagement",o.summary,
  '<p class="sysprice"><b>'+o.price+'</b><span>'+o.duration+' · Payment before booking</span></p>'+
- '<div class="actions">'+link("/audit-payment?type="+o.id,"Pay and book")+link("/#audit","Compare all three audits","btn outline")+'</div>'+
+ (combined?p("Both full audits. Save "+combinedSavingsLabel+" compared with booking separately."):"")+
+ '<div class="actions">'+link("/audit-payment?type="+o.id,combined?"Pay and book both":"Pay and book")+link("/#audit","Compare all three audits","btn outline")+'</div>'+
  grid([
  card("Who it is for",p(o.audience)+"<h4>Not included</h4>"+p(o.notFor)),
- card("What we review",list(o.checks)),
- card("What you receive",list(resourcePack)),
+ checks,
+ card("What you receive",(combined?p("One coordinated resource pack covering both full audits."):"")+list(resourcePack)),
  card("Booking and data rules",list(auditTerms)+link("/security","Privacy and data handling","guideLink"))
  ].join(""))+
  p('Already paid? <a href="/audit-intake">Complete your intake</a> after you receive payment confirmation. We verify payment before scheduling. No free discovery call.')+
- p('<a href="/sample-audit">See a fictional evidence example</a> · <a href="/enterprise-training">Explore team training</a>'))+
- (o.id==="business"?combinedSection+moneySection:section("bundle","Combined AI Audit","Need both reviews?",p("Get the full business and setup audits for "+combinedPrice+". Save "+combinedSavingsLabel+".")+link("/"+combinedOffer.slug,"See the combined audit","btn outline")))+processSection;
+ p('<a href="/sample-audit">See a fictional evidence example</a> · <a href="/enterprise-training">Explore team training</a>')+
+ (combined?p('<a href="/margin-leak-audit">Business Audit alone</a> · <a href="/ai-setup-audit">Setup Audit alone</a>'):""))+
+ (combined?"":combinedSection)+(o.id!=="setup"?moneySection:"")+processSection+auditFaqSection(o);
 }
-export const combinedSection = section("combined-audit","Business + Setup","Combined AI Audit",p(combinedOffer.summary)+
- '<p class="sysprice"><b>'+combinedOffer.price+'</b><span>'+combinedOffer.duration+' · Save '+combinedSavingsLabel+' · Payment before booking</span></p>'+
- '<div class="actions">'+link("/audit-payment?type=combined","Pay and book both")+link("/#audit","Compare all three audits","btn outline")+'</div>'+
- grid([
- card("AI Business Audit",list(auditOffers[0].checks)),
- card("AI Setup Audit",list(auditOffers[1].checks)),
- card("Who it is for",p(combinedOffer.audience)+"<h4>Not included</h4>"+p(combinedOffer.notFor)),
- card("What you receive",p("One coordinated resource pack covering both audits.")+list(resourcePack))
- ].join(""))+p("We confirm payment before scheduling both sessions. The same recording, consent and rescheduling rules apply.")+
- p('<a href="/security">Privacy and data handling</a> · <a href="/audit-intake">Already paid? Complete your intake</a>'));
 export function trainingPageBody(o:Training) {
  return article(o.name,"Education and advisory",o.summary,p(o.pricing)+grid([
  card("Who it is for",p(o.audience)),card("What we cover",list(o.deliverables)),

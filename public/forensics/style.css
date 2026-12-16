@@ -668,3 +668,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .audit-options>section>.btn{align-self:flex-start;margin-top:auto}
 .audit-options .audit-combined{border-color:var(--o);box-shadow:0 0 24px rgba(251,112,36,.12)}
 @media(max-width:900px){.audit-options{grid-template-columns:1fr}}
+
+.tabs button[id]{scroll-margin-top:110px}

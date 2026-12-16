@@ -149,8 +149,10 @@ describe("Business forensics marketing pages", () => {
     const combo = home.querySelector("#audit .audit-combined")!;
     expect(combo.textContent).toContain("$2,000 flat");
     expect(combo.textContent).toContain("Save $400");
-    expect(combo.querySelector('a[href="/margin-leak-audit#combined-audit"]')).toBeTruthy();
-    const detail = (await page("/margin-leak-audit")).querySelector("#combined-audit")!;
+    expect(combo.querySelector('a[href="/combined-ai-audit"]')).toBeTruthy();
+    const legacy = (await page("/margin-leak-audit")).querySelector("#combined-audit")!;
+    expect(legacy.querySelector('a[href="/combined-ai-audit"]')).toBeTruthy();
+    const detail = (await page("/combined-ai-audit")).body;
     expect(detail.textContent).toContain("Two 90-minute sessions");
     expect(detail.textContent).toContain("Privacy and model-training settings");
     expect(detail.textContent).toContain("Business model and revenue flow");
@@ -161,7 +163,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelectorAll("#fixes, #leak-watch, #founding, #guarantee, #quick-fixes")).toHaveLength(0);
     expect(home.querySelector("#process")?.textContent).toContain("60 minutes");
     expect(home.querySelectorAll("#leadership .proofstrip li")).toHaveLength(trust.competence.length);
-    for (const [slug,type] of [["margin-leak-audit","business"],["ai-setup-audit","setup"]]) {
+    for (const [slug,type] of [["margin-leak-audit","business"],["ai-setup-audit","setup"],["combined-ai-audit","combined"]]) {
       const doc = await page("/"+slug);
       expect(doc.querySelector('a[href="/audit-payment?type='+type+'"]')).toBeTruthy();
       expect(doc.body.textContent).toContain("90 minutes");
@@ -255,7 +257,7 @@ describe("Business forensics marketing pages", () => {
 
 describe("SEO and answer-engine signals", () => {
   it("publishes standalone audit and sample pages with canonical URLs", async () => {
-    for (const slug of ["margin-leak-audit", "sample-audit"]) {
+    for (const slug of ["margin-leak-audit", "ai-setup-audit", "combined-ai-audit", "sample-audit"]) {
       const doc = await page("/" + slug);
       expect(doc.querySelector("h1")).toBeTruthy();
       expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://businessforensics.tech/" + slug);
@@ -271,8 +273,9 @@ describe("SEO and answer-engine signals", () => {
     for (const [q] of faq) expect(llmsFullTxt).toContain(q);
     for (const l of leaders) expect(llmsFullTxt).toContain(l.name);
     expect(llmsFullTxt).toContain("AI Setup Audit");
-    expect(llmsTxt).toContain("Combined AI Audit");
+    expect(llmsTxt).toContain("[Combined AI Audit](https://businessforensics.tech/combined-ai-audit)");
     expect(llmsTxt).toContain("$2,000 flat");
+    expect(llmsTxt).toContain("Not included:");
     expect(llmsFullTxt).not.toMatch(/Leak Watch|quick fixes|\$2,500|\$1,250/);
     expect(llmsFullTxt).not.toMatch(/<[a-z]+[ >]/);
   });
@@ -297,7 +300,7 @@ describe("SEO and answer-engine signals", () => {
     expect(org.hasMap).toBe("https://maps.google.com/?cid=9951649666115871135");
     expect(org.sameAs).toContain(org.hasMap);
     expect(home.some(n=>n["@id"] === origin+"/ai-setup-audit#service")).toBe(true);
-    const combo = home.find(n=>n["@id"] === origin+"/margin-leak-audit#combined-audit-service");
+    const combo = home.find(n=>n["@id"] === origin+"/combined-ai-audit#service");
     expect(combo?.offers).toMatchObject({ price: 2000, priceCurrency: "USD" });
     const work = await graphOf("/work");
     const list = work.find((n) => n["@type"] === "ItemList") as { numberOfItems: number; itemListElement: unknown[] };

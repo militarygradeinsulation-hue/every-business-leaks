@@ -21,7 +21,7 @@ const offers = [
 ].join("\n");
 const pages = [
 "## Research and resources",
-"- [Research evidence]("+root+"/#research-proof): selected dashboard report counts include proof and social validation gaps (1,195), missing or incomplete structured data (1,149), and buried or inconsistent contact paths (899). These are observed research patterns, not unique companies, client results or verified losses; the total sample and reporting period are not shown.",
+"- [Research evidence]("+root+"/#research-proof): dashboard captures show content depth and clarity gaps (1,250 reports), missing proof and social validation (1,210), page performance drag (1,200), missing or incomplete structured data (1,163), unverified mobile experience (1,160), no mid-funnel capture asset (1,158), inconsistent brand signals (1,157), and no visible response-time promise (1,097). The heatmap compares seven patterns across six classified industries. Separate evidence grades: 14,045 inferred; 6,290 unverified; 1,983 verified. These are observed research patterns, not unique companies, client results or verified losses; the total sample, industry denominators and reporting period are not shown.",
 "- [Sample business audit]("+root+"/sample-audit): fictional evidence and calculations, not a client result.",
 ...["security","owner-score","calculator","leak-ledger","work","podcast","learn","industries"].map(p=>"- ["+p+"]("+root+"/"+p+")"),
 ...learnTerms.map(t=>"- ["+t.question+"]("+root+"/learn/"+t.slug+"): "+t.answer),

@@ -71,28 +71,7 @@ function calculator(){
   inputs.innerHTML=configs[i].map(([name,,max,step],j)=>`<label>${name}<strong aria-hidden="true"></strong><input type="range" min="0" max="${max}" step="${step}" value="${saved[i][j]}"></label>`).join('')
   update()
  }
- // Keep bookmarks and referral links from the previous homepage useful.
- const sectionsByOldHash=new Map([
-  ['#top','home'],['#leak','method'],['#fix','quick-fixes'],['#proof','reports'],
-  ['#pricing','audit'],['#deliverables','services'],
-  ['#experience','leadership'],['#about','leadership'],['#book','contact'],
-  ['#cost-of-existing','subscription-tax'],['#lying-dashboards','broken-handoffs']
- ])
  const restore=()=>{
-  // The podcast moved to its own page.
-  if(location.hash==='#podcast'){location.replace('/podcast');return}
-  const target=sectionsByOldHash.get(location.hash)
-  const element=document.getElementById(target||location.hash.slice(1))
-  const holder=element?.closest('details')
-  if(holder && !holder.open){
-   holder.open=true
-   element.scrollIntoView({behavior:'instant'})
-  }
-  if(target){
-   history.replaceState(history.state,'','#'+target)
-   document.getElementById(target).scrollIntoView({behavior:'instant'})
-   return
-  }
   const i=estimates.findIndex(g=>location.hash==='#'+g.area.toLowerCase())
   if(i<0)return
   const panel=$('#calculator-panel');if(panel)panel.open=true
@@ -120,6 +99,30 @@ function calculator(){
  window.addEventListener('hashchange',restore)
 }
 if($('#inputs'))calculator()
+// Preserve legacy homepage backlinks and bookmarks after the offer changes.
+const legacyHomeHashes=new Map([
+ ['#top','home'],['#find','system'],['#leak','money-leak-check'],['#method','money-leak-check'],
+ ['#fix','training'],['#quick-fixes','training'],['#fixes','training'],['#leak-watch','training'],
+ ['#proof','reports'],['#pricing','audit'],['#flagship','audit'],['#founding','audit'],['#services','audit'],
+ ['#deliverables','process'],['#experience','leadership'],['#about','leadership'],['#book','contact'],
+ ['#guarantee','questions'],['#cost-of-existing','/learn/subscription-tax'],
+ ['#subscription-tax','/learn/subscription-tax'],['#lying-dashboards','/learn/system-disconnect'],
+ ['#broken-handoffs','/learn/system-disconnect'],['#podcast','/podcast'],
+ ['#sales','/calculator#sales'],['#marketing','/calculator#marketing'],['#operations','/calculator#operations']
+]);
+function restoreLegacyHomeHash(){
+ const dest=legacyHomeHashes.get(location.hash)
+ if(!dest)return
+ if(dest.startsWith('/')){location.replace(dest);return}
+ const element=document.getElementById(dest)
+ if(!element)return
+ history.replaceState(history.state,'','#'+dest)
+ element.scrollIntoView({behavior:'instant'})
+}
+if(home){
+ restoreLegacyHomeHash()
+ window.addEventListener('hashchange',restoreLegacyHomeHash)
+}
 if(home){
  const reader=$('#reader')
  $('[data-read]').onclick=e=>{

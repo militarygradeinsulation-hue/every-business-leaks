@@ -5,7 +5,8 @@ const root = "https://businessforensics.tech";
 const intro = "# Aetheris Technology\n\nVeteran owned business forensics and AI advisory firm in Noblesville, Indiana. We help owners and enterprise teams identify the first operational problem, decide when AI is useful and learn to own their workflows. No custom builds or on-call technical support.\n\nWebsite: "+root+"/\nEmail: "+inbox+"\nPhone: +1 317 376 2110\nLast updated: "+siteUpdated;
 const offers = [
 "## Paid audits",
-...auditOffers.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.price+", "+o.duration+". "+o.summary+" "+o.notFor),
+...auditOffers.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.price+", "+o.duration+". "+o.summary+" Not included: "+o.notFor),
+"The Combined AI Audit saves $400 compared with booking the two individual audits separately. Each individual audit is 90 minutes; the combined package includes two full sessions.",
 "Payment before booking. No free individual discovery calls.",
 "## Follow-on engagements",
 ...followOns.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.pricing+". "+o.summary),
@@ -21,7 +22,7 @@ const offers = [
 const pages = [
 "## Research and resources",
 "- [Sample business audit]("+root+"/sample-audit): fictional evidence and calculations, not a client result.",
-...["security","owner-score","calculator","work","podcast","learn"].map(p=>"- ["+p+"]("+root+"/"+p+")"),
+...["security","owner-score","calculator","leak-ledger","work","podcast","learn","industries"].map(p=>"- ["+p+"]("+root+"/"+p+")"),
 ...learnTerms.map(t=>"- ["+t.question+"]("+root+"/learn/"+t.slug+"): "+t.answer),
 ...industries.map(i=>"- ["+i.question+"]("+root+"/industries/"+i.slug+"): "+i.answer),
 ...guides.map(g=>"- ["+g.title+"]("+root+"/"+g.slug+"): "+g.description),

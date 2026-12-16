@@ -1,6 +1,6 @@
 import { sharedBuilds } from "./shared-builds";
 import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, builds, siteUpdated, learnTerms, industries, ledgerColumns } from "./content";
-import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, combinedOffer } from "./advisory";
+import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, auditPageFaq } from "./advisory";
 import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
 import { demo } from "./content";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
@@ -70,7 +70,7 @@ const org = {
     contactType: "sales",
     telephone: phone,
     email,
-    url: root + "margin-leak-audit",
+    url: root + "#audit",
     areaServed: "US",
     availableLanguage: "English",
   },
@@ -129,6 +129,7 @@ function head(
   alt = "A human profile in copper light, Aetheris Business Forensics",
 ) {
   const url = root + slug;
+  const socialType = guides.some(g => g.slug === slug) || slug.startsWith("learn/") || slug === "sample-audit" ? "article" : "website";
   const escapeAttr = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   return `<!doctype html>
 <html lang="en-US">
@@ -136,7 +137,7 @@ function head(
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title.replaceAll("&", "&amp;")}</title>
 <meta name="description" content="${escapeAttr(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="robots" content="${slug === "audit-payment" || slug === "audit-intake" ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"}">
 <meta property="og:locale" content="en_US">
 <link rel="alternate" type="text/plain" href="${root}llms.txt" title="Aetheris summary for AI assistants">
 <meta name="google-site-verification" content="-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8">
@@ -144,7 +145,7 @@ function head(
 <meta name="theme-color" content="#060607">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/forensics/favicon.png"><link rel="apple-touch-icon" href="/forensics/favicon.png">
-<meta property="og:type" content="${slug ? "article" : "website"}">
+<meta property="og:type" content="${socialType}">
 <meta property="og:site_name" content="Aetheris Technology">
 <meta property="og:title" content="${escapeAttr(title)}">
 <meta property="og:description" content="${escapeAttr(description)}">
@@ -162,7 +163,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/margin-leak-audit#combined-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 </body></html>`;
@@ -178,7 +179,7 @@ const contact = `<section id="contact" class="end scene">
 </section>`;
 const title = "AI Business Audits, Enterprise AI Training & Advisory | Aetheris";
 const description =
-  "Paid AI business and setup audits. Find revenue and time leaks, choose practical AI priorities, and train your team to own its workflows.";
+  "AI Business and Setup Audits: $1,200 each or $2,000 combined. Find revenue and time leaks. Get a ranked AI roadmap, team training and strategic advice.";
 const graph = [
   {
     "@type": "WebPage",
@@ -202,7 +203,7 @@ const graph = [
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
-  ...auditOffers.map(o => ({ "@type": "Service", "@id": root + o.slug + (o.id === "combined" ? "-service" : "#service"), url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] }, offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug } })),
+  ...auditOffers.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] }, offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug } })),
   ...followOns.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] } })),
   {
     "@type": "WebApplication", "@id": root + "#investigation",
@@ -285,7 +286,7 @@ const sampleSection = `<section class="band scene" id="reports">
 const methodSection = `<section id="method" class="wrap split scene">
  <div class="copy reveal">
   <div class="tag">How business forensics works</div>
-  <div class="tabs" role="group" aria-label="Choose a business area">${guides.map((g, i) => `<button aria-controls="case-${i}" data-area="${i}" aria-pressed="${i === 0}">${g.area}</button>`).join("")}</div>
+  <div class="tabs" role="group" aria-label="Choose a business area">${guides.map((g, i) => `<button id="${g.area.toLowerCase()}" aria-controls="case-${i}" data-area="${i}" aria-pressed="${i === 0}">${g.area}</button>`).join("")}</div>
   <div id="story" aria-live="polite">${guides.map((g, i) => `<article id="case-${i}" ${i ? "hidden" : ""}><h2>${g.headline}</h2><p>${g.story}</p><p>${g.trace}</p><a href="/${g.slug}" class="guideLink">${icon("book")}${g.link}</a></article>`).join("")}</div>
  </div>
  <div class="float reveal">
@@ -732,15 +733,16 @@ const simplePage = (path: string, title: string, description: string, crumb: str
 
 simplePage("/calculator", "Contractor Loss Calculator: Missed Bids, Ad Spend, Office Time | Aetheris",
   "Estimate what unanswered bid requests, untracked ad spend and repeat office work cost your contracting company each month. Change the inputs to match your records.",
-  "Calculator", `<div class="wrap crumbs" style="padding-top:28px"><a href="/">Home</a> / Calculator</div>${methodSection}
+  "Calculator", `<div class="wrap learn" style="padding-bottom:0"><div class="crumbs"><a href="/">Home</a> / Calculator</div><h1>Business Loss Calculator</h1><p class="learnanswer">Estimate possible lost sales, marketing spend to check and repeated office labor. Adjust the calculator to match your records.</p></div>${methodSection}
 <section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>`);
 
 for (const o of auditOffers) {
-  if (o.id === "combined") continue;
   const url = root + o.slug;
-  simplePage("/" + o.slug, o.name + " | Aetheris", o.summary, o.name, auditPageBody(o), [
-    { "@type": "Service", "@id": url+"#service", url, name:o.name, description:o.summary, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:o.fee,priceCurrency:"USD",url} },
-    ...(o.id === "business" ? [{ "@type":"Service", "@id":root+combinedOffer.slug+"-service", url:root+combinedOffer.slug, name:combinedOffer.name, description:combinedOffer.summary, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:combinedOffer.fee,priceCurrency:"USD",url:root+combinedOffer.slug} }] : [])
+  const pageTitle = o.id === "combined" ? "Combined AI Business and Setup Audit | $2,000 Flat | Aetheris" : o.name + " | " + o.price + " | Aetheris";
+  const pageDescription = o.summary + " " + o.price + " for " + o.duration.toLowerCase() + ". Pay before booking.";
+  simplePage("/" + o.slug, pageTitle, pageDescription, o.name, auditPageBody(o), [
+    { "@type": "Service", "@id": url+"#service", url, name:o.name, description:pageDescription, serviceType:o.name, areaServed:{ "@type":"Country", name:"United States" }, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:o.fee,priceCurrency:"USD",url} },
+    { "@type": "FAQPage", "@id": url+"#faq", url, mainEntity: auditPageFaq(o).map(([name,text])=>({ "@type":"Question", name, acceptedAnswer:{ "@type":"Answer",text } })) }
   ]);
 }
 for (const o of followOns) {
@@ -862,7 +864,7 @@ for (const ind of industries) {
      return `<section class="glass"><h2>${name}</h2><p>${detail}</p>${t ? `<p class="learnnote"><a href="/learn/${t.slug}">${t.question}</a></p>` : ""}</section>`;
    })
    .join("")}${example ? `<section class="glass"><h2>From a published report</h2><p>${example}</p>${source ? `<p class="learnnote"><a href="${source}" target="_blank" rel="noopener">Read the full report</a></p>` : ""}</section>` : ""}</div>
- <section class="indaudit glass"><h2>Start with a paid audit</h2><p>The AI Business Audit costs $1,200 for 90 minutes. We identify the first broken point, review the evidence and deliver ranked priorities and a 30, 60 and 90 day plan. Pay before booking.</p><div class="actions">${book()}<a class="btn outline" href="/margin-leak-audit">See the audit</a></div></section>
+ <section class="indaudit glass"><h2>Start with a paid audit</h2><p>The AI Business Audit costs $1,200 for 90 minutes. We identify the first broken point, review the evidence and deliver ranked priorities and a 30, 60 and 90 day plan. Pay before booking. Choose the $2,000 flat combined audit if you also need a review of your existing AI setup.</p><div class="actions">${book()}<a class="btn outline" href="/margin-leak-audit">Business audit</a><a class="guideLink" href="/combined-ai-audit">Combined business and setup audit</a></div></section>
  ${matched.length ? `<section class="indbuilds"><h2>Tools we have built for this trade</h2><div class="workgrid">${matched.join("")}</div><p class="learnnote"><a href="/work">See all builds</a></p></section>` : ""}
  <aside class="learnmore"><h2>Other trades</h2><ul>${industries.filter((o) => o.slug !== ind.slug).map((o) => `<li><a href="/industries/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
 </article>

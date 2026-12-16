@@ -46,7 +46,7 @@ const individualAuditOffers = [
   }
 ] as const;
 export const combinedOffer = {
-  slug: "margin-leak-audit#combined-audit",
+  slug: "combined-ai-audit",
   id: "combined",
   name: auditNames[2],
   fee: combinedFee,
@@ -58,6 +58,22 @@ export const combinedOffer = {
   notFor: "Custom development, live configuration changes, emergency support, penetration testing or compliance certification.",
 } as const;
 export const auditOffers = [...individualAuditOffers, combinedOffer] as const;
+export type AuditOffer = (typeof auditOffers)[number];
+
+// Page-specific answers are shared between visible FAQs and structured data.
+export function auditPageFaq(o: AuditOffer): readonly (readonly [string, string])[] {
+  const priceAnswer = o.id === "combined"
+    ? "The Combined AI Audit costs " + o.price + " for two full 90-minute sessions. Save " + combinedSavingsLabel + " compared with booking each audit separately."
+    : o.name + " costs " + o.price + " for a 90-minute session. Pay before booking.";
+  return [
+    ["How much does the " + o.name + " cost?", priceAnswer],
+    ["What does the " + o.name + " include?", o.summary],
+    ...(o.id === "combined"
+      ? [["When do I receive the combined resource pack?", "We target delivery of one coordinated resource pack within 60 minutes after the final completed session, subject to complete intake, consent and review. It includes the recordings, transcripts, ranked priorities, estimates and a 30, 60 and 90 day plan."] as const]
+      : [["Can I combine the AI Business Audit and AI Setup Audit?", "Yes. Both full 90-minute audits cost " + combinedPrice + ". Save " + combinedSavingsLabel + " when you book the Combined AI Audit."] as const]),
+    ["Does the " + o.name + " include implementation?", "No. We read, map and recommend. Custom builds, live changes and technical support are not included. Training and advisory are separate engagements."]
+  ];
+}
 export const followOns = [
   {
     "slug": "founder-training",
@@ -122,7 +138,7 @@ export const moneyLeak = [
   ]
 ] as const;
 export const resourcePack = [
-  "Full recording and transcript",
+  "Recording and transcript of each completed session",
   "Executive summary and top three ranked priorities",
   "What works now and what to leave alone",
   "Time and money estimates with stated assumptions",

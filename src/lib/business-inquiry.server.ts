@@ -146,7 +146,7 @@ export async function businessInquiry(request: Request) {
 
 // Automatic reply to the visitor. Built only from fixed text and values parsed here,
 // never from free text the visitor typed. A failed reply never fails the request.
-const calendar = "https://businessforensics.tech/margin-leak-audit";
+const calendar = "https://businessforensics.tech/#audit";
 const bands: [number, string][] = [
   [100, "Your team can work independently"],
   [70, "Built to run without you"],

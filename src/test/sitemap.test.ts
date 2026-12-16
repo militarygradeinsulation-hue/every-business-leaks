@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { marketingDocument } from "@/site/forensics/pages.server";
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, createRootRoute, createRoute } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
@@ -5,13 +7,14 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public sitemap", () => {
-  it("includes the public home page, the podcast page and all three guides only", () => {
+  it("includes all indexable marketing pages and excludes retired and private URLs", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
       "/ad-spend-to-invoices",
       "/ai-setup-audit",
       "/calculator",
+      "/combined-ai-audit",
       "/duplicate-data-entry-cost",
       "/enterprise-training",
       "/founder-training",
@@ -49,6 +52,47 @@ describe("Public sitemap", () => {
       "/strategic-advisory",
       "/work",
     ]);
+  });
+
+  it("checks metadata and internal links on every indexable page and the audit request pages", async () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const paths = sitemapStaticPaths(router);
+    const origin = "https://businessforensics.tech";
+    const privatePaths = ["/audit-intake", ...["business","setup","combined"].map(type=>"/audit-payment?type="+type)];
+    const docs = new Map<string,Document>();
+    const titles = new Set<string>();
+    for (const path of [...paths,...privatePaths]) {
+      const response = marketingDocument(path);
+      expect(response.status,path).toBe(200);
+      const doc = new DOMParser().parseFromString(await response.text(),"text/html");
+      docs.set(path,doc);
+      if (paths.includes(path)) {
+        expect(doc.querySelectorAll("h1"),path).toHaveLength(1);
+        expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href"),path).toBe(origin+path);
+        expect(doc.querySelector('meta[name="description"]')?.getAttribute("content"),path).toBeTruthy();
+        expect(doc.querySelector('meta[property="og:url"]')?.getAttribute("content"),path).toBe(origin+path);
+        expect(doc.title,path).toBeTruthy();
+        expect(titles.has(doc.title),path+" duplicate title").toBe(false);
+        titles.add(doc.title);
+        expect(JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"],path).toBeTruthy();
+      } else {
+        expect(response.headers.get("X-Robots-Tag"),path).toContain("noindex");
+        expect(doc.querySelector('meta[name="robots"]')?.getAttribute("content"),path).toContain("noindex");
+      }
+    }
+    for (const [path,doc] of docs) for (const anchor of doc.querySelectorAll("a[href]")) {
+      const href = anchor.getAttribute("href")!;
+      const url = new URL(href,origin+path);
+      if (url.origin!==origin) continue;
+      const key = url.pathname+url.search;
+      const target = docs.get(key) ?? docs.get(url.pathname);
+      const label = path+" → "+href;
+      if (target) {
+        if (url.hash) expect(target.getElementById(decodeURIComponent(url.hash.slice(1))),label).toBeTruthy();
+      } else {
+        expect(url.pathname==="/portal" || url.pathname.startsWith("/mindprint/") || existsSync("public"+decodeURIComponent(url.pathname)),label).toBe(true);
+      }
+    }
   });
 
   it("uses the public domain and omits invented modification dates", () => {

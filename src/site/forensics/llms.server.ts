@@ -1,11 +1,11 @@
 import { faq, learnTerms, industries, guides, leaders, siteUpdated } from "./content";
-import { auditOffers, followOns, auditPrice, auditDuration, moneyLeak, resourcePack, auditTerms } from "./advisory";
+import { auditOffers, followOns, moneyLeak, resourcePack, auditTerms } from "./advisory";
 import { inbox } from "./contact";
 const root = "https://businessforensics.tech";
 const intro = "# Aetheris Technology\n\nVeteran owned business forensics and AI advisory firm in Noblesville, Indiana. We help owners and enterprise teams identify the first operational problem, decide when AI is useful and learn to own their workflows. No custom builds or on-call technical support.\n\nWebsite: "+root+"/\nEmail: "+inbox+"\nPhone: +1 317 376 2110\nLast updated: "+siteUpdated;
 const offers = [
 "## Paid audits",
-...auditOffers.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+auditPrice+", "+auditDuration+". "+o.summary+" "+o.notFor),
+...auditOffers.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.price+", "+o.duration+". "+o.summary+" "+o.notFor),
 "Payment before booking. No free individual discovery calls.",
 "## Follow-on engagements",
 ...followOns.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.pricing+". "+o.summary),
@@ -14,7 +14,7 @@ const offers = [
 "Check whether AI is necessary and state expected return in one plain sentence.",
 "## Resource pack",
 ...resourcePack.map(x=>"- "+x),
-"Target delivery within 60 minutes of the completed call, subject to complete intake, consent and review.",
+"Target delivery within 60 minutes of the final completed audit session, subject to complete intake, consent and review.",
 "## Terms",
 ...auditTerms.map(x=>"- "+x)
 ].join("\n");

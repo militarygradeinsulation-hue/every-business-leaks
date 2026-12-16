@@ -2,11 +2,19 @@
 export const auditFee = 1200;
 export const auditPrice = "$1,200";
 export const auditDuration = "90 minutes";
-export const auditOffers = [
+export const combinedFee = 2000;
+export const combinedPrice = "$2,000 flat";
+export const combinedSavings = 2 * auditFee - combinedFee;
+export const combinedSavingsLabel = "$" + combinedSavings;
+export const auditNames = ["AI Business Audit", "AI Setup Audit", "Combined AI Audit"] as const;
+const individualAuditOffers = [
   {
     "slug": "margin-leak-audit",
     "id": "business",
-    "name": "AI Business Audit",
+    "name": auditNames[0],
+    "fee": auditFee,
+    "price": auditPrice,
+    "duration": auditDuration,
     "summary": "Find the first problem that limits revenue, capacity or retention. Get a plan for what to change, what to automate and what to leave alone.",
     "audience": "Owners and executives who know AI could help but do not know where to start.",
     "checks": [
@@ -21,7 +29,10 @@ export const auditOffers = [
   {
     "slug": "ai-setup-audit",
     "id": "setup",
-    "name": "AI Setup Audit",
+    "name": auditNames[1],
+    "fee": auditFee,
+    "price": auditPrice,
+    "duration": auditDuration,
     "summary": "Review the AI workflows your team already uses. Map inputs, triggers and outputs. Identify gaps in privacy, permissions and reliability.",
     "audience": "Founders and teams that already use ChatGPT, Claude, Claude Code or other AI tools.",
     "checks": [
@@ -34,6 +45,19 @@ export const auditOffers = [
     "notFor": "Live configuration changes, coding, penetration testing, compliance certification or 24/7 support."
   }
 ] as const;
+export const combinedOffer = {
+  slug: "margin-leak-audit#combined-audit",
+  id: "combined",
+  name: auditNames[2],
+  fee: combinedFee,
+  price: combinedPrice,
+  duration: "Two 90-minute sessions",
+  summary: "Get the full AI Business Audit and AI Setup Audit in one package. Find the first business problem, map your AI workflows and get one prioritized plan.",
+  audience: "Owners and teams that want a business-wide AI strategy and a review of the AI systems they already use.",
+  checks: [...individualAuditOffers[0].checks, ...individualAuditOffers[1].checks],
+  notFor: "Custom development, live configuration changes, emergency support, penetration testing or compliance certification.",
+} as const;
+export const auditOffers = [...individualAuditOffers, combinedOffer] as const;
 export const followOns = [
   {
     "slug": "founder-training",
@@ -106,12 +130,12 @@ export const resourcePack = [
   "30, 60 and 90 day action plan"
 ] as const;
 export const auditTerms = [
-  "Pay before booking. We confirm payment before we schedule the 90-minute audit.",
+  "Pay before booking. We confirm payment before we schedule your audit session or sessions.",
   "Give at least 24 hours of notice to reschedule. Missed sessions remain paid; rescheduling follows the written booking terms.",
-  "We record the call with the express consent of all participants. We agree on recording and data handling before the session.",
+  "We record each call with the express consent of all participants. We agree on recording and data handling before the session.",
   "We ask for separate permission before processing client information through an AI service. We use approved accounts with model training off and follow the agreed retention policy.",
   "The audit is analysis only. We do not change live systems, write custom code or provide on-call technical support.",
-  "We target delivery of the resource pack within 60 minutes after the completed call, subject to complete intake, consent and review. Estimates are not guaranteed savings or recovered cash."
+  "We target delivery of the resource pack within 60 minutes after the final completed audit session, subject to complete intake, consent and review. Estimates are not guaranteed savings or recovered cash."
 ] as const;
 export const advisoryFaq = [
   [
@@ -120,11 +144,11 @@ export const advisoryFaq = [
   ],
   [
     "How much does an AI audit cost?",
-    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. Pay before booking. You receive a ranked roadmap and a resource pack. Training and advisory have separate written quotes."
+    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. The Combined AI Audit includes both full audits in two 90-minute sessions for $2,000 flat. You save $400 compared with booking separately. Pay before booking. Training and advisory have separate written quotes."
   ],
   [
     "Which audit should I choose?",
-    "Choose the AI Business Audit if you need to know where AI or a simpler process change will help. Choose the AI Setup Audit if you already have AI workflows and need to understand their reliability, permissions and risks."
+    "Choose the AI Business Audit if you need to know where AI or a simpler process change will help. Choose the AI Setup Audit if you already have AI workflows and need to understand their reliability, permissions and risks. Choose the Combined AI Audit if you need both the business strategy and the AI setup review."
   ],
   [
     "What is the Money Leak Check?",
@@ -136,7 +160,7 @@ export const advisoryFaq = [
   ],
   [
     "What do I receive?",
-    "After the 90-minute call, we target delivery of a recording, transcript, executive summary, ranked priorities, ROI assumptions, resources and a 30, 60 and 90 day plan within 60 minutes, subject to complete intake, consent and review."
+    "After the last audit session, we target delivery of the recording(s), transcript(s), executive summary, ranked priorities, ROI assumptions, resources and a 30, 60 and 90 day plan within 60 minutes, subject to complete intake, consent and review."
   ],
   [
     "Do you build or fix our systems during the audit?",

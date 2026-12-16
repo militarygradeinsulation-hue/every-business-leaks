@@ -1,7 +1,8 @@
+import { auditNames } from "./advisory";
+
 export const subjects = [
   "Business question",
-  "AI Business Audit",
-  "AI Setup Audit",
+  ...auditNames,
   "One-on-One AI Training",
   "Enterprise AI Team Training",
   "Monthly AI Strategic Advisory"

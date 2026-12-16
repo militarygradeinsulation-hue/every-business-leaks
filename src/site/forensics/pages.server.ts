@@ -70,7 +70,7 @@ const org = {
     contactType: "sales",
     telephone: phone,
     email,
-    url: calendar,
+    url: root + "margin-leak-audit",
     areaServed: "US",
     availableLanguage: "English",
   },
@@ -226,8 +226,6 @@ const graph = [
     })),
   },
 ];
-const request = (topic: string, label: string, className = "btn outline") =>
-  `<a class="${className}" href="#contact" data-topic="${topic}">${label}</a>`;
 const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "AI tools"];
 const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
 const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrder.indexOf(b[2]));

@@ -33,15 +33,15 @@ function LeadReply({ greeting, kind, bookUrl, score, band, gap, gapUrl }: Reply)
           <p style={p}>{greeting}</p>
           {kind === "book" && (
             <>
-              <p style={p}>Thanks for your request. From your answers, you are a fit for a call.</p>
-              <p style={p}>Pick a time with Dean now. The call is 20 minutes and free. Bring one job that still bothers you, and we will help you choose the first record to check.</p>
+              <p style={p}>Thanks for your enterprise training inquiry. We will review your goals.</p>
+              <p style={p}>We will contact you about a short introductory call if the engagement is a fit.</p>
             </>
           )}
           {kind === "tools" && (
             <>
               <p style={p}>Thanks for your request. We will reply to you by email.</p>
               <p style={p}>While you wait, the free Owner Score takes 2 minutes and shows where decisions still depend on you: https://businessforensics.tech/owner-score</p>
-              <p style={p}>If you would rather talk now, you can book a free 20-minute call.</p>
+              <p style={p}>Choose a paid audit if you need a diagnostic session. Payment comes before booking.</p>
             </>
           )}
           {kind === "score" && (
@@ -52,21 +52,21 @@ function LeadReply({ greeting, kind, bookUrl, score, band, gap, gapUrl }: Reply)
               </p>
               {gap && (
                 <p style={p}>
-                  Your biggest gap: <strong>{gap}</strong>. See the fixes for it here: {gapUrl}
+                  Your biggest gap: <strong>{gap}</strong>. Read more here: {gapUrl}
                 </p>
               )}
-              <p style={p}>Three fixes that help at almost any score:</p>
+              <p style={p}>Three self-checks that help at almost any score:</p>
               <ol style={{ margin: "0 0 14px", paddingLeft: 20 }}>
                 <li>List the last five decisions that needed you. Give one of them to your team with a written limit.</li>
                 <li>Compare your latest software bill with who used each tool last month.</li>
                 <li>Pick one recent request. Check who received it, who replied and where the next step was logged.</li>
               </ol>
-              <p style={p}>Want help with the first one? Book a free 20-minute call.</p>
+              <p style={p}>Want help with the first one? Review the paid audit options.</p>
             </>
           )}
           <p style={p}>
             <a href={bookUrl} style={button}>
-              Pick a time
+              View engagement details
             </a>
           </p>
           <p style={{ ...p, fontSize: 13, color: "#6b6670" }}>
@@ -84,6 +84,6 @@ export const leadReplyTemplate: TemplateEntry = {
   component: LeadReply,
   displayName: "Aetheris reply to a website request",
   subject: ({ kind }) =>
-    kind === "score" ? "Your Owner Score results | Aetheris" : kind === "book" ? "Pick a time for your free call | Aetheris" : "We got your request | Aetheris",
-  previewData: { greeting: "Hi Sam,", kind: "book", bookUrl: "https://cal.com/aetheristechnology/dean-network-meeting" },
+    kind === "score" ? "Your Owner Score results | Aetheris" : kind === "book" ? "Enterprise training inquiry | Aetheris" : "We got your request | Aetheris",
+  previewData: { greeting: "Hi Sam,", kind: "book", bookUrl: "https://businessforensics.tech/enterprise-training" },
 };

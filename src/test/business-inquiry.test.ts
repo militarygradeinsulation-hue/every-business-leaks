@@ -111,18 +111,25 @@ describe("Business contact form", () => {
     expect(toInbox()).toHaveLength(4);
   });
   it("adds the fit check to the email and returns the next step", async () => {
-    const book = await submit({ trade: "HVAC", revenue: "$5M to $15M", problem: "Lost between office and field", timeline: "Now", tried: "Hired an office manager" });
+    const book = await submit({ topic: "Enterprise AI Team Training", trade: "HVAC", revenue: "$5M to $15M", problem: "Lost between office and field", timeline: "Now", tried: "Hired an office manager" });
     expect(await book.json()).toMatchObject({ sent: true, next: "book" });
-    expect(toInbox().at(-1)!.text).toContain("Fit: PRIORITY, book a call");
+    expect(toInbox().at(-1)!.text).toContain("Fit: ENTERPRISE, review introductory call");
     expect(toInbox().at(-1)!.text).toContain("Already tried: Hired an office manager");
     const reply = toVisitor().at(-1)!;
-    expect(reply.subject).toContain("Pick a time");
-    expect(reply.html).toContain("name=Example+Contractor");
+    expect(reply.subject).toContain("Enterprise training");
+    expect(reply.html).toContain("https://businessforensics.tech/enterprise-training");
     expect(reply.html).not.toContain("Hired an office manager");
     const tools = await submit({ trade: "Roofing", revenue: "$1M to $5M", problem: "Not sure yet", timeline: "Just looking" });
     expect(await tools.json()).toMatchObject({ sent: true, next: "tools" });
     const bad = await submit({ revenue: "a billion" });
     expect(bad.status).toBe(400);
+  });
+  it("requires structured audit intake and retains explicit consent", async () => {
+    expect((await submit({topic:"Audit intake"})).status).toBe(400);
+    const r = await submit({topic:"Audit intake", company:"Example Co", auditType:"AI Business Audit",receipt:"INV-123",businessModel:"Services",tools:"ChatGPT",timeSinks:"Invoices",aiConcerns:"Privacy",priorAttempts:"None",recordConsent:"yes"});
+    expect(r.status).toBe(200);
+    expect(toInbox().at(-1)!.text).toContain("AI processing consent: NO");
+    expect(toVisitor()).toHaveLength(0);
   });
   it("accepts Owner Score results without showing them in the dropdown", async () => {
     const r = await submit({ topic: "Owner Score results", message: "Owner Score: 40 / 100 (spam text)\nBiggest gap: Owner bottleneck\nBuy cheap pills" });
@@ -133,7 +140,7 @@ describe("Business contact form", () => {
     expect(reply.subject).toContain("Owner Score");
     expect(reply.html).toContain("40 / 100");
     expect(reply.html).toContain("Part asset, part job");
-    expect(reply.html).toContain("#owner-bottleneck");
+    expect(reply.html).toContain("/learn/owner-bottleneck");
     expect(reply.html).not.toContain("pills");
   });
 });

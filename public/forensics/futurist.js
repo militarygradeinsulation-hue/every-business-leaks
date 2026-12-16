@@ -20,8 +20,8 @@
   /* ---------------------------------------------------------------- 1. HUD */
 
   const sections = [
-    ['investigation', 'Investigate'], ['reports', 'Sample'], ['audit', 'Audit'],
-    ['guarantee', 'Guarantee'], ['founding', 'Program'], ['leadership', 'Team'],
+    ['system', 'Model'], ['audit', 'Audits'], ['money-leak-check', 'Money leaks'], ['process', 'Process'], ['training', 'Training'],
+    ['investigation', 'Investigate'], ['reports', 'Sample'], ['leadership', 'Team'],
     ['questions', 'FAQ'], ['contact', 'Contact']
   ].filter(([id]) => doc.getElementById(id));
 

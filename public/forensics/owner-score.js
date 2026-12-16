@@ -108,7 +108,7 @@ form.addEventListener("submit", (e) => {
     first.textContent = checks[key];
     const link = document.createElement("a");
     link.className = "guideLink";
-    link.href = "/#" + key;
+    link.href = "/learn/" + (key === "broken-handoffs" ? "system-disconnect" : key);
     link.textContent = "Explore options for this issue";
     box.append(first, link);
   }

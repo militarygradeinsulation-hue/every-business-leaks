@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handlePortalRequest } from "./lib/portal-access.server";
+import { auditPayment } from "./lib/audit-payment.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -54,6 +55,10 @@ export default {
       // Enforce the code gate before SSR; never serve the React portal without it.
       const portalResponse = await handlePortalRequest(request, env);
       if (portalResponse) return portalResponse;
+      const url = new URL(request.url);
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request, env);
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive") return new Response(null, {status:301,headers:{Location:"/work"}});
+      if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf") return new Response(null, {status:301,headers:{Location:"/sample-audit"}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

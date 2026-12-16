@@ -9,14 +9,14 @@ const direct = document.getElementById("direct-email");
 const next = form.querySelector("#request-next");
 const inbox = direct.href;
 function updateTopic() {
-  const application = topic.value === "Founding contractor application";
+  const application = topic.value === "Enterprise AI Team Training";
   form.querySelector("#request-title").textContent = application
-    ? "Apply for a founding position"
+    ? "Ask about enterprise training"
     : "Send a request";
   form.querySelector("#message-label").textContent = application
-    ? "What trade are you in and what should we investigate?"
+    ? "How many people need training, and what should they learn?"
     : "What would you like us to check?";
-  caption.textContent = application ? "Send application" : "Send request";
+  caption.textContent = application ? "Send training inquiry" : "Send request";
 }
 topic.addEventListener("change", updateTopic);
 document.querySelectorAll("a[data-topic]").forEach((link) =>
@@ -84,8 +84,8 @@ form.addEventListener("submit", async (event) => {
     if (typeof data.message !== "string") throw new Error("Invalid response");
     if (response.ok && data.sent === true) {
       form.querySelector("#request-title").textContent =
-        topic.value === "Founding contractor application"
-          ? "Application sent"
+        topic.value === "Enterprise AI Team Training"
+          ? "Training inquiry sent"
           : "Request sent";
       const who = new FormData(form);
       next?.querySelectorAll('a[href^="https://cal.com/"]').forEach((a) => {

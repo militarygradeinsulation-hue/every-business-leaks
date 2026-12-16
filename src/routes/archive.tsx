@@ -33,6 +33,7 @@ type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null; podc
 
 export const Route = createFileRoute("/archive")({
   staticData: { sitemap: false },
+  server: { handlers: { GET: () => new Response(null, { status: 301, headers: { Location: "/work" } }) } },
   head: () => ({
     meta: [
       { title: TITLE },

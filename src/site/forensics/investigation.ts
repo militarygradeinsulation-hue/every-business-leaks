@@ -226,7 +226,7 @@ const published = `<section id="demo" aria-labelledby="published-title">
    <p class="democount" role="status"><span>0</span> of ${demo.findings.length} files opened</p>
    <p class="demonote">Sum of the low estimates for the files you opened. The risks can overlap.</p>
    <div class="demoend" hidden><p>The full report estimates ${demo.reportTotal} across 12 risks. What would your own records show?</p>
-   <a class="btn" href="#contact" data-topic="Free Leak Scan">Request a free scan</a></div>
+   <a class="btn" href="/margin-leak-audit">See the paid audit</a></div>
   </aside>
  </div>
 </section>`;
@@ -294,18 +294,18 @@ export const investigation = `
   <div id="case-live" class="sr" role="status" aria-live="polite"></div>
  </div>
  <noscript><p><a class="guideLink" href="#sample-sheet">Review all six findings in the sample audit</a></p></noscript>
- <div class="case-foot"><p>All figures cover May. Only verified unbilled work and avoidable costs already paid count toward the guarantee. Possible sales and owner time do not count. No sign up required.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
+ <div class="case-foot"><p>All figures cover May. Verified unbilled work and avoidable costs already paid stay separate from possible sales and estimated owner time. No sign up required.</p><a class="guideLink" href="#reports">See all findings ${arrow}</a></div>
  </div>
 </section>`;
 
 // This is also the print master for the downloadable example. No customer data.
-export const sampleSheet = `<article id="sample-sheet" aria-label="Sample Margin Leak Audit">
+export const sampleSheet = `<article id="sample-sheet" aria-label="Sample Business Audit">
  <div class="sheet-brand">AETHERIS TECHNOLOGY <span>BUSINESS FORENSICS</span></div>
  <div class="sheet-label">Illustrative audit · Fictional records · May</div>
  <h3>${caseHeading}</h3>
  <p>Monthly review for a fictional $12 million contractor. These figures illustrate the method. They do not represent a client result or a forecast of savings.</p>
  <div class="sheet-values">${labels.map((k) => `<div>${measures[k]}<b>${fmt(k, total(k))}</b></div>`).join("")}</div>
- <p class="sheet-counts"><strong>Counts toward the guarantee:</strong> unbilled work and avoidable costs already paid. Possible sales and owner time are shown for context only. In the fictional May records, $750 in unbilled work and $1,940 in paid costs ($680 idle licenses, $300 dispatch labor and $960 duplicate entry) qualify: $2,690 for May. This is not an annual total. Verify the annual amount from records before applying the refund threshold. Do not count future savings or the same cost twice.</p>
+ <p class="sheet-counts"><strong>Verified example costs:</strong> unbilled work and avoidable costs already paid. Possible sales and owner time are shown for context only. In the fictional May records, $750 in unbilled work and $1,940 in paid costs ($680 idle licenses, $300 dispatch labor and $960 duplicate entry) total $2,690 for May. This is not an annual total. Use actual records to establish annual losses. Do not count future savings or the same cost twice.</p>
  <h4>Evidence and first actions</h4>
  <ol>${findings.map((f, i) => `<li><b>${number(i + 1)} &nbsp; ${f.title}</b><strong>${f.math} = ${fmt(f.category, f.amount)}</strong><p>${f.summary} ${f.action}</p></li>`).join("")}</ol>
  <h4>90 day plan</h4>

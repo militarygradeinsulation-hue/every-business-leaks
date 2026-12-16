@@ -23,6 +23,15 @@ const inquiry = z.object({
   problem: z.enum(fit.problem).optional(),
   timeline: z.enum(fit.timeline).optional(),
   tried: z.string().trim().max(600).optional(),
+  auditType: z.enum(["AI Business Audit","AI Setup Audit"]).optional(),
+  receipt: line.optional(),
+  businessModel: z.string().trim().max(1000).optional(),
+  tools: z.string().trim().max(1000).optional(),
+  timeSinks: z.string().trim().max(1000).optional(),
+  aiConcerns: z.string().trim().max(1000).optional(),
+  priorAttempts: z.string().trim().max(1000).optional(),
+  recordConsent: z.literal("yes").optional(),
+  aiConsent: z.literal("yes").optional(),
   fax: z.literal("").optional(),
 });
 
@@ -89,12 +98,15 @@ export async function businessInquiry(request: Request) {
   if (tooFrequent(request.headers.get("cf-connecting-ip"))) return reply(429);
   const { name, email, company, topic, trade, revenue, problem, timeline, tried } = parsed.data;
   const answered = Boolean(trade && revenue && problem && timeline);
-  if (answered) next = priorityRevenue.includes(revenue!) && priorityTimeline.includes(timeline!) ? "book" : "tools";
+  if (answered) next = topic === "Enterprise AI Team Training" && priorityRevenue.includes(revenue!) && priorityTimeline.includes(timeline!) ? "book" : "tools";
+  const d = parsed.data;
+  if (topic === "Audit intake" && !(d.auditType && d.receipt && d.company && d.businessModel && d.tools && d.timeSinks && d.aiConcerns && d.priorAttempts && d.recordConsent)) return reply(400);
+  if (topic === "Audit intake") note = "Intake received. Payment and scheduling are verified separately. We will contact you by email.";
   if (topic === "Owner Score results")
-    note = "Sent. Check your inbox for your results and three fixes. If you do not see it in a few minutes, check your spam folder.";
+    note = "Sent. Check your inbox for your results and three self-checks. If you do not see it in a few minutes, check your spam folder.";
   const fitLines = answered
     ? [
-        "Fit: " + (next === "book" ? "PRIORITY, book a call" : "Nurture, send tools"),
+        "Fit: " + (next === "book" ? "ENTERPRISE, review introductory call" : "Nurture, send tools"),
         "Trade: " + trade,
         "Revenue: " + revenue,
         "Biggest problem: " + problem,
@@ -102,7 +114,7 @@ export async function businessInquiry(request: Request) {
         ...(tried ? ["Already tried: " + tried] : []),
       ].join("\n") + "\n\n"
     : "";
-  const message = fitLines + parsed.data.message;
+  const message = topic === "Audit intake" ? ["Audit: "+d.auditType,"Invoice or receipt reference (not verified): "+d.receipt,"Business model: "+d.businessModel,"Paid tools: "+d.tools,"Time sinks: "+d.timeSinks,"AI concerns: "+d.aiConcerns,"Prior attempts: "+d.priorAttempts,"Recording consent: yes; confirm with all participants","AI processing consent: "+(d.aiConsent === "yes" ? "yes; confirm approved account and terms" : "NO; do not use AI processing")].join("\n\n") : fitLines + parsed.data.message;
   try {
     const key = JSON.stringify([
       name,
@@ -124,7 +136,7 @@ export async function businessInquiry(request: Request) {
       replyTo: email,
       idempotencyKey: "business-" + hash,
     });
-    if (result.sent) await sendLeadReply({ name, email, topic, trade, revenue, problem, timeline, raw: parsed.data.message, hash });
+    if (result.sent && topic !== "Audit intake") await sendLeadReply({ name, email, topic, trade, revenue, problem, timeline, raw: parsed.data.message, hash });
     return reply(result.sent ? 200 : 503);
   } catch (error) {
     return reply(503, error instanceof EmailDeliveryError ? error : undefined);
@@ -133,7 +145,7 @@ export async function businessInquiry(request: Request) {
 
 // Automatic reply to the visitor. Built only from fixed text and values parsed here,
 // never from free text the visitor typed. A failed reply never fails the request.
-const calendar = "https://cal.com/aetheristechnology/dean-network-meeting";
+const calendar = "https://businessforensics.tech/margin-leak-audit";
 const bands: [number, string][] = [
   [100, "Your team can work independently"],
   [70, "Built to run without you"],
@@ -145,12 +157,8 @@ const gaps: Record<string, string> = {
   "Subscription tax": "subscription-tax",
   "Broken handoffs": "broken-handoffs",
 };
-export function bookingUrl(name: string, email: string, notes?: string) {
-  const u = new URL(calendar);
-  u.searchParams.set("name", name);
-  u.searchParams.set("email", email);
-  if (notes) u.searchParams.set("notes", notes);
-  return u.toString();
+export function bookingUrl(_name: string, _email: string, _notes?: string) {
+  return calendar;
 }
 async function sendLeadReply(d: {
   name: string;
@@ -174,10 +182,10 @@ async function sendLeadReply(d: {
     const score = Math.min(100, Number(m[1]));
     const band = bands.find(([min]) => score >= min)![1];
     const gapName = Object.keys(gaps).find((g) => new RegExp("Biggest gap:[^\\n]*" + g, "i").test(d.raw));
-    data = { greeting, kind: "score", bookUrl, score, band, gap: gapName, gapUrl: gapName ? "https://businessforensics.tech/#" + gaps[gapName] : undefined };
+    data = { greeting, kind: "score", bookUrl, score, band, gap: gapName, gapUrl: gapName ? "https://businessforensics.tech/learn/" + (gaps[gapName] === "broken-handoffs" ? "system-disconnect" : gaps[gapName]) : undefined };
   } else {
-    const priority = d.revenue && d.timeline && priorityRevenue.includes(d.revenue) && priorityTimeline.includes(d.timeline);
-    data = { greeting, kind: priority ? "book" : "tools", bookUrl };
+    const priority = d.topic === "Enterprise AI Team Training" && d.revenue && d.timeline && priorityRevenue.includes(d.revenue) && priorityTimeline.includes(d.timeline);
+    data = { greeting, kind: priority ? "book" : "tools", bookUrl: priority ? "https://businessforensics.tech/enterprise-training" : bookUrl };
   }
   try {
     await sendTemplateEmail("lead-reply", d.email, { templateData: data, idempotencyKey: "reply-" + d.hash });

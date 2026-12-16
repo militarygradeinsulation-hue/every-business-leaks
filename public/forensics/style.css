@@ -730,3 +730,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #research-proof .research-source-image:focus-visible{outline:2px solid var(--o);outline-offset:4px}
 @media(max-width:1000px){#research-proof .research-grid{grid-template-columns:1fr}}
 @media(max-width:560px){#research-proof .research-rank .research-table tbody th{font-size:13px}#research-proof .research-meter{grid-template-columns:minmax(0,1fr) 57px;gap:4px}#research-proof .research-heat th:first-child{width:165px}#research-proof .research-grade-note{margin-top:18px;padding:14px}}
+
+/* Keep the research explanation and expandable source in one flow: opening the capture must not leave a stretched empty grid column. */
+#research-proof .research-method{grid-template-columns:minmax(0,1fr);gap:16px}

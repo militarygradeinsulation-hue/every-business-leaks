@@ -157,12 +157,8 @@ const gaps: Record<string, string> = {
   "Subscription tax": "subscription-tax",
   "Broken handoffs": "broken-handoffs",
 };
-export function bookingUrl(name: string, email: string, notes?: string) {
-  const u = new URL(calendar);
-  u.searchParams.set("name", name);
-  u.searchParams.set("email", email);
-  if (notes) u.searchParams.set("notes", notes);
-  return u.toString();
+export function bookingUrl(_name: string, _email: string, _notes?: string) {
+  return calendar;
 }
 async function sendLeadReply(d: {
   name: string;

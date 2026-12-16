@@ -212,8 +212,8 @@ const graph = [
   },
   {
     "@type": "DigitalDocument", "@id": root + "#reports",
-    name: "Sample Margin Leak Audit", description: caseIntro, encodingFormat: "application/pdf",
-    url: root + "forensics/sample-audit.pdf",
+    name: "Sample Business Audit", description: caseIntro, encodingFormat: "text/html",
+    url: root + "sample-audit",
   },
   {
     "@type": "FAQPage",
@@ -260,13 +260,13 @@ const sampleSection = `<section class="band scene" id="reports">
     <div class="tag">Sample audit · One page</div>
     <h2>Start with the <em>signed ticket.</em></h2>
     <p>Six hours at $125 per hour. The customer approved $750 of work that never reached the invoice. That is the first item to check with billing.</p>
-    <p>See the math, who can fix each problem and what to check over the next 90 days. All six findings use fictional records.</p>
+    <p>See the math, who can fix each problem and what to check over the next 90 days. All six findings use fictional records. This illustrates evidence analysis, not the entire current resource pack.</p>
     <div class="actions">
-     <a class="btn" href="/forensics/sample-audit.pdf" download="Aetheris-Sample-Audit.pdf">${icon("file")}Download sample PDF</a>
+     <a class="btn" href="/sample-audit">${icon("file")}Read sample audit</a>
      <a class="guideLink" href="#sample-sheet" data-read>Read online</a><a class="guideLink" href="/sample-audit">Open full sample page</a>
     </div>
    </div>
-   <a class="sample-preview" href="/forensics/sample-audit.pdf" ${external} aria-label="Open fictional sample audit PDF in a new tab">
+   <a class="sample-preview" href="/sample-audit" aria-label="Open fictional sample audit">
     <div class="paper-back"></div>
     <div class="sample-page">
      <div class="sample-stamp">AETHERIS <span>01 / 01</span></div>
@@ -366,13 +366,13 @@ const homepage =
   header +
   `
 ${systemSection}
-${founderSection}
-${investigation}
-${sampleSection}
 ${auditSection}
 ${moneySection}
 ${processSection}
 ${trainingSection}
+${founderSection}
+${investigation}
+${sampleSection}
 ${leadershipSection}
 <section class="wrap resources buyer-tools" id="tools">
  <h2>Tools for your team</h2>
@@ -696,7 +696,7 @@ for (const t of learnTerms) {
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
   <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">${t.source ? `<a href="${t.source}" target="_blank" rel="noopener">Read the source example</a> · ` : "Run the same math on your own records. · "}<a href="/#demo">Open the investigation</a></p></section>
-  <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We trace the problem in your own records, put a dollar figure on it and build the fix with your team.</p>${book()}</section>
+  <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We identify the problem, estimate its impact and teach your team how to act.</p>${book()}</section>
  </div>
  <aside class="learnmore"><h2>Related questions</h2><ul>${related.map((o) => `<li><a href="/learn/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
 </article>
@@ -790,13 +790,13 @@ simplePage("/security", "Data Security and Confidentiality | Aetheris",
 </article>`);
 
 const sampleUrl = root + "sample-audit";
-const sampleTitle = "Sample Margin Leak Audit: Ridgeway Mechanical | Aetheris";
+const sampleTitle = "Sample Business Audit: Ridgeway Mechanical | Aetheris";
 const sampleDescription = "Read a fictional contractor audit with six findings, evidence, calculations and a 90 day plan. Separate verified example costs from potential sales.";
 documents.set("/sample-audit", head(sampleTitle, sampleDescription, [
   { "@type": "Article", "@id": sampleUrl + "#article", url: sampleUrl, headline: sampleTitle, description: sampleDescription, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] }, inLanguage: "en-US", isAccessibleForFree: true },
   crumbs("Sample audit", sampleUrl)
 ], "sample-audit") + baseHeader + `
-<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Margin Leak Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`);
+<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Business Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`);
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.
@@ -859,7 +859,7 @@ for (const ind of industries) {
      return `<section class="glass"><h2>${name}</h2><p>${detail}</p>${t ? `<p class="learnnote"><a href="/learn/${t.slug}">${t.question}</a></p>` : ""}</section>`;
    })
    .join("")}${example ? `<section class="glass"><h2>From a published report</h2><p>${example}</p>${source ? `<p class="learnnote"><a href="${source}" target="_blank" rel="noopener">Read the full report</a></p>` : ""}</section>` : ""}</div>
- <section class="indaudit glass"><h2>Start with one area</h2><p>The AI Business Audit costs $1,200 for 90 minutes. We identify the first broken point, review the evidence and deliver ranked priorities and a 30, 60 and 90 day plan. Pay before booking.</p><div class="actions">${book()}<a class="btn outline" href="/margin-leak-audit">See the audit</a></div></section>
+ <section class="indaudit glass"><h2>Start with a paid audit</h2><p>The AI Business Audit costs $1,200 for 90 minutes. We identify the first broken point, review the evidence and deliver ranked priorities and a 30, 60 and 90 day plan. Pay before booking.</p><div class="actions">${book()}<a class="btn outline" href="/margin-leak-audit">See the audit</a></div></section>
  ${matched.length ? `<section class="indbuilds"><h2>Tools we have built for this trade</h2><div class="workgrid">${matched.join("")}</div><p class="learnnote"><a href="/work">See all builds</a></p></section>` : ""}
  <aside class="learnmore"><h2>Other trades</h2><ul>${industries.filter((o) => o.slug !== ind.slug).map((o) => `<li><a href="/industries/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
 </article>

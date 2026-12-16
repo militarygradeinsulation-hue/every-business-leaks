@@ -85,7 +85,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelectorAll(".case-pane")).toHaveLength(6);
     expect(home.querySelector("#practice")?.textContent).toContain("fictional");
     expect(home.querySelectorAll("#sample-sheet li")).toHaveLength(6);
-    expect(home.querySelector('#reports a[download][href="/forensics/sample-audit.pdf"]')).toBeTruthy();
+    expect(home.querySelector('#reports a[href="/sample-audit"]')).toBeTruthy();
     for (const record of findings) {
       const pane = home.getElementById(record.id)!;
       expect(pane.querySelectorAll(".evidence")).toHaveLength(2);
@@ -128,7 +128,7 @@ describe("Business forensics marketing pages", () => {
   it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
-    const sequence = ["system","founder","investigation","demo","reports","audit","money-leak-check","process","training","leadership","contact"];
+    const sequence = ["system","audit","money-leak-check","process","training","founder","investigation","demo","reports","leadership","contact"];
     expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
     expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
     expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();

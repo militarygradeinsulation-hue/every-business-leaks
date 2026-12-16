@@ -9,6 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuditPaymentRouteImport } from './routes/audit-payment'
+import { Route as AuditIntakeRouteImport } from './routes/audit-intake'
+import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-advisory'
+import { Route as EnterpriseTrainingRouteImport } from './routes/enterprise-training'
+import { Route as FounderTrainingRouteImport } from './routes/founder-training'
+import { Route as AiSetupAuditRouteImport } from './routes/ai-setup-audit'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as ArchiveRouteImport } from './routes/archive'
@@ -69,6 +75,36 @@ import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.un
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
+const AiSetupAuditRoute = AiSetupAuditRouteImport.update({
+  id: '/ai-setup-audit',
+  path: '/ai-setup-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FounderTrainingRoute = FounderTrainingRouteImport.update({
+  id: '/founder-training',
+  path: '/founder-training',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnterpriseTrainingRoute = EnterpriseTrainingRouteImport.update({
+  id: '/enterprise-training',
+  path: '/enterprise-training',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategicAdvisoryRoute = StrategicAdvisoryRouteImport.update({
+  id: '/strategic-advisory',
+  path: '/strategic-advisory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditIntakeRoute = AuditIntakeRouteImport.update({
+  id: '/audit-intake',
+  path: '/audit-intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditPaymentRoute = AuditPaymentRouteImport.update({
+  id: '/audit-payment',
+  path: '/audit-payment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -377,6 +413,12 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/audit-intake': typeof AuditIntakeRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/enterprise-training': typeof EnterpriseTrainingRoute
+  '/founder-training': typeof FounderTrainingRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/calculator': typeof CalculatorRoute
@@ -438,6 +480,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/audit-intake': typeof AuditIntakeRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/enterprise-training': typeof EnterpriseTrainingRoute
+  '/founder-training': typeof FounderTrainingRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/calculator': typeof CalculatorRoute
@@ -500,6 +548,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/audit-intake': typeof AuditIntakeRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/enterprise-training': typeof EnterpriseTrainingRoute
+  '/founder-training': typeof FounderTrainingRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/archive': typeof ArchiveRoute
   '/calculator': typeof CalculatorRoute
@@ -563,6 +617,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/audit-payment'
+    | '/audit-intake'
+    | '/strategic-advisory'
+    | '/enterprise-training'
+    | '/founder-training'
+    | '/ai-setup-audit'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/calculator'
@@ -624,6 +684,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/audit-payment'
+    | '/audit-intake'
+    | '/strategic-advisory'
+    | '/enterprise-training'
+    | '/founder-training'
+    | '/ai-setup-audit'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/calculator'
@@ -685,6 +751,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/audit-payment'
+    | '/audit-intake'
+    | '/strategic-advisory'
+    | '/enterprise-training'
+    | '/founder-training'
+    | '/ai-setup-audit'
     | '/ad-spend-to-invoices'
     | '/archive'
     | '/calculator'
@@ -747,6 +819,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditPaymentRoute: typeof AuditPaymentRoute
+  AuditIntakeRoute: typeof AuditIntakeRoute
+  StrategicAdvisoryRoute: typeof StrategicAdvisoryRoute
+  EnterpriseTrainingRoute: typeof EnterpriseTrainingRoute
+  FounderTrainingRoute: typeof FounderTrainingRoute
+  AiSetupAuditRoute: typeof AiSetupAuditRoute
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   ArchiveRoute: typeof ArchiveRoute
   CalculatorRoute: typeof CalculatorRoute
@@ -809,6 +887,48 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/audit-payment': {
+      id: '/audit-payment'
+      path: '/audit-payment'
+      fullPath: '/audit-payment'
+      preLoaderRoute: typeof AuditPaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit-intake': {
+      id: '/audit-intake'
+      path: '/audit-intake'
+      fullPath: '/audit-intake'
+      preLoaderRoute: typeof AuditIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategic-advisory': {
+      id: '/strategic-advisory'
+      path: '/strategic-advisory'
+      fullPath: '/strategic-advisory'
+      preLoaderRoute: typeof StrategicAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enterprise-training': {
+      id: '/enterprise-training'
+      path: '/enterprise-training'
+      fullPath: '/enterprise-training'
+      preLoaderRoute: typeof EnterpriseTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/founder-training': {
+      id: '/founder-training'
+      path: '/founder-training'
+      fullPath: '/founder-training'
+      preLoaderRoute: typeof FounderTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-setup-audit': {
+      id: '/ai-setup-audit'
+      path: '/ai-setup-audit'
+      fullPath: '/ai-setup-audit'
+      preLoaderRoute: typeof AiSetupAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -1227,6 +1347,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditPaymentRoute: AuditPaymentRoute,
+  AuditIntakeRoute: AuditIntakeRoute,
+  StrategicAdvisoryRoute: StrategicAdvisoryRoute,
+  EnterpriseTrainingRoute: EnterpriseTrainingRoute,
+  FounderTrainingRoute: FounderTrainingRoute,
+  AiSetupAuditRoute: AiSetupAuditRoute,
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   ArchiveRoute: ArchiveRoute,
   CalculatorRoute: CalculatorRoute,

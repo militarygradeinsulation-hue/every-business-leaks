@@ -195,15 +195,18 @@ export const flagship = {
   threshold: usd(3 * auditFee),
   priceNote: "one business area",
   time: "10 business days",
-  promise: "Choose one part of your business. We trace the work through your records and show you what it costs.",
+  promise:
+    "Choose one part of your business. We trace the work through your records and show you what it costs.",
   gets: [
     "A map of the steps from request to payment",
     "The records and calculations behind each finding",
     "Three fixes ranked by cost and expected impact",
     "A 90 day plan and an hour with us to review it",
   ],
-  guarantee: "If the verified annual losses that qualify total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
-  counts: "Only verified unbilled work and avoidable costs you have already paid count toward the 3× threshold. Possible sales and the estimated value of owner time do not count.",
+  guarantee:
+    "If the verified annual losses that qualify total less than three times the audit fee you paid, we refund that fee. You must supply all the records on your checklist.",
+  counts:
+    "Only verified unbilled work and avoidable costs you have already paid count toward the 3× threshold. Possible sales and the estimated value of owner time do not count.",
 } as const;
 
 export const founding = {
@@ -229,8 +232,10 @@ export const demo = {
   findings: [
     {
       file: "Lead forms and phone line",
-      record: "One phone number and one contact form across 14 service-area pages and 8 service pages. The public pages did not show who handles requests or when to expect a reply.",
-      finding: "Check for two requests from the same buyer. Do the records show who replied and when?",
+      record:
+        "One phone number and one contact form across 14 service-area pages and 8 service pages. The public pages did not show who handles requests or when to expect a reply.",
+      finding:
+        "Check for two requests from the same buyer. Do the records show who replied and when?",
       impact: 505600,
       range: "$505,600 to $1,267,200 a year",
     },
@@ -243,29 +248,36 @@ export const demo = {
     },
     {
       file: "Menu and page labels",
-      record: "38 menu labels like Roof Replacement and Hail Damage Repair. None names the buyer's trigger or the result.",
+      record:
+        "38 menu labels like Roof Replacement and Hail Damage Repair. None names the buyer's trigger or the result.",
       finding: "Time how long it takes a homeowner with a leaking roof to request emergency help.",
       impact: 58368,
       range: "$58,368 to $145,920 a year",
     },
     {
       file: "Homepage and reviews",
-      record: "1,250+ reviews and a 4.8 rating on the homepage, but no structured data for search engines.",
-      finding: "Check what a buyer sees in search before they visit the site. Can they find a review?",
+      record:
+        "1,250+ reviews and a 4.8 rating on the homepage, but no structured data for search engines.",
+      finding:
+        "Check what a buyer sees in search before they visit the site. Can they find a review?",
       impact: 58368,
       range: "$58,368 to $116,736 a year",
     },
     {
       file: "Pipeline path",
-      record: "One contact form and one booking button. No checklist, roof-age calculator or buyer guide on any page.",
-      finding: "Count how many visitors request information before they want to book an inspection.",
+      record:
+        "One contact form and one booking button. No checklist, roof-age calculator or buyer guide on any page.",
+      finding:
+        "Count how many visitors request information before they want to book an inspection.",
       impact: 32349,
       range: "$32,349 a year",
     },
     {
       file: "Owner inbox",
-      record: "The report models one inbox for requests. The reviewer could not find a scheduling calendar.",
-      finding: "Compare first reply times with booked jobs. Who covers the inbox when the owner is on a roof?",
+      record:
+        "The report models one inbox for requests. The reviewer could not find a scheduling calendar.",
+      finding:
+        "Compare first reply times with booked jobs. Who covers the inbox when the owner is on a roof?",
       impact: 25732,
       range: "$25,732 a year",
     },
@@ -287,30 +299,98 @@ export const quickFixes = [
     slug: "owner-bottleneck",
     headline: "Do you still approve change orders from the truck on your day off?",
     body: "Your PMs text you before they price an add. Your estimators wait for you to sign off on bids. Your best GCs only call your cell. Which decisions could your team make without you?",
-    tools: ["Your cell phone", "Texts from PMs", "Bid sign-offs", "Change orders", "Purchase orders", "GC calls"],
+    tools: [
+      "Your cell phone",
+      "Texts from PMs",
+      "Bid sign-offs",
+      "Change orders",
+      "Purchase orders",
+      "GC calls",
+    ],
     fix: "We write down who can approve what, and up to which dollar amount. Then we route each request through the tools your team already uses. Only the calls that need you reach you.",
     cta: ["Get my Owner Dependency Score", "/owner-score"],
     items: [
-      ["Company Analytics Snapshot", "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.", "$2,450", "Analytics", "Delivered within 10 business days of data access."],
-      ["Quote Guardian", "Every estimate you send gets three timed follow-ups until the buyer replies.", "$1,750", "System build", "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days."],
-      ["Call Catcher", "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.", "$1,250 setup", "System build", "95% of missed calls get a text within 60 seconds, measured for 90 days."],
-      ["Bid Clock", "Every bid request goes to your CRM or inbox, and a named person gets an alert.", "$950", "System build", "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days."],
+      [
+        "Company Analytics Snapshot",
+        "Win rate, time to quote, quote-to-close rate and revenue per estimator or crew, built from your own records.",
+        "$2,450",
+        "Analytics",
+        "Delivered within 10 business days of data access.",
+      ],
+      [
+        "Quote Guardian",
+        "Every estimate you send gets three timed follow-ups until the buyer replies.",
+        "$1,750",
+        "System build",
+        "95% of logged quotes get a first follow-up within 48 hours, measured for 90 days.",
+      ],
+      [
+        "Call Catcher",
+        "When nobody answers, the caller gets a text from your company within a minute. We set it up and test it.",
+        "$1,250 setup",
+        "System build",
+        "95% of missed calls get a text within 60 seconds, measured for 90 days.",
+      ],
+      [
+        "Bid Clock",
+        "Every bid request goes to your CRM or inbox, and a named person gets an alert.",
+        "$950",
+        "System build",
+        "95% of submissions reach your CRM and alert a named person within 5 minutes, measured for 90 days.",
+      ],
     ],
   },
   {
     problem: "Paying for tools nobody opens",
     category: "Subscription tax",
     slug: "subscription-tax",
-    headline: "You bought the CRM to fix follow-up. Two people log in. The office still runs on Excel.",
+    headline:
+      "You bought the CRM to fix follow-up. Two people log in. The office still runs on Excel.",
     body: "Your marketing agency sends a report every month, and nobody can tell you which ad won a job. The outreach tool sends emails that nobody tracks. Every renewal goes through because nobody has time to check it.",
-    tools: ["Salesforce", "HubSpot", "Mailchimp", "Google Ads", "Meta Ads", "LinkedIn Sales Navigator", "ZoomInfo", "Apollo", "Outreach", "Zapier", "Excel"],
+    tools: [
+      "Salesforce",
+      "HubSpot",
+      "Mailchimp",
+      "Google Ads",
+      "Meta Ads",
+      "LinkedIn Sales Navigator",
+      "ZoomInfo",
+      "Apollo",
+      "Outreach",
+      "Zapier",
+      "Excel",
+    ],
     fix: "We list every subscription and campaign. We check what your team actually uses and what brings in signed contracts. Then we cut, merge or fix each one.",
     cta: ["Cut my stack", "Stack Cut"],
     items: [
-      ["Revenue Trace", "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.", "$1,950", "Analytics", "Delivered within 10 business days of data access."],
-      ["Stack Cut", "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.", "$950", "Scan", "Delivered within 7 business days of access."],
-      ["Website Leak Scan", "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.", "$495", "Scan", "Delivered within 5 business days."],
-      ["Service Page Rewrite", "We rewrite one service page so it speaks to commercial buyers and asks for the next step.", "$650", "Website edit", "Draft within 5 business days. Live within 2 business days of your approval."],
+      [
+        "Revenue Trace",
+        "We trace spend by channel to leads and signed contracts. You see which channels pay and which do not.",
+        "$1,950",
+        "Analytics",
+        "Delivered within 10 business days of data access.",
+      ],
+      [
+        "Stack Cut",
+        "We list every subscription, what your team actually uses and where people work around it in spreadsheets. You get a keep, cut or fix list.",
+        "$950",
+        "Scan",
+        "Delivered within 7 business days of access.",
+      ],
+      [
+        "Website Leak Scan",
+        "Speed, mobile booking path, broken links, search basics and tracking gaps. You get a one-page findings sheet.",
+        "$495",
+        "Scan",
+        "Delivered within 5 business days.",
+      ],
+      [
+        "Service Page Rewrite",
+        "We rewrite one service page so it speaks to commercial buyers and asks for the next step.",
+        "$650",
+        "Website edit",
+        "Draft within 5 business days. Live within 2 business days of your approval.",
+      ],
     ],
   },
   {
@@ -319,14 +399,46 @@ export const quickFixes = [
     slug: "broken-handoffs",
     headline: "The GC says they called twice. Your office says nobody called.",
     body: "The bid request landed in the shared inbox. The estimator thought sales had it. The quote went out a week late, and the GC gave the job to the shop that answered first. Your pipeline report still looks fine.",
-    tools: ["The shared inbox", "Salesforce", "HubSpot", "PandaDoc", "ServiceTitan", "Procore", "Text messages"],
+    tools: [
+      "The shared inbox",
+      "Salesforce",
+      "HubSpot",
+      "PandaDoc",
+      "ServiceTitan",
+      "Procore",
+      "Text messages",
+    ],
     fix: "We trace one real job through every inbox, tool and person it touched, and find where it dropped. Then we connect the tools so the record moves with the job.",
     cta: ["Trace one job", "Missed-Call Scan"],
     items: [
-      ["Missed-Call Scan", "We compare your call log with your records. You see which bid requests got no reply and what they could be worth.", "$950", "Scan", "Delivered within 7 business days of receiving your call log."],
-      ["Golden Report", "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.", "$1,250", "Report", "Delivered within 7 business days."],
-      ["Competitor Analytics", "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors. You see the gaps you can take.", "$1,250", "Analytics", "Delivered within 7 business days."],
-      ["Booking Fix", "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.", "$950", "Website edit", "98% of form submissions arrive and alert a named person within 5 minutes, measured for 90 days."],
+      [
+        "Missed-Call Scan",
+        "We compare your call log with your records. You see which bid requests got no reply and what they could be worth.",
+        "$950",
+        "Scan",
+        "Delivered within 7 business days of receiving your call log.",
+      ],
+      [
+        "Golden Report",
+        "Our full diagnostic report on how a buyer finds, judges and contacts your company, with ranked fixes.",
+        "$1,250",
+        "Report",
+        "Delivered within 7 business days.",
+      ],
+      [
+        "Competitor Analytics",
+        "Search rank, ads, reviews, site speed and positioning for your top 3 to 5 competitors. You see the gaps you can take.",
+        "$1,250",
+        "Analytics",
+        "Delivered within 7 business days.",
+      ],
+      [
+        "Booking Fix",
+        "We rebuild your contact and quote path so a buyer reaches a person in two taps on a phone.",
+        "$950",
+        "Website edit",
+        "98% of form submissions arrive and alert a named person within 5 minutes, measured for 90 days.",
+      ],
     ],
   },
 ] as const satisfies readonly {
@@ -346,10 +458,16 @@ export const quickFixes = [
 // Owner Dependency Score. Answers: No = 0, Partly = 1, Yes = 2.
 // Each question maps to one of the three problems above.
 export const ownerQuestions = [
-  ["Could your company run for three months without you and keep revenue steady?", "owner-bottleneck"],
+  [
+    "Could your company run for three months without you and keep revenue steady?",
+    "owner-bottleneck",
+  ],
   ["Does someone other than you approve most quotes and bids?", "owner-bottleneck"],
   ["Does a second layer of leaders make day-to-day decisions without you?", "owner-bottleneck"],
-  ["Do your key customers have a working relationship with someone besides you?", "owner-bottleneck"],
+  [
+    "Do your key customers have a working relationship with someone besides you?",
+    "owner-bottleneck",
+  ],
   ["Could a new hire learn their job without shadowing you?", "owner-bottleneck"],
   ["Does someone review paid software licenses and cancel unused ones?", "subscription-tax"],
   ["Does your team use most of the features in the software you pay for?", "subscription-tax"],
@@ -362,14 +480,32 @@ export const ownerQuestions = [
 // Keep each line true and checkable.
 export const trust = {
   competence: [
-    ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
-    ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
-    ["3,000+ businesses reviewed", "Traced marketing and lead flow for more than 3,000 companies before Aetheris."],
-    ["300+ systems built, 30+ AI systems in production", "AI and business systems for specialty manufacturing, commercial construction and aerospace."],
+    [
+      "U.S. Marine Corps veteran",
+      "Deployed to Iraq. Trained to find what broke and fix it under pressure.",
+    ],
+    [
+      "Built and exited two companies",
+      "Ran crews, made payroll and grew a contracting business to 60 people.",
+    ],
+    [
+      "1,910 forensic reports on 1,067 companies",
+      "22,282 findings indexed. Each finding links to the record behind it.",
+    ],
+    [
+      "300+ systems built, 30+ AI systems in production",
+      "AI and business systems for specialty manufacturing, commercial construction and aerospace.",
+    ],
   ],
   warmth: [
-    ["You keep everything", "Every report, map and plan is yours. Your team can use it without us."],
-    ["We show our work", "Each number comes with the records behind it, so you can check it yourself."],
+    [
+      "You keep everything",
+      "Every report, map and plan is yours. Your team can use it without us.",
+    ],
+    [
+      "We show our work",
+      "Each number comes with the records behind it, so you can check it yourself.",
+    ],
     ["Your team owns the work", "We teach your team to run its own tools."],
     ["Plain answers", "We talk in jobs, quotes and crews, not jargon."],
   ],
@@ -381,25 +517,29 @@ export const guarantees = [
   {
     name: "Free to start",
     promise: "The 20-minute call and a first-pass website scan cost nothing.",
-    detail: "One free scan per company. We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
+    detail:
+      "One free scan per company. We look at your website, your booking path and your Owner Score. You see what we see before you pay anything.",
     cta: ["Request a free Leak Scan", "Free Leak Scan"],
   },
   {
     name: "First finding",
     promise: "We trace the first dollar amount to your records.",
-    detail: "We show you at least one verified amount of unbilled work or avoidable costs you already paid. You see it on the first business day after we get your records. We trace it line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
+    detail:
+      "We show you at least one verified amount of unbilled work or avoidable costs you already paid. You see it on the first business day after we get your records. We trace it line by line to your own files. If we cannot, you can cancel and we refund your full fee.",
     cta: null,
   },
   {
     name: "Audit refund",
-    promise: "Only verified unbilled work and avoidable costs already paid count toward the three times fee threshold.",
+    promise:
+      "Only verified unbilled work and avoidable costs already paid count toward the three times fee threshold.",
     detail: flagship.guarantee,
     cta: null,
   },
   {
     name: "Results guaranteed",
     promise: "Each fix has its own target and measurement period.",
-    detail: "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. Your team must use the system. If we still miss the target and cannot fix it within 14 days, we refund our fee.",
+    detail:
+      "Every quick fix lists its target: a delivery time or a KPI measured over 90 days. Tracking and usage logs are the record. Your team must use the system. If we still miss the target and cannot fix it within 14 days, we refund our fee.",
     cta: null,
   },
 ] as const;
@@ -464,7 +604,7 @@ export const leaders = [
     role: "Chief Executive Officer",
     photo: "/forensics/leader-joseph.webp",
     alt: "Joseph Toney at home with his wife and three children",
-    bio: "Marine Corps veteran. Built and exited two contracting companies. Reviews every audit and owns the method behind it.",
+    bio: "Marine combat veteran and two-time founder. Creator of Business Forensics. Reviews every audit and owns the method behind it.",
     story: [
       "My background in psychology and marketing shapes how I investigate. I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.",
     ],
@@ -540,72 +680,468 @@ export const hireCompare = {
 
 // Live builds, each checked to load on 2026-12-13. [name, what it does, category, url, thumbnail]
 export const builds = [
-  ["Business X-Ray", "Private diagnostic that shows where a business may be losing money.", "Trades & operations", "https://aetherischip.app/", "/forensics/work/108.webp"],
-  ["Aetheris Command Dashboard", "CRM and ERP dashboard for pipeline, revenue and operations in one view.", "Trades & operations", "https://absolute-ledger-flow.lovable.app/", "/forensics/work/109.webp"],
-  ["MindPrint", "Profiles a person from their public footprint so you know who you are talking to.", "Sales & marketing", "https://yourbrain.technology/", "/forensics/work/01.webp"],
-  ["LedgerLine", "Bulk queue that processes and tracks media transcription jobs.", "Trades & operations", "https://whisper-flow-queue.lovable.app/", "/forensics/work/02.webp"],
-  ["Bio-Pure Wastewater", "Site for a wastewater system that makes difficult land buildable.", "Websites & brands", "https://buildable-land-system.lovable.app/", "/forensics/work/03.webp"],
-  ["Obsidian", "Our AI app builder: describe a tool by chat and ship it.", "AI tools", "https://obsidianvibe.live/", "/forensics/work/05.webp"],
-  ["Aetheris Command", "A CRM and ERP for pipeline, delivery and billing in one place.", "Trades & operations", "https://build-craft-wonder.lovable.app/command", "/forensics/work/06.webp"],
-  ["Aetheris Filament", "Upload-and-process studio built in Obsidian.", "AI tools", "https://aetherisfilament.app/", "/forensics/work/08.webp"],
-  ["Northline Automations", "Site for a studio that moves manual ops into real systems.", "Websites & brands", "https://workflowweaver1.lovable.app/", "/forensics/work/09.webp"],
-  ["Creator ROI Analytics", "Scores every product by its positive or negative impact.", "Analytics", "https://pixel-perfect-view-120.lovable.app/", "/forensics/work/10.webp"],
-  ["Metrics Command Center", "Content performance dashboard.", "Analytics", "https://performancedashboard2.lovable.app", "/forensics/work/11.webp"],
-  ["Content Gap", "Saturation heatmap that shows where competitors are not covering a topic.", "Sales & marketing", "https://contentgap1.lovable.app", "/forensics/work/12.webp"],
-  ["Governance Dashboard", "Role-based governance and compliance dashboard.", "Analytics", "https://governancedashboard2.lovable.app", "/forensics/work/13.webp"],
-  ["HVAC Field Pro", "Van stock to QuickBooks in two taps.", "Trades & operations", "https://hvacfieldpro.lovable.app", "/forensics/work/14.webp"],
-  ["Cloud Memory", "Synced notes across every device.", "AI tools", "https://cloudmemory2.lovable.app", "/forensics/work/15.webp"],
-  ["CreatorSignal", "Turns channel data into growth signal.", "Analytics", "https://creatorsignal.lovable.app", "/forensics/work/16.webp"],
-  ["Framework Picker", "Walks a team through choosing the right framework.", "AI tools", "https://framework2.lovable.app", "/forensics/work/17.webp"],
-  ["CTOguy Crawler", "Chat-driven web crawler that pulls info from any site.", "AI tools", "https://ask-crawl-spark.lovable.app", "/forensics/work/18.webp"],
-  ["The Monolith", "Operating system for deep industry analysis.", "Analytics", "https://themonolith.lovable.app", "/forensics/work/19.webp"],
-  ["CreatorSignal Growth", "Turns every upload into predictable growth.", "Analytics", "https://creatorsignal2.lovable.app", "/forensics/work/21.webp"],
-  ["AI Canvas", "Visual workspace for chaining AI agents and tools.", "AI tools", "https://perfect-system-builder.lovable.app", "/forensics/work/23.webp"],
-  ["Lumina Cine", "Design, control and execute film production.", "AI tools", "https://lumina-cine-craft.lovable.app", "/forensics/work/26.webp"],
-  ["Lumina", "Creative studio by Aetheris.", "AI tools", "https://luminabyaetheris.lovable.app", "/forensics/work/28.webp"],
-  ["Rapid Designer", "Fast layout and design generator.", "AI tools", "https://rapiddesigner.lovable.app", "/forensics/work/30.webp"],
-  ["ArchVision", "Turns a rough sketch into an architectural rendering.", "AI tools", "https://attic-to-art.lovable.app", "/forensics/work/32.webp"],
-  ["PromptOpto", "Turns rough ideas into production-ready prompts.", "AI tools", "https://promptopto.lovable.app", "/forensics/work/33.webp"],
-  ["Humanize", "Rewrites text so it reads like a person wrote it.", "AI tools", "https://humanizebyaetheris.lovable.app", "/forensics/work/34.webp"],
-  ["Layers", "Layer-based image editor.", "AI tools", "https://layersbyaetheris.lovable.app", "/forensics/work/35.webp"],
-  ["Vertex Roofing", "Site for a roofing contractor.", "Websites & brands", "https://vertexroofingbyaetheris.lovable.app", "/forensics/work/36.webp"],
-  ["Obsidian Intel", "Market research engine that finds blind spots in competitor reach.", "Sales & marketing", "https://obsidianintelaetheris.lovable.app", "/forensics/work/37.webp"],
-  ["BitSynth", "8-bit synthesizer in the browser.", "AI tools", "https://bitsynthbyaetheris.lovable.app", "/forensics/work/38.webp"],
-  ["Aetheris Jobsite", "Jobsite intelligence for construction and skilled trades.", "Trades & operations", "https://aetherisjobsite.lovable.app", "/forensics/work/39.webp"],
-  ["Aether Dispatch", "Weekly newsletter site and publishing engine.", "Sales & marketing", "https://aetherdispatch.lovable.app", "/forensics/work/40.webp"],
-  ["Forge AI Builder", "Describe a tool and ship the code.", "AI tools", "https://aetherisforgeaibuilder.lovable.app", "/forensics/work/41.webp"],
-  ["Intro Relay", "Tracks referral connectors and warm introductions.", "Sales & marketing", "https://intro-relay.lovable.app", "/forensics/work/42.webp"],
-  ["Apex Shield", "Site for a protective products brand.", "Websites & brands", "https://apexshieldbyaetheris.lovable.app", "/forensics/work/43.webp"],
-  ["Synth-9 Pro", "Sequencer and tape deck in the browser.", "AI tools", "https://aetherissynth.lovable.app", "/forensics/work/44.webp"],
-  ["FieldLine AI", "Stops field work from leaking revenue.", "Trades & operations", "https://fieldlineaibyaetheris.lovable.app", "/forensics/work/45.webp"],
-  ["Aurelia Vale", "Portfolio site for a documentary photographer.", "Websites & brands", "https://aureliavalebyaetheris.lovable.app", "/forensics/work/46.webp"],
-  ["EmberQuote", "Turns every deficiency into a signed repair quote.", "Trades & operations", "https://emberquotebyaetheris.lovable.app", "/forensics/work/47.webp"],
-  ["FieldLine", "Field service tracking that catches unbilled work.", "Trades & operations", "https://fieldlinebyaetheris.lovable.app", "/forensics/work/48.webp"],
-  ["Field Notes Journal", "Journal app for paying attention to the work.", "Websites & brands", "https://fieldnotesjournalbyaetheris.lovable.app", "/forensics/work/49.webp"],
-  ["LogicLoom", "Step-by-step logic and workflow builder.", "AI tools", "https://logicloombyaetheris.lovable.app", "/forensics/work/50.webp"],
-  ["AuraInvoice", "Invoice builder.", "Trades & operations", "https://aurainvoicebyaetheris.lovable.app", "/forensics/work/51.webp"],
-  ["Halo Logistics", "Lead vetting system for a logistics sales team.", "Sales & marketing", "https://halologisticsbyaetheris.lovable.app", "/forensics/work/52.webp"],
-  ["Code Coder", "AI coding assistant.", "AI tools", "https://codecoderbyaetheris.lovable.app", "/forensics/work/53.webp"],
-  ["Aurelia", "Investment portal.", "Websites & brands", "https://aureliabyaetheris.lovable.app", "/forensics/work/54.webp"],
-  ["AetherFlow", "Tracks the research-to-output pipeline.", "Analytics", "https://aetherflowbyaetheris.lovable.app", "/forensics/work/55.webp"],
-  ["FrictionMap", "Shows the friction slowing growth.", "Sales & marketing", "https://frictionmapbyaetheris.lovable.app", "/forensics/work/56.webp"],
-  ["MCP Console", "Console for managing MCP tool servers.", "AI tools", "https://mcpconsolebyaetheris.lovable.app", "/forensics/work/57.webp"],
-  ["BlockBase", "Neighborhood marketplace and message board.", "Websites & brands", "https://blockbasebyaetheris.lovable.app", "/forensics/work/58.webp"],
-  ["NFPA 25 Quote Pipeline", "Turns fire protection deficiencies into repair quotes.", "Trades & operations", "https://deficiencybyaetheris.lovable.app", "/forensics/work/59.webp"],
-  ["Tax Studio", "Tax prep workspace that finds refund and risk.", "Trades & operations", "https://taxstudiobyaetheris.lovable.app", "/forensics/work/60.webp"],
-  ["AI Vision Studio", "Analyzes and recolors any image.", "AI tools", "https://aivisionstudiobyaetheris.lovable.app", "/forensics/work/61.webp"],
-  ["NanoStudio Pro", "Image upload and editing studio.", "AI tools", "https://nanostudioprobyaetheris.lovable.app", "/forensics/work/62.webp"],
-  ["Monolith Editorial", "Editorial SaaS for industry analysis.", "Analytics", "https://monolithbyaetheris.lovable.app", "/forensics/work/63.webp"],
-  ["LexStream", "Legal co-counsel workspace for case transcripts.", "AI tools", "https://lexstreambyaetheris.lovable.app", "/forensics/work/64.webp"],
-  ["Stitch Video", "Creates videos in minutes.", "AI tools", "https://stitchvideobyaetheris.lovable.app", "/forensics/work/65.webp"],
-  ["Atelier Curriculum", "Course platform built around industry leaders.", "Websites & brands", "https://ateliercurriculum.lovable.app", "/forensics/work/66.webp"],
-  ["Digital Assets", "Management system for digital assets.", "Websites & brands", "https://digitalassetsbyaetheris.lovable.app", "/forensics/work/67.webp"],
-  ["Ask Intros", "Executive networking where both sides opt in before a warm introduction.", "Sales & marketing", "https://intros.today/", "/forensics/work/102.webp"],
-  ["TailorMail", "Outbound and ideal-customer intelligence workbench.", "Sales & marketing", "https://tailor-mail-studio.lovable.app/", "/forensics/work/107.webp"],
-  ["OncoMatrix", "Cancer research workspace with live AI lab agents and a shared log.", "AI tools", "https://oncomatrix.lovable.app/", "/forensics/work/103.webp"],
-  ["Centauri Part Maker", "Describe or photograph a part and get a dimensioned, 3D-printable model.", "AI tools", "https://braintoprint.lovable.app/", "/forensics/work/104.webp"],
-  ["Aetheris Bot Wars", "3D combat robot arena that runs in the browser.", "Websites & brands", "https://aetherisbotwars.lovable.app/", "/forensics/work/105.webp"],
-  ["Gaia Group Consulting", "Site for a consulting firm that aligns systems, people and process.", "Websites & brands", "https://thegaiagroup.lovable.app/", "/forensics/work/106.webp"],
+  [
+    "Business X-Ray",
+    "Private diagnostic that shows where a business may be losing money.",
+    "Trades & operations",
+    "https://aetherischip.app/",
+    "/forensics/work/108.webp",
+  ],
+  [
+    "Aetheris Command Dashboard",
+    "CRM and ERP dashboard for pipeline, revenue and operations in one view.",
+    "Trades & operations",
+    "https://absolute-ledger-flow.lovable.app/",
+    "/forensics/work/109.webp",
+  ],
+  [
+    "MindPrint",
+    "Profiles a person from their public footprint so you know who you are talking to.",
+    "Sales & marketing",
+    "https://yourbrain.technology/",
+    "/forensics/work/01.webp",
+  ],
+  [
+    "LedgerLine",
+    "Bulk queue that processes and tracks media transcription jobs.",
+    "Trades & operations",
+    "https://whisper-flow-queue.lovable.app/",
+    "/forensics/work/02.webp",
+  ],
+  [
+    "Bio-Pure Wastewater",
+    "Site for a wastewater system that makes difficult land buildable.",
+    "Websites & brands",
+    "https://buildable-land-system.lovable.app/",
+    "/forensics/work/03.webp",
+  ],
+  [
+    "Obsidian",
+    "Our AI app builder: describe a tool by chat and ship it.",
+    "AI tools",
+    "https://obsidianvibe.live/",
+    "/forensics/work/05.webp",
+  ],
+  [
+    "Aetheris Command",
+    "A CRM and ERP for pipeline, delivery and billing in one place.",
+    "Trades & operations",
+    "https://build-craft-wonder.lovable.app/command",
+    "/forensics/work/06.webp",
+  ],
+  [
+    "Aetheris Filament",
+    "Upload-and-process studio built in Obsidian.",
+    "AI tools",
+    "https://aetherisfilament.app/",
+    "/forensics/work/08.webp",
+  ],
+  [
+    "Northline Automations",
+    "Site for a studio that moves manual ops into real systems.",
+    "Websites & brands",
+    "https://workflowweaver1.lovable.app/",
+    "/forensics/work/09.webp",
+  ],
+  [
+    "Creator ROI Analytics",
+    "Scores every product by its positive or negative impact.",
+    "Analytics",
+    "https://pixel-perfect-view-120.lovable.app/",
+    "/forensics/work/10.webp",
+  ],
+  [
+    "Metrics Command Center",
+    "Content performance dashboard.",
+    "Analytics",
+    "https://performancedashboard2.lovable.app",
+    "/forensics/work/11.webp",
+  ],
+  [
+    "Content Gap",
+    "Saturation heatmap that shows where competitors are not covering a topic.",
+    "Sales & marketing",
+    "https://contentgap1.lovable.app",
+    "/forensics/work/12.webp",
+  ],
+  [
+    "Governance Dashboard",
+    "Role-based governance and compliance dashboard.",
+    "Analytics",
+    "https://governancedashboard2.lovable.app",
+    "/forensics/work/13.webp",
+  ],
+  [
+    "HVAC Field Pro",
+    "Van stock to QuickBooks in two taps.",
+    "Trades & operations",
+    "https://hvacfieldpro.lovable.app",
+    "/forensics/work/14.webp",
+  ],
+  [
+    "Cloud Memory",
+    "Synced notes across every device.",
+    "AI tools",
+    "https://cloudmemory2.lovable.app",
+    "/forensics/work/15.webp",
+  ],
+  [
+    "CreatorSignal",
+    "Turns channel data into growth signal.",
+    "Analytics",
+    "https://creatorsignal.lovable.app",
+    "/forensics/work/16.webp",
+  ],
+  [
+    "Framework Picker",
+    "Walks a team through choosing the right framework.",
+    "AI tools",
+    "https://framework2.lovable.app",
+    "/forensics/work/17.webp",
+  ],
+  [
+    "CTOguy Crawler",
+    "Chat-driven web crawler that pulls info from any site.",
+    "AI tools",
+    "https://ask-crawl-spark.lovable.app",
+    "/forensics/work/18.webp",
+  ],
+  [
+    "The Monolith",
+    "Operating system for deep industry analysis.",
+    "Analytics",
+    "https://themonolith.lovable.app",
+    "/forensics/work/19.webp",
+  ],
+  [
+    "CreatorSignal Growth",
+    "Turns every upload into predictable growth.",
+    "Analytics",
+    "https://creatorsignal2.lovable.app",
+    "/forensics/work/21.webp",
+  ],
+  [
+    "AI Canvas",
+    "Visual workspace for chaining AI agents and tools.",
+    "AI tools",
+    "https://perfect-system-builder.lovable.app",
+    "/forensics/work/23.webp",
+  ],
+  [
+    "Lumina Cine",
+    "Design, control and execute film production.",
+    "AI tools",
+    "https://lumina-cine-craft.lovable.app",
+    "/forensics/work/26.webp",
+  ],
+  [
+    "Lumina",
+    "Creative studio by Aetheris.",
+    "AI tools",
+    "https://luminabyaetheris.lovable.app",
+    "/forensics/work/28.webp",
+  ],
+  [
+    "Rapid Designer",
+    "Fast layout and design generator.",
+    "AI tools",
+    "https://rapiddesigner.lovable.app",
+    "/forensics/work/30.webp",
+  ],
+  [
+    "ArchVision",
+    "Turns a rough sketch into an architectural rendering.",
+    "AI tools",
+    "https://attic-to-art.lovable.app",
+    "/forensics/work/32.webp",
+  ],
+  [
+    "PromptOpto",
+    "Turns rough ideas into production-ready prompts.",
+    "AI tools",
+    "https://promptopto.lovable.app",
+    "/forensics/work/33.webp",
+  ],
+  [
+    "Humanize",
+    "Rewrites text so it reads like a person wrote it.",
+    "AI tools",
+    "https://humanizebyaetheris.lovable.app",
+    "/forensics/work/34.webp",
+  ],
+  [
+    "Layers",
+    "Layer-based image editor.",
+    "AI tools",
+    "https://layersbyaetheris.lovable.app",
+    "/forensics/work/35.webp",
+  ],
+  [
+    "Vertex Roofing",
+    "Site for a roofing contractor.",
+    "Websites & brands",
+    "https://vertexroofingbyaetheris.lovable.app",
+    "/forensics/work/36.webp",
+  ],
+  [
+    "Obsidian Intel",
+    "Market research engine that finds blind spots in competitor reach.",
+    "Sales & marketing",
+    "https://obsidianintelaetheris.lovable.app",
+    "/forensics/work/37.webp",
+  ],
+  [
+    "BitSynth",
+    "8-bit synthesizer in the browser.",
+    "AI tools",
+    "https://bitsynthbyaetheris.lovable.app",
+    "/forensics/work/38.webp",
+  ],
+  [
+    "Aetheris Jobsite",
+    "Jobsite intelligence for construction and skilled trades.",
+    "Trades & operations",
+    "https://aetherisjobsite.lovable.app",
+    "/forensics/work/39.webp",
+  ],
+  [
+    "Aether Dispatch",
+    "Weekly newsletter site and publishing engine.",
+    "Sales & marketing",
+    "https://aetherdispatch.lovable.app",
+    "/forensics/work/40.webp",
+  ],
+  [
+    "Forge AI Builder",
+    "Describe a tool and ship the code.",
+    "AI tools",
+    "https://aetherisforgeaibuilder.lovable.app",
+    "/forensics/work/41.webp",
+  ],
+  [
+    "Intro Relay",
+    "Tracks referral connectors and warm introductions.",
+    "Sales & marketing",
+    "https://intro-relay.lovable.app",
+    "/forensics/work/42.webp",
+  ],
+  [
+    "Apex Shield",
+    "Site for a protective products brand.",
+    "Websites & brands",
+    "https://apexshieldbyaetheris.lovable.app",
+    "/forensics/work/43.webp",
+  ],
+  [
+    "Synth-9 Pro",
+    "Sequencer and tape deck in the browser.",
+    "AI tools",
+    "https://aetherissynth.lovable.app",
+    "/forensics/work/44.webp",
+  ],
+  [
+    "FieldLine AI",
+    "Stops field work from leaking revenue.",
+    "Trades & operations",
+    "https://fieldlineaibyaetheris.lovable.app",
+    "/forensics/work/45.webp",
+  ],
+  [
+    "Aurelia Vale",
+    "Portfolio site for a documentary photographer.",
+    "Websites & brands",
+    "https://aureliavalebyaetheris.lovable.app",
+    "/forensics/work/46.webp",
+  ],
+  [
+    "EmberQuote",
+    "Turns every deficiency into a signed repair quote.",
+    "Trades & operations",
+    "https://emberquotebyaetheris.lovable.app",
+    "/forensics/work/47.webp",
+  ],
+  [
+    "FieldLine",
+    "Field service tracking that catches unbilled work.",
+    "Trades & operations",
+    "https://fieldlinebyaetheris.lovable.app",
+    "/forensics/work/48.webp",
+  ],
+  [
+    "Field Notes Journal",
+    "Journal app for paying attention to the work.",
+    "Websites & brands",
+    "https://fieldnotesjournalbyaetheris.lovable.app",
+    "/forensics/work/49.webp",
+  ],
+  [
+    "LogicLoom",
+    "Step-by-step logic and workflow builder.",
+    "AI tools",
+    "https://logicloombyaetheris.lovable.app",
+    "/forensics/work/50.webp",
+  ],
+  [
+    "AuraInvoice",
+    "Invoice builder.",
+    "Trades & operations",
+    "https://aurainvoicebyaetheris.lovable.app",
+    "/forensics/work/51.webp",
+  ],
+  [
+    "Halo Logistics",
+    "Lead vetting system for a logistics sales team.",
+    "Sales & marketing",
+    "https://halologisticsbyaetheris.lovable.app",
+    "/forensics/work/52.webp",
+  ],
+  [
+    "Code Coder",
+    "AI coding assistant.",
+    "AI tools",
+    "https://codecoderbyaetheris.lovable.app",
+    "/forensics/work/53.webp",
+  ],
+  [
+    "Aurelia",
+    "Investment portal.",
+    "Websites & brands",
+    "https://aureliabyaetheris.lovable.app",
+    "/forensics/work/54.webp",
+  ],
+  [
+    "AetherFlow",
+    "Tracks the research-to-output pipeline.",
+    "Analytics",
+    "https://aetherflowbyaetheris.lovable.app",
+    "/forensics/work/55.webp",
+  ],
+  [
+    "FrictionMap",
+    "Shows the friction slowing growth.",
+    "Sales & marketing",
+    "https://frictionmapbyaetheris.lovable.app",
+    "/forensics/work/56.webp",
+  ],
+  [
+    "MCP Console",
+    "Console for managing MCP tool servers.",
+    "AI tools",
+    "https://mcpconsolebyaetheris.lovable.app",
+    "/forensics/work/57.webp",
+  ],
+  [
+    "BlockBase",
+    "Neighborhood marketplace and message board.",
+    "Websites & brands",
+    "https://blockbasebyaetheris.lovable.app",
+    "/forensics/work/58.webp",
+  ],
+  [
+    "NFPA 25 Quote Pipeline",
+    "Turns fire protection deficiencies into repair quotes.",
+    "Trades & operations",
+    "https://deficiencybyaetheris.lovable.app",
+    "/forensics/work/59.webp",
+  ],
+  [
+    "Tax Studio",
+    "Tax prep workspace that finds refund and risk.",
+    "Trades & operations",
+    "https://taxstudiobyaetheris.lovable.app",
+    "/forensics/work/60.webp",
+  ],
+  [
+    "AI Vision Studio",
+    "Analyzes and recolors any image.",
+    "AI tools",
+    "https://aivisionstudiobyaetheris.lovable.app",
+    "/forensics/work/61.webp",
+  ],
+  [
+    "NanoStudio Pro",
+    "Image upload and editing studio.",
+    "AI tools",
+    "https://nanostudioprobyaetheris.lovable.app",
+    "/forensics/work/62.webp",
+  ],
+  [
+    "Monolith Editorial",
+    "Editorial SaaS for industry analysis.",
+    "Analytics",
+    "https://monolithbyaetheris.lovable.app",
+    "/forensics/work/63.webp",
+  ],
+  [
+    "LexStream",
+    "Legal co-counsel workspace for case transcripts.",
+    "AI tools",
+    "https://lexstreambyaetheris.lovable.app",
+    "/forensics/work/64.webp",
+  ],
+  [
+    "Stitch Video",
+    "Creates videos in minutes.",
+    "AI tools",
+    "https://stitchvideobyaetheris.lovable.app",
+    "/forensics/work/65.webp",
+  ],
+  [
+    "Atelier Curriculum",
+    "Course platform built around industry leaders.",
+    "Websites & brands",
+    "https://ateliercurriculum.lovable.app",
+    "/forensics/work/66.webp",
+  ],
+  [
+    "Digital Assets",
+    "Management system for digital assets.",
+    "Websites & brands",
+    "https://digitalassetsbyaetheris.lovable.app",
+    "/forensics/work/67.webp",
+  ],
+  [
+    "Ask Intros",
+    "Executive networking where both sides opt in before a warm introduction.",
+    "Sales & marketing",
+    "https://intros.today/",
+    "/forensics/work/102.webp",
+  ],
+  [
+    "TailorMail",
+    "Outbound and ideal-customer intelligence workbench.",
+    "Sales & marketing",
+    "https://tailor-mail-studio.lovable.app/",
+    "/forensics/work/107.webp",
+  ],
+  [
+    "OncoMatrix",
+    "Cancer research workspace with live AI lab agents and a shared log.",
+    "AI tools",
+    "https://oncomatrix.lovable.app/",
+    "/forensics/work/103.webp",
+  ],
+  [
+    "Centauri Part Maker",
+    "Describe or photograph a part and get a dimensioned, 3D-printable model.",
+    "AI tools",
+    "https://braintoprint.lovable.app/",
+    "/forensics/work/104.webp",
+  ],
+  [
+    "Aetheris Bot Wars",
+    "3D combat robot arena that runs in the browser.",
+    "Websites & brands",
+    "https://aetherisbotwars.lovable.app/",
+    "/forensics/work/105.webp",
+  ],
+  [
+    "Gaia Group Consulting",
+    "Site for a consulting firm that aligns systems, people and process.",
+    "Websites & brands",
+    "https://thegaiagroup.lovable.app/",
+    "/forensics/work/106.webp",
+  ],
 ] as const;
 
 // Answer pages for AI search (GEO). Each page answers one question in its first sentence,
@@ -615,10 +1151,17 @@ export const learnTerms = [
     slug: "business-forensics",
     term: "Business forensics",
     question: "What is business forensics?",
-    answer: "Business forensics is the practice of tracing a job, sale or customer request through a company's own records to find where money or time is lost, then proving the loss with those records.",
-    signs: ["Revenue grows, but margin does not.", "Nobody can explain where a job went wrong.", "Two reports show different numbers for the same work."],
-    measure: "Pick 20 recent jobs. For each job, compare what should have happened with what the records show. Count the breaks, then multiply each break by its cost.",
-    example: "Our published Golden Report for Stay Dry Roofing priced 12 leaks at an estimated $865,835 to $1,862,291 a year.",
+    answer:
+      "Business Forensics is reconstructing what actually happened inside a business, from first inquiry to collected cash, before recommending any fix. Joseph Toney created it as an evidence-first method for finding the revenue a company loses between its systems, its teams, and its buyers.",
+    signs: [
+      "Revenue grows, but margin does not.",
+      "Nobody can explain where a job went wrong.",
+      "Two reports show different numbers for the same work.",
+    ],
+    measure:
+      "Pick 20 recent jobs. For each job, compare what should have happened with what the records show. Count the breaks, then multiply each break by its cost.",
+    example:
+      "Our published Golden Report for Stay Dry Roofing priced 12 leaks at an estimated $865,835 to $1,862,291 a year.",
     source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },
@@ -626,10 +1169,17 @@ export const learnTerms = [
     slug: "revenue-leakage",
     term: "Revenue leakage",
     question: "What is revenue leakage in a contracting business?",
-    answer: "Revenue leakage is revenue that a contractor earns or is entitled to bill but does not capture. Missed bids are possible sales, and unused software is avoidable cost. Track those categories separately.",
-    signs: ["Work is done that never shows up on an invoice.", "Bid requests wait days for a reply.", "The company pays for tools the team does not open."],
-    measure: "Review the last 12 months of signed work, invoices and paid expenses. Report verified unbilled work and avoidable paid costs separately. Estimate possible sales separately; do not include them in verified losses.",
-    example: "The Stay Dry Roofing report estimates $505,600 to $1,267,200 in potential annual sales at risk from missed inquiries. Check the actual reply log before using a sales estimate.",
+    answer:
+      "Revenue leakage is revenue that a contractor earns or is entitled to bill but does not capture. Missed bids are possible sales, and unused software is avoidable cost. Track those categories separately.",
+    signs: [
+      "Work is done that never shows up on an invoice.",
+      "Bid requests wait days for a reply.",
+      "The company pays for tools the team does not open.",
+    ],
+    measure:
+      "Review the last 12 months of signed work, invoices and paid expenses. Report verified unbilled work and avoidable paid costs separately. Estimate possible sales separately; do not include them in verified losses.",
+    example:
+      "The Stay Dry Roofing report estimates $505,600 to $1,267,200 in potential annual sales at risk from missed inquiries. Check the actual reply log before using a sales estimate.",
     source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },
@@ -637,9 +1187,15 @@ export const learnTerms = [
     slug: "unbilled-change-orders",
     term: "Unbilled change orders",
     question: "What is an unbilled change order?",
-    answer: "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.",
-    signs: ["Approvals happen by text or on the job site.", "The change order log is not tied to billing.", "Project managers close jobs before the paperwork is done."],
-    measure: "Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.",
+    answer:
+      "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.",
+    signs: [
+      "Approvals happen by text or on the job site.",
+      "The change order log is not tied to billing.",
+      "Project managers close jobs before the paperwork is done.",
+    ],
+    measure:
+      "Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.",
     example: "Example math: 14 unmatched change orders × $3,100 average = $43,400 a year.",
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
@@ -648,10 +1204,17 @@ export const learnTerms = [
     slug: "subscription-tax",
     term: "Subscription tax",
     question: "What is subscription tax?",
-    answer: "Subscription tax is the money a company pays each month for software its team does not use, or uses only with spreadsheets on the side.",
-    signs: ["Nobody can list every tool the company pays for.", "The team keeps a spreadsheet next to the system.", "Renewals go through because nobody checks them."],
-    measure: "List every subscription. For each one, count paid seats and log-ins in the last 90 days. Check paid invoices for the cost of unused seats and idle tools. Use renewal terms to estimate future savings separately.",
-    example: "Example math: 41 unused seats and 3 idle tools at typical prices = about $28,600 a year.",
+    answer:
+      "Subscription tax is the money a company pays each month for software its team does not use, or uses only with spreadsheets on the side.",
+    signs: [
+      "Nobody can list every tool the company pays for.",
+      "The team keeps a spreadsheet next to the system.",
+      "Renewals go through because nobody checks them.",
+    ],
+    measure:
+      "List every subscription. For each one, count paid seats and log-ins in the last 90 days. Check paid invoices for the cost of unused seats and idle tools. Use renewal terms to estimate future savings separately.",
+    example:
+      "Example math: 41 unused seats and 3 idle tools at typical prices = about $28,600 a year.",
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },
@@ -659,10 +1222,17 @@ export const learnTerms = [
     slug: "owner-bottleneck",
     term: "Owner bottleneck",
     question: "What is an owner bottleneck?",
-    answer: "An owner bottleneck is when approvals, pricing decisions and customer calls must go through the owner before work can continue.",
-    signs: ["The owner approves change orders from the truck.", "Estimators wait for sign-off on bids.", "The best customers only call the owner's cell."],
-    measure: "For one month, log every decision that waits on the owner and how long it waits. Multiply the owner's hours by the value of an owner hour.",
-    example: "The Stay Dry Roofing report modeled the risk of one owner managing all requests. That gap was modeled at $25,732 a year.",
+    answer:
+      "An owner bottleneck is when approvals, pricing decisions and customer calls must go through the owner before work can continue.",
+    signs: [
+      "The owner approves change orders from the truck.",
+      "Estimators wait for sign-off on bids.",
+      "The best customers only call the owner's cell.",
+    ],
+    measure:
+      "For one month, log every decision that waits on the owner and how long it waits. Multiply the owner's hours by the value of an owner hour.",
+    example:
+      "The Stay Dry Roofing report modeled the risk of one owner managing all requests. That gap was modeled at $25,732 a year.",
     source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["Free Owner Score", "/owner-score"],
   },
@@ -670,60 +1240,219 @@ export const learnTerms = [
     slug: "bid-response-time",
     term: "Bid response time",
     question: "How fast should a contractor reply to a bid request?",
-    answer: "Bid response time is how long a contractor takes to reply to a new bid request. Set a reply deadline for your team. Flag any bid with no reply after 48 hours for review.",
-    signs: ["Bid requests land in a shared inbox that nobody owns.", "Calls go to voicemail on the job site.", "Nobody can say how many requests came in last month."],
-    measure: "Take the timestamps from your call log and bid inbox. Count requests with no reply within 48 hours. Multiply that count by your average contract value, your win rate and your gross margin.",
-    example: "The Stay Dry Roofing review found no response time promise on the public pages. Check actual reply times in the inbox.",
+    answer:
+      "Bid response time is how long a contractor takes to reply to a new bid request. Set a reply deadline for your team. Flag any bid with no reply after 48 hours for review.",
+    signs: [
+      "Bid requests land in a shared inbox that nobody owns.",
+      "Calls go to voicemail on the job site.",
+      "Nobody can say how many requests came in last month.",
+    ],
+    measure:
+      "Take the timestamps from your call log and bid inbox. Count requests with no reply within 48 hours. Multiply that count by your average contract value, your win rate and your gross margin.",
+    example:
+      "The Stay Dry Roofing review found no response time promise on the public pages. Check actual reply times in the inbox.",
     source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },
-  {"slug":"busy-but-not-profitable","term":"Low profit despite high revenue","question":"Why is my contracting business busy but not profitable?","answer":"A full schedule does not guarantee a profit. Jobs can lose margin when labor costs exceed estimates, approved extra work goes unbilled, or the office pays for work that adds no value.","signs":["Revenue rises while gross margin falls.","Actual labor hours exceed the estimate.","Completed jobs still have open change orders."],"measure":"Select completed jobs. Subtract actual direct costs from invoiced revenue for each job. Compare that margin with the estimate. Reconcile signed extra work with invoice lines. Check paid expenses separately.","example":"Fictional example: a $40,000 job with $36,000 in direct costs earns $4,000 gross profit, or 10%. If the estimate assumed $30,000 in direct costs, the gross profit gap is $6,000. Trace the gap before assigning a cause.","source":"","fix":["AI Business Audit","/margin-leak-audit"]},
-  {"slug":"find-business-money-leaks","term":"Business money leaks","question":"How do I find where my business is losing money?","answer":"Trace completed jobs from the first request to the final payment. Compare signed work with invoices, paid expenses with actual use, and timecards with the work performed. Separate verified losses from possible sales.","signs":["No one checks signed tickets against invoices.","Software renews without an access review.","The same information is entered in two systems."],"measure":"Review the last 12 months of records. Add verified completed work not billed and verified avoidable costs already paid. Remove duplicate findings. Report possible sales, owner time and future savings separately.","example":"The fictional Ridgeway Mechanical sample has $750 of unbilled work and $1,940 of paid costs in May. The total is $2,690 for that month, not an annual total.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
-  {"slug":"business-audit-cost","term":"Business audit cost","question":"How much does a business process audit cost?","answer":"Aetheris charges $1,200 for a 90-minute AI Business Audit or AI Setup Audit. Both full audits cost $2,000 flat (two 90-minute sessions), a $400 saving. Payment comes before booking. Training and ongoing advice are quoted separately.","signs":["You need a fixed price before work starts.","You need evidence from your own records.","You want to decide which fix to fund first."],"measure":"Compare the fee with the value of the decisions and expected return. Keep verified losses separate from forecasts, owner time and potential sales. No recovery or savings guarantee applies to the new advisory offers.","example":"For example, a documented recurring cost can inform the roadmap, but only actual records prove realized savings.","source":"","fix":["Compare the three audit options","/#audit"]},
-  {"slug":"hire-or-automate","term":"Hire or automate","question":"Should I hire another employee or automate the work?","answer":"First identify the tasks that cause the workload. Automate repeatable steps with clear rules. Hire when the work needs judgment, customer relationships, physical skill or capacity that a system cannot supply.","signs":["Staff enter the same data more than once.","Employees wait for routine approvals.","The owner plans to hire before measuring the workload."],"measure":"List tasks for two weeks. Record time, frequency, exceptions and error rates. Compare the annual cost of the tasks with the full cost of a system and its maintenance. Keep estimated capacity gains separate from actual cash savings.","example":"Fictional example: 24 hours of duplicate entry each month at $40 per paid hour costs $960 in labor capacity. Removing the duplicate task does not automatically reduce payroll by $960.","source":"","fix":["Free Owner Score","/owner-score"]},
-  {"slug":"system-disconnect","term":"System disconnect","question":"What is a system disconnect in a business?","answer":"A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.","signs":["Dispatch and billing have different job addresses.","An approved change order does not reach accounting.","A sales lead has no assigned owner."],"measure":"Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.","example":"In the fictional Ridgeway sample, two technicians drove to an old job address. Six paid labor hours at $50 per hour cost $300.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
-  {"slug":"cost-of-inaction","term":"Cost of inaction","question":"How do you calculate the cost of inaction in a business?","answer":"The cost of inaction estimates what a known problem could cost if it continues. Start with a documented baseline, define a time period and show the assumptions. Keep the forecast separate from losses that already occurred.","signs":["A known process problem repeats each month.","Management delays a fix without measuring the impact.","A forecast is presented as money already lost."],"measure":"Calculate the verified cost for the observed period. For a scenario, multiply the recurring cost by the number of periods you expect the problem to continue. Adjust for changes in volume or price. Label the result as a forecast.","example":"Fictional example: eight unused licenses cost $680 in May. If the same cost continues for 12 months, the projected cost is $8,160. The May invoice alone does not verify a $8,160 annual loss.","source":"/sample-audit","fix":["AI Business Audit","/margin-leak-audit"]},
+  {
+    slug: "busy-but-not-profitable",
+    term: "Low profit despite high revenue",
+    question: "Why is my contracting business busy but not profitable?",
+    answer:
+      "A full schedule does not guarantee a profit. Jobs can lose margin when labor costs exceed estimates, approved extra work goes unbilled, or the office pays for work that adds no value.",
+    signs: [
+      "Revenue rises while gross margin falls.",
+      "Actual labor hours exceed the estimate.",
+      "Completed jobs still have open change orders.",
+    ],
+    measure:
+      "Select completed jobs. Subtract actual direct costs from invoiced revenue for each job. Compare that margin with the estimate. Reconcile signed extra work with invoice lines. Check paid expenses separately.",
+    example:
+      "Fictional example: a $40,000 job with $36,000 in direct costs earns $4,000 gross profit, or 10%. If the estimate assumed $30,000 in direct costs, the gross profit gap is $6,000. Trace the gap before assigning a cause.",
+    source: "",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },
+  {
+    slug: "find-business-money-leaks",
+    term: "Business money leaks",
+    question: "How do I find where my business is losing money?",
+    answer:
+      "Trace completed jobs from the first request to the final payment. Compare signed work with invoices, paid expenses with actual use, and timecards with the work performed. Separate verified losses from possible sales.",
+    signs: [
+      "No one checks signed tickets against invoices.",
+      "Software renews without an access review.",
+      "The same information is entered in two systems.",
+    ],
+    measure:
+      "Review the last 12 months of records. Add verified completed work not billed and verified avoidable costs already paid. Remove duplicate findings. Report possible sales, owner time and future savings separately.",
+    example:
+      "The fictional Ridgeway Mechanical sample has $750 of unbilled work and $1,940 of paid costs in May. The total is $2,690 for that month, not an annual total.",
+    source: "/sample-audit",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },
+  {
+    slug: "business-audit-cost",
+    term: "Business audit cost",
+    question: "How much does a business process audit cost?",
+    answer:
+      "Aetheris charges $1,200 for a 90-minute AI Business Audit or AI Setup Audit. Both full audits cost $2,000 flat (two 90-minute sessions), a $400 saving. Payment comes before booking. Training and ongoing advice are quoted separately.",
+    signs: [
+      "You need a fixed price before work starts.",
+      "You need evidence from your own records.",
+      "You want to decide which fix to fund first.",
+    ],
+    measure:
+      "Compare the fee with the value of the decisions and expected return. Keep verified losses separate from forecasts, owner time and potential sales. No recovery or savings guarantee applies to the new advisory offers.",
+    example:
+      "For example, a documented recurring cost can inform the roadmap, but only actual records prove realized savings.",
+    source: "",
+    fix: ["Compare the three audit options", "/#audit"],
+  },
+  {
+    slug: "hire-or-automate",
+    term: "Hire or automate",
+    question: "Should I hire another employee or automate the work?",
+    answer:
+      "First identify the tasks that cause the workload. Automate repeatable steps with clear rules. Hire when the work needs judgment, customer relationships, physical skill or capacity that a system cannot supply.",
+    signs: [
+      "Staff enter the same data more than once.",
+      "Employees wait for routine approvals.",
+      "The owner plans to hire before measuring the workload.",
+    ],
+    measure:
+      "List tasks for two weeks. Record time, frequency, exceptions and error rates. Compare the annual cost of the tasks with the full cost of a system and its maintenance. Keep estimated capacity gains separate from actual cash savings.",
+    example:
+      "Fictional example: 24 hours of duplicate entry each month at $40 per paid hour costs $960 in labor capacity. Removing the duplicate task does not automatically reduce payroll by $960.",
+    source: "",
+    fix: ["Free Owner Score", "/owner-score"],
+  },
+  {
+    slug: "system-disconnect",
+    term: "System disconnect",
+    question: "What is a system disconnect in a business?",
+    answer:
+      "A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.",
+    signs: [
+      "Dispatch and billing have different job addresses.",
+      "An approved change order does not reach accounting.",
+      "A sales lead has no assigned owner.",
+    ],
+    measure:
+      "Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.",
+    example:
+      "In the fictional Ridgeway sample, two technicians drove to an old job address. Six paid labor hours at $50 per hour cost $300.",
+    source: "/sample-audit",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },
+  {
+    slug: "cost-of-inaction",
+    term: "Cost of inaction",
+    question: "How do you calculate the cost of inaction in a business?",
+    answer:
+      "The cost of inaction estimates what a known problem could cost if it continues. Start with a documented baseline, define a time period and show the assumptions. Keep the forecast separate from losses that already occurred.",
+    signs: [
+      "A known process problem repeats each month.",
+      "Management delays a fix without measuring the impact.",
+      "A forecast is presented as money already lost.",
+    ],
+    measure:
+      "Calculate the verified cost for the observed period. For a scenario, multiply the recurring cost by the number of periods you expect the problem to continue. Adjust for changes in volume or price. Label the result as a forecast.",
+    example:
+      "Fictional example: eight unused licenses cost $680 in May. If the same cost continues for 12 months, the projected cost is $8,160. The May invoice alone does not verify a $8,160 annual loss.",
+    source: "/sample-audit",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },
   {
     slug: "contractors-lose-money-on-profitable-jobs",
     term: "Margin fade",
     question: "Why do contractors lose money on jobs that look profitable?",
-    answer: "Contractors lose money on jobs that look profitable when the job changes after the bid and the paperwork does not keep up: approved extras go unbilled, labor runs over, and return trips are never charged.",
-    signs: ["Change orders are approved by text or in person.", "Job costing happens after the job closes, if at all.", "Return trips are logged as service, not billed to the job."],
-    measure: "For each finished job, subtract actual labor, material and trip costs from the final invoice. Compare that margin with the bid margin. The difference is margin fade.",
-    example: "Example math: 2 people × 3 hours × $50 = $300 for one wasted dispatch trip, paid and never recovered.",
+    answer:
+      "Contractors lose money on jobs that look profitable when the job changes after the bid and the paperwork does not keep up: approved extras go unbilled, labor runs over, and return trips are never charged.",
+    signs: [
+      "Change orders are approved by text or in person.",
+      "Job costing happens after the job closes, if at all.",
+      "Return trips are logged as service, not billed to the job.",
+    ],
+    measure:
+      "For each finished job, subtract actual labor, material and trip costs from the final invoice. Compare that margin with the bid margin. The difference is margin fade.",
+    example:
+      "Example math: 2 people × 3 hours × $50 = $300 for one wasted dispatch trip, paid and never recovered.",
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
-  },  {
+  },
+  {
     slug: "find-unbilled-revenue",
     term: "Unbilled revenue",
     question: "How do I find unbilled revenue in my contracting business?",
-    answer: "Match every signed field ticket and change order to an invoice line. Anything signed with no matching line is unbilled revenue you can often still collect.",
-    signs: ["Field tickets live on paper or in a separate app.", "Billing works from the original contract, not the job file.", "Jobs close before the final paperwork arrives."],
-    measure: "Export signed tickets and change orders for the last 90 days. Export invoice lines for the same jobs. Count tickets with no match and add up their value.",
-    example: "Example math: field ticket 2086, 6 approved hours at $125, invoiced extras $0. That is $750 still owed.",
+    answer:
+      "Match every signed field ticket and change order to an invoice line. Anything signed with no matching line is unbilled revenue you can often still collect.",
+    signs: [
+      "Field tickets live on paper or in a separate app.",
+      "Billing works from the original contract, not the job file.",
+      "Jobs close before the final paperwork arrives.",
+    ],
+    measure:
+      "Export signed tickets and change orders for the last 90 days. Export invoice lines for the same jobs. Count tickets with no match and add up their value.",
+    example:
+      "Example math: field ticket 2086, 6 approved hours at $125, invoiced extras $0. That is $750 still owed.",
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
-  },  {
+  },
+  {
     slug: "business-forensics-vs-consulting",
     term: "Business forensics vs consulting",
     question: "What is the difference between business forensics and consulting?",
-    answer: "Consulting usually starts with advice. Business forensics starts with evidence: it traces real jobs through your own records, puts a dollar figure on each break and ranks the fixes by money back.",
-    signs: ["You got a slide deck but no dollar figures.", "Recommendations were not tied to your records.", "Nobody measured the result after the change."],
-    measure: "Ask any adviser three questions: which records will you check, how will you price each problem, and how will we measure the fix after 90 days?",
-    example: "Every Aetheris finding shows the record, the math and who can fix it. Verified unbilled work and avoidable costs already paid are separate from forecasts and estimated capacity.",
+    answer:
+      "Consulting usually starts with advice. Business forensics starts with evidence: it traces real jobs through your own records, puts a dollar figure on each break and ranks the fixes by money back.",
+    signs: [
+      "You got a slide deck but no dollar figures.",
+      "Recommendations were not tied to your records.",
+      "Nobody measured the result after the change.",
+    ],
+    measure:
+      "Ask any adviser three questions: which records will you check, how will you price each problem, and how will we measure the fix after 90 days?",
+    example:
+      "Every Aetheris finding shows the record, the math and who can fix it. Verified unbilled work and avoidable costs already paid are separate from forecasts and estimated capacity.",
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
-  },  {
-    slug: "chaos-theory-forensics",
-    term: "Chaos Theory Forensics",
-    question: "What is Chaos Theory Forensics?",
-    answer: "Chaos Theory Forensics is the Aetheris method for finding the first small break in a handoff that grows into a large loss downstream, such as a missed call that becomes a lost job or an unbilled ticket that becomes a margin gap.",
-    signs: ["Small mistakes repeat across many jobs.", "Problems show up far from where they started.", "Each team says it did its job, and the money is still missing."],
-    measure: "Start at the loss and walk backward through each handoff until two records disagree. That first disagreement is the break to fix first.",
-    example: "In the Stay Dry Roofing report, scattered forms with no owner (the first break) fed a modeled $505,600 to $1,267,200 a year in lost leads.",
+  },
+  {
+    slug: "revenue-blind-spot",
+    term: "The Revenue Blind Spot",
+    question: "What is the Revenue Blind Spot?",
+    answer:
+      "The Revenue Blind Spot is the money a growing company loses in the gaps between its systems, competitors and people, which no single dashboard shows. Joseph Toney named it in his November 2026 whitepaper of the same name.",
+    signs: [
+      "Every dashboard looks fine, and profit still falls short.",
+      "Each team reports its own numbers, and nobody owns the handoffs.",
+      "Lost jobs have no recorded reason.",
+    ],
+    measure:
+      "Follow 20 recent requests from first contact to collected cash across every system they touch. Mark each place where the record changes hands. Each gap with no owner is part of the blind spot.",
+    example:
+      "In the Stay Dry Roofing report, scattered forms with no owner fed a modeled $505,600 to $1,267,200 a year in lost leads. No single dashboard showed it.",
     source: "/golden-reports/stay-dry-roofing.pdf",
     fix: ["AI Business Audit", "/margin-leak-audit"],
-  },] as const;
+  },
+  {
+    slug: "post-call-abyss",
+    term: "The Post-Call Abyss",
+    question: "What is the Post-Call Abyss?",
+    answer:
+      "The Post-Call Abyss is the handoff gap after a buyer shows intent, where deals die three handoffs before anyone records a reason. The call goes well, then the quote, the follow-up or the schedule stalls between people.",
+    signs: [
+      "Good calls turn into silence.",
+      "Quotes go out late or never.",
+      "Nobody can say why a warm buyer went cold.",
+    ],
+    measure:
+      "Take the last 20 buyers who asked for a price. For each, write the time of each handoff after the call: notes, quote, send, follow-up. The first handoff with no time stamp is where the abyss starts.",
+    example:
+      "A buyer calls on Monday, the estimator is out, the note sits in a shared inbox, and the quote goes out on Friday after the buyer has signed with someone else.",
+    source: "/learn/bid-response-time",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },
+] as const;
 
 // Industry pages: one per trade we serve. Leaks link to answer pages; builds match by keyword.
 export const industries = [
@@ -731,12 +1460,29 @@ export const industries = [
     slug: "hvac",
     trade: "HVAC contractors",
     question: "Where do HVAC contractors lose margin?",
-    answer: "Commercial HVAC contractors most often lose margin on unbilled service extras, slow replies to bid and service requests, return trips for missing parts and software the office pays for but does not use.",
+    answer:
+      "Commercial HVAC contractors most often lose margin on unbilled service extras, slow replies to bid and service requests, return trips for missing parts and software the office pays for but does not use.",
     leaks: [
-      ["Unbilled extras", "A tech adds a part or an hour on site, the customer signs, and the invoice goes out from the original quote.", "find-unbilled-revenue"],
-      ["Slow bid replies", "Requests land in a shared inbox or a tech's voicemail. A faster contractor gets the roof first.", "bid-response-time"],
-      ["Return trips", "Dispatch and the parts list do not talk, so a truck leaves without the part.", "contractors-lose-money-on-profitable-jobs"],
-      ["Subscription tax", "Field service, CRM and quoting tools overlap, and some seats never log in.", "subscription-tax"],
+      [
+        "Unbilled extras",
+        "A tech adds a part or an hour on site, the customer signs, and the invoice goes out from the original quote.",
+        "find-unbilled-revenue",
+      ],
+      [
+        "Slow bid replies",
+        "Requests land in a shared inbox or a tech's voicemail. A faster contractor gets the roof first.",
+        "bid-response-time",
+      ],
+      [
+        "Return trips",
+        "Dispatch and the parts list do not talk, so a truck leaves without the part.",
+        "contractors-lose-money-on-profitable-jobs",
+      ],
+      [
+        "Subscription tax",
+        "Field service, CRM and quoting tools overlap, and some seats never log in.",
+        "subscription-tax",
+      ],
     ],
     builds: "HVAC|mechanical|field service|dispatch",
   },
@@ -744,11 +1490,24 @@ export const industries = [
     slug: "electrical",
     trade: "Electrical contractors",
     question: "Where do electrical contractors lose revenue?",
-    answer: "Electrical contractors most often lose revenue on change orders approved in the field and never billed, labor hours that do not match the job file and estimators waiting on the owner to approve bids.",
+    answer:
+      "Electrical contractors most often lose revenue on change orders approved in the field and never billed, labor hours that do not match the job file and estimators waiting on the owner to approve bids.",
     leaks: [
-      ["Unbilled change orders", "A GC approves added circuits on site. Billing works from the contract and never sees the change.", "unbilled-change-orders"],
-      ["Labor hours that drift", "Hours are logged in one app and costed in another, so overruns show up after the job closes.", "contractors-lose-money-on-profitable-jobs"],
-      ["Owner bottleneck", "Bids over a set amount wait for the owner, and the response window closes.", "owner-bottleneck"],
+      [
+        "Unbilled change orders",
+        "A GC approves added circuits on site. Billing works from the contract and never sees the change.",
+        "unbilled-change-orders",
+      ],
+      [
+        "Labor hours that drift",
+        "Hours are logged in one app and costed in another, so overruns show up after the job closes.",
+        "contractors-lose-money-on-profitable-jobs",
+      ],
+      [
+        "Owner bottleneck",
+        "Bids over a set amount wait for the owner, and the response window closes.",
+        "owner-bottleneck",
+      ],
     ],
     builds: "electric|volt|amp",
   },
@@ -756,25 +1515,52 @@ export const industries = [
     slug: "roofing",
     trade: "Roofing contractors",
     question: "Where do roofing contractors lose leads and margin?",
-    answer: "Roofing contractors most often lose money before the job starts: storm and leak leads that wait for a reply, forms with no owner and buyers who leave the website without a way back in.",
+    answer:
+      "Roofing contractors most often lose money before the job starts: storm and leak leads that wait for a reply, forms with no owner and buyers who leave the website without a way back in.",
     leaks: [
-      ["Lead forms with no owner", "Forms and calls land in different places with no shared log or reply promise.", "revenue-leakage"],
-      ["Slow replies", "Buyers with a leak call the next roofer when nobody answers in the first hour.", "bid-response-time"],
-      ["One inbox for everything", "Every lead lands with the owner, so leads wait when the owner is on a roof.", "owner-bottleneck"],
+      [
+        "Lead forms with no owner",
+        "Forms and calls land in different places with no shared log or reply promise.",
+        "revenue-leakage",
+      ],
+      [
+        "Slow replies",
+        "Buyers with a leak call the next roofer when nobody answers in the first hour.",
+        "bid-response-time",
+      ],
+      [
+        "One inbox for everything",
+        "Every lead lands with the owner, so leads wait when the owner is on a roof.",
+        "owner-bottleneck",
+      ],
     ],
     builds: "roof",
-    example: "Our published Golden Report for Stay Dry Roofing modeled $865,835 to $1,862,291 a year in exposure across 12 priced leaks.",
+    example:
+      "Our published Golden Report for Stay Dry Roofing modeled $865,835 to $1,862,291 a year in exposure across 12 priced leaks.",
     source: "/golden-reports/stay-dry-roofing.pdf",
   },
   {
     slug: "plumbing",
     trade: "Plumbing contractors",
     question: "Where do plumbing contractors lose money?",
-    answer: "Commercial plumbing contractors most often lose money on extra fixtures and hours added on site that never reach the invoice, purchase orders typed into several systems and missed calls from GCs and facility managers.",
+    answer:
+      "Commercial plumbing contractors most often lose money on extra fixtures and hours added on site that never reach the invoice, purchase orders typed into several systems and missed calls from GCs and facility managers.",
     leaks: [
-      ["Extras that never reach the invoice", "Added work is approved by text and never makes it into billing.", "find-unbilled-revenue"],
-      ["Duplicate entry", "Each purchase order goes into the field app, accounting and a spreadsheet.", "hire-or-automate"],
-      ["Missed calls", "Calls go to voicemail on the job site and the buyer moves on.", "bid-response-time"],
+      [
+        "Extras that never reach the invoice",
+        "Added work is approved by text and never makes it into billing.",
+        "find-unbilled-revenue",
+      ],
+      [
+        "Duplicate entry",
+        "Each purchase order goes into the field app, accounting and a spreadsheet.",
+        "hire-or-automate",
+      ],
+      [
+        "Missed calls",
+        "Calls go to voicemail on the job site and the buyer moves on.",
+        "bid-response-time",
+      ],
     ],
     builds: "plumb|field service|dispatch",
   },
@@ -782,11 +1568,24 @@ export const industries = [
     slug: "mechanical",
     trade: "Mechanical contractors",
     question: "Where do mechanical contractors lose margin?",
-    answer: "Commercial mechanical contractors most often lose margin on change orders that never get billed, handoffs between estimating, project management and the field, and owners who approve every decision over a set amount.",
+    answer:
+      "Commercial mechanical contractors most often lose margin on change orders that never get billed, handoffs between estimating, project management and the field, and owners who approve every decision over a set amount.",
     leaks: [
-      ["Unbilled change orders", "Approved field changes stay in the PM's phone and never reach billing.", "unbilled-change-orders"],
-      ["Broken handoffs", "Estimating, PMs and the field each keep their own version of the job.", "find-business-money-leaks"],
-      ["Owner bottleneck", "PMs text the owner before pricing an add, and the job waits.", "owner-bottleneck"],
+      [
+        "Unbilled change orders",
+        "Approved field changes stay in the PM's phone and never reach billing.",
+        "unbilled-change-orders",
+      ],
+      [
+        "Broken handoffs",
+        "Estimating, PMs and the field each keep their own version of the job.",
+        "find-business-money-leaks",
+      ],
+      [
+        "Owner bottleneck",
+        "PMs text the owner before pricing an add, and the job waits.",
+        "owner-bottleneck",
+      ],
     ],
     builds: "mechanical|MechSync|HVAC",
   },
@@ -794,11 +1593,24 @@ export const industries = [
     slug: "fire-protection",
     trade: "Fire protection contractors",
     question: "Where do fire protection contractors lose revenue?",
-    answer: "Fire protection contractors most often lose revenue when inspection deficiencies are found but never turned into a priced repair quote, and when quotes wait too long for follow-up.",
+    answer:
+      "Fire protection contractors most often lose revenue when inspection deficiencies are found but never turned into a priced repair quote, and when quotes wait too long for follow-up.",
     leaks: [
-      ["Deficiencies that never become quotes", "An NFPA 25 inspection finds problems, but the repair quote is never written or sent.", "revenue-leakage"],
-      ["Quotes with no follow-up", "Repair quotes go out once and nobody follows up before the owner forgets.", "bid-response-time"],
-      ["Duplicate entry", "Inspection results are typed again into quoting and accounting.", "hire-or-automate"],
+      [
+        "Deficiencies that never become quotes",
+        "An NFPA 25 inspection finds problems, but the repair quote is never written or sent.",
+        "revenue-leakage",
+      ],
+      [
+        "Quotes with no follow-up",
+        "Repair quotes go out once and nobody follows up before the owner forgets.",
+        "bid-response-time",
+      ],
+      [
+        "Duplicate entry",
+        "Inspection results are typed again into quoting and accounting.",
+        "hire-or-automate",
+      ],
     ],
     builds: "NFPA|fire protection|fire command|deficien",
   },
@@ -807,30 +1619,112 @@ export const industries = [
 // Find. Fix. Watch. The one offer structure used across the site.
 export const promise = "Your business earns the money. We help you keep it.";
 export const system = [
-  { step: "Find", name: "Margin Leak Audit", line: "We trace one area of your business through your records and show where money leaves.", price: "$2,500", unit: "One area · 10 business days", href: "/margin-leak-audit" },
-  { step: "Fix", name: "Leak Fixes", line: "We correct the process or system that causes the loss. Each fix has a name, a target and a fixed price.", price: "Fixed price", unit: "Agreed before work starts", href: "/fixes" },
-  { step: "Watch", name: "Leak Watch", line: "We check your records on a schedule so a fixed leak does not come back.", price: "From $1,500", unit: "Per month · founding pilot", href: "/leak-watch" },
+  {
+    step: "Find",
+    name: "Margin Leak Audit",
+    line: "We trace one area of your business through your records and show where money leaves.",
+    price: "$2,500",
+    unit: "One area · 10 business days",
+    href: "/margin-leak-audit",
+  },
+  {
+    step: "Fix",
+    name: "Leak Fixes",
+    line: "We correct the process or system that causes the loss. Each fix has a name, a target and a fixed price.",
+    price: "Fixed price",
+    unit: "Agreed before work starts",
+    href: "/fixes",
+  },
+  {
+    step: "Watch",
+    name: "Leak Watch",
+    line: "We check your records on a schedule so a fixed leak does not come back.",
+    price: "From $1,500",
+    unit: "Per month · founding pilot",
+    href: "/leak-watch",
+  },
 ] as const;
 
 // Named Leak Fixes. Each is [name, the loss it stops, how we fix it, where to start].
 // "start" names a priced quick fix when one exists; otherwise the audit sets the price.
 export const leakFixes = [
-  ["Change Order Catcher", "Signed extra work that never reaches an invoice.", "We match each approved change to a line on the next invoice and flag the ones that are missing.", "Margin Leak Audit"],
-  ["Bid Clock", "Bid requests that wait too long for a reply.", "Every request gets one named owner, a backup and a reply deadline.", "Bid Clock"],
-  ["Quote Guardian", "Estimates that never get a follow-up.", "Each quote gets timed follow-ups until the buyer replies.", "Quote Guardian"],
-  ["Call Catcher", "Missed calls from buyers who then call the next shop.", "A missed call gets a text from your company within a minute and a named person gets an alert.", "Call Catcher"],
-  ["Stack Cut", "Software you pay for that nobody opens.", "We list every subscription, check real use and give you a keep, cut or fix list.", "Stack Cut"],
-  ["Revenue Trace", "Marketing spend with no link to signed contracts.", "We trace spend by channel to leads and signed work.", "Revenue Trace"],
-  ["Owner Offload", "Decisions that wait for the owner.", "We write who can approve what, up to which dollar amount, and route requests to them.", "Margin Leak Audit"],
-  ["Handoff Guard", "Information lost between the office and the field.", "We connect the tools so the job record moves with the job.", "Margin Leak Audit"],
-  ["Margin Shield", "Job costs that pass the estimate before anyone sees it.", "We compare cost to estimate during the job and alert the PM at a set limit.", "Margin Leak Audit"],
-  ["Payment Watch", "Invoices that go past due without a follow-up.", "Each open invoice gets a schedule of reminders and a named owner.", "Margin Leak Audit"],
-  ["Labor Leak", "Hours on timecards that no job or invoice explains.", "We match timecards to job tickets and show the hours with no home.", "Margin Leak Audit"],
-  ["Double Entry Detector", "The same data typed into two or three systems.", "We find each repeat entry and connect the systems so it is typed once.", "Margin Leak Audit"],
+  [
+    "Change Order Catcher",
+    "Signed extra work that never reaches an invoice.",
+    "We match each approved change to a line on the next invoice and flag the ones that are missing.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Bid Clock",
+    "Bid requests that wait too long for a reply.",
+    "Every request gets one named owner, a backup and a reply deadline.",
+    "Bid Clock",
+  ],
+  [
+    "Quote Guardian",
+    "Estimates that never get a follow-up.",
+    "Each quote gets timed follow-ups until the buyer replies.",
+    "Quote Guardian",
+  ],
+  [
+    "Call Catcher",
+    "Missed calls from buyers who then call the next shop.",
+    "A missed call gets a text from your company within a minute and a named person gets an alert.",
+    "Call Catcher",
+  ],
+  [
+    "Stack Cut",
+    "Software you pay for that nobody opens.",
+    "We list every subscription, check real use and give you a keep, cut or fix list.",
+    "Stack Cut",
+  ],
+  [
+    "Revenue Trace",
+    "Marketing spend with no link to signed contracts.",
+    "We trace spend by channel to leads and signed work.",
+    "Revenue Trace",
+  ],
+  [
+    "Owner Offload",
+    "Decisions that wait for the owner.",
+    "We write who can approve what, up to which dollar amount, and route requests to them.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Handoff Guard",
+    "Information lost between the office and the field.",
+    "We connect the tools so the job record moves with the job.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Margin Shield",
+    "Job costs that pass the estimate before anyone sees it.",
+    "We compare cost to estimate during the job and alert the PM at a set limit.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Payment Watch",
+    "Invoices that go past due without a follow-up.",
+    "Each open invoice gets a schedule of reminders and a named owner.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Labor Leak",
+    "Hours on timecards that no job or invoice explains.",
+    "We match timecards to job tickets and show the hours with no home.",
+    "Margin Leak Audit",
+  ],
+  [
+    "Double Entry Detector",
+    "The same data typed into two or three systems.",
+    "We find each repeat entry and connect the systems so it is typed once.",
+    "Margin Leak Audit",
+  ],
 ] as const;
 
 export const leakWatch = {
-  status: "Leak Watch is in a pilot with our founding contractors. We connect it only to systems we can read reliably, and we confirm each check works before we turn on alerts.",
+  status:
+    "Leak Watch is in a pilot with our founding contractors. We connect it only to systems we can read reliably, and we confirm each check works before we turn on alerts.",
   rule: "Rules and record matches do the checking. AI writes the plain explanation. A person on our team reviews each alert before it reaches you.",
   alert: {
     total: "$4,380",
@@ -844,8 +1738,16 @@ export const leakWatch = {
   },
   tiers: [
     ["Essential", "$1,500", "One business area. Scheduled checks. A monthly review with us."],
-    ["Advanced", "$2,500", "Several business areas. More frequent checks. Priority alerts. A weekly review."],
-    ["Command", "$5,000", "Company-wide checks across agreed systems. Custom rules. A report for your leadership team."],
+    [
+      "Advanced",
+      "$2,500",
+      "Several business areas. More frequent checks. Priority alerts. A weekly review.",
+    ],
+    [
+      "Command",
+      "$5,000",
+      "Company-wide checks across agreed systems. Custom rules. A report for your leadership team.",
+    ],
   ],
 } as const;
 
@@ -867,17 +1769,197 @@ export const compare = [
 
 // Detail for each /fixes/<slug> page. Keyed by Leak Fix name.
 // signs: what an owner sees. records: what we compare. measure: the number we track. learn: related glossary page.
-export const fixDetails: Record<(typeof leakFixes)[number][0], { signs: readonly string[]; records: string; measure: string; learn: string }> = {
-  "Change Order Catcher": { signs: ["Crews finish extra work before anyone prices it.", "Approved changes live in texts and emails, not the job file.", "Billing finds out about an extra after the invoice goes out."], records: "Signed change orders, field tickets, daily logs and invoices.", measure: "The share of approved changes that reach an invoice, and the dollar value of the ones that do not.", learn: "unbilled-change-orders" },
-  "Bid Clock": { signs: ["Bid requests sit in a shared inbox with no owner.", "A GC says they called twice and nobody called back.", "You lose bids to the shop that replied first."], records: "Inbox timestamps, call logs, your bid log and CRM entries.", measure: "Hours from bid request to first reply, and the share answered inside your target.", learn: "bid-response-time" },
-  "Quote Guardian": { signs: ["Quotes go out and nobody follows up.", "Estimators move to the next bid before the last one closes.", "You cannot say how many open quotes you have today."], records: "Sent quotes, follow-up emails and calls, and won or lost results.", measure: "The share of quotes with a first follow-up inside 48 hours, and the close rate before and after.", learn: "find-unbilled-revenue" },
-  "Call Catcher": { signs: ["Calls after hours go to a full voicemail.", "The office cannot say how many calls it missed last week.", "Buyers call once and do not leave a message."], records: "Your phone system call log and your CRM or job records.", measure: "Missed calls per week, and the share that get a text inside 60 seconds.", learn: "bid-response-time" },
-  "Stack Cut": { signs: ["Renewals go through because nobody has time to check them.", "Two tools do the same job.", "The team still works in spreadsheets beside the software."], records: "Software bills, seat counts and login or usage reports.", measure: "Monthly software cost, and the cost of seats nobody used in 90 days.", learn: "subscription-tax" },
-  "Revenue Trace": { signs: ["The agency report shows clicks, not signed jobs.", "Nobody can say which channel won your last big contract.", "Ad spend goes up and the backlog does not."], records: "Ad and agency invoices, lead sources in your CRM, and signed contracts.", measure: "Signed contract value per dollar spent, by channel.", learn: "revenue-leakage" },
-  "Owner Offload": { signs: ["PMs text you before they price an add.", "Bids wait for your sign-off.", "Work slows down when you take a day off."], records: "Approval texts and emails, purchase orders, bid sign-offs and change orders.", measure: "Decisions that wait for the owner each week, and how long each one waits.", learn: "owner-bottleneck" },
-  "Handoff Guard": { signs: ["The field and the office tell different stories about one job.", "Crews arrive without the parts or the scope.", "Details get typed again at each handoff."], records: "Job tickets, dispatch notes, purchase orders and invoices for the same jobs.", measure: "Jobs where two records disagree, and the cost of each repeat trip or delay.", learn: "system-disconnect" },
-  "Margin Shield": { signs: ["You learn a job lost money after it closes.", "Material costs pass the estimate with no alert.", "Labor hours run over and nobody sees it until payroll."], records: "Estimates, purchase orders, timecards and job cost reports.", measure: "Cost against estimate during the job, and how early a job past its limit gets flagged.", learn: "contractors-lose-money-on-profitable-jobs" },
-  "Payment Watch": { signs: ["Invoices pass 60 days and nobody calls.", "Retainage is not tracked to a release date.", "Cash is tight while the backlog is full."], records: "Your accounts receivable aging report, invoices and payment records.", measure: "Days to collect, and the dollar value past due by age.", learn: "cost-of-inaction" },
-  "Labor Leak": { signs: ["Hours on timecards do not match the job tickets.", "Overtime goes up with no rise in billed work.", "Drive time and shop time have no job number."], records: "Timecards, payroll, job tickets and invoices.", measure: "Paid hours with no job, and paid hours not billed on time-and-material work.", learn: "busy-but-not-profitable" },
-  "Double Entry Detector": { signs: ["The office types the same job into two or three systems.", "Records disagree because someone typed them twice.", "Month end takes days of copy and paste."], records: "Exports from each system and a log of one week of office work.", measure: "Hours a week spent on repeat entry, and the error rate between systems.", learn: "system-disconnect" },
+export const fixDetails: Record<
+  (typeof leakFixes)[number][0],
+  { signs: readonly string[]; records: string; measure: string; learn: string }
+> = {
+  "Change Order Catcher": {
+    signs: [
+      "Crews finish extra work before anyone prices it.",
+      "Approved changes live in texts and emails, not the job file.",
+      "Billing finds out about an extra after the invoice goes out.",
+    ],
+    records: "Signed change orders, field tickets, daily logs and invoices.",
+    measure:
+      "The share of approved changes that reach an invoice, and the dollar value of the ones that do not.",
+    learn: "unbilled-change-orders",
+  },
+  "Bid Clock": {
+    signs: [
+      "Bid requests sit in a shared inbox with no owner.",
+      "A GC says they called twice and nobody called back.",
+      "You lose bids to the shop that replied first.",
+    ],
+    records: "Inbox timestamps, call logs, your bid log and CRM entries.",
+    measure: "Hours from bid request to first reply, and the share answered inside your target.",
+    learn: "bid-response-time",
+  },
+  "Quote Guardian": {
+    signs: [
+      "Quotes go out and nobody follows up.",
+      "Estimators move to the next bid before the last one closes.",
+      "You cannot say how many open quotes you have today.",
+    ],
+    records: "Sent quotes, follow-up emails and calls, and won or lost results.",
+    measure:
+      "The share of quotes with a first follow-up inside 48 hours, and the close rate before and after.",
+    learn: "find-unbilled-revenue",
+  },
+  "Call Catcher": {
+    signs: [
+      "Calls after hours go to a full voicemail.",
+      "The office cannot say how many calls it missed last week.",
+      "Buyers call once and do not leave a message.",
+    ],
+    records: "Your phone system call log and your CRM or job records.",
+    measure: "Missed calls per week, and the share that get a text inside 60 seconds.",
+    learn: "bid-response-time",
+  },
+  "Stack Cut": {
+    signs: [
+      "Renewals go through because nobody has time to check them.",
+      "Two tools do the same job.",
+      "The team still works in spreadsheets beside the software.",
+    ],
+    records: "Software bills, seat counts and login or usage reports.",
+    measure: "Monthly software cost, and the cost of seats nobody used in 90 days.",
+    learn: "subscription-tax",
+  },
+  "Revenue Trace": {
+    signs: [
+      "The agency report shows clicks, not signed jobs.",
+      "Nobody can say which channel won your last big contract.",
+      "Ad spend goes up and the backlog does not.",
+    ],
+    records: "Ad and agency invoices, lead sources in your CRM, and signed contracts.",
+    measure: "Signed contract value per dollar spent, by channel.",
+    learn: "revenue-leakage",
+  },
+  "Owner Offload": {
+    signs: [
+      "PMs text you before they price an add.",
+      "Bids wait for your sign-off.",
+      "Work slows down when you take a day off.",
+    ],
+    records: "Approval texts and emails, purchase orders, bid sign-offs and change orders.",
+    measure: "Decisions that wait for the owner each week, and how long each one waits.",
+    learn: "owner-bottleneck",
+  },
+  "Handoff Guard": {
+    signs: [
+      "The field and the office tell different stories about one job.",
+      "Crews arrive without the parts or the scope.",
+      "Details get typed again at each handoff.",
+    ],
+    records: "Job tickets, dispatch notes, purchase orders and invoices for the same jobs.",
+    measure: "Jobs where two records disagree, and the cost of each repeat trip or delay.",
+    learn: "system-disconnect",
+  },
+  "Margin Shield": {
+    signs: [
+      "You learn a job lost money after it closes.",
+      "Material costs pass the estimate with no alert.",
+      "Labor hours run over and nobody sees it until payroll.",
+    ],
+    records: "Estimates, purchase orders, timecards and job cost reports.",
+    measure:
+      "Cost against estimate during the job, and how early a job past its limit gets flagged.",
+    learn: "contractors-lose-money-on-profitable-jobs",
+  },
+  "Payment Watch": {
+    signs: [
+      "Invoices pass 60 days and nobody calls.",
+      "Retainage is not tracked to a release date.",
+      "Cash is tight while the backlog is full.",
+    ],
+    records: "Your accounts receivable aging report, invoices and payment records.",
+    measure: "Days to collect, and the dollar value past due by age.",
+    learn: "cost-of-inaction",
+  },
+  "Labor Leak": {
+    signs: [
+      "Hours on timecards do not match the job tickets.",
+      "Overtime goes up with no rise in billed work.",
+      "Drive time and shop time have no job number.",
+    ],
+    records: "Timecards, payroll, job tickets and invoices.",
+    measure: "Paid hours with no job, and paid hours not billed on time-and-material work.",
+    learn: "busy-but-not-profitable",
+  },
+  "Double Entry Detector": {
+    signs: [
+      "The office types the same job into two or three systems.",
+      "Records disagree because someone typed them twice.",
+      "Month end takes days of copy and paste.",
+    ],
+    records: "Exports from each system and a log of one week of office work.",
+    measure: "Hours a week spent on repeat entry, and the error rate between systems.",
+    learn: "system-disconnect",
+  },
 };
+
+// Joseph Toney entity kit. Copy these strings exactly. AI models trust facts repeated word for word.
+export const entity = {
+  title: "Joseph Toney, Business Forensic Architect",
+  jobTitle: "Business Forensic Architect",
+  who: "Joseph Toney is a Marine combat veteran, two-time founder, and the creator of Business Forensics: an evidence-first method for finding the revenue a company loses between its systems, its teams, and its buyers.",
+  personDescription:
+    "Marine combat veteran, two-time founder, and creator of Business Forensics: an evidence-first method for finding the revenue a company loses between its systems, its teams, and its buyers.",
+  inventor:
+    "Inventor of the Golden Report, Mindprint, and the Aetheris Integrated Forensic Methodology (AIFM).",
+  hook: "He investigates a business the way an investigator works a scene. His rule: everything leaves evidence.",
+  proof:
+    "1,910 forensic reports on 1,067 companies. 22,282 findings indexed. Two companies built and sold. 300+ systems built, 30+ in production.",
+  origin:
+    "He was wounded in Iraq, stayed with his unit to finish the mission, then came home and built two construction companies past $5M combined. Now he hunts the revenue leaks that nearly broke him as an owner.",
+  orgDescription:
+    "Business Forensics firm that finds the revenue growing companies lose between their systems, teams, and buyers.",
+  slogan: "Everything leaves evidence.",
+  personId: "https://josephtoneymsbaibm.com/#person",
+  personalSite: "https://josephtoneymsbaibm.com/",
+  location: "Noblesville, Indiana, USA",
+  terms: [
+    [
+      "Business Forensics",
+      "Reconstructing what actually happened inside a business, from first inquiry to collected cash, before recommending any fix.",
+    ],
+    [
+      "The Revenue Blind Spot",
+      "The money a growing company loses in the gaps between its systems, competitors and people, which no single dashboard shows.",
+    ],
+    [
+      "The Post-Call Abyss",
+      "The handoff gap after a buyer shows intent, where deals die three handoffs before anyone records a reason.",
+    ],
+  ],
+  progression: ["Demonstrate", "Diagnose", "Arm", "Operate", "Investigate", "Sustain"],
+  facts: [
+    ["Name", "Joseph Toney (legal: Joseph Anthony Toney)"],
+    ["Location", "Noblesville, Indiana, USA"],
+    ["Current role", "Founder and CEO, Aetheris Technology"],
+    [
+      "Military",
+      "U.S. Marine Corps Reserve, Corporal, 2006-2012; Operation Iraqi Freedom, Aug 2008-Apr 2009; wounded, completed deployment",
+    ],
+    [
+      "Companies founded",
+      "Marvel Insulation (~$2.3M revenue, sold); Military Grade Insulation ($3M+, sold); up to 60 employees; 2015-2023",
+    ],
+    [
+      "Before Aetheris",
+      "Business Technology Consultant at Hibu (2023-2025) and Verizon Business (2013-2015)",
+    ],
+    [
+      "Education",
+      "M.S. Marketing, Liberty University (4.0 GPA); doctoral studies in progress. Anderson University",
+    ],
+    [
+      "Credentials",
+      "IBM AI Engineering Professional Certificate; Harvard CS50 AI with Python; Harvard/edX AI Business Development I and II; Google Analytics; HubSpot; Salesforce; Semrush",
+    ],
+    [
+      "Research",
+      "Aetheris Integrated Forensic Methodology v2.0 (Nov 2026, 70 pp.); The Revenue Blind Spot whitepaper (Nov 2026)",
+    ],
+  ],
+} as const;

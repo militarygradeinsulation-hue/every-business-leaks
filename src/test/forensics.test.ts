@@ -335,7 +335,7 @@ describe("SEO and answer-engine signals", () => {
     const types = home.flatMap((n) => [n["@type"]].flat());
     for (const t of ["ProfessionalService", "Person", "FAQPage", "Service", "WebPage"]) expect(types).toContain(t);
     expect(home.filter((n) => n["@type"] === "Person")).toHaveLength(4);
-    const org = home.find((n) => n["@id"] === "https://businessforensics.tech/#organization") as { sameAs: string[]; hasMap: string };
+    const org = home.find((n) => n["@id"] === "https://businessforensics.tech/#org") as { sameAs: string[]; hasMap: string };
     expect(org.hasMap).toBe("https://maps.google.com/?cid=9951649666115871135");
     expect(org.sameAs).toContain(org.hasMap);
     expect(home.some(n=>n["@id"] === origin+"/ai-setup-audit#service")).toBe(true);

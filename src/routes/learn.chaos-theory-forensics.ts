@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { marketingDocument } from "@/site/forensics/pages.server";
 
+// Retired term. Chaos Theory Forensics is now part of Business Forensics.
 export const Route = createFileRoute("/learn/chaos-theory-forensics")({
-  staticData: { sitemap: true },
   server: {
-    handlers: { GET: () => marketingDocument("/learn/chaos-theory-forensics") },
+    handlers: {
+      GET: () =>
+        new Response(null, { status: 301, headers: { location: "/learn/business-forensics" } }),
+    },
   },
 });

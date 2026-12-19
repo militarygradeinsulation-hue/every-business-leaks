@@ -9,17 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuditPaymentRouteImport } from './routes/audit-payment'
-import { Route as AuditIntakeRouteImport } from './routes/audit-intake'
-import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-advisory'
-import { Route as EnterpriseTrainingRouteImport } from './routes/enterprise-training'
-import { Route as FounderTrainingRouteImport } from './routes/founder-training'
-import { Route as AiSetupAuditRouteImport } from './routes/ai-setup-audit'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
+import { Route as AiSetupAuditRouteImport } from './routes/ai-setup-audit'
 import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as AuditIntakeRouteImport } from './routes/audit-intake'
+import { Route as AuditPaymentRouteImport } from './routes/audit-payment'
 import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as CombinedAiAuditRouteImport } from './routes/combined-ai-audit'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
+import { Route as EnterpriseTrainingRouteImport } from './routes/enterprise-training'
+import { Route as FounderTrainingRouteImport } from './routes/founder-training'
 import { Route as LeakLedgerRouteImport } from './routes/leak-ledger'
 import { Route as LeakWatchRouteImport } from './routes/leak-watch'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
@@ -33,6 +33,8 @@ import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-advisory'
+import { Route as WhoIsJosephToneyRouteImport } from './routes/who-is-joseph-toney'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
 import { Route as FixesIndexRouteImport } from './routes/fixes.index'
@@ -68,6 +70,8 @@ import { Route as LearnFindBusinessMoneyLeaksRouteImport } from './routes/learn.
 import { Route as LearnFindUnbilledRevenueRouteImport } from './routes/learn.find-unbilled-revenue'
 import { Route as LearnHireOrAutomateRouteImport } from './routes/learn.hire-or-automate'
 import { Route as LearnOwnerBottleneckRouteImport } from './routes/learn.owner-bottleneck'
+import { Route as LearnPostCallAbyssRouteImport } from './routes/learn.post-call-abyss'
+import { Route as LearnRevenueBlindSpotRouteImport } from './routes/learn.revenue-blind-spot'
 import { Route as LearnRevenueLeakageRouteImport } from './routes/learn.revenue-leakage'
 import { Route as LearnSubscriptionTaxRouteImport } from './routes/learn.subscription-tax'
 import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system-disconnect'
@@ -75,24 +79,24 @@ import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.un
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdSpendToInvoicesRoute = AdSpendToInvoicesRouteImport.update({
+  id: '/ad-spend-to-invoices',
+  path: '/ad-spend-to-invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AiSetupAuditRoute = AiSetupAuditRouteImport.update({
   id: '/ai-setup-audit',
   path: '/ai-setup-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FounderTrainingRoute = FounderTrainingRouteImport.update({
-  id: '/founder-training',
-  path: '/founder-training',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnterpriseTrainingRoute = EnterpriseTrainingRouteImport.update({
-  id: '/enterprise-training',
-  path: '/enterprise-training',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StrategicAdvisoryRoute = StrategicAdvisoryRouteImport.update({
-  id: '/strategic-advisory',
-  path: '/strategic-advisory',
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuditIntakeRoute = AuditIntakeRouteImport.update({
@@ -105,29 +109,29 @@ const AuditPaymentRoute = AuditPaymentRouteImport.update({
   path: '/audit-payment',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdSpendToInvoicesRoute = AdSpendToInvoicesRouteImport.update({
-  id: '/ad-spend-to-invoices',
-  path: '/ad-spend-to-invoices',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArchiveRoute = ArchiveRouteImport.update({
-  id: '/archive',
-  path: '/archive',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CalculatorRoute = CalculatorRouteImport.update({
   id: '/calculator',
   path: '/calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CombinedAiAuditRoute = CombinedAiAuditRouteImport.update({
+  id: '/combined-ai-audit',
+  path: '/combined-ai-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DuplicateDataEntryCostRoute = DuplicateDataEntryCostRouteImport.update({
   id: '/duplicate-data-entry-cost',
   path: '/duplicate-data-entry-cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnterpriseTrainingRoute = EnterpriseTrainingRouteImport.update({
+  id: '/enterprise-training',
+  path: '/enterprise-training',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FounderTrainingRoute = FounderTrainingRouteImport.update({
+  id: '/founder-training',
+  path: '/founder-training',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeakLedgerRoute = LeakLedgerRouteImport.update({
@@ -193,6 +197,16 @@ const SecurityRoute = SecurityRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategicAdvisoryRoute = StrategicAdvisoryRouteImport.update({
+  id: '/strategic-advisory',
+  path: '/strategic-advisory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoIsJosephToneyRoute = WhoIsJosephToneyRouteImport.update({
+  id: '/who-is-joseph-toney',
+  path: '/who-is-joseph-toney',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -378,6 +392,16 @@ const LearnOwnerBottleneckRoute = LearnOwnerBottleneckRouteImport.update({
   path: '/learn/owner-bottleneck',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnPostCallAbyssRoute = LearnPostCallAbyssRouteImport.update({
+  id: '/learn/post-call-abyss',
+  path: '/learn/post-call-abyss',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRevenueBlindSpotRoute = LearnRevenueBlindSpotRouteImport.update({
+  id: '/learn/revenue-blind-spot',
+  path: '/learn/revenue-blind-spot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnRevenueLeakageRoute = LearnRevenueLeakageRouteImport.update({
   id: '/learn/revenue-leakage',
   path: '/learn/revenue-leakage',
@@ -413,16 +437,16 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/audit-payment': typeof AuditPaymentRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
+  '/archive': typeof ArchiveRoute
   '/audit-intake': typeof AuditIntakeRoute
-  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/calculator': typeof CalculatorRoute
+  '/combined-ai-audit': typeof CombinedAiAuditRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
   '/founder-training': typeof FounderTrainingRoute
-  '/ai-setup-audit': typeof AiSetupAuditRoute
-  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
-  '/archive': typeof ArchiveRoute
-  '/calculator': typeof CalculatorRoute
-  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/leak-ledger': typeof LeakLedgerRoute
   '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -436,6 +460,8 @@ export interface FileRoutesByFullPath {
   '/sample-audit': typeof SampleAuditRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
@@ -468,6 +494,8 @@ export interface FileRoutesByFullPath {
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
+  '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
@@ -480,16 +508,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/audit-payment': typeof AuditPaymentRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
+  '/archive': typeof ArchiveRoute
   '/audit-intake': typeof AuditIntakeRoute
-  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/calculator': typeof CalculatorRoute
+  '/combined-ai-audit': typeof CombinedAiAuditRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
   '/founder-training': typeof FounderTrainingRoute
-  '/ai-setup-audit': typeof AiSetupAuditRoute
-  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
-  '/archive': typeof ArchiveRoute
-  '/calculator': typeof CalculatorRoute
-  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/leak-ledger': typeof LeakLedgerRoute
   '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -503,6 +531,8 @@ export interface FileRoutesByTo {
   '/sample-audit': typeof SampleAuditRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
@@ -535,6 +565,8 @@ export interface FileRoutesByTo {
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
+  '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
@@ -548,16 +580,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/audit-payment': typeof AuditPaymentRoute
+  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
+  '/ai-setup-audit': typeof AiSetupAuditRoute
+  '/archive': typeof ArchiveRoute
   '/audit-intake': typeof AuditIntakeRoute
-  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/audit-payment': typeof AuditPaymentRoute
+  '/calculator': typeof CalculatorRoute
+  '/combined-ai-audit': typeof CombinedAiAuditRoute
+  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
   '/founder-training': typeof FounderTrainingRoute
-  '/ai-setup-audit': typeof AiSetupAuditRoute
-  '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
-  '/archive': typeof ArchiveRoute
-  '/calculator': typeof CalculatorRoute
-  '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/leak-ledger': typeof LeakLedgerRoute
   '/leak-watch': typeof LeakWatchRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -571,6 +603,8 @@ export interface FileRoutesById {
   '/sample-audit': typeof SampleAuditRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/strategic-advisory': typeof StrategicAdvisoryRoute
+  '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
@@ -603,6 +637,8 @@ export interface FileRoutesById {
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
+  '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
+  '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
   '/learn/revenue-leakage': typeof LearnRevenueLeakageRoute
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
@@ -617,16 +653,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/audit-payment'
+    | '/ad-spend-to-invoices'
+    | '/ai-setup-audit'
+    | '/archive'
     | '/audit-intake'
-    | '/strategic-advisory'
+    | '/audit-payment'
+    | '/calculator'
+    | '/combined-ai-audit'
+    | '/duplicate-data-entry-cost'
     | '/enterprise-training'
     | '/founder-training'
-    | '/ai-setup-audit'
-    | '/ad-spend-to-invoices'
-    | '/archive'
-    | '/calculator'
-    | '/duplicate-data-entry-cost'
     | '/leak-ledger'
     | '/leak-watch'
     | '/llms-full.txt'
@@ -640,6 +676,8 @@ export interface FileRouteTypes {
     | '/sample-audit'
     | '/security'
     | '/sitemap.xml'
+    | '/strategic-advisory'
+    | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
     | '/fixes/bid-clock'
@@ -672,6 +710,8 @@ export interface FileRouteTypes {
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
+    | '/learn/post-call-abyss'
+    | '/learn/revenue-blind-spot'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
@@ -684,16 +724,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/audit-payment'
+    | '/ad-spend-to-invoices'
+    | '/ai-setup-audit'
+    | '/archive'
     | '/audit-intake'
-    | '/strategic-advisory'
+    | '/audit-payment'
+    | '/calculator'
+    | '/combined-ai-audit'
+    | '/duplicate-data-entry-cost'
     | '/enterprise-training'
     | '/founder-training'
-    | '/ai-setup-audit'
-    | '/ad-spend-to-invoices'
-    | '/archive'
-    | '/calculator'
-    | '/duplicate-data-entry-cost'
     | '/leak-ledger'
     | '/leak-watch'
     | '/llms-full.txt'
@@ -707,6 +747,8 @@ export interface FileRouteTypes {
     | '/sample-audit'
     | '/security'
     | '/sitemap.xml'
+    | '/strategic-advisory'
+    | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
     | '/fixes/bid-clock'
@@ -739,6 +781,8 @@ export interface FileRouteTypes {
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
+    | '/learn/post-call-abyss'
+    | '/learn/revenue-blind-spot'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
@@ -751,16 +795,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/audit-payment'
+    | '/ad-spend-to-invoices'
+    | '/ai-setup-audit'
+    | '/archive'
     | '/audit-intake'
-    | '/strategic-advisory'
+    | '/audit-payment'
+    | '/calculator'
+    | '/combined-ai-audit'
+    | '/duplicate-data-entry-cost'
     | '/enterprise-training'
     | '/founder-training'
-    | '/ai-setup-audit'
-    | '/ad-spend-to-invoices'
-    | '/archive'
-    | '/calculator'
-    | '/duplicate-data-entry-cost'
     | '/leak-ledger'
     | '/leak-watch'
     | '/llms-full.txt'
@@ -774,6 +818,8 @@ export interface FileRouteTypes {
     | '/sample-audit'
     | '/security'
     | '/sitemap.xml'
+    | '/strategic-advisory'
+    | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
     | '/fixes/bid-clock'
@@ -806,6 +852,8 @@ export interface FileRouteTypes {
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
     | '/learn/owner-bottleneck'
+    | '/learn/post-call-abyss'
+    | '/learn/revenue-blind-spot'
     | '/learn/revenue-leakage'
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
@@ -819,16 +867,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuditPaymentRoute: typeof AuditPaymentRoute
+  AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
+  AiSetupAuditRoute: typeof AiSetupAuditRoute
+  ArchiveRoute: typeof ArchiveRoute
   AuditIntakeRoute: typeof AuditIntakeRoute
-  StrategicAdvisoryRoute: typeof StrategicAdvisoryRoute
+  AuditPaymentRoute: typeof AuditPaymentRoute
+  CalculatorRoute: typeof CalculatorRoute
+  CombinedAiAuditRoute: typeof CombinedAiAuditRoute
+  DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   EnterpriseTrainingRoute: typeof EnterpriseTrainingRoute
   FounderTrainingRoute: typeof FounderTrainingRoute
-  AiSetupAuditRoute: typeof AiSetupAuditRoute
-  AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
-  ArchiveRoute: typeof ArchiveRoute
-  CalculatorRoute: typeof CalculatorRoute
-  DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   LeakLedgerRoute: typeof LeakLedgerRoute
   LeakWatchRoute: typeof LeakWatchRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
@@ -842,6 +890,8 @@ export interface RootRouteChildren {
   SampleAuditRoute: typeof SampleAuditRoute
   SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StrategicAdvisoryRoute: typeof StrategicAdvisoryRoute
+  WhoIsJosephToneyRoute: typeof WhoIsJosephToneyRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
   FixesBidClockRoute: typeof FixesBidClockRoute
@@ -874,6 +924,8 @@ export interface RootRouteChildren {
   LearnFindUnbilledRevenueRoute: typeof LearnFindUnbilledRevenueRoute
   LearnHireOrAutomateRoute: typeof LearnHireOrAutomateRoute
   LearnOwnerBottleneckRoute: typeof LearnOwnerBottleneckRoute
+  LearnPostCallAbyssRoute: typeof LearnPostCallAbyssRoute
+  LearnRevenueBlindSpotRoute: typeof LearnRevenueBlindSpotRoute
   LearnRevenueLeakageRoute: typeof LearnRevenueLeakageRoute
   LearnSubscriptionTaxRoute: typeof LearnSubscriptionTaxRoute
   LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
@@ -887,48 +939,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/audit-payment': {
-      id: '/audit-payment'
-      path: '/audit-payment'
-      fullPath: '/audit-payment'
-      preLoaderRoute: typeof AuditPaymentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/audit-intake': {
-      id: '/audit-intake'
-      path: '/audit-intake'
-      fullPath: '/audit-intake'
-      preLoaderRoute: typeof AuditIntakeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/strategic-advisory': {
-      id: '/strategic-advisory'
-      path: '/strategic-advisory'
-      fullPath: '/strategic-advisory'
-      preLoaderRoute: typeof StrategicAdvisoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/enterprise-training': {
-      id: '/enterprise-training'
-      path: '/enterprise-training'
-      fullPath: '/enterprise-training'
-      preLoaderRoute: typeof EnterpriseTrainingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/founder-training': {
-      id: '/founder-training'
-      path: '/founder-training'
-      fullPath: '/founder-training'
-      preLoaderRoute: typeof FounderTrainingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-setup-audit': {
-      id: '/ai-setup-audit'
-      path: '/ai-setup-audit'
-      fullPath: '/ai-setup-audit'
-      preLoaderRoute: typeof AiSetupAuditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -943,11 +953,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdSpendToInvoicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-setup-audit': {
+      id: '/ai-setup-audit'
+      path: '/ai-setup-audit'
+      fullPath: '/ai-setup-audit'
+      preLoaderRoute: typeof AiSetupAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/archive': {
       id: '/archive'
       path: '/archive'
       fullPath: '/archive'
       preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit-intake': {
+      id: '/audit-intake'
+      path: '/audit-intake'
+      fullPath: '/audit-intake'
+      preLoaderRoute: typeof AuditIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit-payment': {
+      id: '/audit-payment'
+      path: '/audit-payment'
+      fullPath: '/audit-payment'
+      preLoaderRoute: typeof AuditPaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculator': {
@@ -957,11 +988,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/combined-ai-audit': {
+      id: '/combined-ai-audit'
+      path: '/combined-ai-audit'
+      fullPath: '/combined-ai-audit'
+      preLoaderRoute: typeof CombinedAiAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/duplicate-data-entry-cost': {
       id: '/duplicate-data-entry-cost'
       path: '/duplicate-data-entry-cost'
       fullPath: '/duplicate-data-entry-cost'
       preLoaderRoute: typeof DuplicateDataEntryCostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enterprise-training': {
+      id: '/enterprise-training'
+      path: '/enterprise-training'
+      fullPath: '/enterprise-training'
+      preLoaderRoute: typeof EnterpriseTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/founder-training': {
+      id: '/founder-training'
+      path: '/founder-training'
+      fullPath: '/founder-training'
+      preLoaderRoute: typeof FounderTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leak-ledger': {
@@ -1053,6 +1105,20 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategic-advisory': {
+      id: '/strategic-advisory'
+      path: '/strategic-advisory'
+      fullPath: '/strategic-advisory'
+      preLoaderRoute: typeof StrategicAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-is-joseph-toney': {
+      id: '/who-is-joseph-toney'
+      path: '/who-is-joseph-toney'
+      fullPath: '/who-is-joseph-toney'
+      preLoaderRoute: typeof WhoIsJosephToneyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -1300,6 +1366,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnOwnerBottleneckRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/post-call-abyss': {
+      id: '/learn/post-call-abyss'
+      path: '/learn/post-call-abyss'
+      fullPath: '/learn/post-call-abyss'
+      preLoaderRoute: typeof LearnPostCallAbyssRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/revenue-blind-spot': {
+      id: '/learn/revenue-blind-spot'
+      path: '/learn/revenue-blind-spot'
+      fullPath: '/learn/revenue-blind-spot'
+      preLoaderRoute: typeof LearnRevenueBlindSpotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/revenue-leakage': {
       id: '/learn/revenue-leakage'
       path: '/learn/revenue-leakage'
@@ -1347,16 +1427,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuditPaymentRoute: AuditPaymentRoute,
+  AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
+  AiSetupAuditRoute: AiSetupAuditRoute,
+  ArchiveRoute: ArchiveRoute,
   AuditIntakeRoute: AuditIntakeRoute,
-  StrategicAdvisoryRoute: StrategicAdvisoryRoute,
+  AuditPaymentRoute: AuditPaymentRoute,
+  CalculatorRoute: CalculatorRoute,
+  CombinedAiAuditRoute: CombinedAiAuditRoute,
+  DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   EnterpriseTrainingRoute: EnterpriseTrainingRoute,
   FounderTrainingRoute: FounderTrainingRoute,
-  AiSetupAuditRoute: AiSetupAuditRoute,
-  AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
-  ArchiveRoute: ArchiveRoute,
-  CalculatorRoute: CalculatorRoute,
-  DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   LeakLedgerRoute: LeakLedgerRoute,
   LeakWatchRoute: LeakWatchRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
@@ -1370,6 +1450,8 @@ const rootRouteChildren: RootRouteChildren = {
   SampleAuditRoute: SampleAuditRoute,
   SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StrategicAdvisoryRoute: StrategicAdvisoryRoute,
+  WhoIsJosephToneyRoute: WhoIsJosephToneyRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
   FixesBidClockRoute: FixesBidClockRoute,
@@ -1404,6 +1486,8 @@ const rootRouteChildren: RootRouteChildren = {
   LearnFindUnbilledRevenueRoute: LearnFindUnbilledRevenueRoute,
   LearnHireOrAutomateRoute: LearnHireOrAutomateRoute,
   LearnOwnerBottleneckRoute: LearnOwnerBottleneckRoute,
+  LearnPostCallAbyssRoute: LearnPostCallAbyssRoute,
+  LearnRevenueBlindSpotRoute: LearnRevenueBlindSpotRoute,
   LearnRevenueLeakageRoute: LearnRevenueLeakageRoute,
   LearnSubscriptionTaxRoute: LearnSubscriptionTaxRoute,
   LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
@@ -1417,13 +1501,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

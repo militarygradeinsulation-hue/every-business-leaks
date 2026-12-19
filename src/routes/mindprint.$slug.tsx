@@ -15,9 +15,17 @@ export const Route = createFileRoute("/mindprint/$slug")({
   head: () => ({
     meta: [
       { title: "Original Mindprint Intel Report | Aetheris Technology" },
-      { name: "description", content: "Open an existing full Mindprint Intel Report with its source evidence and report sections." },
+      {
+        name: "description",
+        content:
+          "Open an existing full Mindprint Intel Report with its source evidence and report sections.",
+      },
       { property: "og:title", content: "Original Mindprint Intel Report | Aetheris Technology" },
-      { property: "og:description", content: "Open an existing full Mindprint Intel Report with its source evidence and report sections." },
+      {
+        property: "og:description",
+        content:
+          "Open an existing full Mindprint Intel Report with its source evidence and report sections.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow, noarchive" },
@@ -29,14 +37,19 @@ export const Route = createFileRoute("/mindprint/$slug")({
 
 function OriginalMindprint() {
   const { slug } = Route.useParams();
-  const person = MINDPRINT_PORTFOLIO_EXAMPLES.find(item => item.slug === slug);
+  const person = MINDPRINT_PORTFOLIO_EXAMPLES.find((item) => item.slug === slug);
 
   if (!person) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#060b15] px-6 text-center text-white">
         <h1 className="text-3xl font-bold">Mindprint not found</h1>
         <p className="text-white/70">Check the link or browse our sample reports.</p>
-        <Link reloadDocument to="/" hash="reports" className="rounded-md border border-[#e6bd68] px-5 py-3 font-bold text-[#e6bd68]">
+        <Link
+          reloadDocument
+          to="/"
+          hash="reports"
+          className="rounded-md border border-[#e6bd68] px-5 py-3 font-bold text-[#e6bd68]"
+        >
           Sample reports
         </Link>
       </main>
@@ -56,7 +69,8 @@ function OriginalMindprint() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            reloadDocument to="/"
+            reloadDocument
+            to="/"
             hash="reports"
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-[#e6bd68] hover:text-[#e6bd68]"
           >
@@ -74,7 +88,9 @@ function OriginalMindprint() {
         </div>
       </header>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ffffff1c] px-4 py-2 text-xs text-white/70 sm:px-8">
-        <span>Live, read-only Mindprint / Original saved intelligence report / No scan required</span>
+        <span>
+          Live, read-only Mindprint / Original saved intelligence report / No scan required
+        </span>
         <a
           href={person.href}
           target="_blank"
@@ -85,9 +101,14 @@ function OriginalMindprint() {
           Original shared link <ExternalLink size={13} aria-hidden="true" />
         </a>
       </div>
-      <section className="relative flex-1" aria-label={person.name + " original complete Mindprint Intel Report"}>
+      <section
+        className="relative flex-1"
+        aria-label={person.name + " original complete Mindprint Intel Report"}
+      >
         <iframe
-          title={person.name + " original full Mindprint Intel Report, with Quick, Full and Intel views"}
+          title={
+            person.name + " original full Mindprint Intel Report, with Quick, Full and Intel views"
+          }
           src={person.liveHref}
           referrerPolicy="no-referrer"
           loading="eager"
@@ -95,10 +116,18 @@ function OriginalMindprint() {
         />
       </section>
       <footer className="border-t border-[#c0935140] bg-[#0c1320] px-4 py-5 text-center text-xs leading-relaxed text-white/65">
-        This is the live saved Mindprint, not a summary or sample. If your browser blocks embedded reports,{" "}
-        <a href={person.liveHref} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="font-semibold text-[#e6bd68] underline underline-offset-4">
+        This is the live saved Mindprint, not a summary or sample. If your browser blocks embedded
+        reports,{" "}
+        <a
+          href={person.liveHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerPolicy="no-referrer"
+          className="font-semibold text-[#e6bd68] underline underline-offset-4"
+        >
           open the complete report directly
-        </a>.
+        </a>
+        .
       </footer>
     </main>
   );

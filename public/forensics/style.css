@@ -733,3 +733,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Keep the research explanation and expandable source in one flow: opening the capture must not leave a stretched empty grid column. */
 #research-proof .research-method{grid-template-columns:minmax(0,1fr);gap:16px}
+/* Entity kit */
+.entityline{color:#c6c6c8;font-size:15px;margin-top:10px}
+.whohead{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center;margin:14px 0}
+.whohead img{width:100%;height:auto;border-radius:16px;object-fit:cover}
+.whoqa{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.whoqa section{padding:20px;border-radius:16px}.whoqa h2{font-size:19px;margin:0 0 8px}.whoqa p{color:#c6c6c8;margin:0}
+.whoterms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 24px}
+.whoterms div{padding:16px 18px;border-radius:14px}.whoterms dt{color:var(--o);font-weight:600}.whoterms dd{margin:6px 0 0;color:#c6c6c8;font-size:14px}
+.whofacts{width:100%;border-collapse:collapse;margin:10px 0 20px}
+.whofacts th,.whofacts td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400;color:#c6c6c8}
+.whofacts th{color:#fff;white-space:nowrap;width:180px}
+@media (max-width:760px){.whohead,.whoqa,.whoterms{grid-template-columns:1fr}.whohead img{max-width:240px}.whofacts th{white-space:normal;width:auto}}

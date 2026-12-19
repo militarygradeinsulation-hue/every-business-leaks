@@ -56,6 +56,15 @@ export default {
       const portalResponse = await handlePortalRequest(request, env);
       if (portalResponse) return portalResponse;
       const url = new URL(request.url);
+      // Older copies used this site as the host for Mindprint's read-only shares.
+      // The Mindprint server still enforces token expiry, revocation and audience.
+      if ((request.method === "GET" || request.method === "HEAD") &&
+          /^\/shared-intel\/[A-Za-z0-9._~-]+\/?$/.test(url.pathname)) {
+        return new Response(null,{status:302,headers:{
+          Location:"https://mindsteal.lovable.app"+url.pathname+url.search,
+          "Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"
+        }});
+      }
       if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request, env);
       if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive") return new Response(null, {status:301,headers:{Location:"/work"}});
       if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf") return new Response(null, {status:301,headers:{Location:"/sample-audit"}});

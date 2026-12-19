@@ -31,7 +31,7 @@ describe("Private portal gate", () => {
     expect(page).toContain('type="password"');
     expect(page).toContain("Unlock Portal");
     expect(page).not.toContain("not configured");
-    expect(page).not.toContain("forensicai.technology");
+    expect(page).not.toContain("mindsteal.lovable.app");
   });
 
   it("rejects invalid offline codes and does not issue a session", async () => {
@@ -46,7 +46,7 @@ describe("Private portal gate", () => {
     const page = await response?.text();
     expect(response?.status).toBe(200);
     expect(page).toContain('type="password"');
-    expect(page).not.toContain("forensicai.technology");
+    expect(page).not.toContain("mindsteal.lovable.app");
     expect(page).not.toContain("aetheriscommand.lovable.app");
     expect(response?.headers.get("Cache-Control")).toContain("no-store");
   });
@@ -63,7 +63,7 @@ describe("Private portal gate", () => {
     const unlocked = await handlePortalRequest(auth, settings);
     const page = await unlocked?.text();
     expect(page).toContain("https://aetheriscommand.lovable.app/command");
-    expect(page).toContain("https://forensicai.technology");
+    expect(page).toContain("https://mindsteal.lovable.app/");
     expect((page?.match(/class="card"/g) ?? []).length).toBe(5);
   });
 
@@ -71,7 +71,7 @@ describe("Private portal gate", () => {
     const response = await handlePortalRequest(submit("not-the-code", "portal-invalid-user"), settings);
     expect(response?.status).toBe(401);
     expect(response?.headers.get("Set-Cookie")).toBeNull();
-    expect(await response?.text()).not.toContain("forensicai.technology");
+    expect(await response?.text()).not.toContain("mindsteal.lovable.app");
   });
   it("issues, verifies, and revokes a server-backed session for a four digit PIN", async () => {
     const activeSessions = new Set<string>();
@@ -97,7 +97,7 @@ describe("Private portal gate", () => {
       expect(cookie).not.toContain("1234");
       const cookieValue = cookie.split(";")[0]!;
       const opened = await handlePortalRequest(new Request(host + "/portal", { headers: { cookie: cookieValue } }), {});
-      expect(await opened?.text()).toContain("Forensic AI");
+      expect(await opened?.text()).toContain("Open Mindprint");
       const signedOut = await handlePortalRequest(new Request(host + "/portal/logout", {
         method: "POST", headers: { origin: host, cookie: cookieValue },
       }), {});
@@ -106,7 +106,7 @@ describe("Private portal gate", () => {
       const signedOutPage = await old?.text();
       expect(signedOutPage).toContain('type="password"');
       expect(signedOutPage).toContain("Unlock Portal");
-      expect(signedOutPage).not.toContain("forensicai.technology");
+      expect(signedOutPage).not.toContain("mindsteal.lovable.app");
       expect(signedOutPage).not.toContain("aetheriscommand.lovable.app");
       expect(requests).toEqual(["issue", "verify", "revoke", "verify"]);
     } finally {

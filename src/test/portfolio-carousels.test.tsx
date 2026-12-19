@@ -91,7 +91,7 @@ describe("Portfolio portal entry stays on the original Aetheris backend", () => 
     ]);
     expect(PORTAL_LINKS.slice(3).map(link => link.href)).toEqual([
       "https://aetheriscommand.lovable.app/command",
-      "https://forensicai.technology",
+      "https://mindsteal.lovable.app/",
     ]);
     for (const link of PORTAL_LINKS) {
       expect(link.href).not.toMatch(/token=|access_token=|password=/i);

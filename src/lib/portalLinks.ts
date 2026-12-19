@@ -8,5 +8,5 @@ export const PORTAL_LINKS = [
   { id: "rep", kind: "login", title: "Rep / Partner", subtitle: "Team workspace", details: "Use your existing Aetheris sales access to open leads, tools, and reports.", href: AETHERIS_ORIGIN + "/portal", label: "Team portal login" },
   { id: "customer", kind: "login", title: "Client Account", subtitle: "Account and subscriptions", details: "Use the existing client sign-in to manage your account.", href: AETHERIS_ORIGIN + "/login?returnTo=%2Fmy-subscription", label: "Client login" },
   { id: "command", kind: "quick", title: "Aetheris Command", subtitle: "Command center", details: "Quick access to the Aetheris Command workspace.", href: "https://aetheriscommand.lovable.app/command", label: "Open Command" },
-  { id: "forensic", kind: "quick", title: "Forensic AI", subtitle: "Intelligence tools", details: "Quick access to the Forensic AI platform.", href: "https://forensicai.technology", label: "Open Forensic AI" },
+  { id: "forensic", kind: "quick", title: "Mindprint", subtitle: "Intelligence tools", details: "Open saved Mindprints and reports.", href: "https://mindsteal.lovable.app/", label: "Open Mindprint" },
 ] as const;

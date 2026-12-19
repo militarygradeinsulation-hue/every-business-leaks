@@ -112,8 +112,8 @@ export function AnimatedTestimonials({
                 className="absolute inset-0"
               >
                 <a
-                  href={selected.portfolioHref ?? selected.href}
-                  aria-label={"View " + selected.name + " complete live Mindprint Intel Report in Every Business Leaks"}
+                  href={selected.liveHref ?? selected.portfolioHref ?? selected.href}
+                  aria-label={"View " + selected.name + " complete live Mindprint Intel Report on Mindprint"}
                   className="group/portrait relative block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#e0303c]"
                 >
                   <Portrait
@@ -140,7 +140,7 @@ export function AnimatedTestimonials({
             {testimonials.map((person, index) => (
               <a
                 key={person.name}
-                href={person.portfolioHref ?? person.href}
+                href={person.liveHref ?? person.portfolioHref ?? person.href}
                 aria-label={"Open " + person.name + " complete original Mindprint Intel Report"}
                 aria-current={index === currentIndex ? "true" : undefined}
                 className={cn(
@@ -194,7 +194,7 @@ export function AnimatedTestimonials({
               </div>
               {selected.href && (
                 <a
-                  href={selected.portfolioHref ?? selected.href}
+                  href={selected.liveHref ?? selected.portfolioHref ?? selected.href}
                   className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#e0303c]/70 bg-white/[0.04] px-5 py-3 font-case text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e0303c]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0303c]"
                 >
                   View full live Mindprint <ArrowUpRight size={17} aria-hidden="true" />

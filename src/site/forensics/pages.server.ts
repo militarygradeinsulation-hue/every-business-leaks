@@ -501,7 +501,7 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
  <p>Aetheris opened in 2026 in Noblesville, Indiana. We built it for commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
- <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for more than 3,000 businesses, and systems built for manufacturing, construction and aerospace companies.</p>
+ <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for 100+ businesses at Hibu, two construction companies built and sold, and systems built for manufacturing, construction and aerospace companies.</p>
  <div class="leadgrid">${leaders
    .filter((leader) => !("story" in leader))
    .map(
@@ -924,7 +924,7 @@ for (const t of learnTerms) {
  <div class="tag">Business forensics glossary</div>
  <h1>${t.question}</h1>
  <p class="learnanswer">${t.answer}</p>
- <p class="learnby">By <a href="/#leadership">Joseph Toney</a>, founder of Aetheris. Updated ${siteUpdated}.</p>
+ <p class="learnby">By <a href="/who-is-joseph-toney">Joseph Toney, Business Forensic Architect</a>, founder of Aetheris. Updated ${siteUpdated}.</p>
  <div class="learngrid">
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
@@ -1331,7 +1331,7 @@ for (const ind of industries) {
  <div class="tag">For ${ind.trade.toLowerCase()}</div>
  <h1>${ind.question}</h1>
  <p class="learnanswer">${ind.answer}</p>
- <p class="learnby">By <a href="/#founder">Joseph Toney</a>, founder of Aetheris. Built and exited two contracting companies.</p>
+ <p class="learnby">By <a href="/who-is-joseph-toney">Joseph Toney, Business Forensic Architect</a>. Built and sold two contracting companies.</p>
  <div class="learngrid">${ind.leaks
    .map(([name, detail, slug]) => {
      const t = termFor(slug);

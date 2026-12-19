@@ -29,6 +29,7 @@ describe("Joseph Toney entity kit", () => {
 
   it("drops retired claims", async () => {
     const home = await html("/");
-    expect(home).not.toMatch(/3,000\+|Chaos Theory|135 IQ|INFJ|900 more/i);
+    expect(home).not.toMatch(/3,000\+|3,000 businesses|Chaos Theory|135 IQ|INFJ|900 more/i);
+    expect(home).toContain("href=\"/who-is-joseph-toney\"");
   });
 });

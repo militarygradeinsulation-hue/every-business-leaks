@@ -28,8 +28,7 @@ export type MindprintPortfolioExample = {
 // Four permanent, owner-approved share tokens (explicitly exempted from
 // ordinary expiry checks in Mindprint's report-share-policy). These URLs open
 // the EXISTING saved Intel Report. No new research / Firecrawl costs are incurred.
-const REPORT_BASE = "https://businessforensics.tech/shared-intel/";
-const LIVE_REPORT_BASE = "https://mindsteal.lovable.app/shared-intel/";
+const REPORT_BASE = "https://mindsteal.lovable.app/shared-intel/";
 const ORIGINAL_REPORTS = {
   alex: "b3duZXI.XOkkyYu5Cuw3_sdeX6zAMiN3vD7uWP3X8q6Dh6pA1-M",
   codie: "b3duZXI._SWaQWj6_udrvjQG5Z-fpobIX-Ef-jB6kCtQHjscD8g",
@@ -48,7 +47,7 @@ export const MINDPRINT_PORTFOLIO_EXAMPLES: MindprintPortfolioExample[] = [
     portraitCredit: "Photo: Acquisition.com",
     href: REPORT_BASE + ORIGINAL_REPORTS.alex,
     portfolioHref: "/mindprint/alex-hormozi",
-    liveHref: LIVE_REPORT_BASE + ORIGINAL_REPORTS.alex,
+    liveHref: REPORT_BASE + ORIGINAL_REPORTS.alex,
   },
   {
     name: "Codie Sanchez",
@@ -60,7 +59,7 @@ export const MINDPRINT_PORTFOLIO_EXAMPLES: MindprintPortfolioExample[] = [
     portraitCredit: "Photo: Masters of Scale",
     href: REPORT_BASE + ORIGINAL_REPORTS.codie,
     portfolioHref: "/mindprint/codie-sanchez",
-    liveHref: LIVE_REPORT_BASE + ORIGINAL_REPORTS.codie,
+    liveHref: REPORT_BASE + ORIGINAL_REPORTS.codie,
   },
   {
     name: "Gary Vaynerchuk",
@@ -72,7 +71,7 @@ export const MINDPRINT_PORTFOLIO_EXAMPLES: MindprintPortfolioExample[] = [
     portraitCredit: "Photo: Entrepreneur",
     href: REPORT_BASE + ORIGINAL_REPORTS.gary,
     portfolioHref: "/mindprint/gary-vaynerchuk",
-    liveHref: LIVE_REPORT_BASE + ORIGINAL_REPORTS.gary,
+    liveHref: REPORT_BASE + ORIGINAL_REPORTS.gary,
   },
   {
     name: "Justin Welsh",
@@ -84,6 +83,6 @@ export const MINDPRINT_PORTFOLIO_EXAMPLES: MindprintPortfolioExample[] = [
     portraitCredit: "Photo: Personal IPO Summit",
     href: REPORT_BASE + ORIGINAL_REPORTS.justin,
     portfolioHref: "/mindprint/justin-welsh",
-    liveHref: LIVE_REPORT_BASE + ORIGINAL_REPORTS.justin,
+    liveHref: REPORT_BASE + ORIGINAL_REPORTS.justin,
   },
 ];

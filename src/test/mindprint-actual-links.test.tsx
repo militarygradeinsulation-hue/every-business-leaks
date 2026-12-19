@@ -20,7 +20,7 @@ describe("Every Business Leaks public Mindprint links", () => {
       "/shared-intel/b3duZXI.PAT1Ereym5t2C_35SnyhGT-yQU49QJnF4L8AL5q55OI",
     ]);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.every(p =>
-      new URL(p.href).origin === "https://businessforensics.tech"
+      new URL(p.href).origin === "https://mindsteal.lovable.app" && p.href === p.liveHref
     )).toBe(true);
     expect(MINDPRINT_PORTFOLIO_EXAMPLES.every(p =>
       new URL(p.href).pathname.startsWith("/shared-intel/b3duZXI.") &&
@@ -33,14 +33,14 @@ describe("Every Business Leaks public Mindprint links", () => {
       testimonials: MINDPRINT_PORTFOLIO_EXAMPLES, autoplay: false,
     }));
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href^="/mindprint/"]')];
+    const exampleLinks = [...doc.querySelectorAll<HTMLAnchorElement>('a[href^="https://mindsteal.lovable.app/shared-intel/"]:not([target="_blank"])')];
     expect(exampleLinks).toHaveLength(6); // main portrait, four thumbnails, and CTA
     const selected = MINDPRINT_PORTFOLIO_EXAMPLES[0]!;
-    expect(exampleLinks.filter(link => link.getAttribute("href") === selected.portfolioHref)).toHaveLength(3);
+    expect(exampleLinks.filter(link => link.getAttribute("href") === selected.liveHref)).toHaveLength(3);
     for (const person of MINDPRINT_PORTFOLIO_EXAMPLES) {
-      expect(exampleLinks.some(link => link.getAttribute("href") === person.portfolioHref)).toBe(true);
+      expect(exampleLinks.some(link => link.getAttribute("href") === person.liveHref)).toBe(true);
     }
-    const original = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/shared-intel/"]')];
+    const original = [...doc.querySelectorAll<HTMLAnchorElement>('a[href*="/shared-intel/"][target="_blank"]')];
     expect(original).toHaveLength(1);
     expect(original[0]?.getAttribute("href")).toBe(selected.liveHref);
     expect(original[0]?.target).toBe("_blank");

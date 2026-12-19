@@ -9,41 +9,45 @@ export const combinedSavingsLabel = "$" + combinedSavings;
 export const auditNames = ["AI Business Audit", "AI Setup Audit", "Combined AI Audit"] as const;
 const individualAuditOffers = [
   {
-    "slug": "margin-leak-audit",
-    "id": "business",
-    "name": auditNames[0],
-    "fee": auditFee,
-    "price": auditPrice,
-    "duration": auditDuration,
-    "summary": "Find the first problem that limits revenue, capacity or retention. Get a plan for what to change, what to automate and what to leave alone.",
-    "audience": "Owners and executives who know AI could help but do not know where to start.",
-    "checks": [
+    slug: "margin-leak-audit",
+    id: "business",
+    name: auditNames[0],
+    fee: auditFee,
+    price: auditPrice,
+    duration: auditDuration,
+    summary:
+      "Find the first problem that limits revenue, capacity or retention. Get a plan for what to change, what to automate and what to leave alone.",
+    audience: "Owners and executives who know AI could help but do not know where to start.",
+    checks: [
       "Business model and revenue flow",
       "Time and money leaks",
       "Existing software and staff capacity",
       "Found, Chosen, Delivered and Back",
-      "Simple process changes before AI"
+      "Simple process changes before AI",
     ],
-    "notFor": "Custom software builds, live repairs, emergency support or a complete technical security review."
+    notFor:
+      "Custom software builds, live repairs, emergency support or a complete technical security review.",
   },
   {
-    "slug": "ai-setup-audit",
-    "id": "setup",
-    "name": auditNames[1],
-    "fee": auditFee,
-    "price": auditPrice,
-    "duration": auditDuration,
-    "summary": "Review the AI workflows your team already uses. Map inputs, triggers and outputs. Identify gaps in privacy, permissions and reliability.",
-    "audience": "Founders and teams that already use ChatGPT, Claude, Claude Code or other AI tools.",
-    "checks": [
+    slug: "ai-setup-audit",
+    id: "setup",
+    name: auditNames[1],
+    fee: auditFee,
+    price: auditPrice,
+    duration: auditDuration,
+    summary:
+      "Review the AI workflows your team already uses. Map inputs, triggers and outputs. Identify gaps in privacy, permissions and reliability.",
+    audience: "Founders and teams that already use ChatGPT, Claude, Claude Code or other AI tools.",
+    checks: [
       "Prompt libraries and shared instructions",
       "Data flows, triggers and output destinations",
       "Privacy and model-training settings",
       "Tool access and permissions",
-      "Broken, unstable or risky configurations"
+      "Broken, unstable or risky configurations",
     ],
-    "notFor": "Live configuration changes, coding, penetration testing, compliance certification or 24/7 support."
-  }
+    notFor:
+      "Live configuration changes, coding, penetration testing, compliance certification or 24/7 support.",
+  },
 ] as const;
 export const combinedOffer = {
   slug: "combined-ai-audit",
@@ -52,90 +56,118 @@ export const combinedOffer = {
   fee: combinedFee,
   price: combinedPrice,
   duration: "Two 90-minute sessions",
-  summary: "Get the full AI Business Audit and AI Setup Audit in one package. Find the first business problem, map your AI workflows and get one prioritized plan.",
-  audience: "Owners and teams that want a business-wide AI strategy and a review of the AI systems they already use.",
+  summary:
+    "Get the full AI Business Audit and AI Setup Audit in one package. Find the first business problem, map your AI workflows and get one prioritized plan.",
+  audience:
+    "Owners and teams that want a business-wide AI strategy and a review of the AI systems they already use.",
   checks: [...individualAuditOffers[0].checks, ...individualAuditOffers[1].checks],
-  notFor: "Custom development, live configuration changes, emergency support, penetration testing or compliance certification.",
+  notFor:
+    "Custom development, live configuration changes, emergency support, penetration testing or compliance certification.",
 } as const;
 export const auditOffers = [...individualAuditOffers, combinedOffer] as const;
 export type AuditOffer = (typeof auditOffers)[number];
 
 // Page-specific answers are shared between visible FAQs and structured data.
 export function auditPageFaq(o: AuditOffer): readonly (readonly [string, string])[] {
-  const priceAnswer = o.id === "combined"
-    ? "The Combined AI Audit costs " + o.price + " for two full 90-minute sessions. Save " + combinedSavingsLabel + " compared with booking each audit separately."
-    : o.name + " costs " + o.price + " for a 90-minute session. Pay before booking.";
+  const priceAnswer =
+    o.id === "combined"
+      ? "The Combined AI Audit costs " +
+        o.price +
+        " for two full 90-minute sessions. Save " +
+        combinedSavingsLabel +
+        " compared with booking each audit separately."
+      : o.name + " costs " + o.price + " for a 90-minute session. Pay before booking.";
   return [
     ["How much does the " + o.name + " cost?", priceAnswer],
     ["What does the " + o.name + " include?", o.summary],
     ...(o.id === "combined"
-      ? [["When do I receive the combined resource pack?", "We target delivery of one coordinated resource pack within 60 minutes after the final completed session, subject to complete intake, consent and review. It includes the recordings, transcripts, ranked priorities, estimates and a 30, 60 and 90 day plan."] as const]
-      : [["Can I combine the AI Business Audit and AI Setup Audit?", "Yes. Both full 90-minute audits cost " + combinedPrice + ". Save " + combinedSavingsLabel + " when you book the Combined AI Audit."] as const]),
-    ["Does the " + o.name + " include implementation?", "No. We read, map and recommend. Custom builds, live changes and technical support are not included. Training and advisory are separate engagements."]
+      ? [
+          [
+            "When do I receive the combined resource pack?",
+            "We target delivery of one coordinated resource pack within 60 minutes after the final completed session, subject to complete intake, consent and review. It includes the recordings, transcripts, ranked priorities, estimates and a 30, 60 and 90 day plan.",
+          ] as const,
+        ]
+      : [
+          [
+            "Can I combine the AI Business Audit and AI Setup Audit?",
+            "Yes. Both full 90-minute audits cost " +
+              combinedPrice +
+              ". Save " +
+              combinedSavingsLabel +
+              " when you book the Combined AI Audit.",
+          ] as const,
+        ]),
+    [
+      "Does the " + o.name + " include implementation?",
+      "No. We read, map and recommend. Custom builds, live changes and technical support are not included. Training and advisory are separate engagements.",
+    ],
   ];
 }
 export const followOns = [
   {
-    "slug": "founder-training",
-    "name": "One-on-One AI Training",
-    "summary": "Work with the founder to set up priority workflows. Learn to use prompts, skills and native AI tools. Leave with instructions you can maintain.",
-    "audience": "Founders and small business owners.",
-    "deliverables": [
+    slug: "founder-training",
+    name: "One-on-One AI Training",
+    summary:
+      "Work with the founder to set up priority workflows. Learn to use prompts, skills and native AI tools. Leave with instructions you can maintain.",
+    audience: "Founders and small business owners.",
+    deliverables: [
       "Guided hands-on sessions",
       "Prompt and workflow practice",
       "Written operating instructions",
-      "Handoff and ownership"
+      "Handoff and ownership",
     ],
-    "pricing": "Custom quote after the audit"
+    pricing: "Custom quote after the audit",
   },
   {
-    "slug": "enterprise-training",
-    "name": "Enterprise AI Team Training",
-    "summary": "Teach employees to use AI safely in their actual roles. Build internal capability instead of dependence on an outside developer.",
-    "audience": "Executives, learning and development teams, and department heads.",
-    "deliverables": [
+    slug: "enterprise-training",
+    name: "Enterprise AI Team Training",
+    summary:
+      "Teach employees to use AI safely in their actual roles. Build internal capability instead of dependence on an outside developer.",
+    audience: "Executives, learning and development teams, and department heads.",
+    deliverables: [
       "Role-based workshops, virtual or on-site",
       "Approved tools, permissions and safe data use",
       "Hands-on workflow exercises",
-      "Skills assessment and internal operating guides"
+      "Skills assessment and internal operating guides",
     ],
-    "pricing": "Custom quote based on team size, scope and delivery"
+    pricing: "Custom quote based on team size, scope and delivery",
   },
   {
-    "slug": "strategic-advisory",
-    "name": "Monthly AI Strategic Advisory",
-    "summary": "Review progress, new AI tools and changes in your business each month. Choose the next priority and help your team maintain ownership.",
-    "audience": "Leaders who have a roadmap and an internal team to carry it out.",
-    "deliverables": [
+    slug: "strategic-advisory",
+    name: "Monthly AI Strategic Advisory",
+    summary:
+      "Review progress, new AI tools and changes in your business each month. Choose the next priority and help your team maintain ownership.",
+    audience: "Leaders who have a roadmap and an internal team to carry it out.",
+    deliverables: [
       "Monthly strategic review",
       "Roadmap and priority updates",
       "Risk and tool review",
-      "Progress and staff capability checks"
+      "Progress and staff capability checks",
     ],
-    "pricing": "Custom monthly quote after the audit"
-  }
+    pricing: "Custom monthly quote after the audit",
+  },
 ] as const;
 export const moneyLeak = [
   [
     "Found",
     "Are enough people finding the business?",
-    "Review inquiry volume and discovery before improving downstream work."
+    "Review inquiry volume and discovery before improving downstream work.",
   ],
   [
     "Chosen",
     "Do the people who find you say yes?",
-    "Review response times, offer clarity, quotes and conversion."
+    "Review response times, offer clarity, quotes and conversion.",
   ],
   [
     "Delivered",
     "Can your team do the work without drowning?",
-    "Review capacity, handoffs, labor and repeat work."
+    "Review capacity, handoffs, labor and repeat work.",
   ],
   [
     "Back",
     "Do past clients return, buy again or refer others?",
-    "Review retention, repeat sales and referrals."
-  ]
+    "Review retention, repeat sales and referrals.",
+  ],
 ] as const;
 export const resourcePack = [
   "Recording and transcript of each completed session",
@@ -143,7 +175,7 @@ export const resourcePack = [
   "What works now and what to leave alone",
   "Time and money estimates with stated assumptions",
   "Relevant prompts, skills, templates and resources",
-  "30, 60 and 90 day action plan"
+  "30, 60 and 90 day action plan",
 ] as const;
 export const auditTerms = [
   "Pay before booking. We confirm payment before we schedule your audit session or sessions.",
@@ -151,55 +183,55 @@ export const auditTerms = [
   "We record each call with the express consent of all participants. We agree on recording and data handling before the session.",
   "We ask for separate permission before processing client information through an AI service. We use approved accounts with model training off and follow the agreed retention policy.",
   "The audit is analysis only. We do not change live systems, write custom code or provide on-call technical support.",
-  "We target delivery of the resource pack within 60 minutes after the final completed audit session, subject to complete intake, consent and review. Estimates are not guaranteed savings or recovered cash."
+  "We target delivery of the resource pack within 60 minutes after the final completed audit session, subject to complete intake, consent and review. Estimates are not guaranteed savings or recovered cash.",
 ] as const;
 export const advisoryFaq = [
   [
     "What does Aetheris do?",
-    "Aetheris provides paid AI business audits, AI setup audits, founder training, enterprise team training and monthly strategic advice. We find the first problem to solve and teach your team to own the solution."
+    "Aetheris provides paid AI business audits, AI setup audits, founder training, enterprise team training and monthly strategic advice. We find the first problem to solve and teach your team to own the solution.",
   ],
   [
     "How much does an AI audit cost?",
-    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. The Combined AI Audit includes both full audits in two 90-minute sessions for $2,000 flat. You save $400 compared with booking separately. Pay before booking. Training and advisory have separate written quotes."
+    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. The Combined AI Audit includes both full audits in two 90-minute sessions for $2,000 flat. You save $400 compared with booking separately. Pay before booking. Training and advisory have separate written quotes.",
   ],
   [
     "Which audit should I choose?",
-    "Choose the AI Business Audit if you need to know where AI or a simpler process change will help. Choose the AI Setup Audit if you already have AI workflows and need to understand their reliability, permissions and risks. Choose the Combined AI Audit if you need both the business strategy and the AI setup review."
+    "Choose the AI Business Audit if you need to know where AI or a simpler process change will help. Choose the AI Setup Audit if you already have AI workflows and need to understand their reliability, permissions and risks. Choose the Combined AI Audit if you need both the business strategy and the AI setup review.",
   ],
   [
     "What is the Money Leak Check?",
-    "We review four points in order: Found, Chosen, Delivered and Back. We identify the first broken point before selecting a downstream improvement. Then we check whether AI is needed and explain the expected business return in one plain sentence."
+    "We review four points in order: Found, Chosen, Delivered and Back. We identify the first broken point before selecting a downstream improvement. Then we check whether AI is needed and explain the expected business return in one plain sentence.",
   ],
   [
     "What happens after I pay?",
-    "We confirm payment and send booking and intake instructions. The intake covers what you sell, the tools you pay for, the tasks that take the most time, your AI concerns and what you have tried."
+    "We confirm payment and send booking and intake instructions. The intake covers what you sell, the tools you pay for, the tasks that take the most time, your AI concerns and what you have tried.",
   ],
   [
     "What do I receive?",
-    "After the last audit session, we target delivery of the recording(s), transcript(s), executive summary, ranked priorities, ROI assumptions, resources and a 30, 60 and 90 day plan within 60 minutes, subject to complete intake, consent and review."
+    "After the last audit session, we target delivery of the recording(s), transcript(s), executive summary, ranked priorities, ROI assumptions, resources and a 30, 60 and 90 day plan within 60 minutes, subject to complete intake, consent and review.",
   ],
   [
     "Do you build or fix our systems during the audit?",
-    "No. We read, map and recommend. We do not change live systems or sell custom builds. After the audit, we can teach your team to implement the plan or discuss a referral for complex work."
+    "No. We read, map and recommend. We do not change live systems or sell custom builds. After the audit, we can teach your team to implement the plan or discuss a referral for complex work.",
   ],
   [
     "Can I book a free discovery call?",
-    "Individual audits are paid engagements. We consider a brief introductory call for a qualified enterprise training engagement. We do not give free custom strategy or diagnostic advice."
+    "Individual audits are paid engagements. We consider a brief introductory call for a qualified enterprise training engagement. We do not give free custom strategy or diagnostic advice.",
   ],
   [
     "How do you handle private data?",
-    "We agree on a secure method before you share records. Do not send passwords or confidential data through the website. We ask for explicit permission before AI processing and use approved accounts with model training off. Read the data security page."
+    "We agree on a secure method before you share records. Do not send passwords or confidential data through the website. We ask for explicit permission before AI processing and use approved accounts with model training off. Read the data security page.",
   ],
   [
     "Do you guarantee savings?",
-    "No. We explain the source of each number and its assumptions. Verified historical costs, possible sales and projected savings remain separate. Your results depend on what your team implements and measures."
+    "No. We explain the source of each number and its assumptions. Verified historical costs, possible sales and projected savings remain separate. Your results depend on what your team implements and measures.",
   ],
   [
     "Can my team own the system?",
-    "Yes. We teach your team to use and maintain its own workflows. You keep the agreed resource pack and operating instructions."
+    "Yes. We teach your team to use and maintain its own workflows. You keep the agreed resource pack and operating instructions.",
   ],
   [
     "Who is Aetheris for?",
-    "Owners, executives and teams that want practical AI strategy, operational clarity and training. We have particular experience with commercial trade contractors."
-  ]
+    "Owners, executives and teams that want practical AI strategy, operational clarity and training. We have particular experience with commercial trade contractors.",
+  ],
 ] as const;

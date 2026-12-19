@@ -32,13 +32,14 @@ describe("Public sitemap", () => {
       "/learn/business-forensics",
       "/learn/business-forensics-vs-consulting",
       "/learn/busy-but-not-profitable",
-      "/learn/chaos-theory-forensics",
       "/learn/contractors-lose-money-on-profitable-jobs",
       "/learn/cost-of-inaction",
       "/learn/find-business-money-leaks",
       "/learn/find-unbilled-revenue",
       "/learn/hire-or-automate",
       "/learn/owner-bottleneck",
+      "/learn/post-call-abyss",
+      "/learn/revenue-blind-spot",
       "/learn/revenue-leakage",
       "/learn/subscription-tax",
       "/learn/system-disconnect",
@@ -50,6 +51,7 @@ describe("Public sitemap", () => {
       "/sample-audit",
       "/security",
       "/strategic-advisory",
+      "/who-is-joseph-toney",
       "/work",
     ]);
   });

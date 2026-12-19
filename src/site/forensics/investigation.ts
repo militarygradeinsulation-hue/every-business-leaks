@@ -33,11 +33,7 @@ export const findings = [
         "6 extra hours",
         "The customer signed change order 17 at $125 per hour.",
       ],
-      [
-        "Invoice 2086",
-        "$18,400",
-        "Original contract $18,400. The final invoice lists no extras.",
-      ],
+      ["Invoice 2086", "$18,400", "Original contract $18,400. The final invoice lists no extras."],
     ],
     question: "What did the office miss?",
     choices: ["Six approved hours", "The original contract"],
@@ -46,20 +42,14 @@ export const findings = [
     category: "unbilled",
     amount: 6 * 125,
     math: "6 hours × $125",
-    summary:
-      "Billing missed the change order. The customer has yet to receive that charge.",
-    action:
-      "Match each signed change order to an invoice line before closing the job.",
+    summary: "Billing missed the change order. The customer has yet to receive that charge.",
+    action: "Match each signed change order to an invoice line before closing the job.",
   },
   {
     id: "bid-inbox",
     title: "Bid requests",
     sources: [
-      [
-        "Bid inbox",
-        "16 requests",
-        "Four requests had no reply by the bid deadline.",
-      ],
+      ["Bid inbox", "16 requests", "Four requests had no reply by the bid deadline."],
       [
         "Estimating log",
         "12 quotes",
@@ -75,23 +65,14 @@ export const findings = [
     math: "4 requests × $40,000 × 20%",
     summary:
       "Four bids went unanswered. This estimate assumes the usual win rate and available crews. It excludes costs.",
-    action:
-      "Assign each bid to one estimator and a backup. Review unanswered bids every morning.",
+    action: "Assign each bid to one estimator and a backup. Review unanswered bids every morning.",
   },
   {
     id: "licenses",
     title: "Software licenses",
     sources: [
-      [
-        "Software bill",
-        "24 licenses",
-        "The company pays $85 per license each month.",
-      ],
-      [
-        "Access log",
-        "16 active users",
-        "Eight former employees still have paid licenses.",
-      ],
+      ["Software bill", "24 licenses", "The company pays $85 per license each month."],
+      ["Access log", "16 active users", "Eight former employees still have paid licenses."],
     ],
     question: "How many licenses need a review?",
     choices: ["8 licenses", "16 licenses"],
@@ -128,18 +109,13 @@ export const findings = [
     math: "2 people × 3 hours × $50",
     summary:
       "The crew spent six paid hours on the extra trip. The $300 paid labor cost counts in the fictional example. The office changed the address in only one system.",
-    action:
-      "Use one dispatch record. Have the crew confirm address changes before leaving.",
+    action: "Use one dispatch record. Have the crew confirm address changes before leaving.",
   },
   {
     id: "office-log",
     title: "Office records",
     sources: [
-      [
-        "Service log",
-        "180 work orders",
-        "Dispatch entered each order in the job system.",
-      ],
+      ["Service log", "180 work orders", "Dispatch entered each order in the job system."],
       [
         "Office time study",
         "8 minutes each",
@@ -155,18 +131,13 @@ export const findings = [
     math: "180 × 8 minutes ÷ 60 × $40",
     summary:
       "The office spent 24 paid hours entering the same information twice. The $960 paid labor cost counts in the fictional example. That time could go to other work.",
-    action:
-      "Import the original work order into billing. Check the first ten for errors.",
+    action: "Import the original work order into billing. Check the first ten for errors.",
   },
   {
     id: "approvals",
     title: "Owner approvals",
     sources: [
-      [
-        "Purchase log",
-        "30 orders",
-        "Each routine purchase under $500 waited for the owner.",
-      ],
+      ["Purchase log", "30 orders", "Each routine purchase under $500 waited for the owner."],
       [
         "Owner calendar",
         "20 minutes each",
@@ -182,8 +153,7 @@ export const findings = [
     math: "30 approvals × 20 minutes ÷ 60",
     summary:
       "Routine approvals took ten hours of the owner’s month. The records give no cash value for that time.",
-    action:
-      "Set a purchase limit for project managers and review exceptions each week.",
+    action: "Set a purchase limit for project managers and review exceptions each week.",
   },
 ] as const satisfies readonly Finding[];
 
@@ -193,11 +163,9 @@ export const fmt = (key: Measure, n: number) =>
   key === "time" ? n + " h" : "$" + n.toLocaleString("en-US");
 const total = (key: Measure) =>
   findings.reduce((sum, f) => sum + (f.category === key ? f.amount : 0), 0);
-const checks =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
+const checks = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
 const file = '<svg aria-hidden="true"><use href="#file"/></svg>';
-const arrow =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 export const caseIntro =
   "Ridgeway Mechanical is a fictional contractor with $12 million in annual sales.";
 export const caseHeading = "Ridgeway Mechanical";

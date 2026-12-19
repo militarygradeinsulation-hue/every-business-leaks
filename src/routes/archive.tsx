@@ -29,11 +29,17 @@ const PortfolioHtml = memo(function PortfolioHtml() {
 });
 const archivedReports = reportSlides("archive");
 
-type PortfolioMounts = { archive: HTMLElement; pricing: HTMLElement | null; podcast: HTMLElement | null };
+type PortfolioMounts = {
+  archive: HTMLElement;
+  pricing: HTMLElement | null;
+  podcast: HTMLElement | null;
+};
 
 export const Route = createFileRoute("/archive")({
   staticData: { sitemap: false },
-  server: { handlers: { GET: () => new Response(null, { status: 301, headers: { Location: "/work" } }) } },
+  server: {
+    handlers: { GET: () => new Response(null, { status: 301, headers: { Location: "/work" } }) },
+  },
   head: () => ({
     meta: [
       { title: TITLE },
@@ -101,7 +107,9 @@ function Index() {
   useEffect(() => {
     const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
     if (!menu) return;
-    const close = () => { menu.open = false; };
+    const close = () => {
+      menu.open = false;
+    };
     const onClick = (event: MouseEvent) => {
       if (event.target instanceof Element && event.target.closest(".mobile-nav nav a")) close();
       else if (menu.open && event.target instanceof Node && !menu.contains(event.target)) close();
@@ -129,7 +137,9 @@ function Index() {
 
     // Do not let a broken screenshot stop the background or parallax runtime.
     document.querySelectorAll<HTMLImageElement>(".build-reel-shot img").forEach((image) => {
-      const hideMissingImage = () => { image.hidden = true; };
+      const hideMissingImage = () => {
+        image.hidden = true;
+      };
       if (image.complete && image.naturalWidth === 0) hideMissingImage();
       else image.addEventListener("error", hideMissingImage, { once: true });
     });
@@ -158,19 +168,17 @@ function Index() {
     <>
       <style dangerouslySetInnerHTML={{ __html: [css, portfolioCss, v4Css].join("\n") }} />
       <PortfolioHtml />
-      {mounts && createPortal(
-        <CoverFlowCarousel
-          items={archivedReports}
-          sectionLabel="ORIGINAL GOLDEN REPORTS"
-          autoplayDelay={3600}
-        />,
-        mounts.archive,
-      )}
+      {mounts &&
+        createPortal(
+          <CoverFlowCarousel
+            items={archivedReports}
+            sectionLabel="ORIGINAL GOLDEN REPORTS"
+            autoplayDelay={3600}
+          />,
+          mounts.archive,
+        )}
       {mounts?.podcast && createPortal(<PodcastPlayer />, mounts.podcast)}
-      {mounts?.pricing && createPortal(
-        <ServicePricingTiles />,
-        mounts.pricing,
-      )}
+      {mounts?.pricing && createPortal(<ServicePricingTiles />, mounts.pricing)}
     </>
   );
 }

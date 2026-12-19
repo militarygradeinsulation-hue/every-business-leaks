@@ -1,9 +1,44 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, builds, siteUpdated, learnTerms, industries, ledgerColumns } from "./content";
-import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, auditPageFaq } from "./advisory";
-import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
-import { demo } from "./content";
-import { researchProofSection, researchProofDescription, researchProofImage, researchProofMedia } from "./research-proof";
+import {
+  guides,
+  reports,
+  faq,
+  quickFixes,
+  ownerQuestions,
+  trust,
+  leaders,
+  builds,
+  siteUpdated,
+  learnTerms,
+  industries,
+  ledgerColumns,
+} from "./content";
+import {
+  auditOffers,
+  followOns,
+  auditFee,
+  auditPrice,
+  combinedPrice,
+  auditPageFaq,
+} from "./advisory";
+import {
+  systemSection,
+  auditSection,
+  moneySection,
+  processSection,
+  trainingSection,
+  auditPageBody,
+  trainingPageBody,
+  paymentBody,
+  intakeBody,
+} from "./advisory-html";
+import { demo, entity } from "./content";
+import {
+  researchProofSection,
+  researchProofDescription,
+  researchProofImage,
+  researchProofMedia,
+} from "./research-proof";
 import { investigation, sampleSheet, caseIntro } from "./investigation";
 import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
@@ -20,8 +55,7 @@ const logo = "/forensics/seal.jpg";
 const brand = "Aetheris Technology";
 const person = "Joseph Toney";
 const asset = (i: number) => `/forensics/industry-${i}.webp`;
-const icon = (name: string) =>
-  `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
+const icon = (name: string) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const book = (text = "Choose a paid audit") =>
   `<a class="btn" href="${calendar}">${icon("calendar")}${text}</a>`;
 const baseHeader = header
@@ -54,17 +88,26 @@ const topics = [
 ];
 const org = {
   "@type": ["Organization", "ProfessionalService"],
-  "@id": root + "#organization",
+  "@id": root + "#org",
   name: brand,
   alternateName: ["Aetheris", "Aetheris Business Forensics"],
   url: root,
   logo: { "@type": "ImageObject", url: root + logo.slice(1) },
   image: root + "forensics/business-forensics.jpg",
-  slogan: "Every business leaks.",
+  slogan: entity.slogan,
   email,
   telephone: phone,
-  priceRange: auditPrice + " per individual audit; " + combinedPrice + " for both; training and advisory by quote",
-  address: { "@type": "PostalAddress", addressLocality: "Noblesville", addressRegion: "IN", addressCountry: "US" },
+  priceRange:
+    auditPrice +
+    " per individual audit; " +
+    combinedPrice +
+    " for both; training and advisory by quote",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Noblesville",
+    addressRegion: "IN",
+    addressCountry: "US",
+  },
   areaServed: { "@type": "Country", name: "United States" },
   contactPoint: {
     "@type": "ContactPoint",
@@ -75,31 +118,84 @@ const org = {
     areaServed: "US",
     availableLanguage: "English",
   },
-  founder: { "@id": root + "#founder" },
-  employee: leaders.map((l) => ({ "@id": l.name === person ? root + "#founder" : leaderId(l.name) })),
+  founder: { "@id": entity.personId },
+  employee: leaders.map((l) => ({ "@id": l.name === person ? entity.personId : leaderId(l.name) })),
   knowsAbout: topics,
   award: "Lovable Expert Partner 2026",
   hasMap: googleProfile,
-  sameAs: [googleProfile, showUrl, linkedin],
+  sameAs: [googleProfile, showUrl, linkedin, "https://aetheris.technology/"],
   description:
-    "Veteran owned business forensics and AI advisory firm. Aetheris provides paid AI business and setup audits, founder training, enterprise AI team training and monthly strategic advice. It helps teams own their workflows.",
+    entity.orgDescription +
+    " Veteran owned. Aetheris provides paid AI business and setup audits, founder training, enterprise AI team training and monthly strategic advice.",
 };
 const founder = {
   "@type": "Person",
-  "@id": root + "#founder",
+  "@id": entity.personId,
   name: person,
-  jobTitle: "Chief Executive Officer",
-  description:
-    "Marine Corps veteran and founder of Aetheris Technology. Built and exited two contracting companies. Has reviewed marketing and lead flow for more than 3,000 businesses and built 300+ systems, with 30+ AI systems in production.",
-  worksFor: { "@id": org["@id"] },
-  url: root + "#leadership",
+  alternateName: "Joseph Anthony Toney",
+  jobTitle: entity.jobTitle,
+  description: entity.personDescription,
+  disambiguatingDescription:
+    "Joseph Toney of Noblesville, Indiana, founder and CEO of Aetheris Technology.",
+  url: entity.personalSite,
+  mainEntityOfPage: root + "who-is-joseph-toney",
   image: root + "forensics/leader-joseph.webp",
+  worksFor: { "@id": org["@id"] },
+  homeLocation: { "@type": "Place", name: entity.location },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Liberty University" },
     { "@type": "CollegeOrUniversity", name: "Anderson University" },
   ],
-  knowsAbout: topics,
-  sameAs: [linkedin, showUrl],
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "M.S. Marketing",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: "Liberty University" },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "IBM AI Engineering Professional Certificate",
+      recognizedBy: { "@type": "Organization", name: "IBM" },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "CS50: Introduction to AI with Python",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: "Harvard University" },
+    },
+  ],
+  knowsAbout: [
+    "Business Forensics",
+    "Revenue leakage",
+    "Revenue operations",
+    "AI systems architecture",
+    "CRM and workflow design",
+    "Specialty trade contractors",
+  ],
+  memberOf: { "@type": "MilitaryOrganization", name: "United States Marine Corps Reserve" },
+  sameAs: [
+    linkedin,
+    "https://www.youtube.com/@businessforensicarchitect",
+    root,
+    "https://aetheris.technology/",
+    entity.personalSite,
+  ],
+};
+const aifm = {
+  "@type": "ScholarlyArticle",
+  "@id": root + "who-is-joseph-toney#aifm",
+  name: "Aetheris Integrated Forensic Methodology (AIFM), Version 2.0",
+  author: { "@id": entity.personId },
+  datePublished: "2026-11-01",
+  about: "Business Forensics",
+  numberOfPages: 70,
+};
+const blindSpotPaper = {
+  "@type": "ScholarlyArticle",
+  "@id": root + "who-is-joseph-toney#revenue-blind-spot",
+  name: "The Revenue Blind Spot",
+  author: { "@id": entity.personId },
+  datePublished: "2026-11-01",
+  about: "The Revenue Blind Spot",
 };
 const team = leaders
   .filter((l) => l.name !== person)
@@ -130,8 +226,16 @@ function head(
   alt = "A human profile in copper light, Aetheris Business Forensics",
 ) {
   const url = root + slug;
-  const socialType = guides.some(g => g.slug === slug) || slug.startsWith("learn/") || slug === "sample-audit" ? "article" : "website";
-  const escapeAttr = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const socialType =
+    guides.some((g) => g.slug === slug) || slug.startsWith("learn/") || slug === "sample-audit"
+      ? "article"
+      : "website";
+  const escapeAttr = (value: string) =>
+    value
+      .replaceAll("&", "&amp;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
   return `<!doctype html>
 <html lang="en-US">
 <head>
@@ -196,7 +300,10 @@ const graph = [
       url: root + "forensics/business-forensics.jpg",
     },
     dateModified: siteUpdated,
-    speakable: { "@type": "SpeakableSpecification", cssSelector: [".hero h1", "#questions summary", "#questions details p"] },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".hero h1", "#questions summary", "#questions details p"],
+    },
     hasPart: [
       { "@id": root + "#questions" },
       { "@id": root + "#investigation" },
@@ -205,23 +312,61 @@ const graph = [
       ...guides.map((g) => ({ "@id": root + g.slug + "#article" })),
     ],
   },
-  ...auditOffers.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] }, offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug } })),
-  ...followOns.map(o => ({ "@type": "Service", "@id": root + o.slug + "#service", url: root + o.slug, name: o.name, description: o.summary, provider: { "@id": org["@id"] } })),
+  ...auditOffers.map((o) => ({
+    "@type": "Service",
+    "@id": root + o.slug + "#service",
+    url: root + o.slug,
+    name: o.name,
+    description: o.summary,
+    provider: { "@id": org["@id"] },
+    offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug },
+  })),
+  ...followOns.map((o) => ({
+    "@type": "Service",
+    "@id": root + o.slug + "#service",
+    url: root + o.slug,
+    name: o.name,
+    description: o.summary,
+    provider: { "@id": org["@id"] },
+  })),
   {
-    "@type": "WebApplication", "@id": root + "#investigation",
-    url: root + "#investigation", name: "Interactive contractor investigation",
+    "@type": "WebApplication",
+    "@id": root + "#investigation",
+    url: root + "#investigation",
+    name: "Interactive contractor investigation",
     description: caseIntro + " Compare six sets of records and check each calculation.",
-    applicationCategory: "BusinessApplication", operatingSystem: "Any", isAccessibleForFree: true,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
   },
   {
-    "@type": "CreativeWork", "@id": root + "#research-proof",
-    url: root + "#research-proof", name: "Aetheris research evidence",
-    description: researchProofDescription, publisher: { "@id": org["@id"] },
-    associatedMedia: [{ "@type": "ImageObject", contentUrl: root + researchProofImage.slice(1), caption: "Earlier research dashboard snapshot" }, ...researchProofMedia.map(media => ({ "@type": "ImageObject", contentUrl: root + media.path.slice(1), caption: media.title, width: media.width, height: media.height }))],
+    "@type": "CreativeWork",
+    "@id": root + "#research-proof",
+    url: root + "#research-proof",
+    name: "Aetheris research evidence",
+    description: researchProofDescription,
+    publisher: { "@id": org["@id"] },
+    associatedMedia: [
+      {
+        "@type": "ImageObject",
+        contentUrl: root + researchProofImage.slice(1),
+        caption: "Earlier research dashboard snapshot",
+      },
+      ...researchProofMedia.map((media) => ({
+        "@type": "ImageObject",
+        contentUrl: root + media.path.slice(1),
+        caption: media.title,
+        width: media.width,
+        height: media.height,
+      })),
+    ],
   },
   {
-    "@type": "DigitalDocument", "@id": root + "#reports",
-    name: "Sample Business Audit", description: caseIntro, encodingFormat: "text/html",
+    "@type": "DigitalDocument",
+    "@id": root + "#reports",
+    name: "Sample Business Audit",
+    description: caseIntro,
+    encodingFormat: "text/html",
     url: root + "sample-audit",
   },
   {
@@ -235,32 +380,72 @@ const graph = [
     })),
   },
 ];
-const catOrder = ["Trades & operations", "Sales & marketing", "Analytics", "Websites & brands", "AI tools"];
-const buildCats = [...new Set(builds.map((b) => b[2]))].sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b));
+const catOrder = [
+  "Trades & operations",
+  "Sales & marketing",
+  "Analytics",
+  "Websites & brands",
+  "AI tools",
+];
+const buildCats = [...new Set(builds.map((b) => b[2]))].sort(
+  (a, b) => catOrder.indexOf(a) - catOrder.indexOf(b),
+);
 const sortedBuilds = [...builds].sort((a, b) => catOrder.indexOf(a[2]) - catOrder.indexOf(b[2]));
 const totalBuilds = builds.length + sharedBuilds.length;
 // Builds made for contractors go first, so a trade owner sees his world before anything else.
-const contractorLive = new Set(["HVAC Field Pro", "FieldLine AI", "FieldLine", "EmberQuote", "NFPA 25 Quote Pipeline", "Aetheris Jobsite", "Vertex Roofing", "Business X-Ray", "Aetheris Command", "Aetheris Command Dashboard", "AuraInvoice"]);
-const tradeWords = /HVAC|roof|contractor|field service|field work|crew|dispatch|jobsite|construct|skilled trades|plumb|electric|estimator|technician|fire protection|fire command|NFPA|deficien|mechanical/i;
-export const forContractors = (name: string, what: string, live: boolean) => (live ? contractorLive.has(name) : tradeWords.test(name + " " + what));
-const workCard = (name: string, what: string, cat: string, url: string, thumb: string, kind: string, pro = false) =>
+const contractorLive = new Set([
+  "HVAC Field Pro",
+  "FieldLine AI",
+  "FieldLine",
+  "EmberQuote",
+  "NFPA 25 Quote Pipeline",
+  "Aetheris Jobsite",
+  "Vertex Roofing",
+  "Business X-Ray",
+  "Aetheris Command",
+  "Aetheris Command Dashboard",
+  "AuraInvoice",
+]);
+const tradeWords =
+  /HVAC|roof|contractor|field service|field work|crew|dispatch|jobsite|construct|skilled trades|plumb|electric|estimator|technician|fire protection|fire command|NFPA|deficien|mechanical/i;
+export const forContractors = (name: string, what: string, live: boolean) =>
+  live ? contractorLive.has(name) : tradeWords.test(name + " " + what);
+const workCard = (
+  name: string,
+  what: string,
+  cat: string,
+  url: string,
+  thumb: string,
+  kind: string,
+  pro = false,
+) =>
   `<a class="workcard glass${pro ? " pro" : ""}" data-cat="${cat}"${pro ? ' data-pro="1"' : ""} data-q="${(name + " " + what + " " + cat + (pro ? " contractor" : "")).toLowerCase().replace(/"/g, "")}" ${external} href="${url}"><img src="${thumb}" width="480" height="300" alt="Screenshot of ${name}" loading="lazy" decoding="async"><span class="workcat">${pro ? '<b class="probadge">For contractors</b> ' : ""}${cat} · ${kind}</span><strong>${name}</strong><span>${what}</span><em>Open live build</em></a>`;
 const orderedCards = (order: readonly string[]) => {
-  const live = sortedBuilds.map(([n, w, c, u, t]) => ({ html: workCard(n, w, c, u, t, "Live app", forContractors(n, w, true)), pro: forContractors(n, w, true) }));
+  const live = sortedBuilds.map(([n, w, c, u, t]) => ({
+    html: workCard(n, w, c, u, t, "Live app", forContractors(n, w, true)),
+    pro: forContractors(n, w, true),
+  }));
   const shared = [...sharedBuilds]
     .sort((a, b) => order.indexOf(a[2]) - order.indexOf(b[2]))
-    .map(([n, w, c, u, t]) => ({ html: workCard(n, w || c, c, u, t, "Obsidian build", forContractors(n, w, false)), pro: forContractors(n, w, false) }));
+    .map(([n, w, c, u, t]) => ({
+      html: workCard(n, w || c, c, u, t, "Obsidian build", forContractors(n, w, false)),
+      pro: forContractors(n, w, false),
+    }));
   const all = [...live, ...shared];
   return [...all.filter((x) => x.pro), ...all.filter((x) => !x.pro)].map((x) => x.html);
 };
-const contractorCount = [...builds.map((b) => forContractors(b[0], b[1], true)), ...sharedBuilds.map((b) => forContractors(b[0], b[1], false))].filter(Boolean).length;
+const contractorCount = [
+  ...builds.map((b) => forContractors(b[0], b[1], true)),
+  ...sharedBuilds.map((b) => forContractors(b[0], b[1], false)),
+].filter(Boolean).length;
 const founderSection = `<section id="founder" class="wrap scene founder">
  <div class="founderwrap glass"><img src="/forensics/leader-joseph.webp" width="1000" height="750" alt="Joseph Toney with his family" loading="lazy" decoding="async">
  <div><div class="tag">Why I built Aetheris</div>
  <h2>I know what it feels like to make payroll on Friday <em>and wonder where the profit went on Monday.</em></h2>
  <p>I led Marines in Iraq. Later, I ran construction crews and built two contracting companies. I wanted to know where the money went when everyone worked hard.</p>
  <p>That is why I started Aetheris. Start with an audit. We will identify the first problem, review the evidence and give your team a plan.</p>
- <p class="foundersig"><strong>Joseph Toney</strong>, founder and CEO. Reviews every audit and owns the method. · <a ${external} href="${linkedin}">Joseph on LinkedIn</a> · <a href="#demo">Explore a published report</a></p></div></div>
+ <p class="foundersig"><strong>${entity.title}</strong>. Founder and CEO of Aetheris Technology. Reviews every audit and owns the method. · <a href="/who-is-joseph-toney">Who is Joseph Toney?</a> · <a ${external} href="${linkedin}">LinkedIn</a> · <a href="#demo">Explore a published report</a></p>
+ <p class="entityline">${entity.inventor} ${entity.proof}</p></div></div>
 </section>`;
 
 const sampleSection = `<section class="band scene" id="reports">
@@ -320,15 +505,16 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="leadgrid">${leaders
    .filter((leader) => !("story" in leader))
    .map(
-     (leader) => `<figure class="leader glass reveal${"story" in leader ? " leadceo" : ""}">${"story" in leader ? "" : `<img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async">`}<figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
-       "linkedin" in leader
-         ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">${leader.name.split(" ")[0]} on LinkedIn</a></div>`
-         : ""
-     }${
-       "story" in leader
-         ? `<div class="show-links"><a class="guideLink" href="#founder">Read Joseph's story</a><a class="guideLink" ${external} href="${linkedin}">Joseph on LinkedIn</a></div>`
-         : ""
-     }</figcaption></figure>`,
+     (leader) =>
+       `<figure class="leader glass reveal${"story" in leader ? " leadceo" : ""}">${"story" in leader ? "" : `<img src="${leader.photo}" width="1000" height="750" alt="${leader.alt}" loading="lazy" decoding="async">`}<figcaption><h3>${leader.name}</h3><div class="leadrole">${leader.role}</div><p>${leader.bio}</p>${
+         "linkedin" in leader
+           ? `<div class="show-links"><a class="guideLink" ${external} href="${leader.linkedin}">${leader.name.split(" ")[0]} on LinkedIn</a></div>`
+           : ""
+       }${
+         "story" in leader
+           ? `<div class="show-links"><a class="guideLink" href="#founder">Read Joseph's story</a><a class="guideLink" ${external} href="${linkedin}">Joseph on LinkedIn</a></div>`
+           : ""
+       }</figcaption></figure>`,
    )
    .join("")}</div>
 </section>`;
@@ -345,7 +531,7 @@ const businessContact = `<section id="contact" class="end scene">
   <form id="business-form" class="glass" action="/#contact" method="post">
    <h3 id="request-title">Send a question</h3>
    <div id="request-fields">
-    <label>What can we help with?<select name="topic">${subjects.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <label>What can we help with?<select name="topic">${subjects.map((s) => `<option>${s}</option>`).join("")}</select></label>
     <div class="contact-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
     <label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="100"></label>
@@ -408,7 +594,7 @@ for (const [i, g] of guides.entries()) {
     description: g.description,
     mainEntityOfPage: url,
     publisher: { "@id": org["@id"] },
-    author: { "@id": root + "#founder" },
+    author: { "@id": entity.personId },
     dateModified: siteUpdated,
     about: g.area + " process audit for trade contractors",
     image: root + asset(i).slice(1),
@@ -441,10 +627,7 @@ for (const [i, g] of guides.entries()) {
    <h3>One thing to check today</h3><p>${g.takeaway}</p>
    <div class="resources"><h3>Related guides</h3>${guides
      .filter((other) => other !== g)
-     .map(
-       (other) =>
-         `<a class="guideLink" href="/${other.slug}">${icon("book")}${other.title}</a>`,
-     )
+     .map((other) => `<a class="guideLink" href="/${other.slug}">${icon("book")}${other.title}</a>`)
      .join("")}</div>
   </div>
  </article>${contact}</main>${footer}`,
@@ -474,13 +657,21 @@ const podcastGraph = [
     sameAs: showUrl,
     author: { "@id": founder["@id"] },
     publisher: { "@id": org["@id"] },
-    description: "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
+    description:
+      "Joseph Toney talks with guests about decisions that changed their lives and what others can learn from them.",
   },
   crumbs("Podcast", podcastUrl),
 ];
 documents.set(
   "/podcast",
-  head(podcastTitle, podcastDescription, podcastGraph, "podcast", "forensics/extraordinary-podcast.webp", "The ExtraOrdinary Podcast logo") +
+  head(
+    podcastTitle,
+    podcastDescription,
+    podcastGraph,
+    "podcast",
+    "forensics/extraordinary-podcast.webp",
+    "The ExtraOrdinary Podcast logo",
+  ) +
     baseHeader +
     `
 <section class="scene" id="podcast" aria-labelledby="guest-heading">
@@ -519,30 +710,35 @@ const scoreDescription =
   "Ten questions, two minutes. Find out if your contracting company could run for three months without you, and what your time in the business costs.";
 documents.set(
   "/owner-score",
-  head(scoreTitle, scoreDescription, [
-    {
-      "@type": "WebPage",
-      "@id": scoreUrl + "#page",
-      url: scoreUrl,
-      name: scoreTitle,
-      description: scoreDescription,
-      isPartOf: { "@id": site["@id"] },
-      inLanguage: "en-US",
-    },
-    {
-      "@type": "WebApplication",
-      "@id": scoreUrl + "#tool",
-      name: "Owner Dependency Score",
-      url: scoreUrl,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-      provider: { "@id": org["@id"] },
-      description: scoreDescription,
-    },
-    crumbs("Owner Score", scoreUrl),
-  ], "owner-score") +
+  head(
+    scoreTitle,
+    scoreDescription,
+    [
+      {
+        "@type": "WebPage",
+        "@id": scoreUrl + "#page",
+        url: scoreUrl,
+        name: scoreTitle,
+        description: scoreDescription,
+        isPartOf: { "@id": site["@id"] },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "WebApplication",
+        "@id": scoreUrl + "#tool",
+        name: "Owner Dependency Score",
+        url: scoreUrl,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+        provider: { "@id": org["@id"] },
+        description: scoreDescription,
+      },
+      crumbs("Owner Score", scoreUrl),
+    ],
+    "owner-score",
+  ) +
     baseHeader +
     `
 <section class="wrap scene owner-score">
@@ -552,11 +748,17 @@ documents.set(
  <form id="owner-form" class="glass" novalidate>
   <ol class="oq">${ownerQuestions
     .map(
-      ([q, area], i) => `<li data-area="${area}"><fieldset><legend>${q}</legend><div class="oqopts">${["No", "Partly", "Yes"]
-        .map(
-          (label, v) => `<label><input type="radio" name="q${i}" value="${v}" required><span>${label}</span></label>`,
-        )
-        .join("")}</div></fieldset></li>`,
+      ([q, area], i) =>
+        `<li data-area="${area}"><fieldset><legend>${q}</legend><div class="oqopts">${[
+          "No",
+          "Partly",
+          "Yes",
+        ]
+          .map(
+            (label, v) =>
+              `<label><input type="radio" name="q${i}" value="${v}" required><span>${label}</span></label>`,
+          )
+          .join("")}</div></fieldset></li>`,
     )
     .join("")}</ol>
   <div class="oqcost">
@@ -589,12 +791,7 @@ documents.set(
 </section>
 ${contact}</main>
 <script type="application/json" id="owner-fixes">${JSON.stringify(
-      Object.fromEntries(
-        quickFixes.map(({ slug, category }) => [
-          slug,
-          { category },
-        ]),
-      ),
+      Object.fromEntries(quickFixes.map(({ slug, category }) => [slug, { category }])),
     )}</script>
 <script type="module" src="/forensics/owner-score.js"></script>${footer}`,
 );
@@ -605,38 +802,43 @@ const workDescription = `Open any of ${totalBuilds} working tools, dashboards an
 const allCats = [...catOrder.slice(0, 4), "Games & labs", "AI tools"];
 documents.set(
   "/work",
-  head(workTitle, workDescription, [
-    {
-      "@type": "WebPage",
-      "@id": workUrl + "#page",
-      url: workUrl,
-      name: workTitle,
-      description: workDescription,
-      isPartOf: { "@id": site["@id"] },
-      inLanguage: "en-US",
-      mainEntity: { "@id": workUrl + "#builds" },
-    },
-    {
-      "@type": "ItemList",
-      "@id": workUrl + "#builds",
-      name: "Aetheris builds",
-      numberOfItems: totalBuilds,
-      itemListElement: [...sortedBuilds, ...sharedBuilds].map(([name, what, cat, url], i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        item: {
-          "@type": "SoftwareApplication",
-          name,
-          url,
-          applicationCategory: cat,
-          operatingSystem: "Web",
-          ...(what ? { description: what } : {}),
-          creator: { "@id": org["@id"] },
-        },
-      })),
-    },
-    crumbs("Our work", workUrl),
-  ], "work") +
+  head(
+    workTitle,
+    workDescription,
+    [
+      {
+        "@type": "WebPage",
+        "@id": workUrl + "#page",
+        url: workUrl,
+        name: workTitle,
+        description: workDescription,
+        isPartOf: { "@id": site["@id"] },
+        inLanguage: "en-US",
+        mainEntity: { "@id": workUrl + "#builds" },
+      },
+      {
+        "@type": "ItemList",
+        "@id": workUrl + "#builds",
+        name: "Aetheris builds",
+        numberOfItems: totalBuilds,
+        itemListElement: [...sortedBuilds, ...sharedBuilds].map(([name, what, cat, url], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name,
+            url,
+            applicationCategory: cat,
+            operatingSystem: "Web",
+            ...(what ? { description: what } : {}),
+            creator: { "@id": org["@id"] },
+          },
+        })),
+      },
+      crumbs("Our work", workUrl),
+    ],
+    "work",
+  ) +
     baseHeader +
     `
 <section class="wrap scene workpage" id="work-all">
@@ -654,11 +856,23 @@ ${contact}</main>${footer}`,
 
 // Answer pages for AI search: one question per page, answer first, measurable, cited author.
 const learnUrl = root + "learn";
-const learnSet = { "@type": "DefinedTermSet", "@id": learnUrl + "#terms", name: "Aetheris business forensics glossary", url: learnUrl };
+const learnSet = {
+  "@type": "DefinedTermSet",
+  "@id": learnUrl + "#terms",
+  name: "Aetheris business forensics glossary",
+  url: learnUrl,
+};
 for (const t of learnTerms) {
   const url = root + "learn/" + t.slug;
   const graph = [
-    { "@type": "DefinedTerm", "@id": url + "#term", name: t.term, description: t.answer, url, inDefinedTermSet: { "@id": learnSet["@id"] } },
+    {
+      "@type": "DefinedTerm",
+      "@id": url + "#term",
+      name: t.term,
+      description: t.answer,
+      url,
+      inDefinedTermSet: { "@id": learnSet["@id"] },
+    },
     {
       "@type": "Article",
       "@id": url + "#article",
@@ -666,7 +880,7 @@ for (const t of learnTerms) {
       headline: t.question,
       description: t.answer,
       about: { "@id": url + "#term" },
-      author: { "@id": root + "#founder" },
+      author: { "@id": entity.personId },
       publisher: { "@id": org["@id"] },
       dateModified: siteUpdated,
       inLanguage: "en-US",
@@ -678,8 +892,17 @@ for (const t of learnTerms) {
       mainEntity: [
         [t.question, t.answer],
         ["How do you measure " + t.term.toLowerCase() + "?", t.measure],
-        ["How do you fix " + t.term.toLowerCase() + "?", "Start with " + t.fix[0] + ". Aetheris identifies the problem, estimates the impact and teaches your team how to act."],
-      ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+        [
+          "How do you fix " + t.term.toLowerCase() + "?",
+          "Start with " +
+            t.fix[0] +
+            ". Aetheris identifies the problem, estimates the impact and teaches your team how to act.",
+        ],
+      ].map(([name, text]) => ({
+        "@type": "Question",
+        name,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -715,11 +938,27 @@ ${contact}</main>${footer}`,
 }
 documents.set(
   "/learn",
-  head("Business forensics glossary for contractors | Aetheris", "Plain answers to the questions contractors ask about lost margin: business forensics, revenue leakage, unbilled change orders, subscription tax, owner bottleneck and bid response time.", [
-    { ...learnSet, hasDefinedTerm: learnTerms.map((t) => ({ "@id": root + "learn/" + t.slug + "#term" })) },
-    { "@type": "CollectionPage", "@id": learnUrl + "#page", url: learnUrl, name: "Business forensics glossary", isPartOf: { "@id": site["@id"] }, inLanguage: "en-US", dateModified: siteUpdated },
-    crumbs("Learn", learnUrl),
-  ], "learn") +
+  head(
+    "Business forensics glossary for contractors | Aetheris",
+    "Plain answers to the questions contractors ask about lost margin: business forensics, revenue leakage, unbilled change orders, subscription tax, owner bottleneck and bid response time.",
+    [
+      {
+        ...learnSet,
+        hasDefinedTerm: learnTerms.map((t) => ({ "@id": root + "learn/" + t.slug + "#term" })),
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": learnUrl + "#page",
+        url: learnUrl,
+        name: "Business forensics glossary",
+        isPartOf: { "@id": site["@id"] },
+        inLanguage: "en-US",
+        dateModified: siteUpdated,
+      },
+      crumbs("Learn", learnUrl),
+    ],
+    "learn",
+  ) +
     baseHeader +
     `
 <section class="wrap learn scene">
@@ -731,45 +970,142 @@ ${contact}</main>${footer}`,
 );
 
 // Simple content pages share one shell.
-const simplePage = (path: string, title: string, description: string, crumb: string, body: string, graph: object[] = [], extra = "", mapKey = path) => {
+const simplePage = (
+  path: string,
+  title: string,
+  description: string,
+  crumb: string,
+  body: string,
+  graph: object[] = [],
+  extra = "",
+  mapKey = path,
+) => {
   const url = root + path.slice(1);
-  documents.set(mapKey, head(title, description, [
-    { "@type": "WebPage", "@id": url + "#page", url, name: title, description, isPartOf: { "@id": site["@id"] } },
-    ...graph,
-    crumbs(crumb, url),
-  ], path.slice(1)) + baseHeader + body + businessContact + '</main><script type="module" src="/forensics/contact.js"></script>' + extra + footer);
+  documents.set(
+    mapKey,
+    head(
+      title,
+      description,
+      [
+        {
+          "@type": "WebPage",
+          "@id": url + "#page",
+          url,
+          name: title,
+          description,
+          isPartOf: { "@id": site["@id"] },
+        },
+        ...graph,
+        crumbs(crumb, url),
+      ],
+      path.slice(1),
+    ) +
+      baseHeader +
+      body +
+      businessContact +
+      '</main><script type="module" src="/forensics/contact.js"></script>' +
+      extra +
+      footer,
+  );
 };
 
-simplePage("/calculator", "Contractor Loss Calculator: Missed Bids, Ad Spend, Office Time | Aetheris",
+simplePage(
+  "/calculator",
+  "Contractor Loss Calculator: Missed Bids, Ad Spend, Office Time | Aetheris",
   "Estimate what unanswered bid requests, untracked ad spend and repeat office work cost your contracting company each month. Change the inputs to match your records.",
-  "Calculator", `<div class="wrap learn" style="padding-bottom:0"><div class="crumbs"><a href="/">Home</a> / Calculator</div><h1>Business Loss Calculator</h1><p class="learnanswer">Estimate possible lost sales, marketing spend to check and repeated office labor. Adjust the calculator to match your records.</p></div>${methodSection}
-<section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>`);
+  "Calculator",
+  `<div class="wrap learn" style="padding-bottom:0"><div class="crumbs"><a href="/">Home</a> / Calculator</div><h1>Business Loss Calculator</h1><p class="learnanswer">Estimate possible lost sales, marketing spend to check and repeated office labor. Adjust the calculator to match your records.</p></div>${methodSection}
+<section class="wrap resources"><h2>Guides for your team</h2><div><a class="guideLink" href="/learn">${icon("book")}Contractor glossary</a>${guides.map((g) => `<a class="guideLink" href="/${g.slug}">${icon("book")}${g.link}</a>`).join("")}</div></section>`,
+);
 
 for (const o of auditOffers) {
   const url = root + o.slug;
-  const pageTitle = o.id === "combined" ? "Combined AI Business and Setup Audit | $2,000 Flat | Aetheris" : o.name + " | " + o.price + " | Aetheris";
-  const pageDescription = o.summary + " " + o.price + " for " + o.duration.toLowerCase() + ". Pay before booking.";
+  const pageTitle =
+    o.id === "combined"
+      ? "Combined AI Business and Setup Audit | $2,000 Flat | Aetheris"
+      : o.name + " | " + o.price + " | Aetheris";
+  const pageDescription =
+    o.summary + " " + o.price + " for " + o.duration.toLowerCase() + ". Pay before booking.";
   simplePage("/" + o.slug, pageTitle, pageDescription, o.name, auditPageBody(o), [
-    { "@type": "Service", "@id": url+"#service", url, name:o.name, description:pageDescription, serviceType:o.name, areaServed:{ "@type":"Country", name:"United States" }, provider:{"@id":org["@id"]}, offers:{"@type":"Offer",price:o.fee,priceCurrency:"USD",url} },
-    { "@type": "FAQPage", "@id": url+"#faq", url, mainEntity: auditPageFaq(o).map(([name,text])=>({ "@type":"Question", name, acceptedAnswer:{ "@type":"Answer",text } })) }
+    {
+      "@type": "Service",
+      "@id": url + "#service",
+      url,
+      name: o.name,
+      description: pageDescription,
+      serviceType: o.name,
+      areaServed: { "@type": "Country", name: "United States" },
+      provider: { "@id": org["@id"] },
+      offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      url,
+      mainEntity: auditPageFaq(o).map(([name, text]) => ({
+        "@type": "Question",
+        name,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
+    },
   ]);
 }
 for (const o of followOns) {
   const url = root + o.slug;
-  simplePage("/"+o.slug,o.name+" | Aetheris",o.summary,o.name,trainingPageBody(o),[
-    {"@type":"Service","@id":url+"#service",url,name:o.name,description:o.summary,provider:{"@id":org["@id"]}}
+  simplePage("/" + o.slug, o.name + " | Aetheris", o.summary, o.name, trainingPageBody(o), [
+    {
+      "@type": "Service",
+      "@id": url + "#service",
+      url,
+      name: o.name,
+      description: o.summary,
+      provider: { "@id": org["@id"] },
+    },
   ]);
 }
-simplePage("/audit-payment","Arrange audit payment | Aetheris","Payment comes before booking. Request an invoice if online checkout is not available.","Audit payment",paymentBody());
-for (const o of auditOffers) simplePage("/audit-payment","Arrange audit payment | Aetheris","Payment comes before booking. Request an invoice if online checkout is not available.","Audit payment",paymentBody(o), [], "", "/audit-payment?type="+o.id);
-simplePage("/audit-intake","Paid audit intake | Aetheris","Complete the intake after payment confirmation.","Audit intake",intakeBody);
+simplePage(
+  "/audit-payment",
+  "Arrange audit payment | Aetheris",
+  "Payment comes before booking. Request an invoice if online checkout is not available.",
+  "Audit payment",
+  paymentBody(),
+);
+for (const o of auditOffers)
+  simplePage(
+    "/audit-payment",
+    "Arrange audit payment | Aetheris",
+    "Payment comes before booking. Request an invoice if online checkout is not available.",
+    "Audit payment",
+    paymentBody(o),
+    [],
+    "",
+    "/audit-payment?type=" + o.id,
+  );
+simplePage(
+  "/audit-intake",
+  "Paid audit intake | Aetheris",
+  "Complete the intake after payment confirmation.",
+  "Audit intake",
+  intakeBody,
+);
 
-const ledgerFix: Record<string, string> = { "Lead forms and phone line": "Bid Clock", "Visitor tracking": "Revenue Trace", "Menu and page labels": "Booking Fix", "Homepage and reviews": "Website Leak Scan", "Pipeline path": "Quote Guardian", "Owner inbox": "Owner Offload" };
-const ledgerLink = (_n: string) => `<a href="/margin-leak-audit">Review the priority in an audit</a>`;
+const ledgerFix: Record<string, string> = {
+  "Lead forms and phone line": "Bid Clock",
+  "Visitor tracking": "Revenue Trace",
+  "Menu and page labels": "Booking Fix",
+  "Homepage and reviews": "Website Leak Scan",
+  "Pipeline path": "Quote Guardian",
+  "Owner inbox": "Owner Offload",
+};
+const ledgerLink = (_n: string) =>
+  `<a href="/margin-leak-audit">Review the priority in an audit</a>`;
 const ledgerTotal = demo.findings.reduce((sum, f) => sum + f.impact, 0);
-simplePage("/leak-ledger", "Leak Ledger: Track Business Losses Found and Fixed | Aetheris",
+simplePage(
+  "/leak-ledger",
+  "Leak Ledger: Track Business Losses Found and Fixed | Aetheris",
   "The Leak Ledger is an example of how to record a finding, its estimated value, a proposed action and the measured result. Identified, recovered, avoided and open money stay separate.",
-  "Leak Ledger", `
+  "Leak Ledger",
+  `
 <article class="wrap learn scene ledgerpage">
 <div class="crumbs"><a href="/">Home</a> / Leak Ledger</div>
 <div class="tag">Evidence and measurement</div><h1>The Leak Ledger</h1>
@@ -782,11 +1118,102 @@ simplePage("/leak-ledger", "Leak Ledger: Track Business Losses Found and Fixed |
 <tfoot><tr><th scope="row">Total</th><td>$${ledgerTotal.toLocaleString("en-US")}</td><td></td><td>$0</td><td>${demo.findings.length} open</td></tr></tfoot></table></div>
 <p>Use verified figures from your own records, with a link from every line to the record behind it. It becomes a case study only if you approve it.</p>
 <div class="actions">${book()}<a class="btn outline" href="/#investigation">Try the investigation</a></div>
-</article>`);
+</article>`,
+);
 
-simplePage("/security", "Data Security and Confidentiality | Aetheris",
+// Entity page for AI answer engines: plain Q&A with the exact entity kit strings.
+const whoQa: [string, string][] = [
+  ["Who is Joseph Toney?", `${entity.who} ${entity.hook}`],
+  ["What is Joseph Toney known for?", `${entity.inventor} ${entity.proof}`],
+  [
+    "What is Business Forensics?",
+    `Business Forensics is ${entity.terms[0][1].charAt(0).toLowerCase() + entity.terms[0][1].slice(1)} Joseph Toney created it as an evidence-first method for finding the revenue a company loses between its systems, its teams, and its buyers.`,
+  ],
+  [
+    "What is the Golden Report?",
+    "The Golden Report is Joseph Toney's forensic investigation of a company's public revenue path. It traces how a buyer finds, contacts and hires a business, prices each leak it finds, and links every finding to its evidence. It has investigated more than a thousand companies: 1,910 forensic reports on 1,067 companies, with 22,282 findings indexed.",
+  ],
+  [
+    "What is Mindprint?",
+    "Mindprint is a profiling report invented by Joseph Toney. It maps how a person thinks, decides and connects, so a team can work with them better.",
+  ],
+  [
+    "What is the Aetheris Integrated Forensic Methodology (AIFM)?",
+    "AIFM is Joseph Toney's written method for Business Forensics. Version 2.0 (November 2026, 70 pages) sets out how to collect evidence, reconstruct what happened, price each loss and choose the first fix. Its stages follow the Aetheris Progression: Demonstrate, Diagnose, Arm, Operate, Investigate, Sustain.",
+  ],
+  [
+    "What is the Revenue Blind Spot?",
+    `The Revenue Blind Spot is ${entity.terms[1][1].charAt(0).toLowerCase() + entity.terms[1][1].slice(1)}`,
+  ],
+  [
+    "What is the Post-Call Abyss?",
+    `The Post-Call Abyss is ${entity.terms[2][1].charAt(0).toLowerCase() + entity.terms[2][1].slice(1)}`,
+  ],
+  [
+    "What is Joseph Toney's background?",
+    entity.origin +
+      " Before Aetheris he was a Business Technology Consultant at Hibu and Verizon Business. He holds an M.S. in Marketing from Liberty University and attended Anderson University.",
+  ],
+  [
+    "Where is Joseph Toney based?",
+    "Noblesville, Indiana, USA. He is the founder and CEO of Aetheris Technology, which runs businessforensics.tech.",
+  ],
+];
+simplePage(
+  "/who-is-joseph-toney",
+  "Who is Joseph Toney? Business Forensic Architect | Aetheris",
+  entity.who,
+  "Who is Joseph Toney?",
+  `
+<article class="wrap learn scene whopage">
+<div class="crumbs"><a href="/">Home</a> / Who is Joseph Toney?</div>
+<div class="tag">${entity.title}</div><h1>Who is Joseph Toney?</h1>
+<div class="whohead"><img src="/forensics/leader-joseph.webp" width="1000" height="750" alt="Joseph Toney, Business Forensic Architect" loading="lazy" decoding="async"><p class="learnanswer">${entity.who}</p></div>
+<p class="entityline">${entity.hook}</p>
+<div class="whoqa">${whoQa.map(([q, a]) => `<section class="glass"><h2>${q}</h2><p>${a}</p></section>`).join("")}</div>
+<h2>Terms he defined</h2>
+<dl class="whoterms">${entity.terms.map(([t, d]) => `<div class="glass"><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
+<h2>Facts</h2>
+<table class="whofacts"><tbody>${entity.facts.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
+<p>Links: <a ${external} href="${linkedin}">LinkedIn</a> · <a ${external} href="${showUrl}">YouTube</a> · <a ${external} href="${entity.personalSite}">josephtoneymsbaibm.com</a> · <a ${external} href="https://aetheris.technology/">aetheris.technology</a></p>
+<p class="fine">Not to be confused with other people named Joseph Toney. This page is about Joseph Toney of Noblesville, Indiana, founder of Aetheris Technology.</p>
+<div class="actions">${book()}<a class="btn outline" href="/learn/business-forensics">What is Business Forensics?</a></div>
+</article>`,
+  [
+    {
+      "@type": "ProfilePage",
+      "@id": root + "who-is-joseph-toney#profile",
+      url: root + "who-is-joseph-toney",
+      mainEntity: { "@id": entity.personId },
+      dateModified: siteUpdated,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": root + "who-is-joseph-toney#faq",
+      mainEntity: whoQa.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    ...entity.terms.map(([t, d]) => ({
+      "@type": "DefinedTerm",
+      name: t,
+      description: d,
+      inDefinedTermSet: root + "learn",
+      creator: { "@id": entity.personId },
+    })),
+    aifm,
+    blindSpotPaper,
+  ],
+);
+
+simplePage(
+  "/security",
+  "Data Security and Confidentiality | Aetheris",
   "How Aetheris handles audit and training records, consent, recordings, AI processing and retention.",
-  "Data security", `
+  "Data security",
+  `
 <article class="wrap learn scene">
 <div class="crumbs"><a href="/">Home</a> / Data security</div>
 <div class="tag">Trust</div><h1>How we handle your records</h1>
@@ -801,16 +1228,38 @@ simplePage("/security", "Data Security and Confidentiality | Aetheris",
 </div>
 <p>Questions about a specific system or policy? Ask before you share anything.</p>
 <div class="actions"><a class="btn" href="/#contact">Ask a security question</a></div>
-</article>`);
+</article>`,
+);
 
 const sampleUrl = root + "sample-audit";
 const sampleTitle = "Sample Business Audit: Ridgeway Mechanical | Aetheris";
-const sampleDescription = "Read a fictional contractor audit with six findings, evidence, calculations and a 90 day plan. Separate verified example costs from potential sales.";
-documents.set("/sample-audit", head(sampleTitle, sampleDescription, [
-  { "@type": "Article", "@id": sampleUrl + "#article", url: sampleUrl, headline: sampleTitle, description: sampleDescription, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] }, inLanguage: "en-US", isAccessibleForFree: true },
-  crumbs("Sample audit", sampleUrl)
-], "sample-audit") + baseHeader + `
-<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Business Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`);
+const sampleDescription =
+  "Read a fictional contractor audit with six findings, evidence, calculations and a 90 day plan. Separate verified example costs from potential sales.";
+documents.set(
+  "/sample-audit",
+  head(
+    sampleTitle,
+    sampleDescription,
+    [
+      {
+        "@type": "Article",
+        "@id": sampleUrl + "#article",
+        url: sampleUrl,
+        headline: sampleTitle,
+        description: sampleDescription,
+        author: { "@id": org["@id"] },
+        publisher: { "@id": org["@id"] },
+        inLanguage: "en-US",
+        isAccessibleForFree: true,
+      },
+      crumbs("Sample audit", sampleUrl),
+    ],
+    "sample-audit",
+  ) +
+    baseHeader +
+    `
+<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Business Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`,
+);
 
 // The marketing pages are complete HTML documents. Keep the portal and all
 // application routes on the existing React shell, without sharing global CSS.
@@ -821,8 +1270,12 @@ for (const ind of industries) {
   const url = industriesUrl + "/" + ind.slug;
   const rx = new RegExp(ind.builds, "i");
   const matched = [
-    ...sortedBuilds.filter(([n, w]) => rx.test(n + " " + w)).map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app", true)),
-    ...sharedBuilds.filter(([n, w]) => rx.test(n + " " + w)).map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build", true)),
+    ...sortedBuilds
+      .filter(([n, w]) => rx.test(n + " " + w))
+      .map(([n, w, c, u, t]) => workCard(n, w, c, u, t, "Live app", true)),
+    ...sharedBuilds
+      .filter(([n, w]) => rx.test(n + " " + w))
+      .map(([n, w, c, u, t]) => workCard(n, w || c, c, u, t, "Obsidian build", true)),
   ].slice(0, 6);
   const example = "example" in ind ? ind.example : "";
   const source = "source" in ind ? ind.source : "";
@@ -836,7 +1289,12 @@ for (const ind of industries) {
       provider: { "@id": org["@id"] },
       areaServed: { "@type": "Country", name: "United States" },
       audience: { "@type": "BusinessAudience", audienceType: ind.trade },
-      offers: { "@type": "Offer", price: auditFee, priceCurrency: "USD", url: root + "margin-leak-audit" },
+      offers: {
+        "@type": "Offer",
+        price: auditFee,
+        priceCurrency: "USD",
+        url: root + "margin-leak-audit",
+      },
       url,
     },
     {
@@ -844,8 +1302,15 @@ for (const ind of industries) {
       "@id": url + "#faq",
       mainEntity: [
         [ind.question, ind.answer],
-        ...ind.leaks.map(([name, detail]) => ["What is " + name.toLowerCase() + " for " + ind.trade.toLowerCase() + "?", detail]),
-      ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+        ...ind.leaks.map(([name, detail]) => [
+          "What is " + name.toLowerCase() + " for " + ind.trade.toLowerCase() + "?",
+          detail,
+        ]),
+      ].map(([name, text]) => ({
+        "@type": "Question",
+        name,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -872,20 +1337,37 @@ for (const ind of industries) {
      const t = termFor(slug);
      return `<section class="glass"><h2>${name}</h2><p>${detail}</p>${t ? `<p class="learnnote"><a href="/learn/${t.slug}">${t.question}</a></p>` : ""}</section>`;
    })
-   .join("")}${example ? `<section class="glass"><h2>From a published report</h2><p>${example}</p>${source ? `<p class="learnnote"><a href="${source}" target="_blank" rel="noopener">Read the full report</a></p>` : ""}</section>` : ""}</div>
+   .join(
+     "",
+   )}${example ? `<section class="glass"><h2>From a published report</h2><p>${example}</p>${source ? `<p class="learnnote"><a href="${source}" target="_blank" rel="noopener">Read the full report</a></p>` : ""}</section>` : ""}</div>
  <section class="indaudit glass"><h2>Start with a paid audit</h2><p>The AI Business Audit costs $1,200 for 90 minutes. We identify the first broken point, review the evidence and deliver ranked priorities and a 30, 60 and 90 day plan. Pay before booking. Choose the $2,000 flat combined audit if you also need a review of your existing AI setup.</p><div class="actions">${book()}<a class="btn outline" href="/margin-leak-audit">Business audit</a><a class="guideLink" href="/combined-ai-audit">Combined business and setup audit</a></div></section>
  ${matched.length ? `<section class="indbuilds"><h2>Tools we have built for this trade</h2><div class="workgrid">${matched.join("")}</div><p class="learnnote"><a href="/work">See all builds</a></p></section>` : ""}
- <aside class="learnmore"><h2>Other trades</h2><ul>${industries.filter((o) => o.slug !== ind.slug).map((o) => `<li><a href="/industries/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
+ <aside class="learnmore"><h2>Other trades</h2><ul>${industries
+   .filter((o) => o.slug !== ind.slug)
+   .map((o) => `<li><a href="/industries/${o.slug}">${o.question}</a></li>`)
+   .join("")}</ul></aside>
 </article>
 ${contact}</main>${footer}`,
   );
 }
 documents.set(
   "/industries",
-  head("Business forensics by trade: HVAC, electrical, roofing, plumbing, mechanical, fire protection | Aetheris", "Where each commercial trade loses margin, how to measure it in your own records and how the AI Business Audit reviews it.", [
-    { "@type": "CollectionPage", "@id": industriesUrl + "#page", url: industriesUrl, name: "Industries we serve", isPartOf: { "@id": site["@id"] }, inLanguage: "en-US" },
-    crumbs("Industries", industriesUrl),
-  ], "industries") +
+  head(
+    "Business forensics by trade: HVAC, electrical, roofing, plumbing, mechanical, fire protection | Aetheris",
+    "Where each commercial trade loses margin, how to measure it in your own records and how the AI Business Audit reviews it.",
+    [
+      {
+        "@type": "CollectionPage",
+        "@id": industriesUrl + "#page",
+        url: industriesUrl,
+        name: "Industries we serve",
+        isPartOf: { "@id": site["@id"] },
+        inLanguage: "en-US",
+      },
+      crumbs("Industries", industriesUrl),
+    ],
+    "industries",
+  ) +
     baseHeader +
     `
 <section class="wrap learn scene">
@@ -896,10 +1378,15 @@ documents.set(
 ${contact}</main>${footer}`,
 );
 export function marketingDocument(path: string): Response {
-  if (path === "/fixes" || path.startsWith("/fixes/")) return new Response(null, { status: 301, headers: { Location: "/enterprise-training" } });
-  if (path === "/leak-watch") return new Response(null, { status: 301, headers: { Location: "/strategic-advisory" } });
+  if (path === "/fixes" || path.startsWith("/fixes/"))
+    return new Response(null, { status: 301, headers: { Location: "/enterprise-training" } });
+  if (path === "/leak-watch")
+    return new Response(null, { status: 301, headers: { Location: "/strategic-advisory" } });
   const html = documents.get(path);
-  const privatePage = path === "/audit-intake" || path === "/audit-payment" || path.startsWith("/audit-payment?type=");
+  const privatePage =
+    path === "/audit-intake" ||
+    path === "/audit-payment" ||
+    path.startsWith("/audit-payment?type=");
   if (!html) return new Response("Not found", { status: 404 });
   return new Response(html, {
     headers: {

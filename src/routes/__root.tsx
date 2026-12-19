@@ -24,7 +24,8 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6">
           <Link
-            reloadDocument to="/"
+            reloadDocument
+            to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
@@ -87,7 +88,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Paid AI audits, team training and strategic advisory." },
       { name: "author", content: "Aetheris Technology" },
       { property: "og:title", content: "Aetheris Technology" },
-      { property: "og:description", content: "Joseph Toney helps businesses find the right AI priorities and train their teams." },
+      {
+        property: "og:description",
+        content:
+          "Joseph Toney helps businesses find the right AI priorities and train their teams.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

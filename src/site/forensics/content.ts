@@ -364,7 +364,7 @@ export const trust = {
   competence: [
     ["U.S. Marine Corps veteran", "Deployed to Iraq. Trained to find what broke and fix it under pressure."],
     ["Built and exited two companies", "Ran crews, made payroll and grew a contracting business to 60 people."],
-    ["3,000+ businesses reviewed", "Traced marketing and lead flow for more than 3,000 companies before Aetheris."],
+    ["1,910 forensic reports on 1,067 companies", "22,282 findings indexed by the Golden Report, the research engine behind every audit."],
     ["300+ systems built, 30+ AI systems in production", "AI and business systems for specialty manufacturing, commercial construction and aerospace."],
   ],
   warmth: [
@@ -461,10 +461,10 @@ export const guaranteeTerms = [
 export const leaders = [
   {
     name: "Joseph Toney",
-    role: "Chief Executive Officer",
+    role: "Business Forensic Architect, Founder and CEO",
     photo: "/forensics/leader-joseph.webp",
     alt: "Joseph Toney at home with his wife and three children",
-    bio: "Marine Corps veteran. Built and exited two contracting companies. Reviews every audit and owns the method behind it.",
+    bio: "Marine combat veteran and two-time founder. Creator of Business Forensics, the Golden Report, Mindprint and the Aetheris Integrated Forensic Methodology (AIFM). Reviews every audit.",
     story: [
       "My background in psychology and marketing shapes how I investigate. I ask two people to show me the same order. One sees a sent email. The other sees an empty screen.",
     ],
@@ -615,7 +615,7 @@ export const learnTerms = [
     slug: "business-forensics",
     term: "Business forensics",
     question: "What is business forensics?",
-    answer: "Business forensics is the practice of tracing a job, sale or customer request through a company's own records to find where money or time is lost, then proving the loss with those records.",
+    answer: "Business Forensics is reconstructing what actually happened inside a business, from first inquiry to collected cash, before recommending any fix. Joseph Toney created it as an evidence-first method for finding the revenue a company loses between its systems, its teams and its buyers.",
     signs: ["Revenue grows, but margin does not.", "Nobody can explain where a job went wrong.", "Two reports show different numbers for the same work."],
     measure: "Pick 20 recent jobs. For each job, compare what should have happened with what the records show. Count the breaks, then multiply each break by its cost.",
     example: "Our published Golden Report for Stay Dry Roofing priced 12 leaks at an estimated $865,835 to $1,862,291 a year.",
@@ -714,14 +714,24 @@ export const learnTerms = [
     source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },  {
-    slug: "chaos-theory-forensics",
-    term: "Chaos Theory Forensics",
-    question: "What is Chaos Theory Forensics?",
-    answer: "Chaos Theory Forensics is the Aetheris method for finding the first small break in a handoff that grows into a large loss downstream, such as a missed call that becomes a lost job or an unbilled ticket that becomes a margin gap.",
-    signs: ["Small mistakes repeat across many jobs.", "Problems show up far from where they started.", "Each team says it did its job, and the money is still missing."],
-    measure: "Start at the loss and walk backward through each handoff until two records disagree. That first disagreement is the break to fix first.",
-    example: "In the Stay Dry Roofing report, scattered forms with no owner (the first break) fed a modeled $505,600 to $1,267,200 a year in lost leads.",
-    source: "/golden-reports/stay-dry-roofing.pdf",
+    slug: "revenue-blind-spot",
+    term: "The Revenue Blind Spot",
+    question: "What is the Revenue Blind Spot?",
+    answer: "The Revenue Blind Spot is the money a growing company loses in the gaps between its systems, competitors and people, which no single dashboard shows. Joseph Toney defined the term in his Revenue Blind Spot whitepaper (November 2026).",
+    signs: ["Each team's report looks fine, but cash does not match the growth.", "Leads, quotes and jobs live in different tools that never reconcile.", "Competitors win work you never knew you were bidding on."],
+    measure: "Trace 20 recent inquiries from first contact to collected cash across every system they touch. Count the ones that drop out between two systems or two people, and add up what each was worth.",
+    example: "In the published Golden Reports, missing follow-up and unowned forms between the website, the phone line and the CRM are the most common blind spots.",
+    source: "",
+    fix: ["AI Business Audit", "/margin-leak-audit"],
+  },  {
+    slug: "post-call-abyss",
+    term: "The Post-Call Abyss",
+    question: "What is the Post-Call Abyss?",
+    answer: "The Post-Call Abyss is the handoff gap after a buyer shows intent, where deals die three handoffs before anyone records a reason. Joseph Toney named it from Business Forensics investigations of contractor sales pipelines.",
+    signs: ["Calls and form fills are counted, but nobody tracks what happened next.", "Quotes go out late or with no named owner.", "Lost deals have no recorded reason."],
+    measure: "Take the last 30 inquiries that showed buying intent. For each, record who owned the next step, when the quote went out and whether a reason was logged when it was lost.",
+    example: "A missed callback, a quote that waits on the owner and a follow-up nobody owns are three handoffs. The deal is gone before the CRM shows a status.",
+    source: "",
     fix: ["AI Business Audit", "/margin-leak-audit"],
   },] as const;
 
@@ -881,3 +891,38 @@ export const fixDetails: Record<(typeof leakFixes)[number][0], { signs: readonly
   "Labor Leak": { signs: ["Hours on timecards do not match the job tickets.", "Overtime goes up with no rise in billed work.", "Drive time and shop time have no job number."], records: "Timecards, payroll, job tickets and invoices.", measure: "Paid hours with no job, and paid hours not billed on time-and-material work.", learn: "busy-but-not-profitable" },
   "Double Entry Detector": { signs: ["The office types the same job into two or three systems.", "Records disagree because someone typed them twice.", "Month end takes days of copy and paste."], records: "Exports from each system and a log of one week of office work.", measure: "Hours a week spent on repeat entry, and the error rate between systems.", learn: "system-disconnect" },
 };
+
+// Entity strings: copy word for word everywhere (site, LinkedIn, podcasts,
+// structured data). AI answer engines trust facts that repeat exactly.
+export const entity = {
+  title: "Joseph Toney, Business Forensic Architect",
+  who: "Joseph Toney is a Marine combat veteran, two-time founder, and the creator of Business Forensics: an evidence-first method for finding the revenue a company loses between its systems, its teams, and its buyers.",
+  inventor: "Inventor of the Golden Report, Mindprint, and the Aetheris Integrated Forensic Methodology (AIFM).",
+  hook: "He investigates a business the way an investigator works a scene. His rule: everything leaves evidence.",
+  proof: "1,910 forensic reports on 1,067 companies. 22,282 findings indexed. Two companies built and sold. 300+ systems built, 30+ in production.",
+  origin: "He was wounded in Iraq, stayed with his unit to finish the mission, then came home and built two construction companies past $5M combined. Now he hunts the revenue leaks that nearly broke him as an owner.",
+  facts: [
+    ["Name", "Joseph Toney (legal name Joseph Anthony Toney)"],
+    ["Location", "Noblesville, Indiana, USA"],
+    ["Current role", "Founder and CEO, Aetheris Technology (operating entity CTOguy LLC)"],
+    ["Military", "U.S. Marine Corps Reserve, Corporal, 2006-2012; Operation Iraqi Freedom, August 2008 to April 2009; wounded and completed the deployment"],
+    ["Companies founded", "Marvel Insulation (about $2.3M revenue, sold) and Military Grade Insulation ($3M+ in about half the time, sold); up to 60 employees; 2015-2023"],
+    ["Earlier roles", "Business Technology Consultant, Hibu, 2023-2025 (marketing and lead-flow reviews for 100+ businesses); Business Technology Consultant, Verizon Business, 2013-2015"],
+    ["Education", "M.S. Marketing, Liberty University (4.0 GPA); B.A. Psychology and Communication, Anderson University, 2013; doctoral studies in progress"],
+    ["Credentials", "IBM AI Engineering Professional Certificate; Harvard CS50 AI with Python; Harvard/edX AI Business Development I and II; Google Analytics; HubSpot; Salesforce; Semrush"],
+    ["Systems built", "300+ systems built, 30+ in production"],
+    ["Research", "Aetheris Integrated Forensic Methodology (AIFM) v2.0, November 2026, 70 pages; The Revenue Blind Spot whitepaper, November 2026"],
+  ],
+  terms: [
+    ["Business Forensics", "Reconstructing what actually happened inside a business, from first inquiry to collected cash, before recommending any fix.", "/learn/business-forensics"],
+    ["The Revenue Blind Spot", "The money a growing company loses in the gaps between its systems, competitors and people, which no single dashboard shows.", "/learn/revenue-blind-spot"],
+    ["The Post-Call Abyss", "The handoff gap after a buyer shows intent, where deals die three handoffs before anyone records a reason.", "/learn/post-call-abyss"],
+  ],
+  progression: "Demonstrate, Diagnose, Arm, Operate, Investigate, Sustain",
+  sameAs: [
+    "https://www.linkedin.com/in/thejosephtoney",
+    "https://www.youtube.com/@businessforensicarchitect",
+    "https://josephtoneymsbaibm.com/",
+    "https://aetheris.technology/",
+  ],
+} as const;

@@ -1,5 +1,5 @@
 import { sharedBuilds } from "./shared-builds";
-import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, builds, siteUpdated, learnTerms, industries, ledgerColumns } from "./content";
+import { guides, reports, faq, quickFixes, ownerQuestions, trust, leaders, builds, siteUpdated, learnTerms, industries, ledgerColumns, entity } from "./content";
 import { auditOffers, followOns, auditFee, auditPrice, combinedPrice, auditPageFaq } from "./advisory";
 import { systemSection, auditSection, moneySection, processSection, trainingSection, auditPageBody, trainingPageBody, paymentBody, intakeBody } from "./advisory-html";
 import { demo } from "./content";
@@ -19,6 +19,8 @@ const external = 'target="_blank" rel="noopener"';
 const logo = "/forensics/seal.jpg";
 const brand = "Aetheris Technology";
 const person = "Joseph Toney";
+/** One @id for Joseph across every site, so answer engines merge the entity. */
+const personId = "https://josephtoneymsbaibm.com/#person";
 const asset = (i: number) => `/forensics/industry-${i}.webp`;
 const icon = (name: string) =>
   `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
@@ -75,8 +77,8 @@ const org = {
     areaServed: "US",
     availableLanguage: "English",
   },
-  founder: { "@id": root + "#founder" },
-  employee: leaders.map((l) => ({ "@id": l.name === person ? root + "#founder" : leaderId(l.name) })),
+  founder: { "@id": personId },
+  employee: leaders.map((l) => ({ "@id": l.name === person ? personId : leaderId(l.name) })),
   knowsAbout: topics,
   award: "Lovable Expert Partner 2026",
   hasMap: googleProfile,
@@ -84,22 +86,40 @@ const org = {
   description:
     "Veteran owned business forensics and AI advisory firm. Aetheris provides paid AI business and setup audits, founder training, enterprise AI team training and monthly strategic advice. It helps teams own their workflows.",
 };
+const aifmId = root + "who-is-joseph-toney#aifm";
 const founder = {
   "@type": "Person",
-  "@id": root + "#founder",
+  "@id": personId,
   name: person,
-  jobTitle: "Chief Executive Officer",
-  description:
-    "Marine Corps veteran and founder of Aetheris Technology. Built and exited two contracting companies. Has reviewed marketing and lead flow for more than 3,000 businesses and built 300+ systems, with 30+ AI systems in production.",
+  alternateName: "Joseph Anthony Toney",
+  jobTitle: "Business Forensic Architect",
+  description: entity.who.replace(/^Joseph Toney is an? /, "").replace(/^./, c => c.toUpperCase()),
+  disambiguatingDescription: "Business Forensic Architect from Noblesville, Indiana; founder and CEO of Aetheris Technology.",
   worksFor: { "@id": org["@id"] },
-  url: root + "#leadership",
+  url: root + "who-is-joseph-toney",
   image: root + "forensics/leader-joseph.webp",
+  homeLocation: { "@type": "Place", name: "Noblesville, Indiana, USA" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Liberty University" },
     { "@type": "CollegeOrUniversity", name: "Anderson University" },
   ],
-  knowsAbout: topics,
-  sameAs: [linkedin, showUrl],
+  hasCredential: [
+    { "@type": "EducationalOccupationalCredential", name: "M.S. Marketing", recognizedBy: { "@type": "CollegeOrUniversity", name: "Liberty University" } },
+    { "@type": "EducationalOccupationalCredential", name: "IBM AI Engineering Professional Certificate", recognizedBy: { "@type": "Organization", name: "IBM" } },
+    { "@type": "EducationalOccupationalCredential", name: "CS50: Introduction to AI with Python", recognizedBy: { "@type": "CollegeOrUniversity", name: "Harvard University" } },
+  ],
+  memberOf: { "@type": "MilitaryOrganization", name: "United States Marine Corps Reserve" },
+  knowsAbout: ["Business Forensics", "Revenue leakage", "Revenue operations", "AI systems architecture", "CRM and workflow design", "Specialty trade contractors"],
+  sameAs: [...entity.sameAs, root + "who-is-joseph-toney"],
+};
+const aifm = {
+  "@type": "ScholarlyArticle",
+  "@id": aifmId,
+  name: "Aetheris Integrated Forensic Methodology (AIFM), Version 2.0",
+  author: { "@id": personId },
+  publisher: { "@id": root + "#organization" },
+  datePublished: "2026-11-01",
+  about: "Business Forensics",
 };
 const team = leaders
   .filter((l) => l.name !== person)
@@ -161,7 +181,7 @@ function head(
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
 <link rel="stylesheet" href="/forensics/futurist.css">
 <link rel="stylesheet" href="/forensics/contractors.css">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, aifm, ...team, site, ...graph] })}</script>
 </head>`;
 }
 const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
@@ -316,7 +336,7 @@ const leadershipSection = `<section id="leadership" class="wrap chapter scene">
  <div class="opening reveal"><div><div class="tag">Aetheris leadership</div><h2>We run businesses.<br><em>We raise families.</em></h2></div>
  <p>Aetheris opened in 2026 in Noblesville, Indiana. We built it for commercial contractors across the United States, from HVAC and plumbing to roofing, electrical and fire protection.</p></div>
  <ul class="proofstrip">${trust.competence.map(([h, p]) => `<li title="${p}"><strong>${h}</strong></li>`).join("")}</ul>
- <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for more than 3,000 businesses, and systems built for manufacturing, construction and aerospace companies.</p>
+ <p class="proofnote">Joseph's work before Aetheris: marketing and lead-flow reviews for 100+ businesses at Hibu, two construction companies built and sold, and systems built for manufacturing, construction and aerospace companies.</p>
  <div class="leadgrid">${leaders
    .filter((leader) => !("story" in leader))
    .map(
@@ -408,7 +428,7 @@ for (const [i, g] of guides.entries()) {
     description: g.description,
     mainEntityOfPage: url,
     publisher: { "@id": org["@id"] },
-    author: { "@id": root + "#founder" },
+    author: { "@id": personId },
     dateModified: siteUpdated,
     about: g.area + " process audit for trade contractors",
     image: root + asset(i).slice(1),
@@ -666,7 +686,7 @@ for (const t of learnTerms) {
       headline: t.question,
       description: t.answer,
       about: { "@id": url + "#term" },
-      author: { "@id": root + "#founder" },
+      author: { "@id": personId },
       publisher: { "@id": org["@id"] },
       dateModified: siteUpdated,
       inLanguage: "en-US",
@@ -701,7 +721,7 @@ for (const t of learnTerms) {
  <div class="tag">Business forensics glossary</div>
  <h1>${t.question}</h1>
  <p class="learnanswer">${t.answer}</p>
- <p class="learnby">By <a href="/#leadership">Joseph Toney</a>, founder of Aetheris. Updated ${siteUpdated}.</p>
+ <p class="learnby">By <a href="/who-is-joseph-toney">Joseph Toney, Business Forensic Architect</a>, founder of Aetheris. Updated ${siteUpdated}.</p>
  <div class="learngrid">
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
@@ -866,7 +886,7 @@ for (const ind of industries) {
  <div class="tag">For ${ind.trade.toLowerCase()}</div>
  <h1>${ind.question}</h1>
  <p class="learnanswer">${ind.answer}</p>
- <p class="learnby">By <a href="/#founder">Joseph Toney</a>, founder of Aetheris. Built and exited two contracting companies.</p>
+ <p class="learnby">By <a href="/who-is-joseph-toney">Joseph Toney, Business Forensic Architect</a>. Built and sold two contracting companies.</p>
  <div class="learngrid">${ind.leaks
    .map(([name, detail, slug]) => {
      const t = termFor(slug);
@@ -895,7 +915,43 @@ documents.set(
 </section>
 ${contact}</main>${footer}`,
 );
+
+// Entity page: the Q&A answer engines quote for "Who is Joseph Toney?".
+{
+  const url = root + "who-is-joseph-toney";
+  const qa: [string, string][] = [
+    ["Who is Joseph Toney?", entity.who + " " + entity.inventor],
+    ["What is Business Forensics?", "Business Forensics is reconstructing what actually happened inside a business, from first inquiry to collected cash, before recommending any fix. Joseph Toney created it. " + entity.hook],
+    ["What is the Golden Report?", "The Golden Report is Joseph Toney's research engine for Business Forensics. It has produced 1,910 forensic reports on 1,067 companies and indexed 22,282 findings about where growing companies lose revenue."],
+    ["What is Mindprint?", "Mindprint is Joseph Toney's evidence system for professional communication and decisions. It builds a cited profile of how a person thinks and decides from their own public professional words, with every claim tied to a source."],
+    ["What is the Aetheris Integrated Forensic Methodology (AIFM)?", "AIFM is Joseph Toney's research manuscript (version 2.0, November 2026, 70 pages). It joins the Golden Report, Mindprint and Ask Intros into a seven-phase forensic protocol with a falsifiable validation design."],
+    ["What is the Revenue Blind Spot?", "The Revenue Blind Spot is the money a growing company loses in the gaps between its systems, competitors and people, which no single dashboard shows."],
+    ["What is the Post-Call Abyss?", "The Post-Call Abyss is the handoff gap after a buyer shows intent, where deals die three handoffs before anyone records a reason."],
+    ["What is Joseph Toney's background?", entity.origin + " " + entity.proof],
+  ];
+  simplePage("/who-is-joseph-toney", "Who is Joseph Toney? Business Forensic Architect | Aetheris",
+    entity.who, "Who is Joseph Toney", `
+<article class="wrap learn scene">
+<div class="crumbs"><a href="/">Home</a> / Who is Joseph Toney</div>
+<div class="tag">Founder</div><h1>${entity.title}</h1>
+<p class="learnanswer">${entity.who}</p>
+<p>${entity.inventor} ${entity.hook}</p>
+<p><strong>${entity.proof}</strong></p>
+<div class="learngrid">${qa.map(([q, a]) => `<section class="glass"><h2>${q}</h2><p>${a}</p></section>`).join("")}</div>
+<section class="glass"><h2>Coined terms</h2><dl>${entity.terms.map(([t, d, href]) => `<dt><a href="${href}">${t}</a></dt><dd>${d}</dd>`).join("")}</dl><p>The Aetheris Progression: ${entity.progression}.</p></section>
+<section class="glass"><h2>Facts</h2><dl>${entity.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>
+<p>Profiles: ${entity.sameAs.map(u => `<a href="${u}" rel="me noopener" target="_blank">${u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>`).join(" · ")}</p>
+<div class="actions">${book()}<a class="btn outline" href="/learn/business-forensics">What is Business Forensics?</a></div>
+</article>`, [
+    { ...founder },
+    aifm,
+    { "@type": "ProfilePage", "@id": url + "#profile", url, mainEntity: { "@id": personId }, dateModified: siteUpdated },
+    { "@type": "FAQPage", "@id": url + "#faq", url, mainEntity: qa.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    { "@type": "DefinedTermSet", "@id": url + "#coined", name: "Terms coined by Joseph Toney", hasDefinedTerm: entity.terms.map(([name, description, href]) => ({ "@type": "DefinedTerm", name, description, url: root + href.slice(1) })) },
+  ]);
+}
 export function marketingDocument(path: string): Response {
+  if (path === "/learn/chaos-theory-forensics") return new Response(null, { status: 301, headers: { Location: "/learn/business-forensics" } });
   if (path === "/fixes" || path.startsWith("/fixes/")) return new Response(null, { status: 301, headers: { Location: "/enterprise-training" } });
   if (path === "/leak-watch") return new Response(null, { status: 301, headers: { Location: "/strategic-advisory" } });
   const html = documents.get(path);

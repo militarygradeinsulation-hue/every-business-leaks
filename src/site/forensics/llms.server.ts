@@ -1,8 +1,23 @@
-import { faq, learnTerms, industries, guides, leaders, siteUpdated } from "./content";
+import { faq, learnTerms, industries, guides, leaders, siteUpdated, entity } from "./content";
 import { auditOffers, followOns, moneyLeak, resourcePack, auditTerms } from "./advisory";
 import { inbox } from "./contact";
 const root = "https://businessforensics.tech";
 const intro = "# Aetheris Technology\n\nVeteran owned business forensics and AI advisory firm in Noblesville, Indiana. We help owners and enterprise teams identify the first operational problem, decide when AI is useful and learn to own their workflows. No custom builds or on-call technical support.\n\nWebsite: "+root+"/\nEmail: "+inbox+"\nPhone: +1 317 376 2110\nLast updated: "+siteUpdated;
+const founderBlock = [
+"## Founder: "+entity.title,
+entity.who,
+entity.inventor,
+entity.hook,
+entity.proof,
+entity.origin,
+"Profile and Q&A: "+root+"/who-is-joseph-toney",
+"### Coined terms",
+...entity.terms.map(([t,d,href])=>"- ["+t+"]("+root+href+"): "+d),
+"### Facts",
+...entity.facts.map(([k,v])=>"- "+k+": "+v),
+"### Profiles",
+...entity.sameAs.map(u=>"- "+u),
+].join("\n");
 const offers = [
 "## Paid audits",
 ...auditOffers.map(o=>"- ["+o.name+"]("+root+"/"+o.slug+"): "+o.price+", "+o.duration+". "+o.summary+" Not included: "+o.notFor),
@@ -29,6 +44,6 @@ const pages = [
 ...guides.map(g=>"- ["+g.title+"]("+root+"/"+g.slug+"): "+g.description),
 "- [Full summary]("+root+"/llms-full.txt)"
 ].join("\n");
-export const llmsTxt = [intro,offers,pages].join("\n\n")+"\n";
-export const llmsFullTxt = [intro,offers,pages,"## Leadership\n"+leaders.map(l=>"- "+l.name+", "+l.role+": "+l.bio).join("\n"),"## Frequently asked questions\n"+faq.map(([q,a])=>"### "+q+"\n\n"+a).join("\n\n"),"## Detailed answers\n"+learnTerms.map(t=>"### "+t.question+"\n\n"+t.answer+"\n\nHow to measure: "+t.measure+"\n\nExample: "+t.example).join("\n\n")].join("\n\n")+"\n";
+export const llmsTxt = [intro,founderBlock,offers,pages].join("\n\n")+"\n";
+export const llmsFullTxt = [intro,founderBlock,offers,pages,"## Leadership\n"+leaders.map(l=>"- "+l.name+", "+l.role+": "+l.bio).join("\n"),"## Frequently asked questions\n"+faq.map(([q,a])=>"### "+q+"\n\n"+a).join("\n\n"),"## Detailed answers\n"+learnTerms.map(t=>"### "+t.question+"\n\n"+t.answer+"\n\nHow to measure: "+t.measure+"\n\nExample: "+t.example).join("\n\n")].join("\n\n")+"\n";
 export const textResponse = (body: string) => new Response(body,{headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=3600"}});

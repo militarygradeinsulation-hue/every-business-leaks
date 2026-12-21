@@ -1,0 +1,57 @@
+{
+  "status": [
+    "https://www.contractortalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://forums.mikeholt.com/forums/-/index.rss → 403 (0 posts)",
+    "https://www.roofingtalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/general-contractor-discussion-forum.11/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contracting-business-forum.16/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-marketing-sales-forum.12/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-technology-forum.17/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/accounting-software-discussion.108/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/business-marketing-and-sales.15/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/plumbing-business-marketing-sales.4/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-calculators-apps.205/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvac-load-calc-software.264/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/refrigeration-load-calc-software.259/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-online-training.260/index.rss → 200 (0 posts)",
+    "https://www.roofingtalk.com/forums/roofing-business-marketing-sales.4/index.rss → 200 (35 posts)"
+  ],
+  "hits": [
+    {
+      "id": "https://www.hvac-talk.com/threads/we-miss-a-call-all-the-times-problem.2291482/",
+      "source": "www.hvac-talk.com",
+      "title": "\"We miss a call all the times\" problem",
+      "url": "https://www.hvac-talk.com/threads/we-miss-a-call-all-the-times-problem.2291482/",
+      "date": "Sun, 20 Dec 2026 18:29:01 +0000",
+      "slug": "bid-response-time",
+      "score": 3,
+      "excerpt": "Hey guys, I’m curious how you’re handling something on the business side. For those of you running HVAC companies: When your team misses a call, gets a voicemail after hours, or sends out an estimate that goes quiet — what usually happens? Do you have a process for following up, ",
+      "draft": "Bid response time is how long a contractor takes to reply to a new bid request. Set a reply deadline for your team. Flag any bid with no reply after 48 hours for review.\n\nA quick way to check it yourself: Take the timestamps from your call log and bid inbox. Count requests with no reply within 48 hours. Multiply that count by your average contract value, your win rate and your gross margin.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/bid-response-time"
+    },
+    {
+      "id": "https://www.hvac-talk.com/threads/aim-act-compliance-tracking-whats-your-workflow.2289659/",
+      "source": "www.hvac-talk.com",
+      "title": "AIM Act compliance tracking - what's your workflow?",
+      "url": "https://www.hvac-talk.com/threads/aim-act-compliance-tracking-whats-your-workflow.2289659/",
+      "date": "Sun, 20 Dec 2026 12:15:28 +0000",
+      "slug": "system-disconnect",
+      "score": 3,
+      "excerpt": "Curious what other commercial techs are doing for compliance documentation now that the AIM Act threshold dropped to 15 lbs. Before January I was mostly tracking the bigger systems (50+ lbs) with spreadsheets and it was manageable. Now that basically every commercial system needs",
+      "draft": "A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.\n\nA quick way to check it yourself: Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/system-disconnect"
+    },
+    {
+      "id": "https://www.contractortalk.com/threads/locking-selections-before-demo-to-cut-change-orders.466129/",
+      "source": "www.contractortalk.com",
+      "title": "Locking selections before demo to cut change orders",
+      "url": "https://www.contractortalk.com/threads/locking-selections-before-demo-to-cut-change-orders.466129/",
+      "date": "Sat, 19 Dec 2026 16:47:54 +0000",
+      "slug": "unbilled-change-orders",
+      "score": 2,
+      "excerpt": "For kitchen and bathroom work in occupied South Florida homes and condos, we have been pushing selections to be locked before demo: cabinets, stone, tile, fixtures, lighting and hardware, with allowances replaced by actual product choices wherever possible. It slows the start by ",
+      "draft": "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.\n\nA quick way to check it yourself: Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/unbilled-change-orders"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { sendCommandEvent } from './command-bridge.server';
 import { readForm, tooFrequent } from "./inquiry-guard.server";
 import { z } from "zod";
 import {
@@ -93,6 +94,7 @@ export async function submitGuestInquiry(request: Request): Promise<Response> {
     return respond(request, 429);
 
   const { name, email, story } = parsed.data;
+  let commandReceived = false;
   try {
     // A retry of the same pitch within this hour should only send one message.
     const data = JSON.stringify([
@@ -108,15 +110,17 @@ export async function submitGuestInquiry(request: Request): Promise<Response> {
     const id = Array.from(new Uint8Array(hash), (byte) =>
       byte.toString(16).padStart(2, "0"),
     ).join("");
+    commandReceived=await sendCommandEvent({key:"podcast-"+id,kind:"podcast",name,email,topic:"Podcast guest inquiry",summary:story});
     const result = await sendTemplateEmail("podcast-guest", inbox, {
       templateData: { name, email, story },
       replyTo: email,
       idempotencyKey: "podcast-" + id,
     });
-    return result.sent
+    return result.sent || commandReceived
       ? respond(request, 200)
       : respond(request, 503, result.diagnostics);
   } catch (error) {
+    if(commandReceived)return respond(request,200);
     if (error instanceof EmailDeliveryError) {
       return respond(request, 503, error);
     }

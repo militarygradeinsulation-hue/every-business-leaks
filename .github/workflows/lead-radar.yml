@@ -59,3 +59,8 @@ jobs:
           DIGEST_OUT=digest.md bun radar/digest.ts
           for n in $(gh issue list --state open --search "Lead radar in:title" --json number --jq '.[].number'); do gh issue close "$n" -c "Replaced by today's digest." >/dev/null; done
           gh issue create --title "Lead radar $(date -u +%F)" --body-file digest.md
+      - name: Send the digest to Command
+        continue-on-error: true
+        env:
+          COMMAND_INTAKE_SECRET: ${{ secrets.COMMAND_INTAKE_SECRET }}
+        run: bun radar/command.ts

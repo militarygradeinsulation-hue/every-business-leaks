@@ -154,6 +154,7 @@ async function listCompanies(): Promise<Company[]> {
     : [];
   for (const line of extra) {
     const [name, website, trade = "contractor"] = line.split("|").map((x) => x.trim());
+    if (line.trim().startsWith("#")) continue;
     if (!name || !website?.startsWith("http")) continue;
     const host = new URL(website).hostname.replace(/^www\./, "");
     byHost.set(host, { id: "manual/" + host, name, trade, website, metro: true });

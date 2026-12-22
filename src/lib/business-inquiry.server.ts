@@ -1,3 +1,4 @@
+import { sendCommandEvent } from './command-bridge.server';
 import { z } from "zod";
 import { auditNames, auditOffers } from "@/site/forensics/advisory";
 import { inbox } from "@/site/forensics/contact";
@@ -116,6 +117,7 @@ export async function businessInquiry(request: Request) {
       ].join("\n") + "\n\n"
     : "";
   const message = topic === "Audit intake" ? ["Audit: "+d.auditType,"Invoice or receipt reference (not verified): "+d.receipt,"Business model: "+d.businessModel,"Paid tools: "+d.tools,"Time sinks: "+d.timeSinks,"AI concerns: "+d.aiConcerns,"Prior attempts: "+d.priorAttempts,"Recording consent: yes; confirm with all participants","AI processing consent: "+(d.aiConsent === "yes" ? "yes; confirm approved account and terms" : "NO; do not use AI processing")].join("\n\n") : fitLines + parsed.data.message;
+  let commandReceived = false;
   try {
     const key = JSON.stringify([
       name,
@@ -132,15 +134,16 @@ export async function businessInquiry(request: Request) {
     const hash = Array.from(new Uint8Array(digest), (b) =>
       b.toString(16).padStart(2, "0"),
     ).join("");
+    commandReceived = await sendCommandEvent({key:"business-"+hash,kind:"inquiry",name,email,organization:company||undefined,topic,summary:topic==="Audit intake"?"Audit intake received; payment and consent require separate verification.":message.slice(0,2000)});
     const result = await sendTemplateEmail("business-inquiry", inbox, {
       templateData: { name, email, company, topic, message },
       replyTo: email,
       idempotencyKey: "business-" + hash,
     });
     if (result.sent && topic !== "Audit intake") await sendLeadReply({ name, email, topic, trade, revenue, problem, timeline, raw: parsed.data.message, hash });
-    return reply(result.sent ? 200 : 503);
+    return reply(result.sent || (commandReceived && topic !== "Audit intake" && topic !== "Owner Score results") ? 200 : 503);
   } catch (error) {
-    return reply(503, error instanceof EmailDeliveryError ? error : undefined);
+    return commandReceived && topic !== "Audit intake" && topic !== "Owner Score results" ? reply(200) : reply(503, error instanceof EmailDeliveryError ? error : undefined);
   }
 }
 

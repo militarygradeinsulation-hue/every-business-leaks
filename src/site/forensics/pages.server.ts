@@ -1388,7 +1388,7 @@ export function marketingDocument(path: string): Response {
     path === "/audit-payment" ||
     path.startsWith("/audit-payment?type=");
   if (!html) return new Response("Not found", { status: 404 });
-  return new Response(html, {
+  return new Response(privatePage ? html : html.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": privatePage ? "private, no-store" : "public, max-age=0, must-revalidate",

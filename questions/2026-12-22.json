@@ -1,0 +1,35 @@
+{
+  "status": [
+    "https://www.contractortalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://forums.mikeholt.com/forums/-/index.rss → 403 (0 posts)",
+    "https://www.roofingtalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/general-contractor-discussion-forum.11/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contracting-business-forum.16/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-marketing-sales-forum.12/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-technology-forum.17/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/accounting-software-discussion.108/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/business-marketing-and-sales.15/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/plumbing-business-marketing-sales.4/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-calculators-apps.205/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvac-load-calc-software.264/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/refrigeration-load-calc-software.259/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-online-training.260/index.rss → 200 (0 posts)",
+    "https://www.roofingtalk.com/forums/roofing-business-marketing-sales.4/index.rss → 200 (35 posts)"
+  ],
+  "hits": [
+    {
+      "id": "https://www.hvac-talk.com/threads/metasys-sct-12-0-version-9-0-rapid-archive-spreadsheet.2207663/",
+      "source": "www.hvac-talk.com",
+      "title": "Metasys SCT 12.0 (version 9.0) Rapid Archive Spreadsheet",
+      "url": "https://www.hvac-talk.com/threads/metasys-sct-12-0-version-9-0-rapid-archive-spreadsheet.2207663/",
+      "date": "Mon, 21 Dec 2026 20:48:42 +0000",
+      "slug": "system-disconnect",
+      "score": 3,
+      "excerpt": "Does anyone have access to the Rapid Archive Schedule spreadsheet and can share? Don&#039;t believe it is included with the SCT 12.0 installation. Tried searching for it on different installations and nothing comes up. It comes included with the new SCT 13.0 installation, but don",
+      "draft": "A system disconnect occurs when people or software cannot pass the correct information to the next step in a process. The next person must wait, enter data again or act on an incorrect record.\n\nA quick way to check it yourself: Trace one record across the systems that use it. Compare identifiers, timestamps and status fields. Count missing or duplicate records. Use timecards and paid invoices to verify the cost of each failure.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/system-disconnect"
+    }
+  ]
+}

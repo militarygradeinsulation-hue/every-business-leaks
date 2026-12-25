@@ -1,3 +1,4 @@
+import { bookSection, guestSection } from "./guests";
 import { sharedBuilds } from "./shared-builds";
 import {
   guides,
@@ -265,12 +266,15 @@ function head(
 <link rel="stylesheet" href="/forensics/style.css"><link rel="stylesheet" href="/forensics/story.css">
 <link rel="stylesheet" href="/forensics/futurist.css">
 <link rel="stylesheet" href="/forensics/contractors.css">
+<link rel="stylesheet" href="/forensics/guests.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
 const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
+<script src="/forensics/guests.js" defer></script>
+<script src="/forensics/booking.js" defer></script>
 </body></html>`;
 const contact = `<section id="contact" class="end scene">
   <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>
@@ -569,6 +573,8 @@ ${trainingSection}
 ${founderSection}
 ${investigation}
 ${sampleSection}
+${guestSection()}
+${bookSection()}
 ${leadershipSection}
 <section class="wrap resources buyer-tools" id="tools">
  <h2>Tools for your team</h2>
@@ -701,6 +707,8 @@ documents.set(
     </div>
   </div>
 </section>
+${guestSection("past-guests")}
+${bookSection()}
 ${contact}</main>${footer}`,
 );
 

@@ -28,7 +28,7 @@ export function guestSection(id = "guests") {
   <div class="gp-stage" aria-roledescription="carousel" aria-label="Podcast guests">
    ${GUESTS.map(
      (g, i) =>
-       `<figure class="gp-card" data-i="${i}" data-id="${g.id}" data-t="${g.t}" aria-label="${esc(g.name)}, ${i + 1} of ${GUESTS.length}"${i ? ' aria-hidden="true"' : ""}><button type="button" class="gp-play" aria-label="Play the moment from ${esc(g.name)}'s episode"><img src="https://i.ytimg.com/vi/${g.id}/hqdefault.jpg" width="480" height="360" alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"><span class="gp-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="gp-ep">${esc(g.title)}</span></button></figure>`,
+       `<figure class="gp-card" data-i="${i}" data-id="${g.id}" data-t="${g.t}" aria-label="${esc(g.name)}, ${i + 1} of ${GUESTS.length}"${i ? ' aria-hidden="true"' : ""}><button type="button" class="gp-play" aria-label="Play the moment from ${esc(g.name)}'s episode"><img src="/forensics/guests/${g.id}.jpg" width="480" height="360" alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"><span class="gp-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="gp-ep">${esc(g.title)}</span></button></figure>`,
    ).join("")}
   </div>
   <div class="gp-copy" aria-live="polite">

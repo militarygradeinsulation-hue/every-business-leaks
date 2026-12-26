@@ -31,3 +31,20 @@ if (box) {
     seen.observe(box);
   }
 }
+
+// AI error estimate: people x questions x workdays x published error rate.
+const scale = document.querySelector(".aiscale");
+if (scale) {
+  const inputs = [...scale.querySelectorAll("input")];
+  const update = () => {
+    let answers = Number(scale.dataset.days);
+    for (const input of inputs) {
+      answers *= Number(input.value);
+      input.closest("label").querySelector("output").textContent = Number(input.value).toLocaleString("en-US");
+    }
+    for (const out of scale.querySelectorAll("[data-out]"))
+      out.textContent = Math.round(answers * Number(scale.dataset[out.dataset.out])).toLocaleString("en-US");
+  };
+  inputs.forEach((input) => input.addEventListener("input", update));
+  update();
+}

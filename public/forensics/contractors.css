@@ -409,3 +409,21 @@
 @media(prefers-reduced-motion:reduce){.scanbox li{transition:none}}
 .exposure .actions{flex-wrap:wrap;row-gap:16px}
 .exposure .actions .btn{flex:0 0 auto}
+/* AI research numbers and company estimate */
+.aifacts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin:42px 0}
+.aifacts>div{border-top:2px solid #d8321f;padding-top:18px}
+.aifacts strong{display:block;font-size:clamp(50px,5.4vw,82px);line-height:1;letter-spacing:-.055em;color:#ff7a3c}
+.aifacts p{margin:12px 0 8px;font-size:18px;line-height:1.42;color:#f1eae6}
+.aifacts a{font-size:14px;line-height:1.4;color:#cfc5c0;text-underline-offset:3px}
+.aiscale{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:34px;border-radius:22px;align-items:center}
+.aiscale h3{font-size:clamp(25px,2.3vw,36px);line-height:1.12;letter-spacing:-.04em;margin:0 0 24px}
+.aiscale label{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:16px;margin-top:20px}
+.aiscale label output{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0;padding:0;min-height:0;font-weight:700;color:#ffb184}
+.aiscale input{grid-column:1/-1;width:100%;height:28px;accent-color:#ff7a3c}
+.airesult strong{display:block;font-size:clamp(56px,7.4vw,112px);line-height:1;letter-spacing:-.06em;color:#ff7a3c;font-variant-numeric:tabular-nums}
+.airesult span{display:block;font-size:20px;font-weight:600;margin-top:10px}
+.airesult p{font-size:16px;line-height:1.5;color:#cfc5c0;margin:14px 0 0}
+.exposure .exposure-note{max-width:80ch}
+.exposure-note a{color:#ffb184}
+@media(max-width:900px){.aifacts{grid-template-columns:1fr 1fr;gap:28px 24px}}
+@media(max-width:700px){.aiscale{grid-template-columns:1fr;gap:26px;padding:24px}.aifacts p{font-size:16px}.aifacts strong{font-size:46px}}

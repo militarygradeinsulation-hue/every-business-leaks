@@ -72,6 +72,7 @@ import { Route as LearnCostOfInactionRouteImport } from './routes/learn.cost-of-
 import { Route as LearnFindBusinessMoneyLeaksRouteImport } from './routes/learn.find-business-money-leaks'
 import { Route as LearnFindUnbilledRevenueRouteImport } from './routes/learn.find-unbilled-revenue'
 import { Route as LearnHireOrAutomateRouteImport } from './routes/learn.hire-or-automate'
+import { Route as LearnHowOftenIsAiWrongRouteImport } from './routes/learn.how-often-is-ai-wrong'
 import { Route as LearnOwnerBottleneckRouteImport } from './routes/learn.owner-bottleneck'
 import { Route as LearnPostCallAbyssRouteImport } from './routes/learn.post-call-abyss'
 import { Route as LearnRevenueBlindSpotRouteImport } from './routes/learn.revenue-blind-spot'
@@ -406,6 +407,11 @@ const LearnHireOrAutomateRoute = LearnHireOrAutomateRouteImport.update({
   path: '/learn/hire-or-automate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnHowOftenIsAiWrongRoute = LearnHowOftenIsAiWrongRouteImport.update({
+  id: '/learn/how-often-is-ai-wrong',
+  path: '/learn/how-often-is-ai-wrong',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnOwnerBottleneckRoute = LearnOwnerBottleneckRouteImport.update({
   id: '/learn/owner-bottleneck',
   path: '/learn/owner-bottleneck',
@@ -521,6 +527,7 @@ export interface FileRoutesByFullPath {
   '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/how-often-is-ai-wrong': typeof LearnHowOftenIsAiWrongRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
   '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
@@ -596,6 +603,7 @@ export interface FileRoutesByTo {
   '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/how-often-is-ai-wrong': typeof LearnHowOftenIsAiWrongRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
   '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
@@ -672,6 +680,7 @@ export interface FileRoutesById {
   '/learn/find-business-money-leaks': typeof LearnFindBusinessMoneyLeaksRoute
   '/learn/find-unbilled-revenue': typeof LearnFindUnbilledRevenueRoute
   '/learn/hire-or-automate': typeof LearnHireOrAutomateRoute
+  '/learn/how-often-is-ai-wrong': typeof LearnHowOftenIsAiWrongRoute
   '/learn/owner-bottleneck': typeof LearnOwnerBottleneckRoute
   '/learn/post-call-abyss': typeof LearnPostCallAbyssRoute
   '/learn/revenue-blind-spot': typeof LearnRevenueBlindSpotRoute
@@ -749,6 +758,7 @@ export interface FileRouteTypes {
     | '/learn/find-business-money-leaks'
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
+    | '/learn/how-often-is-ai-wrong'
     | '/learn/owner-bottleneck'
     | '/learn/post-call-abyss'
     | '/learn/revenue-blind-spot'
@@ -824,6 +834,7 @@ export interface FileRouteTypes {
     | '/learn/find-business-money-leaks'
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
+    | '/learn/how-often-is-ai-wrong'
     | '/learn/owner-bottleneck'
     | '/learn/post-call-abyss'
     | '/learn/revenue-blind-spot'
@@ -899,6 +910,7 @@ export interface FileRouteTypes {
     | '/learn/find-business-money-leaks'
     | '/learn/find-unbilled-revenue'
     | '/learn/hire-or-automate'
+    | '/learn/how-often-is-ai-wrong'
     | '/learn/owner-bottleneck'
     | '/learn/post-call-abyss'
     | '/learn/revenue-blind-spot'
@@ -975,6 +987,7 @@ export interface RootRouteChildren {
   LearnFindBusinessMoneyLeaksRoute: typeof LearnFindBusinessMoneyLeaksRoute
   LearnFindUnbilledRevenueRoute: typeof LearnFindUnbilledRevenueRoute
   LearnHireOrAutomateRoute: typeof LearnHireOrAutomateRoute
+  LearnHowOftenIsAiWrongRoute: typeof LearnHowOftenIsAiWrongRoute
   LearnOwnerBottleneckRoute: typeof LearnOwnerBottleneckRoute
   LearnPostCallAbyssRoute: typeof LearnPostCallAbyssRoute
   LearnRevenueBlindSpotRoute: typeof LearnRevenueBlindSpotRoute
@@ -1433,6 +1446,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnHireOrAutomateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/how-often-is-ai-wrong': {
+      id: '/learn/how-often-is-ai-wrong'
+      path: '/learn/how-often-is-ai-wrong'
+      fullPath: '/learn/how-often-is-ai-wrong'
+      preLoaderRoute: typeof LearnHowOftenIsAiWrongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/owner-bottleneck': {
       id: '/learn/owner-bottleneck'
       path: '/learn/owner-bottleneck'
@@ -1569,6 +1589,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnFindBusinessMoneyLeaksRoute: LearnFindBusinessMoneyLeaksRoute,
   LearnFindUnbilledRevenueRoute: LearnFindUnbilledRevenueRoute,
   LearnHireOrAutomateRoute: LearnHireOrAutomateRoute,
+  LearnHowOftenIsAiWrongRoute: LearnHowOftenIsAiWrongRoute,
   LearnOwnerBottleneckRoute: LearnOwnerBottleneckRoute,
   LearnPostCallAbyssRoute: LearnPostCallAbyssRoute,
   LearnRevenueBlindSpotRoute: LearnRevenueBlindSpotRoute,

@@ -211,6 +211,10 @@ export const advisoryFaq = [
     "Yes, they can. Staff can paste private data into an account you do not control. An AI tool with access to your CRM can write wrong records. AI can also give your team a wrong answer that sounds sure. The AI Setup Audit reviews your tools, permissions, data settings and outputs.",
   ],
   [
+    "How often do AI tools give wrong answers?",
+    "It depends on the tool and the question. In a 2025 EBU and BBC study, 45% of AI news answers had at least one significant problem. OpenAI reported in August 2025 that 11.6% of answers from its standard GPT-5 model, with web access, had a major incorrect claim, and 4.8% from its reasoning model. A University of Melbourne and KPMG study found that 66% of employees relied on AI output without a check.",
+  ],
+  [
     "Is Aetheris a consultant or a marketing agency?",
     "No. If you want a consultant or a marketer, go to the other guy. We only do forensics: we find the leak, show the evidence and rank what to fix first.",
   ],

@@ -117,6 +117,9 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelector(".hero h1")?.textContent).toContain("a data leak.");
     expect(home.querySelectorAll("#exposure .exposure-grid li")).toHaveLength(6);
     expect(home.querySelectorAll("#ai-leaks .exposure-grid li")).toHaveLength(3);
+    for (const fact of home.querySelectorAll("#ai-leaks .aifacts > div")) expect(fact.querySelector('a[href^="https://"]')).toBeTruthy();
+    expect(home.querySelector("#ai-leaks [data-out=standard]")?.textContent).toBe("14,500");
+    expect(home.querySelector("#ai-leaks [data-out=reasoning]")?.textContent).toBe("6,000");
     expect(home.querySelector('#ai-leaks a[href="/ai-setup-audit"]')).toBeTruthy();
     for (const part of [".hero", "#exposure"]) {
       expect(home.querySelector(part)?.textContent).toContain("$676,000");

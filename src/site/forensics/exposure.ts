@@ -99,12 +99,68 @@ const cards = (
     )
     .join("");
 
+// Published research, checked 2026-12-25. Keep each date, scope and link with its number. Recheck when models change.
+export const aiFacts = [
+  {
+    stat: "45%",
+    text: "of news answers from ChatGPT, Copilot, Gemini and Perplexity had at least one significant problem.",
+    source: "EBU and BBC, more than 3,000 answers, 2025",
+    url: "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste",
+  },
+  {
+    stat: "28%+",
+    text: "of the time, 11 leading chatbots repeated a false claim when tested on false news stories.",
+    source: "NewsGuard, January 2026",
+    url: "https://www.newsguardtech.com/ai-monitor/january-2026/",
+  },
+  {
+    stat: "66%",
+    text: "of employees relied on AI output and did not check that it was correct.",
+    source: "University of Melbourne and KPMG, 47 countries, 2025",
+    url: "https://fbe.unimelb.edu.au/newsroom/media-release-global-study-reveals-trust-of-ai-remains-a-critical-challenge-reflecting-tension-between-benefits-and-risks",
+  },
+  {
+    stat: "56%",
+    text: "of employees made mistakes in their work because of AI.",
+    source: "University of Melbourne and KPMG, 47 countries, 2025",
+    url: "https://fbe.unimelb.edu.au/newsroom/media-release-global-study-reveals-trust-of-ai-remains-a-critical-challenge-reflecting-tension-between-benefits-and-risks",
+  },
+  {
+    stat: "79%",
+    text: "of workers put sensitive data into AI: HR data, logins, API keys or personal details.",
+    source: "Zapier, 1,005 U.S. workers at companies with 500+ staff, 2026",
+    url: "https://zapier.com/blog/sharing-with-ai/",
+  },
+  {
+    stat: "51%",
+    text: "of survey respondents whose companies use AI said it has already caused at least one bad result there.",
+    source: "McKinsey, 2025",
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+  },
+] as const;
+
+// Share of ChatGPT responses with at least one major incorrect claim, web access on. OpenAI GPT-5 system card, August 2025.
+// gpt-5-main 11.6%, gpt-5-thinking 4.8%. OpenAI reports fewer errors in later models but no comparable overall rate.
+export const aiError = { standard: 0.116, reasoning: 0.048, workdays: 250, people: 50, questions: 10 } as const;
+const perYear = (rate: number) =>
+  Math.round(aiError.people * aiError.questions * aiError.workdays * rate).toLocaleString("en-US");
+const aiProof = `<div class="aifacts">${aiFacts.map((f) => `<div><strong>${f.stat}</strong><p>${f.text}</p><a href="${f.url}" target="_blank" rel="noopener">${f.source}</a></div>`).join("")}</div>
+ <div class="aiscale glass" data-standard="${aiError.standard}" data-reasoning="${aiError.reasoning}" data-days="${aiError.workdays}">
+  <div class="aiinputs"><h3>Now multiply it by your company.</h3>
+   <label>People who use AI <output>${aiError.people}</output><input type="range" name="people" min="5" max="1000" step="5" value="${aiError.people}"></label>
+   <label>Questions each person asks per day <output>${aiError.questions}</output><input type="range" name="questions" min="1" max="50" value="${aiError.questions}"></label>
+  </div>
+  <div class="airesult" aria-live="polite"><strong data-out="standard">${perYear(aiError.standard)}</strong><span>answers a year with a major error</span><p>With a slower reasoning model: <b data-out="reasoning">${perYear(aiError.reasoning)}</b>. Each one can look correct.</p></div>
+ </div>
+ <p class="exposure-note">An estimate, not a measurement of your company. It uses the rates that <a href="https://arxiv.org/pdf/2601.03267" target="_blank" rel="noopener">OpenAI published for GPT-5 in August 2025</a>: 11.6% of answers had a major incorrect claim with the standard model and 4.8% with the reasoning model. We use ${aiError.workdays} workdays. Your tools and questions can give a higher or lower rate. Newer models can make fewer errors.</p>`;
+
 export const aiSection = `<section id="ai-leaks" class="wrap scene exposure" aria-labelledby="ai-leaks-heading">
  <div class="tag">AI exposure</div>
  <h2 id="ai-leaks-heading">You pay for AI. <em>It may be leaking you.</em></h2>
  <p>If you use AI tools or subscriptions, there is a chance that they expose your company data, corrupt your records or give your team wrong information.</p>
+ ${aiProof}
  <ol class="exposure-grid">${cards(aiExposures, 7)}</ol>
- <div class="actions"><a class="btn" href="/ai-setup-audit">Check my AI setup</a><a class="guideLink" href="/learn/ai-data-leak">Can AI tools leak company data?</a></div>
+ <div class="actions"><a class="btn" href="/ai-setup-audit">Check my AI setup</a><a class="guideLink" href="/learn/how-often-is-ai-wrong">How often is AI wrong?</a><a class="guideLink" href="/learn/ai-data-leak">Can AI tools leak company data?</a></div>
 </section>`;
 
 // Public places a competitor can check. Prompts for the reader, not claims about a company.

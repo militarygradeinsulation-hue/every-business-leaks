@@ -39,6 +39,7 @@ describe("Public sitemap", () => {
       "/learn/find-business-money-leaks",
       "/learn/find-unbilled-revenue",
       "/learn/hire-or-automate",
+      "/learn/how-often-is-ai-wrong",
       "/learn/owner-bottleneck",
       "/learn/post-call-abyss",
       "/learn/revenue-blind-spot",

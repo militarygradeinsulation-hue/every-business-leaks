@@ -1148,6 +1148,24 @@ export const builds = [
 // shows how to measure it and links to the fix. Examples come from published Golden Reports or are marked as example math.
 export const learnTerms = [
   {
+    slug: "how-often-is-ai-wrong",
+    term: "AI error rate",
+    question: "How often is AI wrong?",
+    answer:
+      "It depends on the model and the question. A 2025 EBU and BBC study found a significant problem in 45% of AI news answers. OpenAI reported in August 2025 that 11.6% of answers from its standard GPT-5 model, with web access, had a major incorrect claim, and 4.8% from its reasoning model.",
+    signs: [
+      "Your team cannot name the source of an AI answer.",
+      "AI text goes to customers and nobody reviews it.",
+      "Two people ask the same question and get different facts.",
+    ],
+    measure:
+      "Take 50 recent AI answers that your team used at work. Check each fact against a record or a trusted source. Divide the answers with a major error by 50. Then multiply that rate by the number of AI questions your company asks in a year.",
+    example:
+      "A company has 50 people who each ask 10 questions a day for 250 workdays. That is 125,000 answers. At 11.6%, about 14,500 have a major error. At 4.8%, about 6,000 do. This is an estimate, and newer models can make fewer errors.",
+    source: "https://arxiv.org/pdf/2601.03267",
+    fix: ["the AI Setup Audit", "/ai-setup-audit"],
+  },
+  {
     slug: "ai-data-leak",
     term: "AI data leak",
     question: "Can AI tools leak company data?",

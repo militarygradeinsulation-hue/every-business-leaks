@@ -275,7 +275,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/#speed">2-minute scan</a><a href="/#exposure">What we find</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/#speed">Free leak scan</a><a href="/#exposure">What we find</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 <script src="/forensics/guests.js" defer></script>
@@ -590,7 +590,7 @@ ${leadershipSection}
  <div class="faqask glass"><h3>Still have a question?</h3><p>Read the audit scope or send a question. Detailed diagnostics take place during a paid audit.</p><div class="actions">${book()}</div><p class="faqmore"><a href="tel:${phone}">(317) 376-2110</a> · <a href="/learn">Read ${learnTerms.length} more answers</a></p></div></div>
  <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </section>
-${homeContact}</main><script type="module" src="/forensics/scan.js"></script><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
+${homeContact}</main><script type="module" src="/forensics/scan.js"></script><script type="module" src="/forensics/live-scan.js"></script><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
 const documents = new Map<string, string>([["/", homepage]]);
 for (const [i, g] of guides.entries()) {
   const path = g.slug,
@@ -1223,7 +1223,7 @@ simplePage(
 simplePage(
   "/security",
   "Data Security and Confidentiality | Aetheris",
-  "How Aetheris handles audit and training records, consent, recordings, AI processing and retention.",
+  "How Aetheris handles scan and audit records, consent, recordings, AI processing and retention.",
   "Data security",
   `
 <article class="wrap learn scene">
@@ -1235,6 +1235,7 @@ simplePage(
  <section class="glass"><h2>How files move</h2><p>We agree on a secure transfer method before you send anything. Do not send passwords or private records by email or the contact form.</p></section>
  <section class="glass"><h2>Who sees them</h2><p>Only the Aetheris team members on your project. We use your records for your project only. We sign your NDA or ours before records change hands, if you ask.</p></section>
  <section class="glass"><h2>Recording and AI consent</h2><p>We obtain express consent from all participants before recording. We request separate permission before processing intake, recordings or documents with a third-party AI service. Use only approved privacy-compliant accounts with model training off. If you do not consent, we do not send your information to those services.</p></section><section class="glass"><h2>Retention and access</h2><p>Before work starts, we agree in writing on the providers, access, transfer method and retention period. You keep your agreed resource pack. We return or delete client records in line with the agreed terms and legal requirements.</p></section>
+ <section class="glass" id="scan"><h2>Free website scan</h2><p>The scan opens public pages and public mail records. It does not sign in, send forms or look for hidden files. We keep the web address, your email and the findings in our inbox so that we can reply. If we see a possible private key, we do not use it, save it or show it on the page. We email a warning only to an address at that website.</p></section>
  <section class="glass"><h2>Checked by a person</h2><p>Software helps us compare records. A person on our team checks every finding against the record before you see it.</p></section>
  <section class="glass"><h2>Case studies</h2><p>We publish nothing about your company without your written approval. You review the text and the numbers first.</p></section>
 </div>

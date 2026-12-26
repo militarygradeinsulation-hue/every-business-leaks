@@ -199,6 +199,10 @@ export const advisoryFaq = [
     "In 2 minutes or less for most companies. From June to December 2026, 97% of 1,937 completed scans finished in that time. The scan reads public information only, so its findings are possible leaks until your records prove them.",
   ],
   [
+    "What does the free scan check?",
+    "It runs 13 checks on your public website and mail records. Examples are form safety, encryption, private notes or keys in page code, tracking near forms and protection from fake mail. It does not sign in, send forms or test your defenses. If it finds nothing, it says so.",
+  ],
+  [
     "How much can a data leak cost?",
     "The average low-end estimate in our reports is $676,000 a year, across 854 companies. Half of the companies were at about $302,000 or more. These are estimates from public information, not confirmed losses.",
   ],

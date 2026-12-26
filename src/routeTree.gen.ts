@@ -37,7 +37,6 @@ import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-adviso
 import { Route as WhoIsJosephToneyRouteImport } from './routes/who-is-joseph-toney'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
-import { Route as ApiActivityRouteImport } from './routes/api.activity'
 import { Route as FixesIndexRouteImport } from './routes/fixes.index'
 import { Route as FixesBidClockRouteImport } from './routes/fixes.bid-clock'
 import { Route as FixesCallCatcherRouteImport } from './routes/fixes.call-catcher'
@@ -218,11 +217,6 @@ const WorkRoute = WorkRouteImport.update({
 const AdminSeoRoute = AdminSeoRouteImport.update({
   id: '/admin/seo',
   path: '/admin/seo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiActivityRoute = ApiActivityRouteImport.update({
-  id: '/api/activity',
-  path: '/api/activity',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FixesIndexRoute = FixesIndexRouteImport.update({
@@ -470,7 +464,6 @@ export interface FileRoutesByFullPath {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
-  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -542,7 +535,6 @@ export interface FileRoutesByTo {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
-  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -615,7 +607,6 @@ export interface FileRoutesById {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
-  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -689,7 +680,6 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
-    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -761,7 +751,6 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
-    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -833,7 +822,6 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
-    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -906,7 +894,6 @@ export interface RootRouteChildren {
   WhoIsJosephToneyRoute: typeof WhoIsJosephToneyRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
-  ApiActivityRoute: typeof ApiActivityRoute
   FixesBidClockRoute: typeof FixesBidClockRoute
   FixesCallCatcherRoute: typeof FixesCallCatcherRoute
   FixesChangeOrderCatcherRoute: typeof FixesChangeOrderCatcherRoute
@@ -1146,13 +1133,6 @@ declare module '@tanstack/react-router' {
       path: '/admin/seo'
       fullPath: '/admin/seo'
       preLoaderRoute: typeof AdminSeoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/activity': {
-      id: '/api/activity'
-      path: '/api/activity'
-      fullPath: '/api/activity'
-      preLoaderRoute: typeof ApiActivityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fixes/': {
@@ -1474,7 +1454,6 @@ const rootRouteChildren: RootRouteChildren = {
   WhoIsJosephToneyRoute: WhoIsJosephToneyRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
-  ApiActivityRoute: ApiActivityRoute,
   FixesBidClockRoute: FixesBidClockRoute,
   FixesCallCatcherRoute: FixesCallCatcherRoute,
   FixesChangeOrderCatcherRoute: FixesChangeOrderCatcherRoute,
@@ -1522,13 +1501,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

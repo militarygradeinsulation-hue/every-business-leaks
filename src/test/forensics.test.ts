@@ -114,7 +114,19 @@ describe("Business forensics marketing pages", () => {
   it("connects the glass tiles and all six practice records to the same audit", async () => {
     const home = await page("/");
     expect(home.querySelector("#motion")).toBeTruthy();
-    expect(home.querySelector(".hero h1")?.textContent).toContain("Know what your business needs.");
+    expect(home.querySelector(".hero h1")?.textContent).toContain("a data leak.");
+    expect(home.querySelectorAll("#exposure .exposure-grid li")).toHaveLength(6);
+    expect(home.querySelectorAll("#ai-leaks .exposure-grid li")).toHaveLength(3);
+    for (const fact of home.querySelectorAll("#ai-leaks .aifacts > div")) expect(fact.querySelector('a[href^="https://"]')).toBeTruthy();
+    expect(home.querySelector("#ai-leaks [data-out=standard]")?.textContent).toBe("14,500");
+    expect(home.querySelector("#ai-leaks [data-out=reasoning]")?.textContent).toBe("6,000");
+    expect(home.querySelector('#ai-leaks a[href="/ai-setup-audit"]')).toBeTruthy();
+    for (const part of [".hero", "#exposure"]) {
+      expect(home.querySelector(part)?.textContent).toContain("$676,000");
+      expect(home.querySelector(part)?.textContent).toMatch(/estimate/i);
+      expect(home.querySelector(part)?.textContent).toContain("854");
+    }
+    for (const card of home.querySelectorAll(".exposure-id span")) expect(card.textContent).toMatch(/^Example/);
     expect(home.querySelectorAll(".choices a")).toHaveLength(3);
     for (const tile of home.querySelectorAll(".choices a")) {
       expect(home.querySelector(tile.getAttribute("href")!)?.matches(".case-pane")).toBe(true);
@@ -138,9 +150,9 @@ describe("Business forensics marketing pages", () => {
   });
 
   it("retires the old offers and retains the owner score", async () => {
-    expect(marketingDocument("/fixes").headers.get("Location")).toBe("/enterprise-training");
+    expect(marketingDocument("/fixes").headers.get("Location")).toBe("/margin-leak-audit");
     expect(marketingDocument("/fixes/bid-clock").status).toBe(301);
-    expect(marketingDocument("/leak-watch").headers.get("Location")).toBe("/strategic-advisory");
+    expect(marketingDocument("/leak-watch").headers.get("Location")).toBe("/margin-leak-audit");
     const score = await page("/owner-score");
     expect(score.querySelectorAll("#owner-form .oq li")).toHaveLength(ownerQuestions.length);
     const fixes = JSON.parse(score.getElementById("owner-fixes")?.textContent || "{}");
@@ -165,7 +177,7 @@ describe("Business forensics marketing pages", () => {
   it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
-    const sequence = ["system","audit","money-leak-check","research-proof","process","training","founder","investigation","demo","reports","leadership","contact"];
+    const sequence = ["speed","exposure","ai-leaks","system","audit","money-leak-check","research-proof","process","founder","investigation","demo","reports","leadership","contact"];
     expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
     expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
     expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();
@@ -179,7 +191,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 
-  it("shows all three paid audit options, the four-node sequence and the three follow-on offers", async () => {
+  it("shows all three paid audit options, the four-node sequence and no training offers", async () => {
     const home = await page("/");
     expect(home.querySelector("#audit")?.textContent).toContain("$1,200");
     expect(home.querySelectorAll("#audit .audit-options > section")).toHaveLength(3);
@@ -196,7 +208,14 @@ describe("Business forensics marketing pages", () => {
     expect(detail.querySelector('a[href="/audit-payment?type=combined"]')).toBeTruthy();
     expect((await page("/audit-intake")).querySelector('select[name="auditType"]')?.textContent).toContain("Combined AI Audit");
     expect(home.querySelector("#money-leak-check")?.textContent).toMatch(/Found[\s\S]*Chosen[\s\S]*Delivered[\s\S]*Back/);
-    expect(home.querySelector("#training")?.textContent).toContain("Monthly AI Strategic Advisory");
+    expect(home.querySelector("#training")).toBeNull();
+    expect(home.querySelectorAll('nav a[href*="training"], footer a[href*="training"], footer a[href*="advisory"], .hero a[href*="training"], main section:not(#contact) a[href*="training"]')).toHaveLength(0);
+    expect(home.querySelector("#business-form select[name=topic]")?.textContent).not.toContain("Training");
+    expect(home.querySelector("#speed")?.textContent).toMatch(/97% of 1,937 completed scans/);
+    expect(home.querySelectorAll("#speed .scanbox li.on")).toHaveLength(5);
+    const topics = async (path: string) => (await page(path)).querySelector("#business-form select[name=topic]")?.textContent;
+    expect(await topics("/security")).not.toContain("Training");
+    expect(await topics("/enterprise-training")).toContain("Enterprise AI Team Training");
     expect(home.querySelectorAll("#fixes, #leak-watch, #founding, #guarantee, #quick-fixes")).toHaveLength(0);
     expect(home.querySelector("#process")?.textContent).toContain("60 minutes");
     expect(home.querySelectorAll("#leadership .proofstrip li")).toHaveLength(trust.competence.length);
@@ -252,7 +271,7 @@ describe("Business forensics marketing pages", () => {
   it("routes every service to a form topic and retains direct contact links", async () => {
     const home = await page("/");
     const form = home.querySelector('form#business-form[action="/#contact"][method="post"]')!;
-    expect([...form.querySelectorAll('select[name="topic"] option')].map(n=>n.textContent)).toEqual(subjects);
+    expect([...form.querySelectorAll('select[name="topic"] option')].map(n=>n.textContent)).toEqual(subjects.filter((s) => !/Training|Advisory/.test(s)));
     for (const name of ["trade","revenue","problem","timeline"]) expect(form.querySelector('select[name="'+name+'"][required]')).toBeTruthy();
     expect(form.querySelector('textarea[name="tried"]')).toBeTruthy();
     for (const name of ["email","name","message"]) expect(form.querySelector('[name="'+name+'"][required]')).toBeTruthy();

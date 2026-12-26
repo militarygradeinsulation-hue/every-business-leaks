@@ -285,7 +285,7 @@ export const demo = {
 } as const;
 
 // Date of the last content review. Used for sitemap lastmod and article dateModified.
-export const siteUpdated = "2026-12-16";
+export const siteUpdated = "2026-12-25";
 
 // Fixed-scope work a buyer can order without a contract, grouped by the three
 // problems owners name most. Each item: [name, description, price, kind, guaranteed target].
@@ -614,7 +614,7 @@ export const leaders = [
     role: "Chief Operating Officer",
     photo: "/forensics/leader-braden.webp",
     alt: "Braden Roberts with his wife and baby on a farm wagon ride",
-    bio: "Coordinates audit delivery, training sessions and advisory engagements.",
+    bio: "Coordinates scans and audit delivery.",
     linkedin: "https://www.linkedin.com/in/braden-roberts-5515563a6/",
   },
   {
@@ -622,7 +622,7 @@ export const leaders = [
     role: "Chief of Sales",
     photo: "/forensics/leader-dean.webp",
     alt: "Dean Young, far right, out with friends",
-    bio: "Helps owners choose the right audit or training engagement. Straight answers, no pitch.",
+    bio: "Helps owners choose the right audit. Straight answers, no pitch.",
     linkedin: "https://www.linkedin.com/in/-deanyoung/",
   },
   {
@@ -1148,6 +1148,78 @@ export const builds = [
 // shows how to measure it and links to the fix. Examples come from published Golden Reports or are marked as example math.
 export const learnTerms = [
   {
+    slug: "how-often-is-ai-wrong",
+    term: "AI error rate",
+    question: "How often is AI wrong?",
+    answer:
+      "It depends on the model and the question. A 2025 EBU and BBC study found a significant problem in 45% of AI news answers. OpenAI reported in August 2025 that 11.6% of answers from its standard GPT-5 model, with web access, had a major incorrect claim, and 4.8% from its reasoning model.",
+    signs: [
+      "Your team cannot name the source of an AI answer.",
+      "AI text goes to customers and nobody reviews it.",
+      "Two people ask the same question and get different facts.",
+    ],
+    measure:
+      "Take 50 recent AI answers that your team used at work. Check each fact against a record or a trusted source. Divide the answers with a major error by 50. Then multiply that rate by the number of AI questions your company asks in a year.",
+    example:
+      "A company has 50 people who each ask 10 questions a day for 250 workdays. That is 125,000 answers. At 11.6%, about 14,500 have a major error. At 4.8%, about 6,000 do. This is an estimate, and newer models can make fewer errors.",
+    source: "https://arxiv.org/pdf/2601.03267",
+    fix: ["the AI Setup Audit", "/ai-setup-audit"],
+  },
+  {
+    slug: "ai-data-leak",
+    term: "AI data leak",
+    question: "Can AI tools leak company data?",
+    answer:
+      "Yes, they can. An AI data leak occurs when an AI tool exposes company data, corrupts company records or gives a team wrong information that they act on. Common causes are private data pasted into personal accounts, too much access and answers that nobody checks.",
+    signs: [
+      "Staff use personal AI accounts for company work.",
+      "An AI tool can edit your CRM and nobody reviews the changes.",
+      "Nobody can say which AI subscriptions the company pays for.",
+    ],
+    measure:
+      "List each AI tool, who uses it and which account pays for it. Check its data and model-training settings. Check what it can read and change. Then test 20 recent AI answers against your own records and count the errors.",
+    example:
+      "An estimator pastes a customer list and a price sheet into a personal AI account. The company cannot see the account, delete the chat or remove access when the estimator leaves.",
+    source: "",
+    fix: ["the AI Setup Audit", "/ai-setup-audit"],
+  },
+  {
+    slug: "business-data-leak",
+    term: "Business data leak",
+    question: "What is a business data leak?",
+    answer:
+      "A business data leak is any place where company data gets out, goes wrong or gets lost. It can be in website code, a CRM, tracking, lead forms or public records. It does not need a hacker, and competitors can use what they find.",
+    signs: [
+      "A form puts customer details in the web address.",
+      "Everyone in the company can change or export CRM records.",
+      "Your reports show more leads than your team received.",
+    ],
+    measure:
+      "Send a test request through each form and find where the data goes. List who can edit or export your CRM. Compare the leads in your reports with the leads in your inbox for the last 30 days.",
+    example:
+      "In our Golden Reports, the average low-end estimate is $676,000 a year across 854 companies. Half were at about $302,000 or more. These are estimates, not confirmed losses.",
+    source: "",
+    fix: ["a 2-minute scan", "/#speed"],
+  },
+  {
+    slug: "what-competitors-can-see",
+    term: "Public business exposure",
+    question: "What can competitors see about my business?",
+    answer:
+      "Competitors can see your reviews, job posts, employee reviews, ads, old pages and PDFs, business listings, website code and public records. Together, these can show where your service is weak, which tools you use and which customers you may lose.",
+    signs: [
+      "Public complaints name the same problem and get no answer.",
+      "Job posts name your software and the work you cannot cover.",
+      "Old prices or old staff names are still online.",
+    ],
+    measure:
+      "Search your company name with the words reviews, jobs, lawsuit and PDF. Open the ad libraries. View the source of your contact page. Write down each fact a competitor could use in a sales call.",
+    example:
+      "A company posts the same job three times in one quarter. A competitor can see it, then tell buyers that it has crews ready now.",
+    source: "",
+    fix: ["a 2-minute scan", "/#speed"],
+  },
+  {
     slug: "business-forensics",
     term: "Business forensics",
     question: "What is business forensics?",
@@ -1295,14 +1367,14 @@ export const learnTerms = [
     term: "Business audit cost",
     question: "How much does a business process audit cost?",
     answer:
-      "Aetheris charges $1,200 for a 90-minute AI Business Audit or AI Setup Audit. Both full audits cost $2,000 flat (two 90-minute sessions), a $400 saving. Payment comes before booking. Training and ongoing advice are quoted separately.",
+      "Aetheris charges $1,200 for a 90-minute AI Business Audit or AI Setup Audit. Both full audits cost $2,000 flat (two 90-minute sessions), a $400 saving. Payment comes before booking.",
     signs: [
       "You need a fixed price before work starts.",
       "You need evidence from your own records.",
       "You want to decide which fix to fund first.",
     ],
     measure:
-      "Compare the fee with the value of the decisions and expected return. Keep verified losses separate from forecasts, owner time and potential sales. No recovery or savings guarantee applies to the new advisory offers.",
+      "Compare the fee with the value of the decisions and expected return. Keep verified losses separate from forecasts, owner time and potential sales. No recovery or savings guarantee applies to the audits.",
     example:
       "For example, a documented recurring cost can inform the roadmap, but only actual records prove realized savings.",
     source: "",
@@ -1913,7 +1985,7 @@ export const entity = {
   origin:
     "He was wounded in Iraq, stayed with his unit to finish the mission, then came home and built two construction companies past $5M combined. Now he hunts the revenue leaks that nearly broke him as an owner.",
   orgDescription:
-    "Business Forensics firm that finds the revenue growing companies lose between their systems, teams, and buyers.",
+    "Business Forensics firm that finds publicly exposed company data leaks that can cause financial bleed and lead loss, and that competitors can use against a company.",
   slogan: "Everything leaves evidence.",
   personId: "https://josephtoneymsbaibm.com/#person",
   personalSite: "https://josephtoneymsbaibm.com/",

@@ -407,3 +407,5 @@
 .scanbox li span{color:#cfc5c0;font-size:16px;line-height:1.45}
 @media(max-width:760px){.scanbox{grid-template-columns:1fr;gap:22px;padding:24px}}
 @media(prefers-reduced-motion:reduce){.scanbox li{transition:none}}
+.exposure .actions{flex-wrap:wrap;row-gap:16px}
+.exposure .actions .btn{flex:0 0 auto}

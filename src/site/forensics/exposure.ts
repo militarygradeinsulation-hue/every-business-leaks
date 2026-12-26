@@ -66,6 +66,47 @@ export const exposures = [
   },
 ] as const;
 
+// The same rule applies: these are examples of what can happen, not claims about a visitor.
+export const aiExposures = [
+  {
+    area: "AI chat",
+    title: "It knows too much.",
+    text: "Someone pasted a customer list. Someone pasted your prices. It saved them time.",
+    ask: "Where did that data go?",
+  },
+  {
+    area: "AI in your CRM",
+    title: "It changes your records.",
+    text: "You gave it access. It wrote over a good record with a bad one. It did not tell you.",
+    ask: "Who checked its work?",
+  },
+  {
+    area: "AI answers",
+    title: "It sounds sure. It is wrong.",
+    text: "Your team used the answer in a quote, an email, a decision. Nobody asked for the source.",
+    ask: "How many times this month?",
+  },
+] as const;
+
+const cards = (
+  list: readonly { area: string; title: string; text: string; ask: string }[],
+  first: number,
+) =>
+  list
+    .map(
+      (e, i) =>
+        `<li class="glass"><div class="exposure-id"><span>Example ${String(i + first).padStart(3, "0")}</span><b>${e.area}</b></div><h3>${e.title}</h3><p>${e.text}</p><p class="exposure-ask">${e.ask}</p></li>`,
+    )
+    .join("");
+
+export const aiSection = `<section id="ai-leaks" class="wrap scene exposure" aria-labelledby="ai-leaks-heading">
+ <div class="tag">AI exposure</div>
+ <h2 id="ai-leaks-heading">You pay for AI. <em>It may be leaking you.</em></h2>
+ <p>If you use AI tools or subscriptions, there is a chance that they expose your company data, corrupt your records or give your team wrong information.</p>
+ <ol class="exposure-grid">${cards(aiExposures, 7)}</ol>
+ <div class="actions"><a class="btn" href="/ai-setup-audit">Check my AI setup</a><a class="guideLink" href="/learn/ai-data-leak">Can AI tools leak company data?</a></div>
+</section>`;
+
 // Public places a competitor can check. Prompts for the reader, not claims about a company.
 export const blindSpots = [
   ["Job posts", "They name your software and your gaps."],
@@ -88,12 +129,7 @@ export const exposureSection = `<section id="exposure" class="wrap scene exposur
   <div><dt>Companies in these numbers</dt><dd>${scanned.companies}</dd></div>
  </dl>
  <p class="exposure-note">Low-end estimates from our Golden Reports, June to December 2026. Half of the companies were at about ${scanned.middle} or more. These are estimates, not confirmed losses.</p>
- <ol class="exposure-grid">${exposures
-   .map(
-     (e, i) =>
-       `<li class="glass"><div class="exposure-id"><span>Example ${String(i + 1).padStart(3, "0")}</span><b>${e.area}</b></div><h3>${e.title}</h3><p>${e.text}</p><p class="exposure-ask">${e.ask}</p></li>`,
-   )
-   .join("")}</ol>
+ <ol class="exposure-grid">${cards(exposures, 1)}</ol>
  <div class="blindspots"><h3>Bad reviews are not the only thing that can hurt you. <em>Where else have you not looked?</em></h3>
  <ul>${blindSpots.map(([place, line]) => `<li><strong>${place}</strong><span>${line}</span></li>`).join("")}</ul></div>
  <p class="only-forensics">If you want a consultant or a marketer, go to the other guy. <em>We only do forensics.</em></p>

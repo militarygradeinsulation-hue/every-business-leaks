@@ -3,7 +3,7 @@ import { auditOffers, moneyLeak, resourcePack, auditTerms } from "./advisory";
 import { inbox } from "./contact";
 const root = "https://businessforensics.tech";
 const intro =
-  "# Aetheris Technology\n\nVeteran owned business forensics firm in Noblesville, Indiana. We find publicly exposed company data leaks that can cause financial bleed and lead loss, and that competitors can use against a company. A scan finds possible leaks in 2 minutes or less: 97% of 1,937 completed scans from June to December 2026 finished in that time. A paid audit proves the leaks with company records. The average low-end estimate is $676,000 a year across 854 companies (median about $302,000); these are estimates, not confirmed losses. Aetheris is not a consultant or a marketing agency. No custom builds or on-call technical support.\n\nWebsite: " +
+  "# Aetheris Technology\n\nVeteran owned business forensics firm in Noblesville, Indiana. We find publicly exposed company data leaks that can cause financial bleed and lead loss, and that competitors can use against a company. A scan finds possible leaks in 2 minutes or less: 97% of 1,937 completed scans from June to December 2026 finished in that time. A paid audit proves the leaks with company records. The average low-end estimate is $676,000 a year across 854 companies (median about $302,000); these are estimates, not confirmed losses. We also check where AI tools and subscriptions can expose company data, corrupt records or give teams wrong information. Aetheris is not a consultant or a marketing agency. No custom builds or on-call technical support.\n\nWebsite: " +
   root +
   "/\nEmail: " +
   inbox +

@@ -33,7 +33,7 @@ import {
   intakeBody,
 } from "./advisory-html";
 import { demo, entity } from "./content";
-import { exposureSection, speedSection } from "./exposure";
+import { aiSection, exposureSection, speedSection } from "./exposure";
 import {
   researchProofSection,
   researchProofDescription,
@@ -74,6 +74,7 @@ const leaderId = (name: string) => root + "#" + name.toLowerCase().replace(/[^a-
 const topics = [
   "Business data leaks",
   "Public data exposure",
+  "AI data exposure",
   "Competitive intelligence exposure",
   "CRM data quality",
   "Business forensics",
@@ -567,6 +568,7 @@ const homepage =
   `
 ${speedSection}
 ${exposureSection}
+${aiSection}
 ${systemSection}
 ${auditSection}
 ${moneySection}

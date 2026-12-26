@@ -1148,6 +1148,24 @@ export const builds = [
 // shows how to measure it and links to the fix. Examples come from published Golden Reports or are marked as example math.
 export const learnTerms = [
   {
+    slug: "ai-data-leak",
+    term: "AI data leak",
+    question: "Can AI tools leak company data?",
+    answer:
+      "Yes, they can. An AI data leak occurs when an AI tool exposes company data, corrupts company records or gives a team wrong information that they act on. Common causes are private data pasted into personal accounts, too much access and answers that nobody checks.",
+    signs: [
+      "Staff use personal AI accounts for company work.",
+      "An AI tool can edit your CRM and nobody reviews the changes.",
+      "Nobody can say which AI subscriptions the company pays for.",
+    ],
+    measure:
+      "List each AI tool, who uses it and which account pays for it. Check its data and model-training settings. Check what it can read and change. Then test 20 recent AI answers against your own records and count the errors.",
+    example:
+      "An estimator pastes a customer list and a price sheet into a personal AI account. The company cannot see the account, delete the chat or remove access when the estimator leaves.",
+    source: "",
+    fix: ["the AI Setup Audit", "/ai-setup-audit"],
+  },
+  {
     slug: "business-data-leak",
     term: "Business data leak",
     question: "What is a business data leak?",

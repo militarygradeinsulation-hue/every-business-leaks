@@ -27,6 +27,7 @@ describe("Public sitemap", () => {
       "/industries/roofing",
       "/leak-ledger",
       "/learn",
+      "/learn/ai-data-leak",
       "/learn/bid-response-time",
       "/learn/business-audit-cost",
       "/learn/business-data-leak",

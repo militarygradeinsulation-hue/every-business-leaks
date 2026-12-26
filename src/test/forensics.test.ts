@@ -116,12 +116,14 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelector("#motion")).toBeTruthy();
     expect(home.querySelector(".hero h1")?.textContent).toContain("a data leak.");
     expect(home.querySelectorAll("#exposure .exposure-grid li")).toHaveLength(6);
+    expect(home.querySelectorAll("#ai-leaks .exposure-grid li")).toHaveLength(3);
+    expect(home.querySelector('#ai-leaks a[href="/ai-setup-audit"]')).toBeTruthy();
     for (const part of [".hero", "#exposure"]) {
       expect(home.querySelector(part)?.textContent).toContain("$676,000");
       expect(home.querySelector(part)?.textContent).toMatch(/estimate/i);
       expect(home.querySelector(part)?.textContent).toContain("854");
     }
-    for (const card of home.querySelectorAll("#exposure .exposure-id span")) expect(card.textContent).toMatch(/^Example/);
+    for (const card of home.querySelectorAll(".exposure-id span")) expect(card.textContent).toMatch(/^Example/);
     expect(home.querySelectorAll(".choices a")).toHaveLength(3);
     for (const tile of home.querySelectorAll(".choices a")) {
       expect(home.querySelector(tile.getAttribute("href")!)?.matches(".case-pane")).toBe(true);
@@ -172,7 +174,7 @@ describe("Business forensics marketing pages", () => {
   it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
-    const sequence = ["speed","exposure","system","audit","money-leak-check","research-proof","process","founder","investigation","demo","reports","leadership","contact"];
+    const sequence = ["speed","exposure","ai-leaks","system","audit","money-leak-check","research-proof","process","founder","investigation","demo","reports","leadership","contact"];
     expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
     expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
     expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();

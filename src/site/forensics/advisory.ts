@@ -36,7 +36,7 @@ const individualAuditOffers = [
     price: auditPrice,
     duration: auditDuration,
     summary:
-      "Review the AI workflows your team already uses. Map inputs, triggers and outputs. Identify gaps in privacy, permissions and reliability.",
+      "Find where your AI tools can expose company data, corrupt records or give your team wrong answers. We map inputs, triggers, outputs and permissions.",
     audience: "Founders and teams that already use ChatGPT, Claude, Claude Code or other AI tools.",
     checks: [
       "Prompt libraries and shared instructions",
@@ -205,6 +205,10 @@ export const advisoryFaq = [
   [
     "Can competitors use my public data?",
     "Yes. Competitors can read your reviews, job posts, ads, old pages, business listings and public records. They can use a weak spot in their own sales message. We check many of the same places so that you see them first.",
+  ],
+  [
+    "Can AI tools expose my company data?",
+    "Yes, they can. Staff can paste private data into an account you do not control. An AI tool with access to your CRM can write wrong records. AI can also give your team a wrong answer that sounds sure. The AI Setup Audit reviews your tools, permissions, data settings and outputs.",
   ],
   [
     "Is Aetheris a consultant or a marketing agency?",

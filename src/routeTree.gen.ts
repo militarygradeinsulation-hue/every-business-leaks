@@ -59,6 +59,7 @@ import { Route as IndustriesMechanicalRouteImport } from './routes/industries.me
 import { Route as IndustriesPlumbingRouteImport } from './routes/industries.plumbing'
 import { Route as IndustriesRoofingRouteImport } from './routes/industries.roofing'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnAiDataLeakRouteImport } from './routes/learn.ai-data-leak'
 import { Route as LearnBidResponseTimeRouteImport } from './routes/learn.bid-response-time'
 import { Route as LearnBusinessAuditCostRouteImport } from './routes/learn.business-audit-cost'
 import { Route as LearnBusinessDataLeakRouteImport } from './routes/learn.business-data-leak'
@@ -334,6 +335,11 @@ const LearnIndexRoute = LearnIndexRouteImport.update({
   path: '/learn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnAiDataLeakRoute = LearnAiDataLeakRouteImport.update({
+  id: '/learn/ai-data-leak',
+  path: '/learn/ai-data-leak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnBidResponseTimeRoute = LearnBidResponseTimeRouteImport.update({
   id: '/learn/bid-response-time',
   path: '/learn/bid-response-time',
@@ -502,6 +508,7 @@ export interface FileRoutesByFullPath {
   '/industries/mechanical': typeof IndustriesMechanicalRoute
   '/industries/plumbing': typeof IndustriesPlumbingRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/learn/ai-data-leak': typeof LearnAiDataLeakRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
@@ -576,6 +583,7 @@ export interface FileRoutesByTo {
   '/industries/mechanical': typeof IndustriesMechanicalRoute
   '/industries/plumbing': typeof IndustriesPlumbingRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/learn/ai-data-leak': typeof LearnAiDataLeakRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
@@ -651,6 +659,7 @@ export interface FileRoutesById {
   '/industries/mechanical': typeof IndustriesMechanicalRoute
   '/industries/plumbing': typeof IndustriesPlumbingRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/learn/ai-data-leak': typeof LearnAiDataLeakRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
   '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
@@ -727,6 +736,7 @@ export interface FileRouteTypes {
     | '/industries/mechanical'
     | '/industries/plumbing'
     | '/industries/roofing'
+    | '/learn/ai-data-leak'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
     | '/learn/business-data-leak'
@@ -801,6 +811,7 @@ export interface FileRouteTypes {
     | '/industries/mechanical'
     | '/industries/plumbing'
     | '/industries/roofing'
+    | '/learn/ai-data-leak'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
     | '/learn/business-data-leak'
@@ -875,6 +886,7 @@ export interface FileRouteTypes {
     | '/industries/mechanical'
     | '/industries/plumbing'
     | '/industries/roofing'
+    | '/learn/ai-data-leak'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
     | '/learn/business-data-leak'
@@ -950,6 +962,7 @@ export interface RootRouteChildren {
   IndustriesMechanicalRoute: typeof IndustriesMechanicalRoute
   IndustriesPlumbingRoute: typeof IndustriesPlumbingRoute
   IndustriesRoofingRoute: typeof IndustriesRoofingRoute
+  LearnAiDataLeakRoute: typeof LearnAiDataLeakRoute
   LearnBidResponseTimeRoute: typeof LearnBidResponseTimeRoute
   LearnBusinessAuditCostRoute: typeof LearnBusinessAuditCostRoute
   LearnBusinessDataLeakRoute: typeof LearnBusinessDataLeakRoute
@@ -1329,6 +1342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/ai-data-leak': {
+      id: '/learn/ai-data-leak'
+      path: '/learn/ai-data-leak'
+      fullPath: '/learn/ai-data-leak'
+      preLoaderRoute: typeof LearnAiDataLeakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/bid-response-time': {
       id: '/learn/bid-response-time'
       path: '/learn/bid-response-time'
@@ -1534,6 +1554,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesMechanicalRoute: IndustriesMechanicalRoute,
   IndustriesPlumbingRoute: IndustriesPlumbingRoute,
   IndustriesRoofingRoute: IndustriesRoofingRoute,
+  LearnAiDataLeakRoute: LearnAiDataLeakRoute,
   LearnBidResponseTimeRoute: LearnBidResponseTimeRoute,
   LearnBusinessAuditCostRoute: LearnBusinessAuditCostRoute,
   LearnBusinessDataLeakRoute: LearnBusinessDataLeakRoute,

@@ -38,6 +38,7 @@ import { Route as WhoIsJosephToneyRouteImport } from './routes/who-is-joseph-ton
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
 import { Route as ApiActivityRouteImport } from './routes/api.activity'
+import { Route as ApiLeakScanRouteImport } from './routes/api.leak-scan'
 import { Route as FixesIndexRouteImport } from './routes/fixes.index'
 import { Route as FixesBidClockRouteImport } from './routes/fixes.bid-clock'
 import { Route as FixesCallCatcherRouteImport } from './routes/fixes.call-catcher'
@@ -227,6 +228,11 @@ const AdminSeoRoute = AdminSeoRouteImport.update({
 const ApiActivityRoute = ApiActivityRouteImport.update({
   id: '/api/activity',
   path: '/api/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLeakScanRoute = ApiLeakScanRouteImport.update({
+  id: '/api/leak-scan',
+  path: '/api/leak-scan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FixesIndexRoute = FixesIndexRouteImport.update({
@@ -496,6 +502,7 @@ export interface FileRoutesByFullPath {
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/api/activity': typeof ApiActivityRoute
+  '/api/leak-scan': typeof ApiLeakScanRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -572,6 +579,7 @@ export interface FileRoutesByTo {
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/api/activity': typeof ApiActivityRoute
+  '/api/leak-scan': typeof ApiLeakScanRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -649,6 +657,7 @@ export interface FileRoutesById {
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
   '/api/activity': typeof ApiActivityRoute
+  '/api/leak-scan': typeof ApiLeakScanRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -727,6 +736,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/admin/seo'
     | '/api/activity'
+    | '/api/leak-scan'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -803,6 +813,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/admin/seo'
     | '/api/activity'
+    | '/api/leak-scan'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -879,6 +890,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/admin/seo'
     | '/api/activity'
+    | '/api/leak-scan'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -956,6 +968,7 @@ export interface RootRouteChildren {
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
   ApiActivityRoute: typeof ApiActivityRoute
+  ApiLeakScanRoute: typeof ApiLeakScanRoute
   FixesBidClockRoute: typeof FixesBidClockRoute
   FixesCallCatcherRoute: typeof FixesCallCatcherRoute
   FixesChangeOrderCatcherRoute: typeof FixesChangeOrderCatcherRoute
@@ -1206,6 +1219,13 @@ declare module '@tanstack/react-router' {
       path: '/api/activity'
       fullPath: '/api/activity'
       preLoaderRoute: typeof ApiActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/leak-scan': {
+      id: '/api/leak-scan'
+      path: '/api/leak-scan'
+      fullPath: '/api/leak-scan'
+      preLoaderRoute: typeof ApiLeakScanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fixes/': {
@@ -1556,6 +1576,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
   ApiActivityRoute: ApiActivityRoute,
+  ApiLeakScanRoute: ApiLeakScanRoute,
   FixesBidClockRoute: FixesBidClockRoute,
   FixesCallCatcherRoute: FixesCallCatcherRoute,
   FixesChangeOrderCatcherRoute: FixesChangeOrderCatcherRoute,

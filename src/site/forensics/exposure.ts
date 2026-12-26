@@ -16,14 +16,27 @@ export const scanSteps = [
 ] as const;
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 export const speedSection = `<section id="speed" class="wrap scene exposure speed" aria-labelledby="speed-heading">
- <div class="tag">The 2-minute scan</div>
+ <div class="tag">Scan your company</div>
  <h2 id="speed-heading">We find leaks <em>in 2 minutes or less.</em></h2>
  <p>Give us a web address. No password. No meeting. No access to your systems. If we can find it that fast, so can someone else.</p>
+ <div id="scan" class="livescan glass">
+  <form id="scan-form" method="post" action="/api/leak-scan">
+   <div class="scanfields"><label>Your website<input name="site" inputmode="url" autocapitalize="none" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" maxlength="253" required></label>
+   <label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" maxlength="254" required></label></div>
+   <label class="scanok"><input type="checkbox" name="permission" value="yes" required><span>This is my company, or I have permission to scan it.</span></label>
+   <label hidden>Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+   <button class="btn" type="submit" disabled>Find my data leak</button>
+   <p class="exposure-note">Free. We open your public pages and read public mail records. We do not sign in, send forms or test your defenses. We get a copy of the result and may email you about it. <a href="/security#scan">How we handle scan data</a></p>
+   <noscript><p>The scan needs JavaScript. <a href="#contact">Send us your web address</a> and we will run it for you.</p></noscript>
+  </form>
+  <div id="scan-result" role="status" tabindex="-1" hidden></div>
+ </div>
+ <h3 class="replayhead">What a full Golden Report scan looks like</h3>
  <div class="scanbox glass" data-seconds="${scanSpeed.seconds}">
   <div class="scanclock"><span aria-hidden="true">${clock(scanSpeed.seconds)}</span><p>One real scan, December 24, 2026. The replay runs 8 times faster.</p><button type="button" class="btn outline" hidden>Replay the scan</button></div>
   <ol>${scanSteps.map(([t, name, text]) => `<li data-at="${t}" class="on"><time>${clock(t)}</time><div><strong>${name}</strong><span>${text}</span></div></li>`).join("")}</ol>
  </div>
- <p class="exposure-note">${scanSpeed.share} of ${scanSpeed.scans} completed scans finished in 2 minutes or less, June to December 2026. A scan finds possible leaks in public information. A paid audit proves them with your records.</p>
+ <p class="exposure-note">${scanSpeed.share} of ${scanSpeed.scans} completed scans finished in 2 minutes or less, June to December 2026. These are Golden Report scans by our team. The free scan above is smaller: it runs 13 checks. A scan finds possible leaks in public information. A paid audit proves them with your records.</p>
 </section>`;
 
 // Illustrative examples, not client findings. Keep the "Example" labels until real findings are approved for publication.
@@ -189,5 +202,5 @@ export const exposureSection = `<section id="exposure" class="wrap scene exposur
  <div class="blindspots"><h3>Bad reviews are not the only thing that can hurt you. <em>Where else have you not looked?</em></h3>
  <ul>${blindSpots.map(([place, line]) => `<li><strong>${place}</strong><span>${line}</span></li>`).join("")}</ul></div>
  <p class="only-forensics">If you want a consultant or a marketer, go to the other guy. <em>We only do forensics.</em></p>
- <div class="actions"><a class="btn" href="#audit">Find my data leak</a><a class="guideLink" href="#demo">See a published report</a><a class="guideLink" href="/learn/business-data-leak">What is a business data leak?</a></div>
+ <div class="actions"><a class="btn" href="#scan">Find my data leak</a><a class="guideLink" href="#demo">See a published report</a><a class="guideLink" href="/learn/business-data-leak">What is a business data leak?</a></div>
 </section>`;

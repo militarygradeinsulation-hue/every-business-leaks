@@ -34,6 +34,7 @@ import {
   intakeBody,
 } from "./advisory-html";
 import { demo, entity } from "./content";
+import { exposureSection } from "./exposure";
 import {
   researchProofSection,
   researchProofDescription,
@@ -564,6 +565,7 @@ const homepage =
   head(title, description, graph) +
   header +
   `
+${exposureSection}
 ${systemSection}
 ${auditSection}
 ${moneySection}

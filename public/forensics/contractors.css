@@ -364,3 +364,16 @@
  #demo .cluefile{font-size:10px}
 }
 .sheet-counts{margin-top:12px!important;font-size:14px!important;border-left:3px solid #933c10;padding-left:10px}
+/* Data leak examples */
+.exposure>h2{margin:14px 0 18px;font-size:clamp(36px,3.9vw,64px);letter-spacing:-.052em;line-height:1.06}
+.exposure>p{max-width:64ch}
+.exposure-grid{list-style:none;padding:0;margin:36px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.exposure-grid li{padding:26px;border-radius:20px;border-top:3px solid #d8321f}
+.exposure-id{display:flex;justify-content:space-between;gap:12px;font:600 13px/1.4 monospace;color:#cfc5c0}
+.exposure-id b{color:#ff8a72}
+.exposure-grid h3{font-size:clamp(20px,1.6vw,25px);line-height:1.2;letter-spacing:-.025em;margin:18px 0}
+.exposure-grid dl{margin:0}
+.exposure-grid dt{font-weight:700;font-size:14px;color:#ffb184;margin-top:14px}
+.exposure-grid dd{margin:4px 0 0;font-size:16px;line-height:1.5;color:#e6deda}
+@media(max-width:1050px){.exposure-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.exposure-grid{grid-template-columns:1fr;gap:14px}.exposure-grid li{padding:22px}}

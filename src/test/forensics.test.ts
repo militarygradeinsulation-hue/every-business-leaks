@@ -114,7 +114,9 @@ describe("Business forensics marketing pages", () => {
   it("connects the glass tiles and all six practice records to the same audit", async () => {
     const home = await page("/");
     expect(home.querySelector("#motion")).toBeTruthy();
-    expect(home.querySelector(".hero h1")?.textContent).toContain("Know what your business needs.");
+    expect(home.querySelector(".hero h1")?.textContent).toContain("a data leak.");
+    expect(home.querySelectorAll("#exposure .exposure-grid li")).toHaveLength(6);
+    for (const card of home.querySelectorAll("#exposure .exposure-id span")) expect(card.textContent).toMatch(/^Example/);
     expect(home.querySelectorAll(".choices a")).toHaveLength(3);
     for (const tile of home.querySelectorAll(".choices a")) {
       expect(home.querySelector(tile.getAttribute("href")!)?.matches(".case-pane")).toBe(true);

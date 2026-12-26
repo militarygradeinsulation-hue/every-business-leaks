@@ -116,6 +116,11 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelector("#motion")).toBeTruthy();
     expect(home.querySelector(".hero h1")?.textContent).toContain("a data leak.");
     expect(home.querySelectorAll("#exposure .exposure-grid li")).toHaveLength(6);
+    for (const part of [".hero", "#exposure"]) {
+      expect(home.querySelector(part)?.textContent).toContain("$676,000");
+      expect(home.querySelector(part)?.textContent).toMatch(/estimate/i);
+      expect(home.querySelector(part)?.textContent).toContain("854");
+    }
     for (const card of home.querySelectorAll("#exposure .exposure-id span")) expect(card.textContent).toMatch(/^Example/);
     expect(home.querySelectorAll(".choices a")).toHaveLength(3);
     for (const tile of home.querySelectorAll(".choices a")) {

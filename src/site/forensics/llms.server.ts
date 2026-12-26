@@ -1,9 +1,9 @@
 import { faq, learnTerms, industries, guides, leaders, siteUpdated, entity } from "./content";
-import { auditOffers, followOns, moneyLeak, resourcePack, auditTerms } from "./advisory";
+import { auditOffers, moneyLeak, resourcePack, auditTerms } from "./advisory";
 import { inbox } from "./contact";
 const root = "https://businessforensics.tech";
 const intro =
-  "# Aetheris Technology\n\nVeteran owned business forensics and AI advisory firm in Noblesville, Indiana. We help owners and enterprise teams identify the first operational problem, decide when AI is useful and learn to own their workflows. No custom builds or on-call technical support.\n\nWebsite: " +
+  "# Aetheris Technology\n\nVeteran owned business forensics firm in Noblesville, Indiana. We find publicly exposed company data leaks that can cause financial bleed and lead loss, and that competitors can use against a company. A scan finds possible leaks in 2 minutes or less: 97% of 1,937 completed scans from June to December 2026 finished in that time. A paid audit proves the leaks with company records. The average low-end estimate is $676,000 a year across 854 companies (median about $302,000); these are estimates, not confirmed losses. Aetheris is not a consultant or a marketing agency. No custom builds or on-call technical support.\n\nWebsite: " +
   root +
   "/\nEmail: " +
   inbox +
@@ -30,10 +30,6 @@ const offers = [
   ),
   "The Combined AI Audit saves $400 compared with booking the two individual audits separately. Each individual audit is 90 minutes; the combined package includes two full sessions.",
   "Payment before booking. No free individual discovery calls.",
-  "## Follow-on engagements",
-  ...followOns.map(
-    (o) => "- [" + o.name + "](" + root + "/" + o.slug + "): " + o.pricing + ". " + o.summary,
-  ),
   "## Money Leak Check",
   ...moneyLeak.map(([n, q, d]) => "- " + n + ": " + q + " " + d),
   "Check whether AI is necessary and state expected return in one plain sentence.",

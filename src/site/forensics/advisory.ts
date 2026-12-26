@@ -99,7 +99,7 @@ export function auditPageFaq(o: AuditOffer): readonly (readonly [string, string]
         ]),
     [
       "Does the " + o.name + " include implementation?",
-      "No. We read, map and recommend. Custom builds, live changes and technical support are not included. Training and advisory are separate engagements.",
+      "No. We read, map and recommend. Custom builds, live changes and technical support are not included.",
     ],
   ];
 }
@@ -188,11 +188,31 @@ export const auditTerms = [
 export const advisoryFaq = [
   [
     "What does Aetheris do?",
-    "Aetheris provides paid AI business audits, AI setup audits, founder training, enterprise team training and monthly strategic advice. We find the first problem to solve and teach your team to own the solution.",
+    "Aetheris is a business forensics firm. We find publicly exposed company data leaks that can cause financial bleed and lead loss, and that competitors can use against you. A scan finds possible leaks in 2 minutes or less. A paid audit proves them with your records.",
+  ],
+  [
+    "What is a business data leak?",
+    "A business data leak is any place where company data gets out, goes wrong or gets lost. Examples are a form that sends customer details to the wrong tool, a CRM that everyone can change, tracking that counts false leads, and public complaints with no answer. It does not need a hacker.",
+  ],
+  [
+    "How fast can you find a leak?",
+    "In 2 minutes or less for most companies. From June to December 2026, 97% of 1,937 completed scans finished in that time. The scan reads public information only, so its findings are possible leaks until your records prove them.",
+  ],
+  [
+    "How much can a data leak cost?",
+    "The average low-end estimate in our reports is $676,000 a year, across 854 companies. Half of the companies were at about $302,000 or more. These are estimates from public information, not confirmed losses.",
+  ],
+  [
+    "Can competitors use my public data?",
+    "Yes. Competitors can read your reviews, job posts, ads, old pages, business listings and public records. They can use a weak spot in their own sales message. We check many of the same places so that you see them first.",
+  ],
+  [
+    "Is Aetheris a consultant or a marketing agency?",
+    "No. If you want a consultant or a marketer, go to the other guy. We only do forensics: we find the leak, show the evidence and rank what to fix first.",
   ],
   [
     "How much does an AI audit cost?",
-    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. The Combined AI Audit includes both full audits in two 90-minute sessions for $2,000 flat. You save $400 compared with booking separately. Pay before booking. Training and advisory have separate written quotes.",
+    "Each 90-minute AI Business Audit or AI Setup Audit costs $1,200. The Combined AI Audit includes both full audits in two 90-minute sessions for $2,000 flat. You save $400 compared with booking separately. Pay before booking.",
   ],
   [
     "Which audit should I choose?",
@@ -212,11 +232,11 @@ export const advisoryFaq = [
   ],
   [
     "Do you build or fix our systems during the audit?",
-    "No. We read, map and recommend. We do not change live systems or sell custom builds. After the audit, we can teach your team to implement the plan or discuss a referral for complex work.",
+    "No. We read, map and recommend. We do not change live systems or sell custom builds. You get the evidence and a ranked plan. Your team or your vendor makes the change.",
   ],
   [
     "Can I book a free discovery call?",
-    "Individual audits are paid engagements. We consider a brief introductory call for a qualified enterprise training engagement. We do not give free custom strategy or diagnostic advice.",
+    "No. Audits are paid engagements. Send a question through the contact form if you are not sure which audit you need.",
   ],
   [
     "How do you handle private data?",
@@ -227,11 +247,11 @@ export const advisoryFaq = [
     "No. We explain the source of each number and its assumptions. Verified historical costs, possible sales and projected savings remain separate. Your results depend on what your team implements and measures.",
   ],
   [
-    "Can my team own the system?",
-    "Yes. We teach your team to use and maintain its own workflows. You keep the agreed resource pack and operating instructions.",
+    "What do I keep after the audit?",
+    "You keep the full resource pack: the findings, the evidence, the ranked priorities and the 30, 60 and 90 day plan. Your team can act on it without us.",
   ],
   [
     "Who is Aetheris for?",
-    "Owners, executives and teams that want practical AI strategy, operational clarity and training. We have particular experience with commercial trade contractors.",
+    "Owners and executives who want to know what their company exposes and what it costs. We have particular experience with commercial trade contractors.",
   ],
 ] as const;

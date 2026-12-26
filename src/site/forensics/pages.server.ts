@@ -27,14 +27,13 @@ import {
   auditSection,
   moneySection,
   processSection,
-  trainingSection,
   auditPageBody,
   trainingPageBody,
   paymentBody,
   intakeBody,
 } from "./advisory-html";
 import { demo, entity } from "./content";
-import { exposureSection } from "./exposure";
+import { exposureSection, speedSection } from "./exposure";
 import {
   researchProofSection,
   researchProofDescription,
@@ -73,6 +72,10 @@ const crumbs = (name: string, url: string) => ({
 });
 const leaderId = (name: string) => root + "#" + name.toLowerCase().replace(/[^a-z]+/g, "-");
 const topics = [
+  "Business data leaks",
+  "Public data exposure",
+  "Competitive intelligence exposure",
+  "CRM data quality",
   "Business forensics",
   "Business process audit",
   "Revenue leakage",
@@ -103,7 +106,7 @@ const org = {
     auditPrice +
     " per individual audit; " +
     combinedPrice +
-    " for both; training and advisory by quote",
+    " for both",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Noblesville",
@@ -128,7 +131,7 @@ const org = {
   sameAs: [googleProfile, showUrl, linkedin, "https://aetheris.technology/"],
   description:
     entity.orgDescription +
-    " Veteran owned. Aetheris provides paid AI business and setup audits, founder training, enterprise AI team training and monthly strategic advice.",
+    " Veteran owned. A scan finds possible leaks in 2 minutes or less. Paid audits prove them with company records.",
 };
 const founder = {
   "@type": "Person",
@@ -271,7 +274,7 @@ function head(
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, founder, ...team, site, ...graph] })}</script>
 </head>`;
 }
-const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/founder-training">Founder training</a><a href="/enterprise-training">Team training</a><a href="/strategic-advisory">Monthly advisory</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
+const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Top</span></a><footer><div class="wrap"><span>© 2026 Aetheris Technology <img class="footpartner" src="/partner/lovable-expert-partner-2026-badge.webp" width="640" height="146" alt="Lovable Expert Partner 2026" loading="lazy" decoding="async"></span><a href="/calculator">Calculator</a><a href="/#research-proof">Research evidence</a><a href="/sample-audit">Sample audit</a><a href="/margin-leak-audit">Audit &amp; pricing</a><a href="/ai-setup-audit">AI Setup Audit</a><a href="/combined-ai-audit">Combined AI Audit</a><a href="/owner-score">Owner Score</a><a href="/#speed">2-minute scan</a><a href="/#exposure">What we find</a><a href="/leak-ledger">Leak Ledger</a><a href="/security">Data security</a><a href="/work">Our work</a><a href="/learn">Learn</a><a href="/industries">Industries</a><a href="/podcast">Be a podcast guest</a><a href="/#questions">FAQ</a><a href="${linkedin}" target="_blank" rel="me noopener">LinkedIn</a><a href="${googleProfile}" target="_blank" rel="noopener">Find us on Google</a><a href="/#home">Home</a></div></footer>
 <script type="module" src="/forensics/app.js"></script>
 <script src="/forensics/futurist.js" defer></script>
 <script src="/forensics/guests.js" defer></script>
@@ -280,16 +283,16 @@ const footer = `<a href="#home" class="totop" aria-label="Back to top" hidden><s
 const contact = `<section id="contact" class="end scene">
   <div class="connection" aria-hidden="true"><img src="/forensics/contact.webp" loading="lazy" decoding="async" alt="" width="2020" height="748"><i></i></div>
   <div class="wrap reveal">
-    <div class="tag">Paid diagnostics · Team education</div>
-    <h2>What part of work<br><em>came home with you?</em></h2>
-    <p>Choose a paid audit to review your business or your AI setup. For enterprise training, contact us about the size and goals of your team.</p>
+    <div class="tag">Business forensics</div>
+    <h2>They can see it.<br><em>Can you?</em></h2>
+    <p>We find leaks in 2 minutes or less. Then we prove them with your records.</p>
     <div class="actions">${book()}<a class="btn outline" href="mailto:${email}?subject=Can%20we%20look%20at%20a%20problem%20in%20my%20business%3F">${icon("mail")}Email Aetheris</a></div>
     <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a href="mailto:${email}">${email}</a></div>
   </div>
 </section>`;
-const title = "AI Business Audits, Enterprise AI Training & Advisory | Aetheris";
+const title = "Business Data Leaks Found in 2 Minutes or Less | Aetheris";
 const description =
-  "AI Business and Setup Audits: $1,200 each or $2,000 combined. Find revenue and time leaks. Get a ranked AI roadmap, team training and strategic advice.";
+  "You have a data leak. We find publicly exposed company data that costs you money and leads, and that competitors can use. Most scans take 2 minutes or less.";
 const graph = [
   {
     "@type": "WebPage",
@@ -307,7 +310,7 @@ const graph = [
     dateModified: siteUpdated,
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".hero h1", "#questions summary", "#questions details p"],
+      cssSelector: [".hero h1", "#speed h2", "#questions summary", "#questions details p"],
     },
     hasPart: [
       { "@id": root + "#questions" },
@@ -325,14 +328,6 @@ const graph = [
     description: o.summary,
     provider: { "@id": org["@id"] },
     offers: { "@type": "Offer", price: o.fee, priceCurrency: "USD", url: root + o.slug },
-  })),
-  ...followOns.map((o) => ({
-    "@type": "Service",
-    "@id": root + o.slug + "#service",
-    url: root + o.slug,
-    name: o.name,
-    description: o.summary,
-    provider: { "@id": org["@id"] },
   })),
   {
     "@type": "WebApplication",
@@ -528,8 +523,8 @@ const businessContact = `<section id="contact" class="end scene">
  <div class="wrap contact-grid">
   <div>
    <div class="tag">Talk to Aetheris</div>
-   <h2>What does your team <em>need next?</em></h2>
-   <p>Send a question about a paid audit or an enterprise training engagement. We confirm payment before booking an individual audit. Introductory calls are for qualified enterprise opportunities only.</p>
+   <h2>What did you <em>not see?</em></h2>
+   <p>Send a question about a scan or a paid audit. We confirm payment before we book an audit.</p>
    <div class="actions">${book()}</div>
    <div class="direct"><a href="tel:${phone}">${icon("phone")}(317) 376-2110</a><a id="direct-email" href="mailto:${email}">${icon("mail")}${email}</a></div>
   </div>
@@ -543,7 +538,7 @@ const businessContact = `<section id="contact" class="end scene">
     <fieldset class="fitcheck"><legend>Quick fit check</legend>
      <div class="contact-row"><label>Trade<select name="trade" required><option value="">Choose one</option>${fit.trade.map((o) => `<option>${o}</option>`).join("")}</select></label>
      <label>Yearly revenue<select name="revenue" required><option value="">Choose one</option>${fit.revenue.map((o) => `<option>${o}</option>`).join("")}</select></label></div>
-     <div class="contact-row"><label>Biggest problem<select name="problem" required><option value="">Choose one</option>${fit.problem.map((o) => `<option>${o}</option>`).join("")}</select></label>
+     <div class="contact-row"><label>Biggest problem<select name="problem" required><option value="">Choose one</option>${fit.problem.filter((o) => o !== "Team training").map((o) => `<option>${o}</option>`).join("")}</select></label>
      <label>How soon?<select name="timeline" required><option value="">Choose one</option>${fit.timeline.map((o) => `<option>${o}</option>`).join("")}</select></label></div>
     </fieldset>
     <label>What have you already tried that did not work? <span>(optional)</span><textarea name="tried" rows="2" maxlength="600"></textarea></label>
@@ -561,17 +556,22 @@ const businessContact = `<section id="contact" class="end scene">
   </form>
  </div>
 </section>`;
+// Training topics stay available on the training pages only.
+const homeContact = followOns.reduce(
+  (html, o) => html.replace(`<option>${o.name}</option>`, ""),
+  businessContact,
+);
 const homepage =
   head(title, description, graph) +
   header +
   `
+${speedSection}
 ${exposureSection}
 ${systemSection}
 ${auditSection}
 ${moneySection}
 ${researchProofSection}
 ${processSection}
-${trainingSection}
 ${founderSection}
 ${investigation}
 ${sampleSection}
@@ -588,7 +588,7 @@ ${leadershipSection}
  <div class="faqask glass"><h3>Still have a question?</h3><p>Read the audit scope or send a question. Detailed diagnostics take place during a paid audit.</p><div class="actions">${book()}</div><p class="faqmore"><a href="tel:${phone}">(317) 376-2110</a> · <a href="/learn">Read ${learnTerms.length} more answers</a></p></div></div>
  <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </section>
-${businessContact}</main><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
+${homeContact}</main><script type="module" src="/forensics/scan.js"></script><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
 const documents = new Map<string, string>([["/", homepage]]);
 for (const [i, g] of guides.entries()) {
   const path = g.slug,
@@ -859,7 +859,7 @@ documents.set(
  <div class="workgrid">${orderedCards(allCats).join("")}</div>
  <div class="workpager" role="navigation" aria-label="Build pages" hidden><button type="button" class="btn outline" data-step="-1">← Previous</button><span class="workpageof" aria-live="polite"></span><button type="button" class="btn outline" data-step="1">Next →</button></div>
  <p class="worknone" hidden>No builds match. Try another word, or <a href="/margin-leak-audit">review audit options</a>.</p>
- <div class="actions">${book()}<a class="btn outline" href="/enterprise-training">See team training</a></div>
+ <div class="actions">${book()}<a class="btn outline" href="/#exposure">See what leaks</a></div>
 </section>
 ${contact}</main>${footer}`,
 );
@@ -906,7 +906,7 @@ for (const t of learnTerms) {
           "How do you fix " + t.term.toLowerCase() + "?",
           "Start with " +
             t.fix[0] +
-            ". Aetheris identifies the problem, estimates the impact and teaches your team how to act.",
+            ". Aetheris finds the leak, shows the evidence and ranks what to fix first.",
         ],
       ].map(([name, text]) => ({
         "@type": "Question",
@@ -939,7 +939,7 @@ for (const t of learnTerms) {
   <section class="glass"><h2>Signs you have it</h2><ul>${t.signs.map((x) => `<li>${x}</li>`).join("")}</ul></section>
   <section class="glass"><h2>How to measure it</h2><p>${t.measure}</p></section>
   <section class="glass"><h2>Example</h2><p>${t.example}</p><p class="learnnote">${t.source ? `<a href="${t.source}" target="_blank" rel="noopener">Read the source example</a> · ` : "Run the same math on your own records. · "}<a href="/#demo">Open the investigation</a></p></section>
-  <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We identify the problem, estimate its impact and teach your team how to act.</p>${book()}</section>
+  <section class="glass"><h2>How to fix it</h2><p>Start with <a href="${t.fix[1]}">${t.fix[0]}</a>. We find the leak, show the evidence and rank what to fix first.</p>${book()}</section>
  </div>
  <aside class="learnmore"><h2>Related questions</h2><ul>${related.map((o) => `<li><a href="/learn/${o.slug}">${o.question}</a></li>`).join("")}</ul></aside>
 </article>
@@ -1012,7 +1012,7 @@ const simplePage = (
     ) +
       baseHeader +
       body +
-      businessContact +
+      (followOns.some((o) => path === "/" + o.slug) ? businessContact : homeContact) +
       '</main><script type="module" src="/forensics/contact.js"></script>' +
       extra +
       footer,
@@ -1389,9 +1389,9 @@ ${contact}</main>${footer}`,
 );
 export function marketingDocument(path: string): Response {
   if (path === "/fixes" || path.startsWith("/fixes/"))
-    return new Response(null, { status: 301, headers: { Location: "/enterprise-training" } });
+    return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   if (path === "/leak-watch")
-    return new Response(null, { status: 301, headers: { Location: "/strategic-advisory" } });
+    return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   const html = documents.get(path);
   const privatePage =
     path === "/audit-intake" ||

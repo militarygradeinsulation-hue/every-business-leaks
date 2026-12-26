@@ -61,33 +61,31 @@ export const auditCards =
 export const systemSection = section(
   "system",
   "How we work",
-  "Diagnose. Teach. <em>Advise.</em>",
-  p(
-    "Start with a paid audit. We find the first problem that needs attention. Then we teach your team to own the solution.",
-  ) +
+  "Scan. Prove. <em>Rank.</em>",
+  p("No strategy deck. No campaign. We follow the evidence.") +
     grid(
       [
         card(
-          "01 · Diagnose",
+          "01 · Scan",
+          p("We read what the public can see and find possible leaks in 2 minutes or less.") +
+            link("/#speed", "Watch a scan", "guideLink"),
+        ),
+        card(
+          "02 · Prove",
           p(
-            "AI Business Audit or AI Setup Audit. " +
+            "In a paid audit, we check the leaks against your records. " +
               auditPrice +
               " for " +
               auditDuration +
-              ". Both for " +
+              ". Both audits for " +
               combinedPrice +
               ".",
           ) + link("/#audit", "Compare audits", "guideLink"),
         ),
         card(
-          "02 · Teach",
-          p("One-on-one founder training or enterprise team workshops.") +
-            link("/enterprise-training", "Explore training", "guideLink"),
-        ),
-        card(
-          "03 · Advise",
-          p("Monthly strategic reviews and roadmap updates.") +
-            link("/strategic-advisory", "Explore advisory", "guideLink"),
+          "03 · Rank",
+          p("You get each leak in order, with the evidence, the cost and a 90 day plan.") +
+            link("/sample-audit", "See a sample", "guideLink"),
         ),
       ].join(""),
     ),
@@ -95,8 +93,8 @@ export const systemSection = section(
 export const auditSection = section(
   "audit",
   "Three paid audit options",
-  "Buy clarity. <em>Not another system.</em>",
-  p("We analyze first. We do not write code or change your live systems during an audit.") +
+  "Prove the leak. <em>Then stop it.</em>",
+  p("The scan shows what can leak. The audit shows what does. We do not write code or change your live systems during an audit.") +
     auditCards,
 );
 export const moneySection = section(
@@ -110,24 +108,6 @@ export const moneySection = section(
         .join(""),
     ) +
     '<div class="glass" style="padding:20px;margin-top:16px"><h3>Two checks before any recommendation</h3><p>Does this problem need AI, or will a simpler process solve it? How will this change make or save money? If we cannot state the return in one plain sentence, it is not the priority.</p></div>',
-);
-export const trainingSection = section(
-  "training",
-  "After your audit",
-  "Learn to own <em>your systems.</em>",
-  grid(
-    followOns
-      .map((o) =>
-        card(
-          o.name,
-          p(o.summary) + p(o.pricing) + link("/" + o.slug, "See the engagement", "guideLink"),
-        ),
-      )
-      .join(""),
-  ) +
-    p(
-      "We can discuss a referral when a project needs a specialist developer. We do not provide custom builds or 24/7 technical support.",
-    ),
 );
 export const processSection = section(
   "process",
@@ -148,7 +128,7 @@ export const processSection = section(
       card(
         "3. Run the audit",
         p(
-          "Meet with an adviser for 90 minutes per audit. Review the first broken point, map your existing AI setup, or do both. We record each session with consent.",
+          "Meet with an investigator for 90 minutes per audit. Review the first broken point, map your existing AI setup, or do both. We record each session with consent.",
         ),
       ),
       card(
@@ -243,7 +223,7 @@ export function auditPageBody(o: Audit) {
           'Already paid? <a href="/audit-intake">Complete your intake</a> after you receive payment confirmation. We verify payment before scheduling. No free discovery call.',
         ) +
         p(
-          '<a href="/sample-audit">See a fictional evidence example</a> · <a href="/enterprise-training">Explore team training</a>',
+          '<a href="/sample-audit">See a fictional evidence example</a> · <a href="/#exposure">See what leaks</a>',
         ) +
         (combined
           ? p(

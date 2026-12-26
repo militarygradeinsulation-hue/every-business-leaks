@@ -37,6 +37,7 @@ import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-adviso
 import { Route as WhoIsJosephToneyRouteImport } from './routes/who-is-joseph-toney'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as ApiActivityRouteImport } from './routes/api.activity'
 import { Route as FixesIndexRouteImport } from './routes/fixes.index'
 import { Route as FixesBidClockRouteImport } from './routes/fixes.bid-clock'
 import { Route as FixesCallCatcherRouteImport } from './routes/fixes.call-catcher'
@@ -60,6 +61,7 @@ import { Route as IndustriesRoofingRouteImport } from './routes/industries.roofi
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnBidResponseTimeRouteImport } from './routes/learn.bid-response-time'
 import { Route as LearnBusinessAuditCostRouteImport } from './routes/learn.business-audit-cost'
+import { Route as LearnBusinessDataLeakRouteImport } from './routes/learn.business-data-leak'
 import { Route as LearnBusinessForensicsRouteImport } from './routes/learn.business-forensics'
 import { Route as LearnBusinessForensicsVsConsultingRouteImport } from './routes/learn.business-forensics-vs-consulting'
 import { Route as LearnBusyButNotProfitableRouteImport } from './routes/learn.busy-but-not-profitable'
@@ -76,6 +78,7 @@ import { Route as LearnRevenueLeakageRouteImport } from './routes/learn.revenue-
 import { Route as LearnSubscriptionTaxRouteImport } from './routes/learn.subscription-tax'
 import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system-disconnect'
 import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.unbilled-change-orders'
+import { Route as LearnWhatCompetitorsCanSeeRouteImport } from './routes/learn.what-competitors-can-see'
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -219,6 +222,11 @@ const AdminSeoRoute = AdminSeoRouteImport.update({
   path: '/admin/seo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiActivityRoute = ApiActivityRouteImport.update({
+  id: '/api/activity',
+  path: '/api/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FixesIndexRoute = FixesIndexRouteImport.update({
   id: '/fixes/',
   path: '/fixes/',
@@ -336,6 +344,11 @@ const LearnBusinessAuditCostRoute = LearnBusinessAuditCostRouteImport.update({
   path: '/learn/business-audit-cost',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnBusinessDataLeakRoute = LearnBusinessDataLeakRouteImport.update({
+  id: '/learn/business-data-leak',
+  path: '/learn/business-data-leak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnBusinessForensicsRoute = LearnBusinessForensicsRouteImport.update({
   id: '/learn/business-forensics',
   path: '/learn/business-forensics',
@@ -423,6 +436,12 @@ const LearnUnbilledChangeOrdersRoute =
     path: '/learn/unbilled-change-orders',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LearnWhatCompetitorsCanSeeRoute =
+  LearnWhatCompetitorsCanSeeRouteImport.update({
+    id: '/learn/what-competitors-can-see',
+    path: '/learn/what-competitors-can-see',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MindprintSlugRoute = MindprintSlugRouteImport.update({
   id: '/mindprint/$slug',
   path: '/mindprint/$slug',
@@ -464,6 +483,7 @@ export interface FileRoutesByFullPath {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -484,6 +504,7 @@ export interface FileRoutesByFullPath {
   '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
   '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
   '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
@@ -500,6 +521,7 @@ export interface FileRoutesByFullPath {
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
+  '/learn/what-competitors-can-see': typeof LearnWhatCompetitorsCanSeeRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
@@ -535,6 +557,7 @@ export interface FileRoutesByTo {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -555,6 +578,7 @@ export interface FileRoutesByTo {
   '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
   '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
   '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
@@ -571,6 +595,7 @@ export interface FileRoutesByTo {
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
+  '/learn/what-competitors-can-see': typeof LearnWhatCompetitorsCanSeeRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/fixes': typeof FixesIndexRoute
   '/industries': typeof IndustriesIndexRoute
@@ -607,6 +632,7 @@ export interface FileRoutesById {
   '/who-is-joseph-toney': typeof WhoIsJosephToneyRoute
   '/work': typeof WorkRoute
   '/admin/seo': typeof AdminSeoRoute
+  '/api/activity': typeof ApiActivityRoute
   '/fixes/bid-clock': typeof FixesBidClockRoute
   '/fixes/call-catcher': typeof FixesCallCatcherRoute
   '/fixes/change-order-catcher': typeof FixesChangeOrderCatcherRoute
@@ -627,6 +653,7 @@ export interface FileRoutesById {
   '/industries/roofing': typeof IndustriesRoofingRoute
   '/learn/bid-response-time': typeof LearnBidResponseTimeRoute
   '/learn/business-audit-cost': typeof LearnBusinessAuditCostRoute
+  '/learn/business-data-leak': typeof LearnBusinessDataLeakRoute
   '/learn/business-forensics': typeof LearnBusinessForensicsRoute
   '/learn/business-forensics-vs-consulting': typeof LearnBusinessForensicsVsConsultingRoute
   '/learn/busy-but-not-profitable': typeof LearnBusyButNotProfitableRoute
@@ -643,6 +670,7 @@ export interface FileRoutesById {
   '/learn/subscription-tax': typeof LearnSubscriptionTaxRoute
   '/learn/system-disconnect': typeof LearnSystemDisconnectRoute
   '/learn/unbilled-change-orders': typeof LearnUnbilledChangeOrdersRoute
+  '/learn/what-competitors-can-see': typeof LearnWhatCompetitorsCanSeeRoute
   '/mindprint/$slug': typeof MindprintSlugRoute
   '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
@@ -680,6 +708,7 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
+    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -700,6 +729,7 @@ export interface FileRouteTypes {
     | '/industries/roofing'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
+    | '/learn/business-data-leak'
     | '/learn/business-forensics'
     | '/learn/business-forensics-vs-consulting'
     | '/learn/busy-but-not-profitable'
@@ -716,6 +746,7 @@ export interface FileRouteTypes {
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
+    | '/learn/what-competitors-can-see'
     | '/mindprint/$slug'
     | '/fixes/'
     | '/industries/'
@@ -751,6 +782,7 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
+    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -771,6 +803,7 @@ export interface FileRouteTypes {
     | '/industries/roofing'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
+    | '/learn/business-data-leak'
     | '/learn/business-forensics'
     | '/learn/business-forensics-vs-consulting'
     | '/learn/busy-but-not-profitable'
@@ -787,6 +820,7 @@ export interface FileRouteTypes {
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
+    | '/learn/what-competitors-can-see'
     | '/mindprint/$slug'
     | '/fixes'
     | '/industries'
@@ -822,6 +856,7 @@ export interface FileRouteTypes {
     | '/who-is-joseph-toney'
     | '/work'
     | '/admin/seo'
+    | '/api/activity'
     | '/fixes/bid-clock'
     | '/fixes/call-catcher'
     | '/fixes/change-order-catcher'
@@ -842,6 +877,7 @@ export interface FileRouteTypes {
     | '/industries/roofing'
     | '/learn/bid-response-time'
     | '/learn/business-audit-cost'
+    | '/learn/business-data-leak'
     | '/learn/business-forensics'
     | '/learn/business-forensics-vs-consulting'
     | '/learn/busy-but-not-profitable'
@@ -858,6 +894,7 @@ export interface FileRouteTypes {
     | '/learn/subscription-tax'
     | '/learn/system-disconnect'
     | '/learn/unbilled-change-orders'
+    | '/learn/what-competitors-can-see'
     | '/mindprint/$slug'
     | '/fixes/'
     | '/industries/'
@@ -894,6 +931,7 @@ export interface RootRouteChildren {
   WhoIsJosephToneyRoute: typeof WhoIsJosephToneyRoute
   WorkRoute: typeof WorkRoute
   AdminSeoRoute: typeof AdminSeoRoute
+  ApiActivityRoute: typeof ApiActivityRoute
   FixesBidClockRoute: typeof FixesBidClockRoute
   FixesCallCatcherRoute: typeof FixesCallCatcherRoute
   FixesChangeOrderCatcherRoute: typeof FixesChangeOrderCatcherRoute
@@ -914,6 +952,7 @@ export interface RootRouteChildren {
   IndustriesRoofingRoute: typeof IndustriesRoofingRoute
   LearnBidResponseTimeRoute: typeof LearnBidResponseTimeRoute
   LearnBusinessAuditCostRoute: typeof LearnBusinessAuditCostRoute
+  LearnBusinessDataLeakRoute: typeof LearnBusinessDataLeakRoute
   LearnBusinessForensicsRoute: typeof LearnBusinessForensicsRoute
   LearnBusinessForensicsVsConsultingRoute: typeof LearnBusinessForensicsVsConsultingRoute
   LearnBusyButNotProfitableRoute: typeof LearnBusyButNotProfitableRoute
@@ -930,6 +969,7 @@ export interface RootRouteChildren {
   LearnSubscriptionTaxRoute: typeof LearnSubscriptionTaxRoute
   LearnSystemDisconnectRoute: typeof LearnSystemDisconnectRoute
   LearnUnbilledChangeOrdersRoute: typeof LearnUnbilledChangeOrdersRoute
+  LearnWhatCompetitorsCanSeeRoute: typeof LearnWhatCompetitorsCanSeeRoute
   MindprintSlugRoute: typeof MindprintSlugRoute
   FixesIndexRoute: typeof FixesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
@@ -1135,6 +1175,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/activity': {
+      id: '/api/activity'
+      path: '/api/activity'
+      fullPath: '/api/activity'
+      preLoaderRoute: typeof ApiActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fixes/': {
       id: '/fixes/'
       path: '/fixes'
@@ -1296,6 +1343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnBusinessAuditCostRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/business-data-leak': {
+      id: '/learn/business-data-leak'
+      path: '/learn/business-data-leak'
+      fullPath: '/learn/business-data-leak'
+      preLoaderRoute: typeof LearnBusinessDataLeakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/business-forensics': {
       id: '/learn/business-forensics'
       path: '/learn/business-forensics'
@@ -1408,6 +1462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnUnbilledChangeOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/what-competitors-can-see': {
+      id: '/learn/what-competitors-can-see'
+      path: '/learn/what-competitors-can-see'
+      fullPath: '/learn/what-competitors-can-see'
+      preLoaderRoute: typeof LearnWhatCompetitorsCanSeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mindprint/$slug': {
       id: '/mindprint/$slug'
       path: '/mindprint/$slug'
@@ -1454,6 +1515,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhoIsJosephToneyRoute: WhoIsJosephToneyRoute,
   WorkRoute: WorkRoute,
   AdminSeoRoute: AdminSeoRoute,
+  ApiActivityRoute: ApiActivityRoute,
   FixesBidClockRoute: FixesBidClockRoute,
   FixesCallCatcherRoute: FixesCallCatcherRoute,
   FixesChangeOrderCatcherRoute: FixesChangeOrderCatcherRoute,
@@ -1474,6 +1536,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesRoofingRoute: IndustriesRoofingRoute,
   LearnBidResponseTimeRoute: LearnBidResponseTimeRoute,
   LearnBusinessAuditCostRoute: LearnBusinessAuditCostRoute,
+  LearnBusinessDataLeakRoute: LearnBusinessDataLeakRoute,
   LearnBusinessForensicsRoute: LearnBusinessForensicsRoute,
   LearnBusinessForensicsVsConsultingRoute:
     LearnBusinessForensicsVsConsultingRoute,
@@ -1492,6 +1555,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnSubscriptionTaxRoute: LearnSubscriptionTaxRoute,
   LearnSystemDisconnectRoute: LearnSystemDisconnectRoute,
   LearnUnbilledChangeOrdersRoute: LearnUnbilledChangeOrdersRoute,
+  LearnWhatCompetitorsCanSeeRoute: LearnWhatCompetitorsCanSeeRoute,
   MindprintSlugRoute: MindprintSlugRoute,
   FixesIndexRoute: FixesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
@@ -1501,3 +1565,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

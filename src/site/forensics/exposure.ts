@@ -3,6 +3,29 @@
 // These are model estimates, not confirmed losses. Keep the word "estimated" beside them.
 export const scanned = { companies: 854, average: "$676,000", middle: "$302,000", leaks: 11 } as const;
 
+// Source: forensic_scans, created_at to completed_at, every completed scan, read 2026-12-25.
+// 1,937 completed scans, June to December 2026. 1,884 (97.3%) finished in 120 seconds or less. Monthly medians since July: 51 to 65 seconds.
+// The replay uses the stage times of one completed scan (2026-12-24, 62 seconds). The company is not named.
+export const scanSpeed = { scans: "1,937", share: "97%", seconds: 62 } as const;
+export const scanSteps = [
+  [0, "Web address in", "That is all we need to start."],
+  [4, "Website read", "We read what the public can see."],
+  [16, "Evidence compared", "We look for facts that do not agree."],
+  [58, "Findings written", "14 chapters, from first click to lost lead."],
+  [62, "Golden Report done", "The leaks are ranked. Three have a dollar estimate."],
+] as const;
+const clock = (s: number) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+export const speedSection = `<section id="speed" class="wrap scene exposure speed" aria-labelledby="speed-heading">
+ <div class="tag">The 2-minute scan</div>
+ <h2 id="speed-heading">We find leaks <em>in 2 minutes or less.</em></h2>
+ <p>Give us a web address. No password. No meeting. No access to your systems. If we can find it that fast, so can someone else.</p>
+ <div class="scanbox glass" data-seconds="${scanSpeed.seconds}">
+  <div class="scanclock"><span aria-hidden="true">${clock(scanSpeed.seconds)}</span><p>One real scan, December 24, 2026. The replay runs 8 times faster.</p><button type="button" class="btn outline" hidden>Replay the scan</button></div>
+  <ol>${scanSteps.map(([t, name, text]) => `<li data-at="${t}" class="on"><time>${clock(t)}</time><div><strong>${name}</strong><span>${text}</span></div></li>`).join("")}</ol>
+ </div>
+ <p class="exposure-note">${scanSpeed.share} of ${scanSpeed.scans} completed scans finished in 2 minutes or less, June to December 2026. A scan finds possible leaks in public information. A paid audit proves them with your records.</p>
+</section>`;
+
 // Illustrative examples, not client findings. Keep the "Example" labels until real findings are approved for publication.
 export const exposures = [
   {
@@ -74,5 +97,5 @@ export const exposureSection = `<section id="exposure" class="wrap scene exposur
  <div class="blindspots"><h3>Bad reviews are not the only thing that can hurt you. <em>Where else have you not looked?</em></h3>
  <ul>${blindSpots.map(([place, line]) => `<li><strong>${place}</strong><span>${line}</span></li>`).join("")}</ul></div>
  <p class="only-forensics">If you want a consultant or a marketer, go to the other guy. <em>We only do forensics.</em></p>
- <div class="actions"><a class="btn" href="#audit">Find my data leak</a><a class="guideLink" href="#demo">See a published report</a></div>
+ <div class="actions"><a class="btn" href="#audit">Find my data leak</a><a class="guideLink" href="#demo">See a published report</a><a class="guideLink" href="/learn/business-data-leak">What is a business data leak?</a></div>
 </section>`;

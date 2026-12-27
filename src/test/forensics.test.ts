@@ -59,41 +59,14 @@ describe("Business forensics marketing pages", () => {
     },
   );
 
-  it("publishes the research capture with accurate, separately labelled observations", async () => {
+  it("omits the research section and its links from the public homepage", async () => {
     const home = await page("/");
-    const proof = home.querySelector("#research-proof")!;
-    expect(proof).toBeTruthy();
-    const tables = proof.querySelectorAll("table");
-    expect(tables).toHaveLength(4);
-    expect([...tables[0].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["1,250","1,210","1,200","1,163","1,160","1,158","1,157","1,097"]);
-    expect([...tables[1].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["14,045","6,290","1,983"]);
-    expect([...tables[3].querySelectorAll("tbody td strong")].map(n => n.textContent)).toEqual(["10","5","3","2","2","2"]);
-    expect(tables[2].querySelectorAll("tbody tr")).toHaveLength(6);
-    expect([...tables[2].querySelectorAll("tbody td")].map(n => n.textContent)).toEqual([
-      "76.9%","67.3%","61.5%","59.6%","59.6%","59.6%","59.6%",
-      "88.9%","100.0%","66.7%","77.8%","66.7%","77.8%","66.7%",
-      "100.0%","100.0%","100.0%","100.0%","100.0%","100.0%","100.0%",
-      "88.9%","88.9%","77.8%","55.6%","55.6%","55.6%","55.6%",
-      "100.0%","100.0%","100.0%","100.0%","100.0%","100.0%","100.0%",
-      "100.0%","97.2%","97.2%","97.2%","97.2%","97.2%","97.2%",
-    ]);
-    for (const name of ["persistent-patterns","industry-pattern-heatmap","pattern-spread-evidence"]) {
-      expect(proof.querySelector('img[src="/forensics/' + name + '.webp"]')).toBeTruthy();
-      expect(existsSync("public/forensics/" + name + ".webp")).toBe(true);
-    }
-    expect(tables[0].querySelector("thead")?.textContent).toContain("Reports");
-    expect(tables[1].querySelector("thead")?.textContent).toContain("Evidence grades");
-    expect(tables[3].querySelector("thead")?.textContent).toContain("Companies");
-    expect(proof.textContent).toContain("Industry sample sizes are not shown");
-    expect(proof.textContent).toContain("not client testimonials, verified losses or results from paid audits");
-    expect(proof.textContent).toContain("does not establish the total sample size");
-    expect(proof.querySelector('img[src="/forensics/research-proof-snapshot.webp"]')).toBeTruthy();
-    expect(existsSync("public/forensics/research-proof-snapshot.webp")).toBe(true);
-    expect(home.querySelector('.hero a[href="#research-proof"]')).toBeTruthy();
-    expect(home.querySelector('footer a[href="/#research-proof"]')).toBeTruthy();
-    expect(proof.querySelector('a[href="/margin-leak-audit"]')).toBeTruthy();
+    expect(home.querySelector("#research-proof")).toBeNull();
+    expect(home.querySelector('a[href="#research-proof"], a[href="/#research-proof"]')).toBeNull();
+    expect(home.body.textContent).not.toContain("Different businesses. Recurring problems.");
+    expect(home.body.textContent).not.toContain("Pattern spread");
     const schema = JSON.parse(home.querySelector('script[type="application/ld+json"]')?.textContent || "{}");
-    expect(schema["@graph"]).toContainEqual(expect.objectContaining({ "@id": origin + "/#research-proof", "@type": "CreativeWork" }));
+    expect(JSON.stringify(schema)).not.toContain("#research-proof");
   });
 
   it("connects every guide to the appropriate calculator and glossary", async () => {
@@ -177,7 +150,7 @@ describe("Business forensics marketing pages", () => {
   it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
-    const sequence = ["speed","exposure","ai-leaks","system","audit","money-leak-check","research-proof","process","founder","investigation","demo","reports","leadership","contact"];
+    const sequence = ["speed","exposure","ai-leaks","system","audit","money-leak-check","process","founder","investigation","demo","reports","leadership","contact"];
     expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
     expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
     expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();
@@ -326,8 +299,8 @@ describe("SEO and answer-engine signals", () => {
     const { faq, leaders } = await import("@/site/forensics/content");
     expect(llmsTxt.startsWith("# Aetheris Technology")).toBe(true);
     expect(llmsTxt).toContain("https://businessforensics.tech/llms-full.txt");
-    expect(llmsTxt).toContain("[Research evidence](https://businessforensics.tech/#research-proof)");
-    expect(llmsTxt).toContain("not unique companies, client results or verified losses");
+    expect(llmsTxt).not.toContain("#research-proof");
+    expect(llmsFullTxt).not.toContain("#research-proof");
     for (const [q] of faq) expect(llmsFullTxt).toContain(q);
     for (const l of leaders) expect(llmsFullTxt).toContain(l.name);
     expect(llmsFullTxt).toContain("AI Setup Audit");

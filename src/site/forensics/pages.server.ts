@@ -304,7 +304,7 @@ const graph = [
     dateModified: siteUpdated,
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".hero h1", "#speed h2", "#questions summary", "#questions details p"],
+      cssSelector: [".hero h1", "#speed h2", "#questions .answers summary", "#questions .answers details p"],
     },
     hasPart: [
       { "@id": root + "#questions" },
@@ -549,14 +549,15 @@ ${guestSection()}
 ${bookSection()}
 ${leadershipSection}
 <section class="wrap resources buyer-tools" id="tools">
- <details><summary>Tools for your team</summary>
- <div><a class="guideLink" href="/owner-score">Free Owner Score</a><a class="guideLink" href="/work" id="work">Browse our work</a><a class="guideLink" href="/calculator">Loss calculator</a><a class="guideLink" href="/security">Data security</a><a class="guideLink" href="/learn">Guides and glossary</a></div></details>
+ <h2>Tools for your team</h2>
+ <div><a class="guideLink" href="/owner-score">Free Owner Score</a><a class="guideLink" href="/work" id="work">Browse our work</a><a class="guideLink" href="/calculator">Loss calculator</a><a class="guideLink" href="/security">Data security</a><a class="guideLink" href="/learn">Guides and glossary</a></div>
 </section>
-<section id="questions" class="wrap split scene">
- <div class="faqside"><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>
+<section id="questions" class="wrap scene">
+ <details class="faq-panel"><summary><h2>Before we talk.</h2><small>Frequently asked questions</small></summary>
+ <div class="faq-content split"><div class="faqside">
  <div class="knot" aria-hidden="true"><canvas></canvas></div>
  <div class="faqask glass"><h3>Still have a question?</h3><p>Read the audit scope or send a question. Detailed diagnostics take place during a paid audit.</p><div class="actions">${book()}</div><p class="faqmore"><a href="tel:${phone}">(317) 376-2110</a> · <a href="/learn">Read ${learnTerms.length} more answers</a></p></div></div>
- <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+ <div class="answers reveal">${faq.map(([q, a], i) => `<details name="questions" ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div></details>
 </section>
 ${homeContact}</main><script type="module" src="/forensics/scan.js"></script><script type="module" src="/forensics/live-scan.js"></script><script type="module" src="/forensics/investigation.js"></script><script type="module" src="/forensics/contact.js"></script>${footer}`;
 const documents = new Map<string, string>([["/", homepage]]);

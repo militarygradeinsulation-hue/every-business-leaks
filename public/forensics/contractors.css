@@ -240,13 +240,7 @@
 .leader:first-child img{height:100%;min-height:320px}
 .leader:first-child figcaption{padding:clamp(22px,2.7vw,50px)}
 .leader:first-child p{font-size:16px}
-.buyer-tools{padding-block:12px}
-.buyer-tools details{padding:0;margin:0;border-radius:12px}
-.buyer-tools summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;font-size:1rem;line-height:1.4}
-.buyer-tools summary:after{float:none;margin:0;font-size:20px;line-height:1}
-.buyer-tools summary:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:12px}
-.buyer-tools details>div{padding:0 18px 14px;gap:10px 24px}
-.buyer-tools .guideLink{margin-top:0;font-size:.9rem}
+.buyer-tools{padding-bottom:26px}
 .more-services>details{margin-bottom:14px;font-size:18px}
 .more-services>details[open]{transform:none}
 .more-services>details>section{width:94%;padding-block:40px}
@@ -254,7 +248,16 @@
 #quick-fixes .opening a,#quick-fixes .fixfine a{color:var(--amber)}
 #quick-fixes .fixfoot .link{margin:0;font-size:14px;white-space:nowrap}
 #quick-fixes .fixrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
-#questions{padding-block:65px 23px}
+#questions{padding-block:12px 23px}
+#questions .faq-panel{padding:0;margin:0;border-radius:12px}
+#questions .faq-panel>summary{display:flex;align-items:center;gap:12px;padding:12px 18px;line-height:1.4}
+#questions .faq-panel>summary h2{font-size:1.15rem;line-height:1.4;letter-spacing:-.02em;margin:0}
+#questions .faq-panel>summary small{font-size:.85rem;color:#d8b9a7;font-weight:400}
+#questions .faq-panel>summary:after{float:none;margin:0 0 0 auto;font-size:20px;line-height:1}
+#questions .faq-panel>summary:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:12px}
+#questions .faq-content{padding:18px;gap:5%;margin:0}
+#questions .faq-panel[open]{--lift:0}
+@media(max-width:520px){#questions .faq-panel>summary{gap:8px;flex-wrap:wrap}#questions .faq-content{padding:12px;gap:18px}}
 #questions .answers summary{font-size:16px;padding-block:17px}
 .contact-grid{text-align:left;width:86%;align-items:center;margin-top:12px}
 .contact-grid .tag,.contact-grid .actions{justify-content:start}

@@ -73,9 +73,12 @@ describe("Business forensics marketing pages", () => {
     const home = await page("/");
     expect(home.querySelector('a[href="/learn"]')).toBeTruthy();
     expect(home.querySelector('#tools a[href="/calculator"]')).toBeTruthy();
-    expect(home.querySelector("#tools details[open]")).toBeNull();
-    expect(home.querySelector("#tools summary")?.textContent).toBe("Tools for your team");
-    expect(home.querySelectorAll("#tools details a")).toHaveLength(5);
+    expect(home.querySelector("#tools details")).toBeNull();
+    expect(home.querySelector("#tools h2")?.textContent).toBe("Tools for your team");
+    expect(home.querySelectorAll("#tools a")).toHaveLength(5);
+    expect(home.querySelector("#questions > details[open]")).toBeNull();
+    expect(home.querySelector("#questions > details > summary h2")?.textContent).toBe("Before we talk.");
+    expect(home.querySelectorAll("#questions .answers details").length).toBeGreaterThan(0);
     const calc = await page("/calculator");
     for (const [i, guide] of guides.entries()) {
       const path = "/" + guide.slug;

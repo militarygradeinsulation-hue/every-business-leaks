@@ -7,7 +7,6 @@ import {
   followOns,
   auditPrice,
   auditDuration,
-  moneyLeak,
   resourcePack,
   auditTerms,
   auditPageFaq,
@@ -96,18 +95,6 @@ export const auditSection = section(
   "Prove the leak. <em>Then stop it.</em>",
   p("The scan shows what can leak. The audit shows what does. We do not write code or change your live systems during an audit.") +
     auditCards,
-);
-export const moneySection = section(
-  "money-leak-check",
-  "Our diagnostic method",
-  "The Money Leak Check",
-  p("Find the first broken point before recommending a downstream change.") +
-    grid(
-      moneyLeak
-        .map(([n, q, d], i) => card("0" + (i + 1) + " · " + n, "<strong>" + q + "</strong>" + p(d)))
-        .join(""),
-    ) +
-    '<div class="glass" style="padding:20px;margin-top:16px"><h3>Two checks before any recommendation</h3><p>Does this problem need AI, or will a simpler process solve it? How will this change make or save money? If we cannot state the return in one plain sentence, it is not the priority.</p></div>',
 );
 export const processSection = section(
   "process",
@@ -232,7 +219,6 @@ export function auditPageBody(o: Audit) {
           : ""),
     ) +
     (combined ? "" : combinedSection) +
-    (o.id !== "setup" ? moneySection : "") +
     processSection +
     auditFaqSection(o)
   );

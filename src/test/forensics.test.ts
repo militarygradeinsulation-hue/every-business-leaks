@@ -73,6 +73,9 @@ describe("Business forensics marketing pages", () => {
     const home = await page("/");
     expect(home.querySelector('a[href="/learn"]')).toBeTruthy();
     expect(home.querySelector('#tools a[href="/calculator"]')).toBeTruthy();
+    expect(home.querySelector("#tools details[open]")).toBeNull();
+    expect(home.querySelector("#tools summary")?.textContent).toBe("Tools for your team");
+    expect(home.querySelectorAll("#tools details a")).toHaveLength(5);
     const calc = await page("/calculator");
     for (const [i, guide] of guides.entries()) {
       const path = "/" + guide.slug;
@@ -150,7 +153,7 @@ describe("Business forensics marketing pages", () => {
   it("leads with the founder and separates report estimates from practice results", async () => {
     const home = await page("/");
     const order = [...home.querySelectorAll("section[id]")].map(s => s.id);
-    const sequence = ["speed","exposure","ai-leaks","system","audit","money-leak-check","process","founder","investigation","demo","reports","leadership","contact"];
+    const sequence = ["speed","exposure","ai-leaks","system","audit","process","founder","investigation","demo","reports","leadership","contact"];
     expect(order.filter(id=>sequence.includes(id))).toEqual(sequence);
     expect(home.querySelector("#founder h2")?.textContent).toContain("payroll on Friday");
     expect(home.querySelector('#demo a[href="/golden-reports/stay-dry-roofing.pdf"]')).toBeTruthy();
@@ -164,7 +167,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.body.textContent).not.toMatch(/fake them|We are new|New in 2026/);
   });
 
-  it("shows all three paid audit options, the four-node sequence and no training offers", async () => {
+  it("shows all three paid audit options, no training offers", async () => {
     const home = await page("/");
     expect(home.querySelector("#audit")?.textContent).toContain("$1,200");
     expect(home.querySelectorAll("#audit .audit-options > section")).toHaveLength(3);
@@ -180,7 +183,8 @@ describe("Business forensics marketing pages", () => {
     expect(detail.textContent).toContain("Business model and revenue flow");
     expect(detail.querySelector('a[href="/audit-payment?type=combined"]')).toBeTruthy();
     expect((await page("/audit-intake")).querySelector('select[name="auditType"]')?.textContent).toContain("Combined AI Audit");
-    expect(home.querySelector("#money-leak-check")?.textContent).toMatch(/Found[\s\S]*Chosen[\s\S]*Delivered[\s\S]*Back/);
+    expect(home.querySelector("#money-leak-check")).toBeNull();
+    expect(home.body.textContent).not.toContain("Two checks before any recommendation");
     expect(home.querySelector("#training")).toBeNull();
     expect(home.querySelectorAll('nav a[href*="training"], footer a[href*="training"], footer a[href*="advisory"], .hero a[href*="training"], main section:not(#contact) a[href*="training"]')).toHaveLength(0);
     expect(home.querySelector("#business-form select[name=topic]")?.textContent).not.toContain("Training");
@@ -194,6 +198,7 @@ describe("Business forensics marketing pages", () => {
     expect(home.querySelectorAll("#leadership .proofstrip li")).toHaveLength(trust.competence.length);
     for (const [slug,type] of [["margin-leak-audit","business"],["ai-setup-audit","setup"],["combined-ai-audit","combined"]]) {
       const doc = await page("/"+slug);
+      expect(doc.querySelector("#money-leak-check")).toBeNull();
       expect(doc.querySelector('a[href="/audit-payment?type='+type+'"]')).toBeTruthy();
       expect(doc.body.textContent).toContain("90 minutes");
       expect(doc.querySelector('a[href^="https://cal.com/"]')).toBeNull();

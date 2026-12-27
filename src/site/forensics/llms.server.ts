@@ -1,5 +1,5 @@
 import { faq, learnTerms, industries, guides, leaders, siteUpdated, entity } from "./content";
-import { auditOffers, moneyLeak, resourcePack, auditTerms } from "./advisory";
+import { auditOffers, resourcePack, auditTerms } from "./advisory";
 import { inbox } from "./contact";
 const root = "https://businessforensics.tech";
 const intro =
@@ -30,9 +30,6 @@ const offers = [
   ),
   "The Combined AI Audit saves $400 compared with booking the two individual audits separately. Each individual audit is 90 minutes; the combined package includes two full sessions.",
   "Payment before booking. No free individual discovery calls.",
-  "## Money Leak Check",
-  ...moneyLeak.map(([n, q, d]) => "- " + n + ": " + q + " " + d),
-  "Check whether AI is necessary and state expected return in one plain sentence.",
   "## Resource pack",
   ...resourcePack.map((x) => "- " + x),
   "Target delivery within 60 minutes of the final completed audit session, subject to complete intake, consent and review.",

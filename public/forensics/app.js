@@ -101,7 +101,7 @@ function calculator(){
 if($('#inputs'))calculator()
 // Preserve legacy homepage backlinks and bookmarks after the offer changes.
 const legacyHomeHashes=new Map([
- ['#top','home'],['#find','system'],['#leak','money-leak-check'],['#method','money-leak-check'],
+ ['#top','home'],['#find','system'],['#leak','exposure'],['#method','system'],['#money-leak-check','system'],
  ['#fix','audit'],['#quick-fixes','audit'],['#fixes','audit'],['#leak-watch','audit'],['#training','audit'],
  ['#proof','reports'],['#pricing','audit'],['#flagship','audit'],['#founding','audit'],['#services','audit'],
  ['#deliverables','process'],['#experience','leadership'],['#about','leadership'],['#book','contact'],

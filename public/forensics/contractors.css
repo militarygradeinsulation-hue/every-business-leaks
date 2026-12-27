@@ -240,7 +240,13 @@
 .leader:first-child img{height:100%;min-height:320px}
 .leader:first-child figcaption{padding:clamp(22px,2.7vw,50px)}
 .leader:first-child p{font-size:16px}
-.buyer-tools{padding-bottom:26px}
+.buyer-tools{padding-block:12px}
+.buyer-tools details{padding:0;margin:0;border-radius:12px}
+.buyer-tools summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;font-size:1rem;line-height:1.4}
+.buyer-tools summary:after{float:none;margin:0;font-size:20px;line-height:1}
+.buyer-tools summary:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:12px}
+.buyer-tools details>div{padding:0 18px 14px;gap:10px 24px}
+.buyer-tools .guideLink{margin-top:0;font-size:.9rem}
 .more-services>details{margin-bottom:14px;font-size:18px}
 .more-services>details[open]{transform:none}
 .more-services>details>section{width:94%;padding-block:40px}

@@ -259,6 +259,8 @@
 #questions .faq-panel[open]{--lift:0}
 @media(max-width:520px){#questions .faq-panel>summary{gap:8px;flex-wrap:wrap}#questions .faq-content{padding:12px;gap:18px}}
 #questions .answers summary{font-size:16px;padding-block:17px}
+#questions .answers details>summary:after{content:"+"}
+#questions .answers details[open]>summary:after{content:"−"}
 .contact-grid{text-align:left;width:86%;align-items:center;margin-top:12px}
 .contact-grid .tag,.contact-grid .actions{justify-content:start}
 .contact-grid .direct{align-items:flex-start;flex-direction:column;gap:14px}

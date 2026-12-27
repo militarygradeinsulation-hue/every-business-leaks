@@ -549,8 +549,8 @@ ${guestSection()}
 ${bookSection()}
 ${leadershipSection}
 <section class="wrap resources buyer-tools" id="tools">
- <h2>Tools for your team</h2>
- <div><a class="guideLink" href="/owner-score">Free Owner Score</a><a class="guideLink" href="/work" id="work">Browse our work</a><a class="guideLink" href="/calculator">Loss calculator</a><a class="guideLink" href="/security">Data security</a><a class="guideLink" href="/learn">Guides and glossary</a></div>
+ <details><summary>Tools for your team</summary>
+ <div><a class="guideLink" href="/owner-score">Free Owner Score</a><a class="guideLink" href="/work" id="work">Browse our work</a><a class="guideLink" href="/calculator">Loss calculator</a><a class="guideLink" href="/security">Data security</a><a class="guideLink" href="/learn">Guides and glossary</a></div></details>
 </section>
 <section id="questions" class="wrap split scene">
  <div class="faqside"><div class="tag">Frequently asked questions</div><h2>Before we talk.</h2>

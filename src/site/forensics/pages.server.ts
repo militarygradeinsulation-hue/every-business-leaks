@@ -25,7 +25,6 @@ import {
 import {
   systemSection,
   auditSection,
-  moneySection,
   processSection,
   auditPageBody,
   trainingPageBody,
@@ -542,7 +541,6 @@ ${exposureSection}
 ${aiSection}
 ${systemSection}
 ${auditSection}
-${moneySection}
 ${processSection}
 ${founderSection}
 ${investigation}

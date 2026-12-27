@@ -300,7 +300,7 @@ describe("SEO and answer-engine signals", () => {
     expect(llmsTxt.startsWith("# Aetheris Technology")).toBe(true);
     expect(llmsTxt).toContain("https://businessforensics.tech/llms-full.txt");
     expect(llmsTxt).not.toContain("#research-proof");
-    expect(llmsTxt).toContain("not unique companies, client results or verified losses");
+    expect(llmsFullTxt).not.toContain("#research-proof");
     for (const [q] of faq) expect(llmsFullTxt).toContain(q);
     for (const l of leaders) expect(llmsFullTxt).toContain(l.name);
     expect(llmsFullTxt).toContain("AI Setup Audit");

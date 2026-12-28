@@ -128,6 +128,22 @@ describe("Business forensics marketing pages", () => {
     expect([...home.querySelectorAll(".sheet-values b")].map(n => n.textContent)).toEqual(["$750","$1,940","$32,000","10 h"]);
   });
 
+  it("shows report examples with source links and separates estimates from verified results", async () => {
+    for (const route of ["/", "/sample-audit"]) {
+      const doc = await page(route);
+      const sheets = doc.querySelectorAll(".report-sheet");
+      expect(sheets).toHaveLength(3);
+      for (const sheet of sheets) {
+        expect(sheet.querySelectorAll("li")).toHaveLength(3);
+        expect(sheet.textContent).toContain("Financial impact unconfirmed");
+        expect(sheet.textContent).toContain("not proof of actual loss");
+        expect(sheet.querySelector('a[href^="/reports/"][href$=".pdf"]')).toBeTruthy();
+      }
+      expect(doc.querySelector("#sample-sheet")?.textContent).not.toMatch(/fictional/i);
+      expect(doc.querySelector("#sample-sheet")?.textContent).toContain("not a client result");
+    }
+  });
+
   it("retires the old offers and retains the owner score", async () => {
     expect(marketingDocument("/fixes").headers.get("Location")).toBe("/margin-leak-audit");
     expect(marketingDocument("/fixes/bid-clock").status).toBe(301);

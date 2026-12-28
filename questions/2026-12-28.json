@@ -1,0 +1,68 @@
+{
+  "status": [
+    "https://www.contractortalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://forums.mikeholt.com/forums/-/index.rss → 403 (0 posts)",
+    "https://www.roofingtalk.com/forums/-/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/general-contractor-discussion-forum.11/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contracting-business-forum.16/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-marketing-sales-forum.12/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/contractor-technology-forum.17/index.rss → 200 (35 posts)",
+    "https://www.contractortalk.com/forums/accounting-software-discussion.108/index.rss → 200 (35 posts)",
+    "https://www.electriciantalk.com/forums/business-marketing-and-sales.15/index.rss → 200 (35 posts)",
+    "https://www.plumbingzone.com/forums/plumbing-business-marketing-sales.4/index.rss → 200 (35 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-calculators-apps.205/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvac-load-calc-software.264/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/refrigeration-load-calc-software.259/index.rss → 200 (0 posts)",
+    "https://www.hvac-talk.com/forums/hvacr-software-online-training.260/index.rss → 200 (0 posts)",
+    "https://www.roofingtalk.com/forums/roofing-business-marketing-sales.4/index.rss → 200 (35 posts)"
+  ],
+  "hits": [
+    {
+      "id": "https://www.contractortalk.com/threads/change-order-pricing-process-that-keeps-residential-remodel-clients-calm.466229/",
+      "source": "www.contractortalk.com",
+      "title": "Change order pricing process that keeps residential remodel clients calm",
+      "url": "https://www.contractortalk.com/threads/change-order-pricing-process-that-keeps-residential-remodel-clients-calm.466229/",
+      "date": "Mon, 28 Dec 2026 11:28:04 +0000",
+      "slug": "unbilled-change-orders",
+      "score": 3,
+      "excerpt": "Sharing a process question for other residential remodelers. Change orders are where trust is won or lost, especially in occupied South Florida condos where building rules, elevator reservations and work hours make every extra day visible to the client. Our approach is to price c",
+      "draft": "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.\n\nA quick way to check it yourself: Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/unbilled-change-orders"
+    },
+    {
+      "id": "https://www.contractortalk.com/threads/framing-pricing-questions.466273/",
+      "source": "www.contractortalk.com",
+      "title": "Framing pricing questions",
+      "url": "https://www.contractortalk.com/threads/framing-pricing-questions.466273/",
+      "date": "Mon, 28 Dec 2026 11:07:02 +0000",
+      "slug": "unbilled-change-orders",
+      "score": 3,
+      "excerpt": "Hello, hoping people can help me out with framing pricing per sq ft. have a daughter that has been diagnosed with some serious medical stuff so I’m going back out in the field and framing for extra work. been framing for 20 years but have not had to price stuff in long time. what",
+      "draft": "An unbilled change order is extra work that a crew completes and the customer approves, but the contractor never invoices.\n\nA quick way to check it yourself: Match each row in your change order log to an invoice line. Count the rows with no match and multiply by the average change order value.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/unbilled-change-orders"
+    },
+    {
+      "id": "https://www.electriciantalk.com/threads/best-critter-guard-for-rooftop-solar-panels-squirrels-are-nesting-underneath-mine.308171/",
+      "source": "www.electriciantalk.com",
+      "title": "Best Critter Guard for Rooftop Solar Panels? Squirrels Are Nesting Underneath Mine",
+      "url": "https://www.electriciantalk.com/threads/best-critter-guard-for-rooftop-solar-panels-squirrels-are-nesting-underneath-mine.308171/",
+      "date": "Mon, 28 Dec 2026 06:29:41 +0000",
+      "slug": "hire-or-automate",
+      "score": 3,
+      "excerpt": "Hi everyone, I installed rooftop solar panels about eight months ago, and I recently noticed squirrels nesting underneath them. I’ve heard scratching at night, and I’m worried they’ll chew through the wiring. I’m considering a critter guard, but I’m overwhelmed by the options: ga",
+      "draft": "First identify the tasks that cause the workload. Automate repeatable steps with clear rules. Hire when the work needs judgment, customer relationships, physical skill or capacity that a system cannot supply.\n\nA quick way to check it yourself: List tasks for two weeks. Record time, frequency, exceptions and error rates. Compare the annual cost of the tasks with the full cost of a system and its maintenance. Keep estimated capacity gains separate from actual cash savings.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/hire-or-automate"
+    },
+    {
+      "id": "https://www.hvac-talk.com/threads/best-critter-guard-for-rooftop-solar-panels-squirrels-are-nesting-underneath-mine.2294023/",
+      "source": "www.hvac-talk.com",
+      "title": "Best Critter Guard for Rooftop Solar Panels? Squirrels Are Nesting Underneath Mine",
+      "url": "https://www.hvac-talk.com/threads/best-critter-guard-for-rooftop-solar-panels-squirrels-are-nesting-underneath-mine.2294023/",
+      "date": "Mon, 28 Dec 2026 06:29:41 +0000",
+      "slug": "hire-or-automate",
+      "score": 3,
+      "excerpt": "Hi everyone, I installed rooftop solar panels about eight months ago, and I recently noticed squirrels nesting underneath them. I’ve heard scratching at night, and I’m worried they’ll chew through the wiring. I’m considering a critter guard, but I’m overwhelmed by the options: ga",
+      "draft": "First identify the tasks that cause the workload. Automate repeatable steps with clear rules. Hire when the work needs judgment, customer relationships, physical skill or capacity that a system cannot supply.\n\nA quick way to check it yourself: List tasks for two weeks. Record time, frequency, exceptions and error rates. Compare the annual cost of the tasks with the full cost of a system and its maintenance. Keep estimated capacity gains separate from actual cash savings.\n\nDisclosure: I run Aetheris, and this is the kind of thing we fix. Longer write-up here if useful: https://businessforensics.tech/learn/hire-or-automate"
+    }
+  ]
+}

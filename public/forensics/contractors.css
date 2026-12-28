@@ -192,17 +192,17 @@
 .sheet-holder,.more-services>details,.guarantee-panel .gtterms{margin-block:0;padding:0;border-radius:17px}
 .sheet-holder{max-width:900px;font-size:16px}
 .sheet-holder[open]{padding:0 0 14px}
-#sample-sheet{background:#fffaf4;max-width:800px;margin:auto;color:#241e1b;padding:clamp(18px,4vw,45px);border-radius:10px}
-#sample-sheet p{color:#423c39;font-size:15px;max-width:none;margin:7px 0;line-height:1.45}
-#sample-sheet h3{font-size:32px}
+:is(#sample-sheet,.report-sheet){background:#fffaf4;max-width:800px;margin:auto;color:#241e1b;padding:clamp(18px,4vw,45px);border-radius:10px}
+:is(#sample-sheet,.report-sheet) p{color:#423c39;font-size:15px;max-width:none;margin:7px 0;line-height:1.45}
+:is(#sample-sheet,.report-sheet) h3{font-size:32px}
 .sheet-label{margin:20px 0 8px;color:#933c10;font:13px monospace}
 .sheet-values{display:grid;grid-template-columns:repeat(4,1fr);padding:16px;gap:12px;background:#211f1e;color:#fff1dd;font-size:13px;margin-top:22px}
 .sheet-values b{display:block;font-size:22px;color:#ffa364;margin-top:5px}
-#sample-sheet h4{font-size:18px;margin:24px 0 12px}
-#sample-sheet ol{padding:0;list-style:none}
-#sample-sheet li{padding-top:10px;border-top:1px solid #30251b44;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
-#sample-sheet li strong{color:#863712}
-#sample-sheet .sheet-brand:last-child{border-top:2px solid #3b291b;border-bottom:0;padding:14px 0 0;margin-top:16px}
+:is(#sample-sheet,.report-sheet) h4{font-size:18px;margin:24px 0 12px}
+:is(#sample-sheet,.report-sheet) ol{padding:0;list-style:none}
+:is(#sample-sheet,.report-sheet) li{padding-top:10px;border-top:1px solid #30251b44;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+:is(#sample-sheet,.report-sheet) li strong{color:#863712}
+:is(#sample-sheet,.report-sheet) .sheet-brand:last-child{border-top:2px solid #3b291b;border-bottom:0;padding:14px 0 0;margin-top:16px}
 /* Offer, disclosures and next step */
 .audit-offer{padding:var(--pad) 0 55px}
 .audit-offer .opening{margin-bottom:24px}
@@ -309,7 +309,7 @@
  .sample-intro .actions .guideLink{font-size:14px}
  .sheet-values{grid-template-columns:1fr 1fr}
  .sheet-brand{font-size:11px;flex-wrap:wrap;gap:8px}
- #sample-sheet h3{font-size:25px}
+ :is(#sample-sheet,.report-sheet) h3{font-size:25px}
  .audit-offer{padding-top:55px}
  .audit-offer .rates summary{font-size:17px}
  .audit-offer .core{max-width:235px}
@@ -463,3 +463,12 @@
 .exposure .replayhead{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.04em;line-height:1.15;margin:56px 0 0}
 .exposure .replayhead+.scanbox{margin-top:22px}
 @media(max-width:700px){.livescan{padding:22px}.scanfields{grid-template-columns:1fr}#scan-result dl{grid-template-columns:1fr;gap:4px}#scan-result dd{margin-bottom:12px}}
+
+.report-examples{padding:clamp(28px,5vw,64px) 0}
+.report-examples>.wrap>p{max-width:68ch;margin:12px 0 24px}
+.report-example{margin:12px auto;border:1px solid #ffffff33;background:#211f1e}
+.report-example summary{cursor:pointer;padding:18px 22px;font-weight:700}
+.report-example[open]{padding:0 0 14px}
+.report-sheet a{color:#863712;text-decoration:underline}
+.report-basis{display:flex;flex-wrap:wrap;gap:12px 22px;background:#211f1e;color:#fff1dd;padding:16px;margin-top:22px;font-size:13px}
+.report-basis strong{color:#ffa364}

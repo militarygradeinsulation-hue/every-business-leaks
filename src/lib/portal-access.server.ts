@@ -49,7 +49,7 @@ async function createSession(env: unknown): Promise<string> {
   return payload + "." + await hmac(payload, env);
 }
 /** The PIN itself and the Supabase service-role key are never in the website bundle. */
-async function pinService(action: "issue" | "verify" | "revoke", tokenHash: string, pin?: string, source?: string): Promise<boolean> {
+async function pinService(action: "issue" | "verify" | "revoke", tokenHash: string, pin?: string, source?: string): Promise<boolean | null> {
   try {
     const r = await fetch(PIN_API, {
       method: "POST",
@@ -57,10 +57,10 @@ async function pinService(action: "issue" | "verify" | "revoke", tokenHash: stri
       body: JSON.stringify({ action, tokenHash, ...(pin === undefined ? {} : { pin }), ...(source === undefined ? {} : { source }) }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) return false;
+    if (!r.ok) return null;
     const result = await r.json() as { ok?: boolean };
-    return result.ok === true;
-  } catch { return false; }
+    return typeof result.ok === "boolean" ? result.ok : null;
+  } catch { return null; }
 }
 function pinCookieValue(request: Request): string | undefined {
   const token = request.headers.get("cookie")?.split(";").map(v => v.trim())
@@ -79,7 +79,7 @@ async function sessionIsValid(request: Request, env: unknown): Promise<boolean> 
   if (!token) return false;
   if (token.startsWith("v3.")) {
     const value = pinCookieValue(request);
-    return value ? pinService("verify", hex(await digest(value))) : false;
+    return value ? (await pinService("verify", hex(await digest(value)))) === true : false;
   }
   // Offline activation mode: the strong credential itself is an HttpOnly bearer
   // cookie. It is verified on every request without a public signing key or DB.
@@ -109,7 +109,7 @@ function headers(): Headers {
   return new Headers({
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "private, no-store, max-age=0",
-    "Referrer-Policy": "no-referrer",
+    "Referrer-Policy": "same-origin",
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
     "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
@@ -156,8 +156,16 @@ function redirect(cookie: string): Response {
   return new Response(null, { status: 303, headers: hs });
 }
 function sameOrigin(request: Request): boolean {
-  try { return new URL(request.headers.get("origin") ?? "").origin === new URL(request.url).origin; }
-  catch { return false; }
+  // Browsers may see the public custom domain while the hosting adapter sees
+  // an internal origin. Do not trust arbitrary forwarded host headers.
+  const site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null") return false;
+  try {
+    if (origin === new URL(request.url).origin) return true;
+    return site === "same-origin" && origin === "https://businessforensics.tech";
+  } catch { return false; }
 }
 function denied(request: Request): boolean {
   const key = request.headers.get("cf-connecting-ip") ?? "unknown";
@@ -201,7 +209,9 @@ export async function handlePortalRequest(request: Request, env: unknown): Promi
     const sessionHash = hex(await digest(session));
     const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? "unknown";
     const source = hex(await digest(ip));
-    if (await pinService("issue", sessionHash, input, source)) {
+    const result = await pinService("issue", sessionHash, input, source);
+    if (result === null) return html(gate("PIN verification is temporarily unavailable. Try again shortly."), 503);
+    if (result) {
       failures.delete(request.headers.get("cf-connecting-ip") ?? "unknown");
       return redirect(sessionCookie("v3." + session, LIFE));
     }

@@ -33,7 +33,7 @@ import {
 } from "./advisory-html";
 import { demo, entity } from "./content";
 import { aiSection, exposureSection, speedSection } from "./exposure";
-import { investigation, sampleSheet, caseIntro } from "./investigation";
+import { investigation, sampleSheet, reportSheets, caseIntro } from "./investigation";
 import { subjects, fit } from "./inquiry";
 import header from "./hero.html?raw";
 import { guestMailto, inbox as email } from "./contact";
@@ -425,13 +425,13 @@ const sampleSection = `<section class="band scene" id="reports">
     <div class="tag">Sample audit · One page</div>
     <h2>Start with the <em>signed ticket.</em></h2>
     <p>Six hours at $125 per hour. The customer approved $750 of work that never reached the invoice. That is the first item to check with billing.</p>
-    <p>See the math, who can fix each problem and what to check over the next 90 days. All six findings use fictional records. This illustrates evidence analysis, not the entire current resource pack.</p>
+    <p>See the math, who can fix each problem and what to check over the next 90 days. The practice records illustrate the analysis; they are not a client result.</p>
     <div class="actions">
      <a class="btn" href="/sample-audit">${icon("file")}Read sample audit</a>
      <a class="guideLink" href="#sample-sheet" data-read>Read online</a><a class="guideLink" href="/sample-audit">Open full sample page</a>
     </div>
    </div>
-   <a class="sample-preview" href="/sample-audit" aria-label="Open fictional sample audit">
+   <a class="sample-preview" href="/sample-audit" aria-label="Open sample audit">
     <div class="paper-back"></div>
     <div class="sample-page">
      <div class="sample-stamp">AETHERIS <span>01 / 01</span></div>
@@ -445,6 +445,7 @@ const sampleSection = `<section class="band scene" id="reports">
    </a>
  </div>
  <details class="wrap sheet-holder" id="reader"><summary>Read the full sample audit</summary>${sampleSheet}</details>
+ ${reportSheets}
 </section>`;
 
 const methodSection = `<section id="method" class="wrap split scene">
@@ -1216,7 +1217,7 @@ simplePage(
 const sampleUrl = root + "sample-audit";
 const sampleTitle = "Sample Business Audit: Ridgeway Mechanical | Aetheris";
 const sampleDescription =
-  "Read a fictional contractor audit with six findings, evidence, calculations and a 90 day plan. Separate verified example costs from potential sales.";
+  "Read a sample contractor audit with six findings, calculations and a 90 day plan, plus examples from archived Golden Reports.";
 documents.set(
   "/sample-audit",
   head(
@@ -1240,7 +1241,7 @@ documents.set(
   ) +
     baseHeader +
     `
-<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Business Audit</h1><p class="learnanswer">Ridgeway Mechanical is fictional. The records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div><p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`,
+<section class="wrap learn scene"><div class="crumbs"><a href="/">Home</a> / Sample audit</div><h1>Sample Business Audit</h1><p class="learnanswer">Ridgeway Mechanical is a practice example. Its records illustrate our method, not a client outcome.</p><div class="sheet-holder">${sampleSheet}</div>${reportSheets}<p><a href="/margin-leak-audit">See audit scope and price</a> · <a href="/#investigation">Try the investigation</a></p></section>${contact}</main>${footer}`,
 );
 
 // The marketing pages are complete HTML documents. Keep the portal and all

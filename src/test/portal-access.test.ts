@@ -127,4 +127,66 @@ describe("Private portal gate", () => {
     }
   });
 
+  it("accepts a browser POST from the public custom domain behind the hosting proxy", async () => {
+    const mock = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal("fetch", mock);
+    try {
+      const request = new Request("https://internal-host.example/portal", {
+        method: "POST",
+        headers: {
+          origin: "https://businessforensics.tech", "sec-fetch-site": "same-origin",
+          "cf-connecting-ip": "custom-domain-test",
+        },
+        body: new URLSearchParams({ code: "1234" }),
+      });
+      const response = await handlePortalRequest(request, {});
+      expect(response?.status).toBe(303);
+      expect(response?.headers.get("Set-Cookie")).toContain("HttpOnly");
+      expect(mock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("crypto", webcrypto);
+    }
+  });
+
+  it("rejects cross-origin and untrusted proxy requests before checking credentials", async () => {
+    const mock = vi.fn();
+    vi.stubGlobal("fetch", mock);
+    try {
+      for (const [origin, site] of [
+        ["https://evil.example", "same-origin"],
+        ["https://businessforensics.tech", "cross-site"],
+        ["null", "same-origin"],
+        ["https://businessforensics.tech", ""],
+      ]) {
+        const headers = new Headers({ origin: origin!, "x-forwarded-host": "businessforensics.tech" });
+        if (site) headers.set("sec-fetch-site", site);
+        const response = await handlePortalRequest(new Request("https://internal-host.example/portal", {
+          method: "POST", headers, body: new URLSearchParams({ code: "1234" }),
+        }), {});
+        expect(response?.status).toBe(403);
+        expect(response?.headers.get("Set-Cookie")).toBeNull();
+      }
+      expect(mock).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("crypto", webcrypto);
+    }
+  });
+
+  it("stays locked on backend outage without consuming incorrect-PIN attempts", async () => {
+    const mock = vi.fn(async () => new Response(null, { status: 503 }));
+    vi.stubGlobal("fetch", mock);
+    try {
+      for (let i = 0; i < 6; i++) {
+        const response = await handlePortalRequest(submit("1234", "pin-backend-outage"), {});
+        expect(response?.status).toBe(503);
+        expect(response?.headers.get("Set-Cookie")).toBeNull();
+      }
+      expect(mock).toHaveBeenCalledTimes(6);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.stubGlobal("crypto", webcrypto);
+    }
+  });
 });

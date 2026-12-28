@@ -269,16 +269,75 @@ export const investigation = `
 // This is also the print master for the downloadable example. No customer data.
 export const sampleSheet = `<article id="sample-sheet" aria-label="Sample Business Audit">
  <div class="sheet-brand">AETHERIS TECHNOLOGY <span>BUSINESS FORENSICS</span></div>
- <div class="sheet-label">Illustrative audit · Fictional records · May</div>
+ <div class="sheet-label">Sample audit · May</div>
  <h3>${caseHeading}</h3>
- <p>Monthly review for a fictional $12 million contractor. These figures illustrate the method. They do not represent a client result or a forecast of savings.</p>
+ <p>Illustrative monthly review of a $12 million contractor. These sample figures show the method; they are not a client result or a forecast of savings.</p>
  <div class="sheet-values">${labels.map((k) => `<div>${measures[k]}<b>${fmt(k, total(k))}</b></div>`).join("")}</div>
- <p class="sheet-counts"><strong>Verified example costs:</strong> unbilled work and avoidable costs already paid. Possible sales and owner time are shown for context only. In the fictional May records, $750 in unbilled work and $1,940 in paid costs ($680 idle licenses, $300 dispatch labor and $960 duplicate entry) total $2,690 for May. This is not an annual total. Use actual records to establish annual losses. Do not count future savings or the same cost twice.</p>
+ <p class="sheet-counts"><strong>Verified example costs:</strong> unbilled work and avoidable costs already paid. Possible sales and owner time are shown for context only. In the sample May records, $750 in unbilled work and $1,940 in paid costs ($680 idle licenses, $300 dispatch labor and $960 duplicate entry) total $2,690 for May. This is not an annual total. Use actual records to establish annual losses. Do not count future savings or the same cost twice.</p>
  <h4>Evidence and first actions</h4>
- <ol>${findings.map((f, i) => `<li><b>${number(i + 1)} &nbsp; ${f.title}</b><strong>${f.math} = ${fmt(f.category, f.amount)}</strong><p>${f.summary} ${f.action}</p></li>`).join("")}</ol>
+ <ol>${findings.map((f, i) => `<li><b>${number(i + 1)} &nbsp; ${f.title}</b><strong>${f.math} = ${fmt(f.category, f.amount)}</strong><p>${f.summary.replace('in the fictional example', 'in this example')} ${f.action}</p></li>`).join("")}</ol>
  <h4>90 day plan</h4>
  <p><strong>Days 1 to 30.</strong> Billing checks ticket 2086 and sends the missing charge. Operations reviews licenses and assigns a backup estimator.</p>
  <p><strong>Days 31 to 60.</strong> Dispatch tests one address list. Billing imports ten orders. The owner delegates routine purchases within a written limit.</p>
  <p><strong>Days 61 to 90.</strong> Compare invoices, payments, labor hours and response times with May. Report cash received separately from avoided costs and open bids.</p>
  <div class="sheet-brand">businessforensics.tech <span>Sample audit · 1 of 1</span></div>
 </article>`;
+
+type ReportExample = {
+  company: string; date: string; source: string; scope: string;
+  findings: readonly (readonly [string, string, string])[];
+  plan: readonly [string, string, string];
+};
+const reportExamples: readonly ReportExample[] = [
+  {
+    company: "Stay Dry Roofing", date: "October 29, 2026", source: "/reports/stay-dry-roofing.pdf",
+    scope: "Public website review. The archived report describes crawl results and assumptions; the company’s internal records were not reviewed here.",
+    findings: [
+      ["Search visibility", "Review structured data", "The scan reported no schema on the pages it reviewed. Check the current source and validate applicable markup."],
+      ["Customer proof", "Make proof useful", "The report identified reviews on the site. Place relevant, verifiable proof near the decision point."],
+      ["Contact paths", "Check each route", "The report identified phone, email, form and booking paths, with inconsistent prominence. Test each path and clarify the next step."],
+    ],
+    plan: ["Test contact and booking paths; verify the current pages and assign an owner.", "Clarify the primary action and review search metadata and applicable structured data.", "Compare inquiry and conversion records with the baseline. Investigate changes before attributing results."],
+  },
+  {
+    company: "GPD Group", date: "September 28, 2026", source: "/reports/gpd-group.pdf",
+    scope: "Public website review. The archived scan did not complete its friction audit; its findings need a current review and internal validation.",
+    findings: [
+      ["First-screen message", "Clarify the next step", "The report flagged a soft primary action. Review the offer, intended buyer and contact path."],
+      ["Search information", "Review metadata", "The scan flagged a generic description and incomplete structured data. Check the current pages before making changes."],
+      ["Lead capture", "Test the path", "The scan reported no mid-funnel capture asset in its review. Examine actual inquiry and follow-up records before sizing the opportunity."],
+    ],
+    plan: ["Review the current site and test the primary action on desktop and mobile.", "Update relevant pages and establish a baseline for inquiries and follow-up.", "Compare results with the baseline and use company records to assess impact."],
+  },
+  {
+    company: "Purpose & Glow Career Solutions", date: "November 7, 2026", source: "/reports/purpose-and-glow.pdf",
+    scope: "Public contact-page review. The report captured an error message in page HTML; that alone does not establish that the form failed.",
+    findings: [
+      ["Contact form", "Test a submission", "The archived crawl found an error message in the page HTML. Run an end-to-end test before drawing a conclusion."],
+      ["Service clarity", "Explain the offer", "The report recommended naming the service, intended buyer and expected response near the form."],
+      ["Search information", "Review metadata", "The scan reported a generic description and no schema in the reviewed page. Check the current source and use applicable markup."],
+    ],
+    plan: ["Test the contact form and confirm messages reach the right person.", "Clarify the service and response process; review the current metadata.", "Review inquiry records and compare the results with the baseline."],
+  },
+];
+export const reportSheets = `
+<section class="report-examples" aria-labelledby="report-examples-title">
+ <div class="wrap"><div class="tag">Golden Report examples</div><h2 id="report-examples-title">From report to <em>first action.</em></h2>
+ <p>Three short reviews adapted from archived public reports. They show what to check next, not confirmed client losses or results.</p>
+ ${reportExamples.map((r, i) => `<details class="sheet-holder report-example">
+  <summary>Read the ${r.company} example</summary>
+  <article class="report-sheet" aria-label="${r.company} report example">
+   <div class="sheet-brand">AETHERIS TECHNOLOGY <span>BUSINESS FORENSICS</span></div>
+   <div class="sheet-label">Archived report · ${r.date}</div>
+   <h3>${r.company}</h3><p>${r.scope}</p>
+   <div class="report-basis"><strong>Evidence status</strong><span>Historical scan</span><span>Current state unverified</span><span>Financial impact unconfirmed</span></div>
+   <p class="sheet-counts">These are report observations and review priorities. They are not proof of actual loss, money recovered or completed fixes. Verify the current site and company records first.</p>
+   <h4>Evidence and first actions</h4>
+   <ol>${r.findings.map(([title, action, detail], n) => `<li><b>${number(n + 1)} &nbsp; ${title}</b><strong>${action}</strong><p>${detail}</p></li>`).join("")}</ol>
+   <h4>90 day plan</h4>
+   <p><strong>Days 1 to 30.</strong> ${r.plan[0]}</p><p><strong>Days 31 to 60.</strong> ${r.plan[1]}</p><p><strong>Days 61 to 90.</strong> ${r.plan[2]}</p>
+   <p><a href="${r.source}" target="_blank" rel="noopener">Open the original archived report</a></p>
+   <div class="sheet-brand">businessforensics.tech <span>Report example · ${number(i + 1)}</span></div>
+  </article>
+ </details>`).join("")}</div>
+</section>`;

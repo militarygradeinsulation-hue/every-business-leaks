@@ -13,9 +13,7 @@ let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
-      (m) => (m.default ?? m) as ServerEntry,
-    );
+    serverEntryPromise = import("@tanstack/react-start/server-entry").then((m) => (m.default ?? m) as ServerEntry);
   }
   return serverEntryPromise;
 }
@@ -52,22 +50,44 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      // Enforce the code gate before SSR; never serve the React portal without it.
+      const url = new URL(request.url);
+      // The public Portal option opens the existing Aetheris login. Do not
+      // forward query strings, credentials or form bodies to the other origin.
+      if (url.pathname.replace(/\/$/, "") === "/portal" && ["GET", "HEAD", "POST"].includes(request.method)) {
+        return new Response(null, {
+          status: request.method === "POST" ? 303 : 302,
+          headers: {
+            Location: "https://aetheris.technology/portal",
+            "Cache-Control": "private, no-store",
+            "Referrer-Policy": "no-referrer",
+            "X-Robots-Tag": "noindex, nofollow",
+          },
+        });
+      }
+      // Retain the existing protected legacy logout and reject unsupported methods.
       const portalResponse = await handlePortalRequest(request, env);
       if (portalResponse) return portalResponse;
-      const url = new URL(request.url);
       // Older copies used this site as the host for Mindprint's read-only shares.
       // The Mindprint server still enforces token expiry, revocation and audience.
-      if ((request.method === "GET" || request.method === "HEAD") &&
-          /^\/shared-intel\/[A-Za-z0-9._~-]+\/?$/.test(url.pathname)) {
-        return new Response(null,{status:302,headers:{
-          Location:"https://mindsteal.lovable.app"+url.pathname+url.search,
-          "Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"
-        }});
+      if (
+        (request.method === "GET" || request.method === "HEAD") &&
+        /^\/shared-intel\/[A-Za-z0-9._~-]+\/?$/.test(url.pathname)
+      ) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            Location: "https://mindsteal.lovable.app" + url.pathname + url.search,
+            "Cache-Control": "private, no-store",
+            "Referrer-Policy": "no-referrer",
+          },
+        });
       }
-      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request, env);
-      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive") return new Response(null, {status:301,headers:{Location:"/work"}});
-      if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf") return new Response(null, {status:301,headers:{Location:"/sample-audit"}});
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment")
+        return auditPayment(request, env);
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive")
+        return new Response(null, { status: 301, headers: { Location: "/work" } });
+      if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf")
+        return new Response(null, { status: 301, headers: { Location: "/sample-audit" } });
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

@@ -68,7 +68,8 @@ describe("Every Business Leaks public Mindprint links", () => {
     const portal = readFileSync(resolve(process.cwd(), "src/routes/portal.tsx"), "utf8");
     expect(portal).toContain('href="/"');
     expect(portal).toContain("Back to Business Leaks");
-    expect(portal).toContain("Access code required.");
+    expect(portal).toContain("Continue to Aetheris.");
+    expect(portal).toContain('href="https://aetheris.technology/portal"');
     expect(portal).not.toContain("PORTAL_LINKS");
     expect(portal).not.toContain("Back to portfolio");
   });

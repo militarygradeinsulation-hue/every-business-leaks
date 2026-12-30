@@ -9,6 +9,7 @@ import { PORTAL_LINKS } from "./portalLinks";
 const ACTIVATION_CODE_SHA256 = "60ebbafdab2f150d61bef3a1747e12578876c4f878669916bfc4379fd6ab93de";
 const PIN_API = "https://xcjvcmdehyybyhkwnnhs.supabase.co/functions/v1/bfl-portal-pin";
 const COOKIE = "__Host-aetheris_portal";
+const CSRF_COOKIE = "__Host-aetheris_portal_csrf";
 const LIFE = 8 * 60 * 60;
 const LIMIT = 5;
 const WINDOW = 15 * 60 * 1000;
@@ -133,21 +134,45 @@ button:hover,.action:hover{background:#e14f5c}a:focus-visible,button:focus-visib
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:610px){.grid{grid-template-columns:1fr}}
 </style></head><body><header><a href="/">AETHERIS TECHNOLOGY</a><a href="/">Back to Business Leaks</a></header>${content}</body></html>`;
 }
-function gate(message = "", disabled = false): string {
+function csrfCookieValue(request: Request): string | undefined {
+  const value = request.headers.get("cookie")?.split(";").map(v => v.trim())
+    .find(v => v.startsWith(CSRF_COOKIE + "="))?.slice(CSRF_COOKIE.length + 1);
+  return value && /^[0-9a-f]{64}$/.test(value) ? value : undefined;
+}
+function csrfField(token: string): string {
+  return `<input type="hidden" name="csrf" value="${esc(token)}">`;
+}
+function csrfMatches(request: Request, data: FormData | null): boolean {
+  const cookie = csrfCookieValue(request), supplied = data?.get("csrf");
+  return !!cookie && typeof supplied === "string" && /^[0-9a-f]{64}$/.test(supplied) &&
+    constantEqual(bytes(cookie), bytes(supplied));
+}
+/** A fresh host-only random token binds the HTML form to this browser. The
+ * hosting proxy may strip or rewrite Origin / Sec-Fetch-Site; the token is
+ * an independent CSRF defense and avoids trusting forwarded host headers. */
+function portalHtml(request: Request, render: (csrf: string) => string, status = 200): Response {
+  const existing = csrfCookieValue(request);
+  const csrf = existing ?? hex(crypto.getRandomValues(new Uint8Array(32)));
+  const response = html(render(csrf), status);
+  if (!existing) response.headers.append("Set-Cookie", CSRF_COOKIE + "=" + csrf +
+    "; Path=/; Max-Age=" + LIFE + "; Secure; HttpOnly; SameSite=Strict");
+  return response;
+}
+function gate(message = "", disabled = false, csrf = ""): string {
   return frame("Private Portal", `<main><div class="tag">PRIVATE PORTAL / CODE REQUIRED</div><h1>Private tools.<br><span>One access code.</span></h1>
 <p>Enter your four-digit PIN or longer access code to see the Aetheris portal links.</p><div class="gate">
 ${message ? '<p class="error" role="alert">' + esc(message) + '</p>' : ""}
 ${disabled ? '<p class="error" role="alert">This portal is not configured. Contact the site owner.</p>' :
-'<form method="post" action="/portal"><label for="code">PIN or access code</label><input id="code" type="password" name="code" minlength="4" maxlength="128" autocomplete="off" required autofocus><button type="submit">Unlock Portal</button></form>'}
+'<form method="post" action="/portal">' + csrfField(csrf) + '<label for="code">PIN or access code</label><input id="code" type="password" name="code" minlength="4" maxlength="128" autocomplete="off" required autofocus><button type="submit">Unlock Portal</button></form>'}
 </div></main>`);
 }
-function directory(): string {
+function directory(csrf: string): string {
   const cards = PORTAL_LINKS.map((link, i) => `<article class="card"><div class="tag">${String(i + 1).padStart(2, "0")} / ${link.kind === "quick" ? "QUICK ACCESS" : "ACCOUNT LOGIN"}</div>
 <h2>${esc(link.title)}</h2><p><strong>${esc(link.subtitle)}</strong></p><p>${esc(link.details)}</p>
 <a class="action" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(link.label)} ↗</a></article>`).join("");
   return frame("Portal", `<main><div class="tag">PRIVATE PORTAL / UNLOCKED</div><h1>All your tools.<br><span>One place.</span></h1>
 <p>Your access code unlocks this directory. Each linked service still has its own login and security rules.</p>
-<div class="grid">${cards}</div><p><a class="action" href="/admin/seo">SEO Opportunities ↗</a></p><form class="logout" method="post" action="/portal/logout"><button type="submit">Lock this portal</button></form>
+<div class="grid">${cards}</div><p><a class="action" href="/admin/seo">SEO Opportunities ↗</a></p><form class="logout" method="post" action="/portal/logout">${csrfField(csrf)}<button type="submit">Lock this portal</button></form>
 <p class="small">Session expires after eight hours. Do not share your code.</p></main>`);
 }
 function html(content: string, status = 200): Response { return new Response(content, { status, headers: headers() }); }
@@ -187,21 +212,23 @@ export async function handlePortalRequest(request: Request, env: unknown): Promi
   if (request.method === "HEAD") return new Response(null, { status: ready(env) ? 200 : 503, headers: headers() });
   if (!ready(env)) return html(gate("", true), 503); // Fail closed, never show links without secrets.
   if (request.method === "GET") {
-    if (pathname === "/portal/logout") {
-      await revokePinSession(request);
-      return redirect(sessionCookie("", 0));
-    }
-    return html(await sessionIsValid(request, env) ? directory() : gate());
+    // GET never revokes a session; logout is a protected POST.
+    const unlocked = await sessionIsValid(request, env);
+    return portalHtml(request, csrf => unlocked ? directory(csrf) : gate("", false, csrf));
   }
   if (request.method !== "POST") return html(gate("Unsupported request."), 405);
-  if (!sameOrigin(request)) return html(gate("Request not accepted."), 403);
+  if (Number(request.headers.get("content-length") ?? 0) > 2048)
+    return portalHtml(request, csrf => gate("Code not accepted.", false, csrf), 413);
+  const data = await request.formData().catch(() => null);
+  // Preserve trusted same-origin access, and accept a form-bound token when
+  // the hosting adapter changes request metadata. No token means no fallback.
+  if (!sameOrigin(request) && !csrfMatches(request, data))
+    return portalHtml(request, csrf => gate("Request not accepted. Reload the portal and try again.", false, csrf), 403);
   if (pathname === "/portal/logout") {
     await revokePinSession(request);
     return redirect(sessionCookie("", 0));
   }
-  if (denied(request)) return html(gate("Too many attempts. Try again later."), 429);
-  if (Number(request.headers.get("content-length") ?? 0) > 2048) return html(gate("Code not accepted."), 413);
-  const data = await request.formData().catch(() => null);
+  if (denied(request)) return portalHtml(request, csrf => gate("Too many attempts. Try again later.", false, csrf), 429);
   const supplied = data?.get("code");
   const input = typeof supplied === "string" && supplied.length <= 128 ? supplied : "";
   if (/^[0-9]{4}$/.test(input)) {
@@ -210,20 +237,20 @@ export async function handlePortalRequest(request: Request, env: unknown): Promi
     const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? "unknown";
     const source = hex(await digest(ip));
     const result = await pinService("issue", sessionHash, input, source);
-    if (result === null) return html(gate("PIN verification is temporarily unavailable. Try again shortly."), 503);
+    if (result === null) return portalHtml(request, csrf => gate("PIN verification is temporarily unavailable. Try again shortly.", false, csrf), 503);
     if (result) {
       failures.delete(request.headers.get("cf-connecting-ip") ?? "unknown");
       return redirect(sessionCookie("v3." + session, LIFE));
     }
     recordFailure(request);
-    return html(gate("That code was not accepted. Try again later if attempts are limited."), 401);
+    return portalHtml(request, csrf => gate("That code was not accepted. Try again later if attempts are limited.", false, csrf), 401);
   }
   const matchesConfiguredCode = privateSecretsReady(env) &&
     constantEqual(await digest(input), await digest(envValue(env, "PORTAL_ACCESS_CODE")));
   const matchesOfflineCode = await matchesActivationCode(input);
   if (!matchesConfiguredCode && !matchesOfflineCode) {
     recordFailure(request);
-    return html(gate("That code was not accepted."), 401);
+    return portalHtml(request, csrf => gate("That code was not accepted.", false, csrf), 401);
   }
   failures.delete(request.headers.get("cf-connecting-ip") ?? "unknown");
   const token = matchesConfiguredCode

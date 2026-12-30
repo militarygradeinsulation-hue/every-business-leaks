@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import server from "@/server";
 import rawBody from "@/site/body.html?raw";
 import catalog from "@/site/build-catalog.json";
 import v4Simulator from "@/site/jt-v4-simulator.html?raw";
@@ -26,10 +27,11 @@ describe("Correct Every Business Leaks website branding", () => {
   it("uses the exact existing navigation routes and a red Portal Login button", () => {
     const expected = ["leak", "proof", "deliverables", "pricing", "reports", "about", "podcast"];
     const desktop = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".desktop-nav a"));
-    const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a"))
-      .filter(link => !link.classList.contains("nav-portal-mobile"));
-    expect(desktop.map(link => link.hash.slice(1))).toEqual(expected);
-    expect(mobile.map(link => link.hash.slice(1))).toEqual(expected);
+    const mobile = Array.from(doc.querySelectorAll<HTMLAnchorElement>(".mobile-nav nav a")).filter(
+      (link) => !link.classList.contains("nav-portal-mobile"),
+    );
+    expect(desktop.map((link) => link.hash.slice(1))).toEqual(expected);
+    expect(mobile.map((link) => link.hash.slice(1))).toEqual(expected);
     for (const id of expected) expect(doc.getElementById(id), id).not.toBeNull();
     expect(doc.querySelector<HTMLAnchorElement>(".nav-portal")?.getAttribute("href")).toBe("/portal");
     expect(doc.querySelector<HTMLAnchorElement>(".nav-portal-mobile")?.getAttribute("href")).toBe("/portal");
@@ -40,9 +42,9 @@ describe("Correct Every Business Leaks website branding", () => {
     expect(finalPortalRule).toContain("font-weight:800");
     expect(css).not.toContain("#f26a31");
     const portal = file("src/routes/portal.tsx");
-    expect(portal).toContain('Access code required.');
-    expect(portal).toContain('bg-[#07101d]');
-    expect(portal).toContain('href="/portal"');
+    expect(portal).toContain("Continue to Aetheris.");
+    expect(portal).toContain("bg-[#07101d]");
+    expect(portal).toContain('href="https://aetheris.technology/portal"');
     expect(portal).not.toContain("#e6bd68");
     expect(portal).not.toContain("JOSEPH TONEY");
   });
@@ -74,24 +76,23 @@ describe("Homepage stays focused without Walk In Knowing and public examples", (
 });
 
 describe("Only original Golden Report PDFs can be opened", () => {
-  const pdfPaths = [
-    "stay-dry-roofing.pdf", "joe-degrandis.pdf", "joe-ciuni.pdf", "hamida-architects.pdf",
-  ];
-  const coverPaths = pdfPaths.map(path => path.replace(".pdf", "-cover.jpg"));
+  const pdfPaths = ["stay-dry-roofing.pdf", "joe-degrandis.pdf", "joe-ciuni.pdf", "hamida-architects.pdf"];
+  const coverPaths = pdfPaths.map((path) => path.replace(".pdf", "-cover.jpg"));
 
   it("points at the four original verified PDF files and matching original cover art", () => {
     expect(goldenReports).toHaveLength(4);
-    expect(goldenReports.map(report => report.pages)).toEqual([21, 22, 24, 71]);
-    expect(goldenReports.map(report => new URL(report.href, "https://site.example").pathname)).toEqual(
-      pdfPaths.map(path => "/golden-reports/" + path),
+    expect(goldenReports.map((report) => report.pages)).toEqual([21, 22, 24, 71]);
+    expect(goldenReports.map((report) => new URL(report.href, "https://site.example").pathname)).toEqual(
+      pdfPaths.map((path) => "/golden-reports/" + path),
     );
-    expect(goldenReports.map(report => new URL(report.cover, "https://site.example").pathname)).toEqual(
-      coverPaths.map(path => "/golden-reports/" + path),
+    expect(goldenReports.map((report) => new URL(report.cover, "https://site.example").pathname)).toEqual(
+      coverPaths.map((path) => "/golden-reports/" + path),
     );
-    expect(goldenReports.every(report =>
-      report.href.startsWith("/golden-reports/") &&
-      report.cover.startsWith("/golden-reports/")
-    )).toBe(true);
+    expect(
+      goldenReports.every(
+        (report) => report.href.startsWith("/golden-reports/") && report.cover.startsWith("/golden-reports/"),
+      ),
+    ).toBe(true);
   });
 
   it("makes every PDF cover and text link open the original source document directly", () => {
@@ -109,7 +110,9 @@ describe("Only original Golden Report PDFs can be opened", () => {
         expect(link.hasAttribute("data-pdf")).toBe(false);
       }
       expect(card.querySelector("img")?.getAttribute("src")).toBe(report.cover);
-      expect(card.querySelector<HTMLAnchorElement>(".golden-book-download")?.getAttribute("download")).toBe(`${report.slug}-golden-report.pdf`);
+      expect(card.querySelector<HTMLAnchorElement>(".golden-book-download")?.getAttribute("download")).toBe(
+        `${report.slug}-golden-report.pdf`,
+      );
       expect(card.textContent).toContain("not audited");
       expect(card.textContent).toContain("Original PDF");
     }
@@ -148,9 +151,23 @@ describe("No unrelated site functionality was removed", () => {
   });
 
   it("keeps the original section flow and three working portals", () => {
-    const sections = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "sim", "experience", "about", "book"];
-    const positions = sections.map(id => enhancedBody.indexOf('id="' + id + '"'));
-    expect(positions.every(position => position >= 0)).toBe(true);
+    const sections = [
+      "top",
+      "leak",
+      "find",
+      "fix",
+      "proof",
+      "questions",
+      "deliverables",
+      "pricing",
+      "reports",
+      "sim",
+      "experience",
+      "about",
+      "book",
+    ];
+    const positions = sections.map((id) => enhancedBody.indexOf('id="' + id + '"'));
+    expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(doc.querySelectorAll(".portfolio-roles article")).toHaveLength(3);
   });
@@ -162,8 +179,14 @@ describe("Business Forensics services and pricing", () => {
     expect(section).not.toBeNull();
     expect(section?.querySelector("h2")?.textContent).toContain("Find It.");
     expect(section?.querySelectorAll(".service-choice")).toHaveLength(3);
-    expect([...section!.querySelectorAll(".service-choice")].map(card => card.querySelector("h3")?.textContent)).toEqual(["Find It.", "Fix It.", "Scale It."]);
-    expect([...section!.querySelectorAll(".service-choice-price")].map(item => item.textContent)).toEqual(["$2,500–$7,500", "$10,000–$25,000", "$25,000–$75,000+"]);
+    expect(
+      [...section!.querySelectorAll(".service-choice")].map((card) => card.querySelector("h3")?.textContent),
+    ).toEqual(["Find It.", "Fix It.", "Scale It."]);
+    expect([...section!.querySelectorAll(".service-choice-price")].map((item) => item.textContent)).toEqual([
+      "$2,500–$7,500",
+      "$10,000–$25,000",
+      "$25,000–$75,000+",
+    ]);
     expect(section?.textContent).toContain("Business Forensic Assessment");
     expect(section?.textContent).toContain("Proof-of-Value Pilot");
     expect(section?.textContent).toContain("Full Implementation");
@@ -188,15 +211,32 @@ describe("Business Forensics services and pricing", () => {
 
 describe("CEO-first website flow without removing visual effects", () => {
   it("shows evidence and clear deliverables before service choices", () => {
-    const ids = ["top", "leak", "find", "fix", "proof", "questions", "deliverables", "pricing", "reports", "sim", "experience", "about", "book"];
-    const actual = Array.from(doc.querySelectorAll("main > section[id]"))
-      .map(el => el.id);
+    const ids = [
+      "top",
+      "leak",
+      "find",
+      "fix",
+      "proof",
+      "questions",
+      "deliverables",
+      "pricing",
+      "reports",
+      "sim",
+      "experience",
+      "about",
+      "book",
+    ];
+    const actual = Array.from(doc.querySelectorAll("main > section[id]")).map((el) => el.id);
     expect(actual).toEqual(ids);
     const proof = doc.querySelector<HTMLElement>("#proof");
     expect(proof?.querySelector("h2")?.textContent).toContain("See the evidence.");
     expect(proof?.textContent).toContain("not verified losses");
-    expect(proof?.querySelector<HTMLAnchorElement>(".proof-preview-link")?.getAttribute("href")).toBe("/golden-reports/stay-dry-roofing.pdf");
-    expect(proof?.querySelector<HTMLImageElement>(".proof-preview-report img")?.getAttribute("src")).toBe("/golden-reports/stay-dry-roofing-cover.jpg");
+    expect(proof?.querySelector<HTMLAnchorElement>(".proof-preview-link")?.getAttribute("href")).toBe(
+      "/golden-reports/stay-dry-roofing.pdf",
+    );
+    expect(proof?.querySelector<HTMLImageElement>(".proof-preview-report img")?.getAttribute("src")).toBe(
+      "/golden-reports/stay-dry-roofing-cover.jpg",
+    );
     expect(doc.querySelector<HTMLAnchorElement>("#top .btn-line")?.getAttribute("href")).toBe("#proof");
     expect(doc.querySelector<HTMLAnchorElement>("#top .btn-red")?.textContent).toBe("Show Me My Business");
     expect(doc.querySelector("#top .who")?.textContent).toContain("show you the evidence");
@@ -226,21 +266,31 @@ describe("CEO-first website flow without removing visual effects", () => {
     expect(doc.querySelector("#experience .portfolio-roles")?.querySelectorAll("article")).toHaveLength(3);
     expect(doc.querySelector("#about .facts")).not.toBeNull();
     expect(doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.textContent).toBe("Show Me My Business");
-    expect(doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta")?.href).toBe(doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.href);
+    expect(doc.querySelector<HTMLAnchorElement>("#pricing .service-proof-cta")?.href).toBe(
+      doc.querySelector<HTMLAnchorElement>("#book .btn-red")?.href,
+    );
   });
 });
-
 
 describe("Clear business problems instead of unexplained internal metrics", () => {
   it("shows three familiar problems and keeps the animated count-up elements", () => {
     const leak = doc.querySelector<HTMLElement>("#leak");
     const cards = [...leak!.querySelectorAll<HTMLElement>(".drip")];
     expect(cards).toHaveLength(3);
-    expect(cards.map(card => card.querySelector("strong")?.textContent)).toEqual([
-      "Missed sales.", "Wasted time.", "Lost profit.",
+    expect(cards.map((card) => card.querySelector("strong")?.textContent)).toEqual([
+      "Missed sales.",
+      "Wasted time.",
+      "Lost profit.",
     ]);
-    expect(cards.map(card => card.querySelector("b")?.getAttribute("data-count"))).toEqual(["1", "2", "3"]);
-    expect(cards.every(card => card.textContent?.includes("A customer") || card.textContent?.includes("Your team") || card.textContent?.includes("Delays"))).toBe(true);
+    expect(cards.map((card) => card.querySelector("b")?.getAttribute("data-count"))).toEqual(["1", "2", "3"]);
+    expect(
+      cards.every(
+        (card) =>
+          card.textContent?.includes("A customer") ||
+          card.textContent?.includes("Your team") ||
+          card.textContent?.includes("Delays"),
+      ),
+    ).toBe(true);
     expect(leak?.textContent).not.toContain("957");
     expect(leak?.textContent).not.toContain("157 workflows");
     expect(leak?.textContent).not.toContain("rendering");
@@ -261,7 +311,6 @@ describe("Clear business problems instead of unexplained internal metrics", () =
   });
 });
 
-
 describe("Three simple business questions explain the Aetheris process", () => {
   it("appears after the evidence example and before the deliverables", () => {
     const questions = doc.querySelector<HTMLElement>("main > #questions");
@@ -270,19 +319,23 @@ describe("Three simple business questions explain the Aetheris process", () => {
     expect(questions?.nextElementSibling?.id).toBe("deliverables");
     expect(questions?.querySelectorAll(".business-question-card")).toHaveLength(3);
     expect(questions?.querySelector("#questions-title")?.textContent).toContain("Three questions.");
-    expect(questions?.querySelector<HTMLAnchorElement>(".business-questions-link")?.getAttribute("href")).toBe("#deliverables");
+    expect(questions?.querySelector<HTMLAnchorElement>(".business-questions-link")?.getAttribute("href")).toBe(
+      "#deliverables",
+    );
   });
 
   it("asks clear sales, marketing, and operations questions without implying a leak is already proven", () => {
     const questions = doc.querySelector<HTMLElement>("#questions")!;
     const cards = [...questions.querySelectorAll<HTMLElement>(".business-question-card")];
-    expect(cards.map(card => card.querySelector("h3")?.textContent)).toEqual([
+    expect(cards.map((card) => card.querySelector("h3")?.textContent)).toEqual([
       "How long does it take to turn a lead into a paying customer?",
       "Where do your customers come from?",
       "What systems do you use to manage your business?",
     ]);
-    expect(cards.map(card => card.querySelector(".business-question-topic")?.textContent)).toEqual([
-      "SALES", "MARKETING", "OPERATIONS",
+    expect(cards.map((card) => card.querySelector(".business-question-topic")?.textContent)).toEqual([
+      "SALES",
+      "MARKETING",
+      "OPERATIONS",
     ]);
     expect(questions.textContent).toContain("Your answers tell me where to look.");
     expect(questions.textContent).toContain("first lead to the final payment");
@@ -302,7 +355,6 @@ describe("Three simple business questions explain the Aetheris process", () => {
   });
 });
 
-
 describe("Client deliverables and focused investigation areas", () => {
   it("explains five tangible outputs before showing the service prices", () => {
     const section = doc.querySelector<HTMLElement>("main > #deliverables");
@@ -311,30 +363,36 @@ describe("Client deliverables and focused investigation areas", () => {
     expect(section?.nextElementSibling?.id).toBe("pricing");
     const cards = [...section!.querySelectorAll<HTMLElement>(".client-output")];
     expect(cards).toHaveLength(5);
-    expect(cards.map(el => el.querySelector("h3")?.textContent)).toEqual([
+    expect(cards.map((el) => el.querySelector("h3")?.textContent)).toEqual([
       "Business X-Ray Report",
       "Business Friction Map",
       "Financial Impact Model",
       "Prioritized Fix List",
       "30/60/90-Day Action Plan",
     ]);
-    expect(cards.map(el => el.querySelector(".client-output-format")?.textContent)).toEqual([
-      "PDF REPORT", "PROCESS DIAGRAM", "SPREADSHEET", "ACTION LIST", "ROADMAP",
+    expect(cards.map((el) => el.querySelector(".client-output-format")?.textContent)).toEqual([
+      "PDF REPORT",
+      "PROCESS DIAGRAM",
+      "SPREADSHEET",
+      "ACTION LIST",
+      "ROADMAP",
     ]);
     expect(section?.textContent).toContain("Executive findings review");
     expect(section?.textContent).toContain("60 MINUTES");
-    expect(section?.querySelector<HTMLAnchorElement>(".client-deliverables-cta")?.getAttribute("href")).toBe("#pricing");
+    expect(section?.querySelector<HTMLAnchorElement>(".client-deliverables-cta")?.getAttribute("href")).toBe(
+      "#pricing",
+    );
   });
 
   it("shows sales, marketing, and operations only when a visitor opens them", () => {
     const section = doc.querySelector<HTMLElement>("#deliverables")!;
     const areas = [...section.querySelectorAll<HTMLDetailsElement>(".client-area")];
     expect(areas).toHaveLength(3);
-    expect(areas.every(el => !el.open)).toBe(true);
-    expect(areas.map(el => el.querySelector(".client-area-name")?.textContent?.trim().split("From")[0]?.trim())).toEqual([
-      "Sales", "Marketing", "Operations",
-    ]);
-    expect(areas.every(el => el.querySelectorAll("li").length === 5)).toBe(true);
+    expect(areas.every((el) => !el.open)).toBe(true);
+    expect(
+      areas.map((el) => el.querySelector(".client-area-name")?.textContent?.trim().split("From")[0]?.trim()),
+    ).toEqual(["Sales", "Marketing", "Operations"]);
+    expect(areas.every((el) => el.querySelectorAll("li").length === 5)).toBe(true);
     expect(section.textContent).toContain("one agreed business area");
     expect(section.textContent).toContain("estimates, not guaranteed savings");
   });
@@ -358,16 +416,45 @@ describe("Client deliverables and focused investigation areas", () => {
   });
 });
 
-
 describe("The ExtraOrdinary Podcast", () => {
   it("includes verified video links, lazy thumbnails, and an independent player mount", () => {
     const podcast = doc.querySelector("#podcast");
     expect(podcast?.querySelector("h2")?.textContent).toContain("ExtraOrdinary");
     expect(podcast?.querySelectorAll(".podcast-card")).toHaveLength(6);
     expect(podcast?.querySelector('a[href="https://www.youtube.com/watch?v=O3G-SQztskg"]')).not.toBeNull();
-    expect(podcast?.querySelector('a[href="https://www.youtube.com/@businessforensicarchitect/videos"]')).not.toBeNull();
+    expect(
+      podcast?.querySelector('a[href="https://www.youtube.com/@businessforensicarchitect/videos"]'),
+    ).not.toBeNull();
     expect(podcast?.querySelectorAll('img[loading="lazy"]')).toHaveLength(6);
     expect(podcast?.querySelector("#podcast-player-mount")).not.toBeNull();
     expect(podcast?.querySelector("iframe")).toBeNull();
+  });
+});
+
+describe("Direct Aetheris portal handoff", () => {
+  it("redirects portal bookmarks and stale forms without consulting the local PIN backend", async () => {
+    const backend = vi.fn();
+    vi.stubGlobal("fetch", backend);
+    try {
+      for (const method of ["GET", "HEAD", "POST"]) {
+        for (const path of ["/portal", "/portal/"]) {
+          const response = await server.fetch(
+            new Request("https://businessforensics.tech" + path + "?next=untrusted", {
+              method,
+              ...(method === "POST" ? { body: new URLSearchParams({ code: "test-only" }) } : {}),
+            }),
+            {},
+            {},
+          );
+          expect(response.status).toBe(method === "POST" ? 303 : 302);
+          expect(response.headers.get("Location")).toBe("https://aetheris.technology/portal");
+          expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+          expect(await response.text()).toBe("");
+        }
+      }
+      expect(backend).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

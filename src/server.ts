@@ -52,10 +52,21 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      // Enforce the code gate before SSR; never serve the React portal without it.
+      const url = new URL(request.url);
+      // The public Portal option opens the existing Aetheris login. Do not
+      // forward query strings, credentials or form bodies to the other origin.
+      if (url.pathname.replace(/\/$/, "") === "/portal" &&
+          ["GET", "HEAD", "POST"].includes(request.method)) {
+        return new Response(null, {status: request.method === "POST" ? 303 : 302, headers: {
+          Location: "https://aetheris.technology/portal",
+          "Cache-Control": "private, no-store",
+          "Referrer-Policy": "no-referrer",
+          "X-Robots-Tag": "noindex, nofollow",
+        }});
+      }
+      // Retain the existing protected legacy logout and reject unsupported methods.
       const portalResponse = await handlePortalRequest(request, env);
       if (portalResponse) return portalResponse;
-      const url = new URL(request.url);
       // Older copies used this site as the host for Mindprint's read-only shares.
       // The Mindprint server still enforces token expiry, revocation and audience.
       if ((request.method === "GET" || request.method === "HEAD") &&

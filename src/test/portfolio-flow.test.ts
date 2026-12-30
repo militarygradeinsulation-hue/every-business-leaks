@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import server from "@/server";
 import rawBody from "@/site/body.html?raw";
 import catalog from "@/site/build-catalog.json";
 import v4Simulator from "@/site/jt-v4-simulator.html?raw";
@@ -40,9 +41,9 @@ describe("Correct Every Business Leaks website branding", () => {
     expect(finalPortalRule).toContain("font-weight:800");
     expect(css).not.toContain("#f26a31");
     const portal = file("src/routes/portal.tsx");
-    expect(portal).toContain('Access code required.');
+    expect(portal).toContain('Continue to Aetheris.');
     expect(portal).toContain('bg-[#07101d]');
-    expect(portal).toContain('href="/portal"');
+    expect(portal).toContain('href="https://aetheris.technology/portal"');
     expect(portal).not.toContain("#e6bd68");
     expect(portal).not.toContain("JOSEPH TONEY");
   });
@@ -369,5 +370,30 @@ describe("The ExtraOrdinary Podcast", () => {
     expect(podcast?.querySelectorAll('img[loading="lazy"]')).toHaveLength(6);
     expect(podcast?.querySelector("#podcast-player-mount")).not.toBeNull();
     expect(podcast?.querySelector("iframe")).toBeNull();
+  });
+});
+
+
+describe("Direct Aetheris portal handoff", () => {
+  it("redirects portal bookmarks and stale forms without consulting the local PIN backend", async () => {
+    const backend = vi.fn();
+    vi.stubGlobal("fetch", backend);
+    try {
+      for (const method of ["GET", "HEAD", "POST"]) {
+        for (const path of ["/portal", "/portal/"]) {
+          const response = await server.fetch(new Request("https://businessforensics.tech" + path + "?next=untrusted", {
+            method,
+            ...(method === "POST" ? {body: new URLSearchParams({code: "test-only"})} : {}),
+          }), {}, {});
+          expect(response.status).toBe(method === "POST" ? 303 : 302);
+          expect(response.headers.get("Location")).toBe("https://aetheris.technology/portal");
+          expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+          expect(await response.text()).toBe("");
+        }
+      }
+      expect(backend).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

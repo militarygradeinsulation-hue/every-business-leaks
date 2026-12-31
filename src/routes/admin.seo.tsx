@@ -197,6 +197,7 @@ function SeoWorkspace() {
                 try {
                   await logout();
                   setAdmin(false);
+                  setDesignPin("");
                   setQueries("");
                   setPages("");
                   changed();
@@ -258,10 +259,17 @@ function SeoWorkspace() {
             <section className="mb-8 rounded-lg border border-border p-5">
               <h2 className="text-lg font-semibold">Private site design</h2>
               <p className="mt-2 text-sm text-muted-foreground">Preview the forensic artwork and parallax design in this signed-in browser. Visitors keep the current design. Import the original artwork once in the preview; it is stored locally and never published.</p>
-              <Button className="mt-4" disabled={busy} onClick={async () => {
+              <label htmlFor="design-pin" className="mt-4 block text-sm font-medium">Private design code</label>
+              <Input id="design-pin" type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={designPin} onChange={(e) => setDesignPin(e.target.value.replace(/\D/g, "").slice(0,4))} className="mt-2 max-w-40" />
+              <Button className="mt-4" disabled={busy || designPin.length !== 4} onClick={async () => {
                 setBusy(true);
                 setError("");
-                try { await enableDesign(); window.location.assign("/"); }
+                try {
+                  const result = await enableDesign({ data: { pin: designPin } });
+                  setDesignPin("");
+                  if (result.ok) window.location.assign("/");
+                  else { setError("Design code not accepted."); setBusy(false); }
+                }
                 catch { setError("Private design could not be opened. Please sign in again."); setBusy(false); }
               }}>Open private forensic design</Button>
             </section>

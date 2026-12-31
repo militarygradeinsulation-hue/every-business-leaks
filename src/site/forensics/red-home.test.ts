@@ -33,6 +33,12 @@ describe("public red homepage", () => {
     expect(css).toContain("ae-credential-scroll");
     expect(css).toContain("prefers-reduced-motion");
     expect(css).toContain("animation-play-state:paused");
+    expect(css).toContain("ae-credential-thumb");
+    expect(css).not.toContain(".ae-credential-track.is-reverse");
+    for (const logo of ["cmi-D9gJ0DN0.png","lovable-8d9x9NYf.png","harvard-DXI38Qn5.png"]) {
+      expect(script).toContain(logo);
+      expect(existsSync("public/red-release/assets/"+logo)).toBe(true);
+    }
   });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));

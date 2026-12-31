@@ -1,6 +1,6 @@
 # Aetheris Red homepage release
 
-The public homepage renders the built Aetheris Red design from militarygradeinsulation-hue/Aetheris-Red-Website commit a866a3d1b333e21b82a077eb764598bef6e25678. Build the source with `npm run build -- --base=/red-release/`. Copy only the referenced compiled CSS, JS, imported images, and used public artwork into public/red-release/assets, then update redRelease in src/site/forensics/red-home.server.ts. Keep a GitHub PR and test results for each release.
+The public homepage renders the built Aetheris Red design from militarygradeinsulation-hue/Aetheris-Red-Website commit 06cd8a737722aee099d04302a1e88cdc76f197d1. Build the source with `npm run build -- --base=/red-release/`. Copy only the referenced compiled CSS, JS, imported images, and used public artwork into public/red-release/assets, then update redRelease in src/site/forensics/red-home.server.ts. Keep a GitHub PR and test results for each release.
 
 The original homepage remains available at /?design=classic; existing pricing, checkout, inquiry, actual leak scanner, public reports, guides, podcast and portal routes are untouched. Incoming historical section anchors are redirected to the original page. No duplicate backend or authentication mechanism is introduced. Source applications hosted separately should forward inquiries to the actual existing site's form.
 
@@ -12,4 +12,4 @@ Command access CTA: primary button opens the real inquiry form with Command focu
 
 Real inquiry CTAs: removed the two-minute scan simulation, fake progress/findings, and public Command demo. Scan requests and the six pricing cards open the Red inquiry form with the selected service and existing backend topic; client sign-in and real contact links remain. The classic tool and service routes are preserved for existing links.
 
-December 31 methodology marquee: founder-provided LinkedIn list consolidated to 30 degree, credential, training, recognition and service cards. Two scrolling tracks, pause/resume and reduced-motion support; no credential IDs or issuer endorsement claims.
+December 31 methodology marquee: founder-provided LinkedIn list consolidated to 30 degree, credential, training, recognition and service cards. Compact single left-moving rail in the footer; 28 issuer marks and two custom credential tiles, pause/resume and reduced-motion support; no credential IDs or issuer endorsement claims.

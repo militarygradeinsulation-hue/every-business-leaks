@@ -69,6 +69,20 @@ describe("public red homepage", () => {
     expect(script).not.toContain("No sample accounts or fabricated metrics are displayed.");
     expect(script).toContain("Every system visible on one radar.");
   });
+  it("ships adaptive frame tiers, deferred 3D and original fallback art", () => {
+    const script = readFileSync("public"+redRelease.script,"utf8");
+    const css = readFileSync("public"+redRelease.style,"utf8");
+    expect(script.length).toBeLessThan(500000);
+    expect(script).toContain("MindPrintBrain3D-CZZQrjYE.js");
+    expect(existsSync("public/red-release/assets/MindPrintBrain3D-CZZQrjYE.js")).toBe(true);
+    expect(existsSync("public/red-release/assets/aetheris/mindprint_opening_screen_0.webp")).toBe(true);
+    expect(script).toContain("Load interactive demo");
+    expect(script).toContain("visibilitychange");
+    expect(script).toContain("hardwareConcurrency");
+    expect(script).toContain("saveData");
+    expect(css).toContain('data-quality="lite"');
+    expect(css).toContain("ae-offscreen");
+  });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));
     const page = await res.text();

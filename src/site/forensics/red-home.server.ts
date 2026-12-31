@@ -13,7 +13,25 @@ export async function redHomeDocument(request: Request): Promise<Response> {
   const original = await marketingDocument("/").text();
   const head = original.match(/^[\s\S]*?<\/head>/i)?.[0];
   if (!head) return marketingDocument("/");
-  const meta = head.replace(/<link rel="stylesheet" href="\/forensics\/[^"]+">/g, "");
+  // Use the supplied Red artwork for current share cards rather than the
+  // legacy copper preview. Keep the classic homepage and its SEO unchanged.
+  const previewOrigin = "https://businessforensics.tech";
+  const largeImage = previewOrigin + "/red-release/assets/aetheris-red-social.jpg";
+  const mobileImage = previewOrigin + "/red-release/assets/aetheris-red-mobile.jpg";
+  const redTitle = "Aetheris Technology | See What Your Systems Hide";
+  const redDescription = "Business forensics and system intelligence. Identify data exposure, revenue leakage, and operational risk with evidence-based analysis.";
+  const redAlt = "Aetheris Technology Red website preview in black, white, and crimson";
+  const meta = head
+    .replace(/<link rel="stylesheet" href="\/forensics\/[^"]+">/g, "")
+    .replaceAll("Business Data Leaks Found in 2 Minutes or Less | Aetheris", redTitle)
+    .replaceAll("You have a data leak. We find publicly exposed company data that costs you money and leads, and that competitors can use. Most scans take 2 minutes or less.", redDescription)
+    .replace(/<title>[^<]*<\/title>/, "<title>" + redTitle + "</title>")
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")/g, "$1" + redDescription + "$2")
+    .replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*(")/g, "$1" + redTitle + "$2")
+    .replace(/https:\/\/businessforensics\.tech\/forensics\/business-forensics\.jpg/g, largeImage)
+    .replace(/(<meta (?:property|name)="(?:og:image:alt|twitter:image:alt)" content=")[^"]*(")/g, "$1" + redAlt + "$2")
+    .replace('<link rel="icon" href="/forensics/favicon.png"><link rel="apple-touch-icon" href="/forensics/favicon.png">', '<link rel="icon" href="/red-release/assets/aetheris-red-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/red-release/assets/aetheris-red-icon.png">')
+    .replace('<meta property="og:image:alt" content="' + redAlt + '">', '<meta property="og:image:alt" content="' + redAlt + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image" content="' + mobileImage + '"><meta property="og:image:width" content="640"><meta property="og:image:height" content="1282"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Aetheris Red mobile website preview">');
   const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Oxanium:wght@500;600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">';
   const page = meta.replace("</head>", fonts + '<link rel="stylesheet" href="'+redRelease.style+'"></head>') +
     '<body><div id="root"><main style="padding:2rem;max-width:60rem;margin:auto;color:#f6efe4"><h1>See what your systems hide.</h1><p>Aetheris Technology | Business Forensics &amp; System Intelligence</p><p>We find publicly exposed company data, lead loss, financial risk and broken operational handoffs. Our forensic analysis prioritizes evidence and verifiable findings.</p><p><a href="/margin-leak-audit">Audit and pricing</a> · <a href="/sample-audit">Sample audit</a> · <a href="/portal">Client portal</a> · <a href="/?design=classic#contact">Request a review</a> · <a href="/?design=classic">Traditional view</a></p><p><a href="/calculator">Calculator</a> · <a href="/owner-score">Owner Score</a> · <a href="/leak-ledger">Leak Ledger</a> · <a href="/security">Security</a> · <a href="/work">Our work</a> · <a href="/learn">Learn</a> · <a href="/industries">Industries</a> · <a href="/podcast">Podcast</a></p></main></div><script type="module" src="'+redRelease.script+'"></script><script src="/forensics/activity.js" defer></script></body></html>';

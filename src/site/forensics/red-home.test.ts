@@ -8,6 +8,12 @@ describe("public red homepage", () => {
     expect(res.status).toBe(200);
     const page = await res.text();
     expect(page).toContain(redRelease.script);
+    expect(page).toContain('<meta property="og:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-social.jpg">');
+    expect(page).toContain('<meta property="og:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-mobile.jpg">');
+    expect(page).toContain('<meta name="twitter:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-social.jpg">');
+    expect(page).toContain('<link rel="icon" href="/red-release/assets/aetheris-red-icon.svg"');
+    expect(page).not.toContain("Business Data Leaks Found in 2 Minutes or Less");
+    for(const asset of ["aetheris-red-social.jpg","aetheris-red-mobile.jpg","aetheris-red-icon.svg","aetheris-red-icon.png"]) expect(existsSync("public/red-release/assets/"+asset)).toBe(true);
     expect(page).toContain(redRelease.style);
     expect(page).toContain('rel="canonical" href="https://businessforensics.tech/"');
     expect(page).toContain('href="/portal"');

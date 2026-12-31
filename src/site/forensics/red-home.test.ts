@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { redHomeDocument, redRelease } from "./red-home.server";
+
+describe("public red homepage", () => {
+  it("serves the red release by default with original SEO and working fallback navigation", async () => {
+    const res = await redHomeDocument(new Request("https://businessforensics.tech/"));
+    expect(res.status).toBe(200);
+    const page = await res.text();
+    expect(page).toContain(redRelease.script);
+    expect(page).toContain(redRelease.style);
+    expect(page).toContain('rel="canonical" href="https://businessforensics.tech/"');
+    expect(page).toContain('href="/portal"');
+    expect(page).toContain('href="/?design=classic#speed"');
+    expect(page).not.toContain("CONCEPT / NOT LIVE");
+    expect(page).not.toContain("/forensics/app.js");
+    expect(existsSync("public"+redRelease.script)).toBe(true);
+    expect(existsSync("public"+redRelease.style)).toBe(true);
+  });
+  it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
+    const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));
+    const page = await res.text();
+    expect(page).toContain("/forensics/app.js");
+    expect(page).not.toContain(redRelease.script);
+  });
+});

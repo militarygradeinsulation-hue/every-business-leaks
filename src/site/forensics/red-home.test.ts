@@ -93,6 +93,16 @@ describe("public red homepage", () => {
     expect(css).not.toMatch(/data-episode-quality=(?:"balanced"|balanced)/);
     expect(css).not.toMatch(/data-episode-quality=(?:"lite"|lite)/);
   });
+  it("includes the independent Signal Capture island without replacing the INP-tested bundle", async () => {
+    const res=await redHomeDocument(new Request("https://businessforensics.tech/"));
+    const page=await res.text();
+    expect(page).toContain("/forensics/signal-capture.js");
+    expect(page).toContain("/forensics/signal-capture.css");
+    expect(page).toContain("ae-signal-config");
+    expect(page).toContain(redRelease.script);
+    expect(existsSync("public/forensics/signal-capture.js")).toBe(true);
+    expect(existsSync("public/forensics/signal-capture.css")).toBe(true);
+  });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));
     const page = await res.text();

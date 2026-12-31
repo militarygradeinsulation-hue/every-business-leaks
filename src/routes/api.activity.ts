@@ -1,7 +1,7 @@
 import {createFileRoute} from '@tanstack/react-router';
 import {z} from 'zod';
 import {sendCommandEvent} from '../lib/command-bridge.server';
-const schema=z.object({key:z.string().uuid(),topic:z.enum(['booking','podcast','audit','mindprint','command','email','phone'])}).strict();
+const schema=z.object({key:z.string().uuid(),topic:z.enum(['booking','podcast','audit','mindprint','command','email','phone','signal-golden','signal-mindprint','signal-diagnostic','signal-return'])}).strict();
 const buckets=new Map<string,{n:number;until:number}>();
 function allowed(ip:string){const now=Date.now();if(buckets.size>10000){for(const [k,v] of buckets)if(v.until<now)buckets.delete(k);if(buckets.size>10000)return false;}const b=buckets.get(ip);if(!b||b.until<now){buckets.set(ip,{n:1,until:now+60000});return true;}return ++b.n<=60;}
 export const Route=createFileRoute('/api/activity')({staticData:{sitemap:false},server:{handlers:{POST:async({request})=>{

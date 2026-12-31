@@ -36,3 +36,5 @@ use the editor.
 - Validate separate query/page CSV exports and structured AI output with shared schemas; never infer query-to-page joins or indexing status from independent exports.
 - Use the generated AI Gateway SDK model declarations and server-side Responses calls for SEO recommendations; never expose credentials or call providers from the browser.
 - App email transport prefers the linked Gmail connector (GOOGLE_MAIL_API_KEY) when present; EMAIL_TRANSPORT overrides. Why: the workspace has no verified Lovable sender domain for this project.
+- Take the Stripe environment on the server from the build's own client token (`buildStripeEnv`), never from browser input, and reach Stripe only through `createStripeClient`. Why: a visitor to the live site must not be able to request a test checkout, and the keys are gateway identifiers.
+- Audit purchases keep no local order table: Stripe is the record, the signed webhook at /api/public/payments/webhook alerts the owner, and the session id is the idempotency key. Why: the project has no database.

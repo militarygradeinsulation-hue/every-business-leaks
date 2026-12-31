@@ -80,7 +80,7 @@ export default {
           "Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"
         }});
       }
-      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request, env);
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request);
       if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive") return new Response(null, {status:301,headers:{Location:"/work"}});
       if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf") return new Response(null, {status:301,headers:{Location:"/sample-audit"}});
       const handler = await getServerEntry();

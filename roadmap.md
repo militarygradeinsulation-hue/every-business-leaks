@@ -29,3 +29,14 @@
 - [x] Stop Cal.com preloading on unrelated taps and idle time; load it only for booking interactions.
 - [x] Rebuild the Red homepage with memoized visual sections and stable handlers.
 - [ ] After publishing, collect fresh real-visitor readings and confirm the INP p75 improvement.
+
+# Audit checkout
+
+- [x] Add the three audits to the payment catalog ($1,200, $1,200, $2,000 flat; one-time).
+- [x] Send "Pay and book" to a card checkout, with the invoice request kept as an option.
+- [x] After payment, show the receipt reference, intake form and booking calendar.
+- [x] Email the project's owner once per paid audit (test purchase and one alert verified in the preview).
+- [ ] Buyer confirmation email — waits on an email domain being set up for this project.
+- [ ] Tax at checkout — waits on the business address being saved in the Stripe account.
+- [ ] Real payments — waits on claiming the Stripe account and finishing go-live in the Payments tab.
+- [ ] Calendar link for the 90-minute audit session — using the fifteen-minute link until the owner answers.

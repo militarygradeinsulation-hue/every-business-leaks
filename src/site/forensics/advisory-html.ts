@@ -261,12 +261,12 @@ export const paymentBody = (selected?: Audit) =>
     "Arrange your audit payment",
     "Payment before booking",
     selected
-      ? "Online checkout is not available at this time. Request a secure invoice for your " +
+      ? "Prefer to pay by invoice? Request a secure invoice for your " +
           selected.name +
           " (" +
           selected.price +
           "). We will verify payment, then send private booking and intake instructions."
-      : "Online checkout is not available at this time. Request a secure invoice for your chosen audit. We verify payment before booking.",
+      : "Prefer to pay by invoice? Request a secure invoice for your chosen audit. We verify payment before booking.",
     '<div class="actions">' +
       (selected ? [selected] : auditOffers)
         .map(

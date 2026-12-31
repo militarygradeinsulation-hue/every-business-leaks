@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdSpendToInvoicesRouteImport } from './routes/ad-spend-to-invoices'
 import { Route as AiSetupAuditRouteImport } from './routes/ai-setup-audit'
 import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as AuditConfirmedRouteImport } from './routes/audit-confirmed'
 import { Route as AuditIntakeRouteImport } from './routes/audit-intake'
 import { Route as AuditPaymentRouteImport } from './routes/audit-payment'
 import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CombinedAiAuditRouteImport } from './routes/combined-ai-audit'
 import { Route as DuplicateDataEntryCostRouteImport } from './routes/duplicate-data-entry-cost'
 import { Route as EnterpriseTrainingRouteImport } from './routes/enterprise-training'
@@ -83,6 +85,7 @@ import { Route as LearnSystemDisconnectRouteImport } from './routes/learn.system
 import { Route as LearnUnbilledChangeOrdersRouteImport } from './routes/learn.unbilled-change-orders'
 import { Route as LearnWhatCompetitorsCanSeeRouteImport } from './routes/learn.what-competitors-can-see'
 import { Route as MindprintSlugRouteImport } from './routes/mindprint.$slug'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -105,6 +108,11 @@ const ArchiveRoute = ArchiveRouteImport.update({
   path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditConfirmedRoute = AuditConfirmedRouteImport.update({
+  id: '/audit-confirmed',
+  path: '/audit-confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuditIntakeRoute = AuditIntakeRouteImport.update({
   id: '/audit-intake',
   path: '/audit-intake',
@@ -118,6 +126,11 @@ const AuditPaymentRoute = AuditPaymentRouteImport.update({
 const CalculatorRoute = CalculatorRouteImport.update({
   id: '/calculator',
   path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CombinedAiAuditRoute = CombinedAiAuditRouteImport.update({
@@ -465,6 +478,12 @@ const MindprintSlugRoute = MindprintSlugRouteImport.update({
   path: '/mindprint/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -477,9 +496,11 @@ export interface FileRoutesByFullPath {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/ai-setup-audit': typeof AiSetupAuditRoute
   '/archive': typeof ArchiveRoute
+  '/audit-confirmed': typeof AuditConfirmedRoute
   '/audit-intake': typeof AuditIntakeRoute
   '/audit-payment': typeof AuditPaymentRoute
   '/calculator': typeof CalculatorRoute
+  '/checkout': typeof CheckoutRoute
   '/combined-ai-audit': typeof CombinedAiAuditRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
@@ -547,6 +568,7 @@ export interface FileRoutesByFullPath {
   '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -554,9 +576,11 @@ export interface FileRoutesByTo {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/ai-setup-audit': typeof AiSetupAuditRoute
   '/archive': typeof ArchiveRoute
+  '/audit-confirmed': typeof AuditConfirmedRoute
   '/audit-intake': typeof AuditIntakeRoute
   '/audit-payment': typeof AuditPaymentRoute
   '/calculator': typeof CalculatorRoute
+  '/checkout': typeof CheckoutRoute
   '/combined-ai-audit': typeof CombinedAiAuditRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
@@ -624,6 +648,7 @@ export interface FileRoutesByTo {
   '/fixes': typeof FixesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/learn': typeof LearnIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -632,9 +657,11 @@ export interface FileRoutesById {
   '/ad-spend-to-invoices': typeof AdSpendToInvoicesRoute
   '/ai-setup-audit': typeof AiSetupAuditRoute
   '/archive': typeof ArchiveRoute
+  '/audit-confirmed': typeof AuditConfirmedRoute
   '/audit-intake': typeof AuditIntakeRoute
   '/audit-payment': typeof AuditPaymentRoute
   '/calculator': typeof CalculatorRoute
+  '/checkout': typeof CheckoutRoute
   '/combined-ai-audit': typeof CombinedAiAuditRoute
   '/duplicate-data-entry-cost': typeof DuplicateDataEntryCostRoute
   '/enterprise-training': typeof EnterpriseTrainingRoute
@@ -702,6 +729,7 @@ export interface FileRoutesById {
   '/fixes/': typeof FixesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/learn/': typeof LearnIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -711,9 +739,11 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/ai-setup-audit'
     | '/archive'
+    | '/audit-confirmed'
     | '/audit-intake'
     | '/audit-payment'
     | '/calculator'
+    | '/checkout'
     | '/combined-ai-audit'
     | '/duplicate-data-entry-cost'
     | '/enterprise-training'
@@ -781,6 +811,7 @@ export interface FileRouteTypes {
     | '/fixes/'
     | '/industries/'
     | '/learn/'
+    | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -788,9 +819,11 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/ai-setup-audit'
     | '/archive'
+    | '/audit-confirmed'
     | '/audit-intake'
     | '/audit-payment'
     | '/calculator'
+    | '/checkout'
     | '/combined-ai-audit'
     | '/duplicate-data-entry-cost'
     | '/enterprise-training'
@@ -858,6 +891,7 @@ export interface FileRouteTypes {
     | '/fixes'
     | '/industries'
     | '/learn'
+    | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -865,9 +899,11 @@ export interface FileRouteTypes {
     | '/ad-spend-to-invoices'
     | '/ai-setup-audit'
     | '/archive'
+    | '/audit-confirmed'
     | '/audit-intake'
     | '/audit-payment'
     | '/calculator'
+    | '/checkout'
     | '/combined-ai-audit'
     | '/duplicate-data-entry-cost'
     | '/enterprise-training'
@@ -935,6 +971,7 @@ export interface FileRouteTypes {
     | '/fixes/'
     | '/industries/'
     | '/learn/'
+    | '/api/public/payments/webhook'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -943,9 +980,11 @@ export interface RootRouteChildren {
   AdSpendToInvoicesRoute: typeof AdSpendToInvoicesRoute
   AiSetupAuditRoute: typeof AiSetupAuditRoute
   ArchiveRoute: typeof ArchiveRoute
+  AuditConfirmedRoute: typeof AuditConfirmedRoute
   AuditIntakeRoute: typeof AuditIntakeRoute
   AuditPaymentRoute: typeof AuditPaymentRoute
   CalculatorRoute: typeof CalculatorRoute
+  CheckoutRoute: typeof CheckoutRoute
   CombinedAiAuditRoute: typeof CombinedAiAuditRoute
   DuplicateDataEntryCostRoute: typeof DuplicateDataEntryCostRoute
   EnterpriseTrainingRoute: typeof EnterpriseTrainingRoute
@@ -1013,6 +1052,7 @@ export interface RootRouteChildren {
   FixesIndexRoute: typeof FixesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -1046,6 +1086,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit-confirmed': {
+      id: '/audit-confirmed'
+      path: '/audit-confirmed'
+      fullPath: '/audit-confirmed'
+      preLoaderRoute: typeof AuditConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/audit-intake': {
       id: '/audit-intake'
       path: '/audit-intake'
@@ -1065,6 +1112,13 @@ declare module '@tanstack/react-router' {
       path: '/calculator'
       fullPath: '/calculator'
       preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/combined-ai-audit': {
@@ -1536,6 +1590,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MindprintSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -1551,9 +1612,11 @@ const rootRouteChildren: RootRouteChildren = {
   AdSpendToInvoicesRoute: AdSpendToInvoicesRoute,
   AiSetupAuditRoute: AiSetupAuditRoute,
   ArchiveRoute: ArchiveRoute,
+  AuditConfirmedRoute: AuditConfirmedRoute,
   AuditIntakeRoute: AuditIntakeRoute,
   AuditPaymentRoute: AuditPaymentRoute,
   CalculatorRoute: CalculatorRoute,
+  CheckoutRoute: CheckoutRoute,
   CombinedAiAuditRoute: CombinedAiAuditRoute,
   DuplicateDataEntryCostRoute: DuplicateDataEntryCostRoute,
   EnterpriseTrainingRoute: EnterpriseTrainingRoute,
@@ -1623,6 +1686,7 @@ const rootRouteChildren: RootRouteChildren = {
   FixesIndexRoute: FixesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

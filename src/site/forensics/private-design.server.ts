@@ -37,7 +37,7 @@ export function issueDesignCookie(_request: Request, pin: string) {
     "; Path=/; Max-Age=" + MAX_AGE + "; HttpOnly; Secure; SameSite=Strict";
 }
 export function clearDesignCookie() {
-  return COOKIE + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict";
+  return COOKIE + "=off; Path=/; Max-Age=" + MAX_AGE + "; HttpOnly; Secure; SameSite=Strict";
 }
 export function isPrivateDesign(request: Request) {
   const match = /^(\d{10})\.([a-f0-9]{64})\.([a-f0-9]{64})$/.exec(cookie(request, COOKIE));
@@ -61,10 +61,18 @@ function sameOrigin(request: Request) {
 function redirect(setCookie: string) {
   return new Response(null, { status:303, headers:protectedHeaders({Location:"/","Set-Cookie":setCookie}) });
 }
-export function designExit(request: Request) {
+export async function designExit(request: Request) {
   if (request.method !== "POST") return new Response(null, { status:405, headers:protectedHeaders({Allow:"POST"}) });
-  if (!sameOrigin(request)) return new Response(null, {status:403,headers:protectedHeaders()});
+  const form = await request.formData().catch(()=>null);
+  const supplied=form?.get("csrf"), expected=exitToken(request);
+  if (request.headers.get("sec-fetch-site")==="cross-site" ||
+      (!sameOrigin(request) && !(expected && typeof supplied==="string" && /^[a-f0-9]{64}$/.test(supplied) && equal(supplied,expected))))
+    return new Response(null,{status:403,headers:protectedHeaders()});
   return redirect(clearDesignCookie());
+}
+function exitToken(request: Request) {
+  const mode=cookie(request,COOKIE);
+  return isPrivateDesign(request) ? createHmac("sha256",process.env["SEO_SESSION_SECRET"]!).update("design-exit:"+mode).digest("hex") : "";
 }
 function gate(request: Request, message = "", status = 200) {
   const existing = cookie(request, CSRF);
@@ -163,8 +171,8 @@ const cover = `<section id="ad-private-cover" aria-label="Private forensic desig
 ${links.map(([label, href, x, y, w, h])=>`<a href="${href}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${label}"><span>${label}</span></a>`).join("")}</div>
 <div id="ad-private-links">${links.filter((l)=>["Request review","Golden Report","Aetheris Command","Mindprint","Discovery — free scan","Contact","About"].includes(l[0])).map(([label,href])=>`<a href="${href}">${label}</a>`).join("")}</div>
 </section>`;
-function toolbar(home: boolean) {
-  return `<div class="ad-design-toolbar"><strong>PRIVATE DESIGN</strong><a href="/admin/seo">Administrator</a><form method="post" action="/__design/exit"><button type="submit">Use current design</button></form>${home ? '<label id="ad-import-label" hidden>Original artwork <input id="ad-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Depth <input id="ad-strength" type="range" min="0" max="200" value="125"><output id="ad-value">125%</output></label><button id="ad-auto" type="button" aria-pressed="false">Auto motion</button><span id="ad-status" role="status"></span>' : '<a href="/">View private homepage</a>'}</div>`;
+function toolbar(home: boolean, token: string) {
+  return `<div class="ad-design-toolbar"><strong>PRIVATE DESIGN</strong><a href="/admin/seo">Administrator</a><form method="post" action="/__design/exit"><input type="hidden" name="csrf" value="${token}"><button type="submit">Use current design</button></form>${home ? '<label id="ad-import-label" hidden>Original artwork <input id="ad-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Depth <input id="ad-strength" type="range" min="0" max="200" value="125"><output id="ad-value">125%</output></label><button id="ad-auto" type="button" aria-pressed="false">Auto motion</button><span id="ad-status" role="status"></span>' : '<a href="/">View private homepage</a>'}</div>`;
 }
 export async function designResponse(request: Request, response: Response) {
   if (request.method !== "GET" || response.status !== 200 ||
@@ -183,7 +191,7 @@ export async function designResponse(request: Request, response: Response) {
   const home = path === "/";
   const html = original.replace(/<html(?=[\s>])/, '<html data-private-design="true"')
     .replace("</head>", '<meta name="robots" content="noindex,nofollow"><style>' + styles + '</style></head>')
-    .replace("<body>", "<body>" + toolbar(home))
+    .replace("<body>", "<body>" + toolbar(home,exitToken(request)))
     .replace('<main id="home" tabindex="-1">', '<main id="home" tabindex="-1">' + (home ? cover : ""))
     .replace("</body>", (home ? '<script>' + clientScript + '</script>' : "") + "</body>");
   headers.set("Cache-Control", "private, no-store, max-age=0");

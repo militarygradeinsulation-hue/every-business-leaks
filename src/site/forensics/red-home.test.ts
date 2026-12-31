@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { redHomeDocument, redRelease } from "./red-home.server";
 
@@ -102,6 +102,19 @@ describe("public red homepage", () => {
     expect(page).toContain(redRelease.script);
     expect(existsSync("public/forensics/signal-capture.js")).toBe(true);
     expect(existsSync("public/forensics/signal-capture.css")).toBe(true);
+  });
+  it("checks the exact remote capability without sending any visitor input",async()=>{
+    const fetcher=vi.fn(async(url:string)=>Response.json(url.includes("forensic-scan-all")?{signalGoldenPrivate:1}:url.includes("company-leak-audit")?{signalGolden:1}:{version:1,privateMindCode:true,configured:true}));
+    vi.stubGlobal("fetch",fetcher);
+    try{
+      expect(await (await redHomeDocument(new Request("https://businessforensics.tech/?signal-capability=golden&private=never-forward"))).json()).toEqual({ready:true});
+      expect(await (await redHomeDocument(new Request("https://businessforensics.tech/?signal-capability=mindprint"))).json()).toEqual({ready:true});
+      expect(fetcher).toHaveBeenCalledTimes(3);
+      expect(fetcher.mock.calls.every(([url])=>!url.includes("never-forward"))).toBe(true);
+      fetcher.mockResolvedValue(Response.json({version:0}));
+      expect(await (await redHomeDocument(new Request("https://businessforensics.tech/?signal-capability=golden"))).json()).toEqual({ready:false});
+      expect((await redHomeDocument(new Request("https://businessforensics.tech/?signal-capability=unknown"))).status).toBe(400);
+    }finally{vi.unstubAllGlobals();}
   });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));

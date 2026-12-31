@@ -4,6 +4,7 @@ import { z } from "zod";
 import { analysisInput } from "./seo/data";
 import { passwordMatches, sessionConfig } from "./seo/auth.server";
 import { runAnalysis } from "./seo/analysis.server";
+import { issueDesignCookie } from "@/site/forensics/private-design.server";
 
 async function adminSession() {
   setResponseHeader("Cache-Control", "private, no-store");
@@ -43,6 +44,14 @@ export const seoLogin = createServerFn({ method: "POST" })
     await session.update({ admin: true, credentialHash: await fingerprint(expected) });
     return { ok: true };
   });
+export const enablePrivateDesign = createServerFn({ method: "POST" }).handler(async () => {
+  const request = getRequest();
+  if (request.headers.get("origin") !== new URL(request.url).origin)
+    throw new Error("Invalid request origin.");
+  if (!(await authorized())) throw new Error("Administrator sign-in required.");
+  setResponseHeader("Set-Cookie", issueDesignCookie(request));
+  return { ok: true };
+});
 export const seoLogout = createServerFn({ method: "POST" }).handler(async () => {
   await (await adminSession()).clear();
   return { ok: true };

@@ -45,6 +45,8 @@ describe("private design",()=>{
     expect(html).toContain('id="scan"');expect(html).toContain('id="ad-import-label" hidden');
     expect(r.headers.get("cache-control")).toContain("no-store");
     expect(await (await designResponse(request(signed(),base+"/admin/seo"),response())).text()).toBe(original);
+    const publicView=await designResponse(request(signed(),base+"/?design=public"),response());
+    expect(await publicView.text()).toBe(original);expect(publicView.headers.get("set-cookie")).toContain("=off;");
   });
   it("clears only the design session and rejects cross-origin exit",async()=>{
     expect((await designExit(new Request(base+"/__design/exit",{method:"POST",headers:{origin:"https://evil.example"}}))).status).toBe(403);

@@ -3,7 +3,7 @@ import { marketingDocument } from "./pages.server";
 /** Public red landing release. The original marketing content is retained in
  * /?design=classic; all transactional routes and existing authentication stay unchanged. */
 export const redRelease = {
-  script: "/red-release/assets/index-B1sOUCWk.js",
+  script: "/red-release/assets/index-Cfhaw43w.js",
   style: "/red-release/assets/index-DNmOlI8n.css",
 } as const;
 

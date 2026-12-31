@@ -8,7 +8,28 @@ export const redRelease = {
   style: "/red-release/assets/index-Bvbyd2W_.css",
 } as const;
 
+/** Read-only availability probes; no visitor input, credentials or generation.
+ * Only the explicitly approved native engines are callable. */
+export async function signalCapability(kind: string): Promise<Response> {
+  let ready = false;
+  try {
+    if (kind === "golden") {
+      const base = "https://ihdjpxhcaiaixmqxyqoe.supabase.co/functions/v1/";
+      const [intake, scanner] = await Promise.all([
+        fetch(base+"company-leak-audit?capability=signal-golden",{redirect:"error",signal:AbortSignal.timeout(5000)}),
+        fetch(base+"forensic-scan-all?capability=signal-golden-private",{redirect:"error",signal:AbortSignal.timeout(5000)}),
+      ]);
+      ready=intake.ok&&scanner.ok&&(await intake.json()).signalGolden===1&&(await scanner.json()).signalGoldenPrivate===1;
+    } else if (kind === "mindprint") {
+      const result=await fetch("https://mindsteal.lovable.app/api/public/mindprint?action=signal-config",{redirect:"error",signal:AbortSignal.timeout(5000)});
+      if(result.ok){const value=await result.json();ready=value.version===1&&value.privateMindCode===true&&value.configured===true;}
+    }
+  } catch { /* unavailable, fail closed */ }
+  return Response.json({ready},{status:kind==="golden"||kind==="mindprint"?200:400,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex","Referrer-Policy":"no-referrer"}});
+}
 export async function redHomeDocument(request: Request): Promise<Response> {
+  const capability = new URL(request.url).searchParams.get("signal-capability");
+  if(capability!==null)return signalCapability(capability);
   const design = new URL(request.url).searchParams.get("design");
   if (design === "classic" || design === "public") return marketingDocument("/", true);
   const original = await marketingDocument("/").text();
@@ -34,7 +55,14 @@ export async function redHomeDocument(request: Request): Promise<Response> {
     .replace('<link rel="icon" href="/forensics/favicon.png"><link rel="apple-touch-icon" href="/forensics/favicon.png">', '<link rel="icon" href="/red-release/assets/aetheris-red-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/red-release/assets/aetheris-red-icon.png">')
     .replace('<meta property="og:image:alt" content="' + redAlt + '">', '<meta property="og:image:alt" content="' + redAlt + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image" content="' + mobileImage + '"><meta property="og:image:width" content="640"><meta property="og:image:height" content="1282"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Aetheris Red mobile website preview">');
   const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Oxanium:wght@500;600;700;800&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">';
-  const page = meta.replace("</head>", legacyHomeRedirectScript + fonts + '<link rel="stylesheet" href="'+redRelease.style+'"></head>') +
-    '<body><div id="root"><main style="padding:2rem;max-width:60rem;margin:auto;color:#f6efe4"><h1>See what your systems hide.</h1><p>Aetheris Technology | Business Forensics &amp; System Intelligence</p><p>We find publicly exposed company data, lead loss, financial risk and broken operational handoffs. Our forensic analysis prioritizes evidence and verifiable findings.</p><p><a id="pricing" href="/margin-leak-audit">Audit and pricing</a> · <a id="reports" href="/sample-audit">Sample audit and case files</a> · <a id="command" href="/?design=classic#contact">Request Command access</a> · <a href="/portal">Client portal</a> · <a href="/?design=classic#contact">Request a review</a> · <a href="/?design=classic">Traditional view</a></p><p><a href="/calculator">Calculator</a> · <a href="/owner-score">Owner Score</a> · <a href="/leak-ledger">Leak Ledger</a> · <a href="/security">Security</a> · <a href="/work">Our work</a> · <a href="/learn">Learn</a> · <a href="/industries">Industries</a> · <a href="/podcast">Podcast</a></p></main></div><script type="module" src="'+redRelease.script+'"></script><script src="/forensics/activity.js" defer></script></body></html>';
+  // These are public ad account/tag identifiers, never secret credentials.
+  // Optional marketing is disabled until the visitor consents and an ID is configured.
+  const signalConfig = JSON.stringify({
+    checkHandoffs: true,
+    googleAdsId: /^AW-\d{5,18}$/.test(process.env.SIGNAL_GOOGLE_ADS_ID ?? '') ? process.env.SIGNAL_GOOGLE_ADS_ID : null,
+    linkedinPartnerId: /^\d{4,18}$/.test(process.env.SIGNAL_LINKEDIN_PARTNER_ID ?? '') ? process.env.SIGNAL_LINKEDIN_PARTNER_ID : null,
+  });
+  const page = meta.replace("</head>", legacyHomeRedirectScript + fonts + '<link rel="stylesheet" href="'+redRelease.style+'"><link rel="stylesheet" href="/forensics/signal-capture.css"></head>') +
+    '<body><div id="root"><main style="padding:2rem;max-width:60rem;margin:auto;color:#f6efe4"><h1>See what your systems hide.</h1><p>Aetheris Technology | Business Forensics &amp; System Intelligence</p><p>We find publicly exposed company data, lead loss, financial risk and broken operational handoffs. Our forensic analysis prioritizes evidence and verifiable findings.</p><p><a id="pricing" href="/margin-leak-audit">Audit and pricing</a> · <a id="reports" href="/sample-audit">Sample audit and case files</a> · <a id="command" href="/?design=classic#contact">Request Command access</a> · <a href="/portal">Client portal</a> · <a href="/?design=classic#contact">Request a review</a> · <a href="/?design=classic">Traditional view</a></p><p><a href="/calculator">Calculator</a> · <a href="/owner-score">Owner Score</a> · <a href="/leak-ledger">Leak Ledger</a> · <a href="/security">Security</a> · <a href="/work">Our work</a> · <a href="/learn">Learn</a> · <a href="/industries">Industries</a> · <a href="/podcast">Podcast</a></p><section id="signal-capture"><h2>Unlock your intelligence</h2><a href="https://aetheris.technology/signal-capture/golden">Golden Report appendix</a> · <a href="https://mindsteal.lovable.app/?signal_capture=1#brain-code-registration">Mindprint</a> · <a href="/owner-score">Free diagnostic</a></section></main></div><script type="module" src="'+redRelease.script+'"></script><script src="/forensics/activity.js" defer></script><script id="ae-signal-config" type="application/json">'+signalConfig+'</script><script src="/forensics/signal-capture.js" defer></script></body></html>';
   return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" } });
 }

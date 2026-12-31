@@ -11,7 +11,8 @@ describe("public red homepage", () => {
     expect(page).toContain(redRelease.style);
     expect(page).toContain('rel="canonical" href="https://businessforensics.tech/"');
     expect(page).toContain('href="/portal"');
-    expect(page).toContain('href="/?design=classic#speed"');
+    expect(page).not.toContain('href="/?design=classic#speed"');
+    expect(page).toContain('href="/?design=classic#contact"');
     expect(page).not.toContain("CONCEPT / NOT LIVE");
     expect(page).not.toContain("/forensics/app.js");
     expect(existsSync("public"+redRelease.script)).toBe(true);

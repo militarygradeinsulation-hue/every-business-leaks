@@ -12,4 +12,4 @@
  const inl=document.getElementById('book-cal');
  if(inl){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();inl.replaceChildren();Cal.ns[NS]('inline',{elementOrSelector:'#book-cal',calLink:LINK,config:CFG})}},{rootMargin:'600px'});io.observe(inl);
   const sec=document.getElementById('book');if(sec)new IntersectionObserver(es=>{for(const e of es)fab.classList.toggle('hide',e.isIntersecting)},{threshold:.15}).observe(sec)}
- const warm=()=>{load();removeEventListener('pointerdown',warm)};setTimeout(()=>{('requestIdleCallback' in window?requestIdleCallback:setTimeout)(load)},4000);addEventListener('pointerdown',warm,{once:true})})();
+})();

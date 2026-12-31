@@ -73,8 +73,8 @@ describe("public red homepage", () => {
     const script = readFileSync("public"+redRelease.script,"utf8");
     const css = readFileSync("public"+redRelease.style,"utf8");
     expect(script.length).toBeLessThan(500000);
-    expect(script).toContain("MindPrintBrain3D-B15sly7l.js");
-    expect(existsSync("public/red-release/assets/MindPrintBrain3D-B15sly7l.js")).toBe(true);
+    expect(script).toContain("MindPrintBrain3D-dkhIKCeR.js");
+    expect(existsSync("public/red-release/assets/MindPrintBrain3D-dkhIKCeR.js")).toBe(true);
     expect(existsSync("public/red-release/assets/aetheris/mindprint_opening_screen_0.webp")).toBe(true);
     expect(script).toContain("Load interactive demo");
     expect(script).toContain("visibilitychange");

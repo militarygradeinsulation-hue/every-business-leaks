@@ -22,3 +22,10 @@
 
 - [x] Correct the reported strict type errors without changing existing behavior.
 - [x] Verify affected tests (60 passed), current build checks (build OK), and the homepage, administrator sign-in screen, and retired-page redirect in the preview.
+
+# INP performance
+
+- [x] Measure real visitor INP and identify the homepage and Owner Score as the affected pages.
+- [x] Stop Cal.com preloading on unrelated taps and idle time; load it only for booking interactions.
+- [x] Rebuild the Red homepage with memoized visual sections and stable handlers.
+- [ ] After publishing, collect fresh real-visitor readings and confirm the INP p75 improvement.

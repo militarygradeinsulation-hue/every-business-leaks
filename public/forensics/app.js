@@ -129,7 +129,7 @@ if(home){
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   reader.open=true
  }
- import('./motion.js')
+ if($('.visual canvas'))import('./motion.js')
  const rateItems=all('.rates details')
  const illuminate=()=>{
   const index=rateItems.findIndex(item=>item.open)

@@ -3,7 +3,7 @@
  function load(){if(ready)return;ready=true;
   (function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement('script')).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==='string'){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,['initNamespace',namespace])}else p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
   Cal('init',NS,{origin:'https://cal.com'});
-  Cal.ns[NS]('ui',{theme:'dark',cssVarsPerTheme:{dark:{'cal-brand':'#ff7028'}},hideEventTypeDetails:false,layout:'month_view'})}
+  Cal.ns[NS]('ui',{theme:'dark',cssVarsPerTheme:{dark:{'cal-brand':getComputedStyle(document.documentElement).getPropertyValue('--cal-brand').trim()||'#ff7028'}},hideEventTypeDetails:false,layout:'month_view'})}
  const popup=e=>{e&&e.preventDefault();load();Cal.ns[NS]('modal',{calLink:LINK,config:CFG})};
  for(const el of document.querySelectorAll('[data-book]'))el.addEventListener('click',popup);
  const fab=document.createElement('a');fab.className='bookfab';fab.href='https://cal.com/'+LINK;fab.target='_blank';fab.rel='noopener';

@@ -5,6 +5,7 @@ import { renderErrorPage } from "./lib/error-page";
 import { handlePortalRequest } from "./lib/portal-access.server";
 import { auditPayment } from "./lib/audit-payment.server";
 import { designExit, designResponse } from "./site/forensics/private-design.server";
+import { styleResponse, styleRoute } from "./site/forensics/dissolve.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -55,6 +56,8 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname === "/__design/exit") return designExit(request);
+      const styled = await styleRoute(request);
+      if (styled) return styled;
       // The public Portal option opens the existing Aetheris login. Do not
       // forward query strings, credentials or form bodies to the other origin.
       if (url.pathname.replace(/\/$/, "") === "/portal" &&
@@ -78,12 +81,15 @@ export default {
           "Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"
         }});
       }
-      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return auditPayment(request, env);
+      if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/audit-payment") return await styleResponse(request, auditPayment(request, env));
       if (request.method === "GET" && url.pathname.replace(/\/$/, "") === "/archive") return new Response(null, {status:301,headers:{Location:"/work"}});
       if (request.method === "GET" && url.pathname === "/forensics/sample-audit.pdf") return new Response(null, {status:301,headers:{Location:"/sample-audit"}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await designResponse(request, await normalizeCatastrophicSsrResponse(response));
+      return await styleResponse(
+        request,
+        await designResponse(request, await normalizeCatastrophicSsrResponse(response)),
+      );
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

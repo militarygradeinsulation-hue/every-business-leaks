@@ -4,8 +4,8 @@ import { legacyHomeRedirectScript } from "./legacy-home-anchors";
 /** Public red landing release. The original marketing content is retained in
  * /?design=classic; all transactional routes and existing authentication stay unchanged. */
 export const redRelease = {
-  script: "/red-release/assets/index-YXCRjRA5.js",
-  style: "/red-release/assets/index-HxD_ApbQ.css",
+  script: "/red-release/assets/index-Cc5rNdZh.js",
+  style: "/red-release/assets/index-Bvbyd2W_.css",
 } as const;
 
 export async function redHomeDocument(request: Request): Promise<Response> {

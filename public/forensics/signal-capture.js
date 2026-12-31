@@ -7,7 +7,7 @@
   const EXPERIENCE = 'aetheris.signal.experience.v1';
   const DAY = 86400000;
   const offers = {
-    golden: { title: 'Golden Report appendix', subtitle:'Reveal documented opportunities on your company website.', field:'Company website', placeholder:'yourcompany.com', button:'Unlock my appendix' },
+    golden: { title: 'Golden Report appendix', subtitle:'Scan your company website for a free findings appendix. Unlock the full public-evidence report with one payment when checkout is available.', field:'Company website', placeholder:'yourcompany.com', button:'Scan my website' },
     mindprint: { title: 'Your Mind Code', subtitle:'Create your own private, source-backed professional Mindprint.', field:'Your LinkedIn profile URL', placeholder:'https://www.linkedin.com/in/your-name', button:'Create my Mind Code' },
     diagnostic: { title: 'Free business diagnostic', subtitle:'See where operational bottlenecks could be costing you time.', button:'Open Owner Score' }
   };
@@ -147,8 +147,8 @@
   }
   function quickLink(kind){
     const bar=node('aside','ae-signal-bar');bar.dataset.signalShortcut=kind;
-    bar.append(node('div','ae-signal-copy',kind==='golden'?'Want to see your own company’s findings appendix?':'Ready to create your own private Mind Code?'));
-    const button=node('button','ae-signal-primary',kind==='golden'?'Unlock my Golden Report →':'Create my Mind Code →');button.type='button';
+    bar.append(node('div','ae-signal-copy',kind==='golden'?'Scan once for your free appendix and option to purchase the full report when available.':'Ready to create your own private Mind Code?'));
+    const button=node('button','ae-signal-primary',kind==='golden'?'Scan for my Golden Report →':'Create my Mind Code →');button.type='button';
     button.addEventListener('click',()=>document.getElementById('signal-capture')?.dispatchEvent(new CustomEvent('ae-signal-select',{detail:kind})));
     bar.append(button);return bar;
   }

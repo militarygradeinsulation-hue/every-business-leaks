@@ -165,7 +165,7 @@ describe("Business forensics marketing pages", () => {
       const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)["@graph"] as { "@type": string | string[] }[];
       const types = graph.flatMap((n) => [n["@type"]].flat());
       for (const type of ["DefinedTerm", "Article", "FAQPage", "BreadcrumbList"]) expect(types).toContain(type);
-      expect(doc.querySelector('a[href="/#leadership"]')).toBeTruthy();
+      expect(doc.querySelector('a[href="/?design=classic#leadership"]')).toBeTruthy();
     }
   });
 

@@ -1,0 +1,106 @@
+/* Aetheris Red — matching the public landing page. */
+:root {
+  --o:#ff5b52;
+  --amber:#ff5b52;
+  --fx-copper:#e81911;
+  --fx-copper-hi:#ff5b52;
+  --fx-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --line:rgba(246,239,228,.18);
+  --edge:1px solid var(--line);
+  --red:#c8120d;
+  --red-hover:#e51911;
+  --ink:#f6efe4;
+  --muted:#cfc7ba;
+  --surface:#090808;
+  --display:"Oxanium",system-ui,sans-serif;
+  --brand:"Chakra Petch","Oxanium",system-ui,sans-serif;
+  --tactical:"Share Tech Mono","IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(68px,8vw,120px);
+  scroll-padding-top:80px;
+  color-scheme:dark;
+}
+body.red-resource {background:#060606;color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;}
+body.red-resource::before,body.red-resource::after{display:none}
+.red-resource .halo{background:radial-gradient(ellipse 75% 40% at 74% 5%,#690a0a32,transparent 78%),linear-gradient(#060606,#0b0707);}
+.red-resource h1,.red-resource h2,.red-resource h3,.red-resource h4{font-family:var(--display);color:var(--ink);letter-spacing:-.025em;font-weight:700}
+.red-resource h1{font-size:clamp(2rem,5vw,4.25rem);line-height:1.06}
+.red-resource h2{font-size:clamp(1.55rem,3vw,2.8rem);line-height:1.12}
+.red-resource h3{line-height:1.22}
+.red-resource em{color:#ff5b52;background:none;font-style:normal}
+.red-resource p,.red-resource label{color:var(--muted)}
+.red-resource .tag,.red-resource .crumbs,.red-resource .eyebrow,.red-resource .kicker,.red-resource .stepnum,.red-resource output,.red-resource .scope,.red-resource .price-note,.red-resource summary .tag{font-family:var(--tactical)}
+.red-resource .tag{color:#ff5b52;font-weight:600;letter-spacing:.17em}
+.red-resource .tag::before{background:#e81911}
+.red-resource :focus-visible{outline:2px solid #ff7169;outline-offset:3px}
+.red-resource ::selection{background:#c8120d;color:#fff}
+.red-resource :is(a,button):hover{color:#ff5b52}
+.red-resource header{position:fixed;inset:0 0 auto;max-width:none;width:100%;height:62px;border:0;border-bottom:1px solid rgba(246,239,228,.20);border-radius:0;background:rgba(8,7,7,.97);box-shadow:none;backdrop-filter:blur(14px);z-index:80}
+.red-resource header .bar{height:62px;width:100%;max-width:none;gap:clamp(12px,2.2vw,34px);padding:0 clamp(16px,2.8vw,48px);margin:0;display:flex;align-items:center;justify-content:space-between}
+.red-resource header .logo{display:flex;align-items:center;gap:9px;min-width:max-content;font:700 19px/1.04 var(--display);letter-spacing:.13em;color:var(--ink)}
+.red-resource header .logo small{font:500 9px/1 var(--brand);letter-spacing:.48em;margin-top:5px;color:var(--ink)}
+.red-resource header .logo img{width:34px;height:34px;display:block;object-fit:contain}
+.red-resource header .red-brand-caption{font:600 10px/1.4 var(--tactical);letter-spacing:.18em;color:#cfc7ba;padding-left:18px;border-left:1px solid #f6efe438;white-space:nowrap}
+.red-resource header #nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(13px,1.8vw,30px);font:600 12px/1 var(--brand);letter-spacing:.09em;color:var(--ink);white-space:nowrap}
+.red-resource header #nav a{color:var(--ink);font-size:inherit;letter-spacing:inherit}
+.red-resource header #nav a:hover,.red-resource header #nav a[aria-current]{color:#ff5b52}
+.red-resource header #nav .portal{border:none;padding:0;letter-spacing:0}
+.red-resource header #nav .navCall{display:none}
+.red-resource header .top{height:36px;min-width:max-content;padding:0 15px;font:600 12px/1 var(--brand);text-transform:uppercase;letter-spacing:.10em}
+.red-resource #menu{display:none}
+.red-resource .btn,.red-resource .bookfab,.red-resource button[type=submit]:not(.outline),.red-resource .workfilters button.on{background:#c8120d;color:#fff;border:1px solid #ff5b5266;border-radius:2px;box-shadow:none;transform:none;font-family:var(--brand);font-weight:700;letter-spacing:.03em}
+.red-resource .btn:hover,.red-resource .bookfab:hover,.red-resource button[type=submit]:hover,.red-resource .workfilters button.on:hover{background:#e51911;color:white;border-color:#ff5b52;box-shadow:none;transform:none}
+.red-resource .btn.outline,.red-resource .btn.outline:hover{background:#0b0909;color:var(--ink);border:1px solid #f6efe460}
+.red-resource .btn.outline:hover{background:#280908;border-color:#ff5b52}
+.red-resource .btn::after{background:none}
+.red-resource :is(.glass,.model,.choices a,.reports a,details,.fixcard,.workbar,.workfilters button,.guest-form,.gtyourpart,.hirecompare,.audit-options>section,.learnlist>a,.learncard,.ledgercols>div,.ledgertable,.whoqa>section,.whoterms>div,.scorecard,.guest-card,.gtcard,.case-pane,.fixhow,.faqask,.sample-preview){border-radius:2px;border-color:#f6efe42f;box-shadow:none;background-color:#0c0909}
+.red-resource :is(.glass,.model,.choices a,.reports a,details,.fixcard,.workbar,.guest-form,.audit-options>section,.learnlist>a,.ledgercols>div,.ledgertable,.whoqa>section){background-image:linear-gradient(137deg,#ffffff06,transparent 44%,#4c07072a)}
+.red-resource .tabs button,.red-resource .case-index button,.red-resource .case-answers button,.red-resource .workfilters button{border-radius:2px;font-family:var(--brand);letter-spacing:.03em}
+.red-resource :is(.tabs button[aria-pressed=true],.case-index [aria-pressed=true],.workfilters button.on){color:#fff;border-color:#ff5b52;background:#4d0b09;box-shadow:none}
+.red-resource :is(.guideLink,.link,.crumbs a,main p a,main li a){color:#ff7169}
+.red-resource :is(.guideLink,.link,.crumbs a,main p a,main li a):hover{color:#fff}
+.red-resource :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){color:var(--ink);background:#100d0d;border-color:#f6efe439;border-radius:2px;accent-color:#e81911}
+.red-resource :is(input,textarea,select):focus{border-color:#ff5b52}
+.red-resource input{accent-color:#e81911}
+.red-resource :is(.scene,.learn,.audit-offer,.casework,.resources,.sample-intro,.owner-intro,.end){border-color:#f6efe41e}
+.red-resource .learn{padding-top:100px}
+.red-resource .learn h1{font-size:clamp(2.1rem,4.8vw,3.7rem)}
+.red-resource .learnanswer{border-color:#e81911}
+.red-resource .end{background:linear-gradient(135deg,#170505,#070505 60%,#270606);border-top:1px solid #e8191150}
+.red-resource .connection img,.red-resource .visual img,.red-resource .choices .sculpture,.red-resource .core img,.red-resource .medallion img{filter:grayscale(1) contrast(1.08)}
+.red-resource .visual canvas,.red-resource .voice canvas,.red-resource .connection canvas{filter:hue-rotate(-31deg)}
+.red-resource .medallion{border-color:#e8191170;box-shadow:0 2px 16px #c8120d50}
+.red-resource .bookfab{border-radius:2px}
+.red-resource footer{background:#090808;border-top:1px solid #f6efe42d}
+.red-resource footer .wrap{justify-content:center;align-items:center;gap:14px 24px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#cfc7ba;padding:25px 0}
+.red-resource footer span{width:100%;text-align:center;margin:0 0 4px}
+.red-resource footer .footpartner{max-width:160px;height:auto;vertical-align:middle;margin-left:10px}
+.red-resource footer a:hover{color:#ff5b52;text-decoration:underline}
+.red-resource .red-accent{color:#ff5b52}
+@media(max-width:1450px){.red-resource header .red-brand-caption{display:none}}
+@media(max-width:1000px){
+  .red-resource header #nav{display:none;position:absolute;top:62px;left:0;width:100%;padding:22px 5%;gap:0;align-items:stretch;background:#090808;border-block:1px solid #f6efe42d;box-shadow:0 22px 30px #0008}
+  .red-resource header #nav.show{display:flex;flex-direction:column}
+  .red-resource header #nav a{display:block;padding:14px 0;border-bottom:1px solid #f6efe426;font-size:15px}
+  .red-resource header #nav .navCall{display:block}
+  .red-resource #menu{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;color:var(--ink)}
+  .red-resource #menu svg{width:25px;height:25px}
+  .red-resource header .top{margin-left:auto}
+}
+@media(max-width:600px){
+  .red-resource header .bar{gap:9px;padding:0 12px}
+  .red-resource header .logo{font-size:14px;letter-spacing:.09em;gap:5px}
+  .red-resource header .logo small{font-size:7px;letter-spacing:.35em}
+  .red-resource header .logo img{width:26px;height:26px}
+  .red-resource header .top{font-size:10px;padding:0 8px;height:34px;min-width:0;white-space:nowrap}
+  .red-resource #menu{width:30px}
+  .red-resource .learn{padding-top:92px}
+  .red-resource .actions{flex-wrap:wrap}
+  .red-resource .btn{max-width:100%;white-space:normal;text-align:center}
+  .red-resource footer .wrap{flex-direction:row;gap:16px;justify-content:center}
+  .red-resource .bookfab{bottom:12px;right:12px;max-width:calc(100vw - 24px)}
+}
+@media(prefers-reduced-motion:reduce){.red-resource :is(.btn,.glass,.model,.choices a,details){transition:none}}
+/* Shared industrial header atmosphere, scoped to public content pages. */
+.red-resource main::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:clamp(320px,34vw,530px);background:linear-gradient(90deg,#060606 3%,#060606d9 46%,#09080885),linear-gradient(0deg,#060606 1%,#06060600 75%),url("/red-release/assets/hero_refinery_night_1798685141088-BWdoCCMq.jpg") center 54%/cover no-repeat;opacity:.72}
+.red-resource main::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:clamp(240px,23vw,380px) 0 auto;height:115px;background:radial-gradient(circle,#c8120d8a 1px,transparent 1.5px) 0 0/8px 8px,linear-gradient(transparent,#39050570,transparent);mask-image:linear-gradient(transparent,black 45%,transparent);opacity:.24}
+@media(max-width:600px){.red-resource main::before{height:370px;background-position:center,center,64% center}}

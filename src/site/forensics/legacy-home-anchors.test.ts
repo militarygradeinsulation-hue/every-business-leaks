@@ -26,7 +26,13 @@ describe("legacy homepage navigation", () => {
       for (const anchor of legacyHomeAnchors) {
         expect(doc.querySelector('a[href="/#' + anchor + '"]')).toBeNull();
       }
-      expect(doc.querySelector('a[href="/?design=classic#speed"]')).toBeTruthy();
+      if (path === "/") {
+        expect(doc.querySelector('a[href="/?design=classic#speed"]')).toBeTruthy();
+      } else {
+        expect(doc.querySelector('a[href="/?design=classic#speed"]')).toBeNull();
+        expect(doc.querySelector('a[href="/?design=classic#contact"]')).toBeTruthy();
+        expect(doc.body.classList.contains("red-resource")).toBe(true);
+      }
       expect(doc.querySelector('a[href="/?design=classic#contact"], a[href="#contact"]')).toBeTruthy();
     },
   );

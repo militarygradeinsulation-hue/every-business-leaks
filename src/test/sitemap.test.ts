@@ -1,3 +1,4 @@
+import { redHomeDocument } from "@/site/forensics/red-home.server";
 import { existsSync } from "node:fs";
 import { marketingDocument } from "@/site/forensics/pages.server";
 import { QueryClient } from "@tanstack/react-query";
@@ -86,6 +87,7 @@ describe("Public sitemap", () => {
         expect(doc.querySelector('meta[name="robots"]')?.getAttribute("content"),path).toContain("noindex");
       }
     }
+    const redHome = new DOMParser().parseFromString(await (await redHomeDocument(new Request(origin + "/"))).text(), "text/html");
     for (const [path,doc] of docs) for (const anchor of doc.querySelectorAll("a[href]")) {
       const href = anchor.getAttribute("href")!;
       const url = new URL(href,origin+path);
@@ -94,12 +96,15 @@ describe("Public sitemap", () => {
       const target = docs.get(key) ?? docs.get(url.pathname);
       const label = path+" → "+href;
       if (target) {
-        if (url.hash) expect(target.getElementById(decodeURIComponent(url.hash.slice(1))),label).toBeTruthy();
+        if (url.hash) {
+          const id = decodeURIComponent(url.hash.slice(1));
+          expect(target.getElementById(id) ?? (url.pathname === "/" && !url.search ? redHome.getElementById(id) : null),label).toBeTruthy();
+        }
       } else {
         expect(url.pathname==="/portal" || url.pathname.startsWith("/mindprint/") || existsSync("public"+decodeURIComponent(url.pathname)),label).toBe(true);
       }
     }
-  });
+  }, 15000);
 
   it("uses the public domain and omits invented modification dates", () => {
     const xml = sitemapXML("https://businessforensics.tech", [{ path: "/" }]);

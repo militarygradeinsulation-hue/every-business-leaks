@@ -112,9 +112,19 @@
     const submit=node('button','ae-signal-primary',o.button+' →');submit.type='submit';form.append(submit,error);
     if(kind!=='diagnostic')form.append(node('p','ae-signal-hint','Continue to the secure '+(kind==='golden'?'Golden Report':'Mindprint')+' system to verify your email before generation. Limited free requests; no charge.'));
     else form.append(node('p','ae-signal-hint','Use the real Owner Score diagnostic. Email capture is optional through its existing results form.'));
-    form.addEventListener('submit',e=>{
+    form.addEventListener('submit',async e=>{
       e.preventDefault();const target=destination(kind,input?.value||'');
       if(!target){error.textContent=kind==='golden'?'Enter a public company website.':'Enter your personal LinkedIn profile URL.';input?.focus();return;}
+      // A published frontend does not imply that a remote worker or private
+      // delivery is ready. On the production website check it without passing
+      // the entered URL; if it is unavailable, offer the real diagnostic instead.
+      if(kind!=='diagnostic'&&config().checkHandoffs===true){
+        submit.disabled=true;submit.textContent='Checking availability…';
+        let ready=false;
+        try{const check=await fetch('/?signal-capability='+kind,{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)});ready=check.ok&&(await check.json()).ready===true;}catch{}
+        submit.disabled=false;submit.textContent=o.button+' →';
+        if(!ready){error.textContent='This remote tool is temporarily unavailable. Please use the free business diagnostic or try again later.';return;}
+      }
       if(consent()){write(EXPERIENCE,{tool:kind,day:Math.floor(Date.now()/DAY)});emit('signal-'+kind);}
       window.location.assign(target);
     });

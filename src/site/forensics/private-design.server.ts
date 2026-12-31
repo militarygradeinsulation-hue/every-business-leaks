@@ -10,17 +10,24 @@ function cookie(request: Request, name: string) {
     .find((v) => v.startsWith(name + "="))?.slice(name.length + 1) ?? "";
 }
 
+export function designPinMatches(input: string) {
+  const expected = process.env.PRIVATE_DESIGN_PIN ?? "";
+  if (!/^\d{4}$/.test(input) || !/^\d{4}$/.test(expected)) return false;
+  return timingSafeEqual(Buffer.from(input), Buffer.from(expected));
+}
 function signature(adminCookie: string, expiry: number) {
   const secret = process.env.SEO_SESSION_SECRET ?? "";
   const password = process.env.SEO_ADMIN_PASSWORD ?? "";
-  if (secret.length < 32 || password.length < 16 || !adminCookie) return "";
+  const pin = process.env.PRIVATE_DESIGN_PIN ?? "";
+  if (secret.length < 32 || password.length < 16 || !adminCookie || !/^\d{4}$/.test(pin)) return "";
   return createHmac("sha256", secret)
-    .update(JSON.stringify(["private-design-v1", adminCookie, expiry, password]))
+    .update(JSON.stringify(["private-design-v2", adminCookie, expiry, password, pin]))
     .digest("hex");
 }
 
 // Call only after the existing SEO admin authorization check succeeds.
-export function issueDesignCookie(request: Request) {
+export function issueDesignCookie(request: Request, pin: string) {
+  if (!designPinMatches(pin)) throw new Error("Design code not accepted.");
   const expiry = Math.floor(Date.now() / 1000) + MAX_AGE;
   const sig = signature(cookie(request, ADMIN_COOKIE), expiry);
   if (!sig) throw new Error("Administrator session is unavailable.");

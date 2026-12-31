@@ -73,8 +73,8 @@ describe("public red homepage", () => {
     const script = readFileSync("public"+redRelease.script,"utf8");
     const css = readFileSync("public"+redRelease.style,"utf8");
     expect(script.length).toBeLessThan(500000);
-    expect(script).toContain("MindPrintBrain3D-CZZQrjYE.js");
-    expect(existsSync("public/red-release/assets/MindPrintBrain3D-CZZQrjYE.js")).toBe(true);
+    expect(script).toContain("MindPrintBrain3D-B15sly7l.js");
+    expect(existsSync("public/red-release/assets/MindPrintBrain3D-B15sly7l.js")).toBe(true);
     expect(existsSync("public/red-release/assets/aetheris/mindprint_opening_screen_0.webp")).toBe(true);
     expect(script).toContain("Load interactive demo");
     expect(script).toContain("visibilitychange");
@@ -82,6 +82,16 @@ describe("public red homepage", () => {
     expect(script).toContain("saveData");
     expect(css).toMatch(/data-quality=(?:"lite"|lite)/);
     expect(css).toContain("ae-offscreen");
+  });
+  it("preserves the episode code beam in every adaptive tier, with reduced-motion opt-out", () => {
+    const script=readFileSync("public"+redRelease.script,"utf8");
+    const css=readFileSync("public"+redRelease.style,"utf8");
+    expect(script).toContain("Forensic Episode Beam");
+    expect(script).toContain("DECODED // WATCH");
+    expect(script).toContain("Drag to scrub or click any episode to watch");
+    expect(css).toMatch(/data-episode-quality=(?:"reduced"|reduced)/);
+    expect(css).not.toMatch(/data-episode-quality=(?:"balanced"|balanced)/);
+    expect(css).not.toMatch(/data-episode-quality=(?:"lite"|lite)/);
   });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));

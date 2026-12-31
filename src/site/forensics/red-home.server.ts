@@ -8,7 +8,28 @@ export const redRelease = {
   style: "/red-release/assets/index-Bvbyd2W_.css",
 } as const;
 
+/** Read-only availability probes; no visitor input, credentials or generation.
+ * Only the explicitly approved native engines are callable. */
+export async function signalCapability(kind: string): Promise<Response> {
+  let ready = false;
+  try {
+    if (kind === "golden") {
+      const base = "https://ihdjpxhcaiaixmqxyqoe.supabase.co/functions/v1/";
+      const [intake, scanner] = await Promise.all([
+        fetch(base+"company-leak-audit?capability=signal-golden",{redirect:"error",signal:AbortSignal.timeout(5000)}),
+        fetch(base+"forensic-scan-all?capability=signal-golden-private",{redirect:"error",signal:AbortSignal.timeout(5000)}),
+      ]);
+      ready=intake.ok&&scanner.ok&&(await intake.json()).signalGolden===1&&(await scanner.json()).signalGoldenPrivate===1;
+    } else if (kind === "mindprint") {
+      const result=await fetch("https://mindsteal.lovable.app/api/public/mindprint?action=signal-config",{redirect:"error",signal:AbortSignal.timeout(5000)});
+      if(result.ok){const value=await result.json();ready=value.version===1&&value.privateMindCode===true&&value.configured===true;}
+    }
+  } catch { /* unavailable, fail closed */ }
+  return Response.json({ready},{status:kind==="golden"||kind==="mindprint"?200:400,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex","Referrer-Policy":"no-referrer"}});
+}
 export async function redHomeDocument(request: Request): Promise<Response> {
+  const capability = new URL(request.url).searchParams.get("signal-capability");
+  if(capability!==null)return signalCapability(capability);
   const design = new URL(request.url).searchParams.get("design");
   if (design === "classic" || design === "public") return marketingDocument("/", true);
   const original = await marketingDocument("/").text();
@@ -37,6 +58,7 @@ export async function redHomeDocument(request: Request): Promise<Response> {
   // These are public ad account/tag identifiers, never secret credentials.
   // Optional marketing is disabled until the visitor consents and an ID is configured.
   const signalConfig = JSON.stringify({
+    checkHandoffs: true,
     googleAdsId: /^AW-\d{5,18}$/.test(process.env.SIGNAL_GOOGLE_ADS_ID ?? '') ? process.env.SIGNAL_GOOGLE_ADS_ID : null,
     linkedinPartnerId: /^\d{4,18}$/.test(process.env.SIGNAL_LINKEDIN_PARTNER_ID ?? '') ? process.env.SIGNAL_LINKEDIN_PARTNER_ID : null,
   });

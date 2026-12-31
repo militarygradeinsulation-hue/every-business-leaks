@@ -39,4 +39,4 @@
 - [ ] Buyer confirmation email — waits on an email domain being set up for this project.
 - [ ] Tax at checkout — waits on the business address being saved in the Stripe account.
 - [ ] Real payments — waits on claiming the Stripe account and finishing go-live in the Payments tab.
-- [ ] Calendar link for the 90-minute audit session — using the fifteen-minute link until the owner answers.
+- [x] Calendar choice confirmed: keep the existing fifteen-minute link; the owner arranges the longer audit slot himself.

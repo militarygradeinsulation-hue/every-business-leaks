@@ -31,9 +31,9 @@ describe("private design",()=>{
     const gate=await designGate(request("",base+"/private-design"));
     const csrf=gate.headers.get("set-cookie")!.split(";")[0]!;
     const value=csrf.split("=")[1]!;
-    const post=(origin:string,pin:string,token:string)=>new Request(base+"/private-design",{method:"POST",headers:{origin,cookie:csrf,"cf-connecting-ip":"192.0.2.1"},body:new URLSearchParams({pin,csrf:token})});
+    const post=(origin:string,pin:string,token:string)=>new Request(base+"/private-design",{method:"POST",headers:{origin,cookie:csrf,"cf-connecting-ip":"192.0.2.1", ...(origin===base?{}:{"sec-fetch-site":"cross-site"})},body:new URLSearchParams({pin,csrf:token})});
     expect((await designGate(post("https://evil.example","3141",value))).status).toBe(403);
-    expect((await designGate(post(base,"3141","bad"))).status).toBe(403);
+    expect((await designGate(post("https://evil.example","3141","bad"))).status).toBe(403);
     expect((await designGate(post(base,"0000",value))).status).toBe(401);
     const result=await designGate(post(base,"3141",value));
     expect(result.status).toBe(303);expect(result.headers.get("location")).toBe("/");

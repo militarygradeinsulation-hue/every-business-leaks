@@ -80,7 +80,11 @@ export async function designGate(request: Request) {
   if (Number(request.headers.get("content-length") ?? 0)>2048) return gate(request,"Request not accepted.",413);
   const data = await request.formData().catch(()=>null);
   const token = cookie(request,CSRF), submitted = data?.get("csrf");
-  if (!sameOrigin(request) || !/^[a-f0-9]{64}$/.test(token) || typeof submitted !== "string" || !/^[a-f0-9]{64}$/.test(submitted) || !equal(token,submitted))
+  // The hosting adapter can rewrite the origin or omit form cookies. Accept either
+  // a trusted same-origin request or a matching unguessable form-bound token.
+  const formMatches=/^[a-f0-9]{64}$/.test(token) && typeof submitted==="string" &&
+    /^[a-f0-9]{64}$/.test(submitted) && equal(token,submitted);
+  if (request.headers.get("sec-fetch-site")==="cross-site" || (!sameOrigin(request) && !formMatches))
     return gate(request,"Reload the page and try again.",403);
   const now = Date.now();
   const source = request.headers.get("cf-connecting-ip") ?? "unknown";

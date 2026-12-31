@@ -40,6 +40,25 @@ describe("public red homepage", () => {
       expect(existsSync("public/red-release/assets/"+logo)).toBe(true);
     }
   });
+  it("ships the interactive case archive with four existing PDF links and cover images", () => {
+    const script = readFileSync("public"+redRelease.script,"utf8");
+    const css = readFileSync("public"+redRelease.style,"utf8");
+    expect(script).toContain("Open case files");
+    expect(script).toContain("Close case files");
+    expect(css).toContain("ae-folder-cover");
+    expect(css).toContain("ae-file-slide");
+    for (const [pdf,cover] of [
+      ["stay-dry-roofing","stay-dry-roofing-BWjlWokO.webp"],
+      ["gpd-group","gpd-group-j0tT8rBq.webp"],
+      ["1795-group","1795-group-trmnSFpl.webp"],
+      ["hamida-architects","hamida-architects-B9jNLKE4.webp"]
+    ]) {
+      expect(script).toContain("/reports/"+pdf+".pdf");
+      expect(existsSync("public/reports/"+pdf+".pdf")).toBe(true);
+      expect(script).toContain(cover);
+      expect(existsSync("public/red-release/assets/"+cover)).toBe(true);
+    }
+  });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));
     const page = await res.text();

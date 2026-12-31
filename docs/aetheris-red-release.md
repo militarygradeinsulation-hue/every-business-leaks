@@ -1,6 +1,6 @@
 # Aetheris Red homepage release
 
-The public homepage renders the built Aetheris Red design from militarygradeinsulation-hue/Aetheris-Red-Website commit a670624df0b6c9b6c86194be9f47416145a7f47b. Build the source with `npm run build -- --base=/red-release/`. Copy only the referenced compiled CSS, JS, imported images, and used public artwork into public/red-release/assets, then update redRelease in src/site/forensics/red-home.server.ts. Keep a GitHub PR and test results for each release.
+The public homepage renders the built Aetheris Red design from militarygradeinsulation-hue/Aetheris-Red-Website commit fcf24c755dcf9f02d9f9c16781406227f7db6b2d. Build the source with `npm run build -- --base=/red-release/`. Copy only the referenced compiled CSS, JS, imported images, and used public artwork into public/red-release/assets, then update redRelease in src/site/forensics/red-home.server.ts. Keep a GitHub PR and test results for each release.
 
 The original homepage remains available at /?design=classic; existing pricing, checkout, inquiry, actual leak scanner, public reports, guides, podcast and portal routes are untouched. Incoming historical section anchors are redirected to the original page. No duplicate backend or authentication mechanism is introduced. Source applications hosted separately should forward inquiries to the actual existing site's form.
 
@@ -15,3 +15,5 @@ Real inquiry CTAs: removed the two-minute scan simulation, fake progress/finding
 December 31 methodology marquee: founder-provided LinkedIn list consolidated to 30 degree, credential, training, recognition and service cards. Compact single left-moving rail in the footer; 28 issuer marks and two custom credential tiles, pause/resume and reduced-motion support; no credential IDs or issuer endorsement claims.
 
 December 31 case folder: four existing public report PDFs (Stay Dry Roofing, GPD Group, 1795 Group and Hamida Architects), using actual first-page cover thumbnails and direct PDF links, not new case claims. Red folder opens/closes with keyboard support and reduced motion. Footer resource links precede the credential rail and the copyright/legal line is last.
+
+December 31 Command consolidation: removed duplicate ecosystem showcase before pricing and restored the original interactive public Command demo, confined to the Command section. Sample company/figures explicitly disclosed; inquiry and portal remain real. Expand and direct-demo link retain access.

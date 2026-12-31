@@ -59,6 +59,16 @@ describe("public red homepage", () => {
       expect(existsSync("public/red-release/assets/"+cover)).toBe(true);
     }
   });
+  it("restores one existing Command demo with no duplicate ecosystem showcase", () => {
+    const script = readFileSync("public"+redRelease.script,"utf8");
+    expect(script).toContain("https://aetheriscommand.lovable.app/demo");
+    expect(script).toContain("Aetheris Command interactive demo");
+    expect(script).toContain("fictional company and sample figures only");
+    expect(script).toContain("Close expanded demo");
+    expect(script).toContain("Request Command Access");
+    expect(script).not.toContain("No sample accounts or fabricated metrics are displayed.");
+    expect(script).toContain("Every system visible on one radar.");
+  });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));
     const page = await res.text();

@@ -1,4 +1,5 @@
 import { bookSection, guestSection } from "./guests";
+import { legacyHomeLinks } from "./legacy-home-anchors";
 import { sharedBuilds } from "./shared-builds";
 import {
   guides,
@@ -1365,12 +1366,13 @@ export function marketingDocument(path: string): Response {
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   if (path === "/leak-watch")
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
-  const html = documents.get(path);
+  const rawHtml = documents.get(path);
   const privatePage =
     path === "/audit-intake" ||
     path === "/audit-payment" ||
     path.startsWith("/audit-payment?type=");
-  if (!html) return new Response("Not found", { status: 404 });
+  if (!rawHtml) return new Response("Not found", { status: 404 });
+  const html = legacyHomeLinks(rawHtml);
   return new Response(privatePage ? html : html.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { redHomeDocument, redRelease } from "./red-home.server";
 
 describe("public red homepage", () => {
@@ -23,6 +23,16 @@ describe("public red homepage", () => {
     expect(page).not.toContain("/forensics/app.js");
     expect(existsSync("public"+redRelease.script)).toBe(true);
     expect(existsSync("public"+redRelease.style)).toBe(true);
+  });
+  it("delivers the founder credential marquee and its motion controls in the Red bundle", () => {
+    const script = readFileSync("public"+redRelease.script, "utf8");
+    const css = readFileSync("public"+redRelease.style, "utf8");
+    for (const text of ["Methodology Backed By:", "Liberty University", "Anderson University", "AI Engineering Professional Certificate", "Official Lovable Expert & Partner", "Time Series Forecasting using Python", "Pause scroll", "Resume scroll"]) {
+      expect(script).toContain(text);
+    }
+    expect(css).toContain("ae-credential-scroll");
+    expect(css).toContain("prefers-reduced-motion");
+    expect(css).toContain("animation-play-state:paused");
   });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {
     const res = await redHomeDocument(new Request("https://businessforensics.tech/?design="+design));

@@ -80,7 +80,7 @@ describe("public red homepage", () => {
     expect(script).toContain("visibilitychange");
     expect(script).toContain("hardwareConcurrency");
     expect(script).toContain("saveData");
-    expect(css).toContain('data-quality="lite"');
+    expect(css).toMatch(/data-quality=(?:"lite"|lite)/);
     expect(css).toContain("ae-offscreen");
   });
   it.each(["classic","public"])("preserves the original homepage through design=%s", async (design) => {

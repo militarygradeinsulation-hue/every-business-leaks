@@ -85,7 +85,19 @@ async function saveArt(blob){const db=await openDB();await new Promise((resolve,
 async function loadArt(){const db=await openDB();const result=await new Promise((resolve,reject)=>{const r=db.transaction('art').objectStore('art').get('original');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();return result}
 function display(blob){if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blob);art.src=blobUrl;status.textContent='Artwork ready'}
 file.addEventListener('change',async()=>{const blob=file.files?.[0];if(!blob)return;if(blob.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(blob.type)){status.textContent='Choose a JPEG, PNG or WebP under 8 MB.';return}try{const test=await createImageBitmap(blob);const ratio=test.width/test.height;test.close();if(Math.abs(ratio-16/9)>.08){status.textContent='Choose the original 16:9 artwork.';return}display(blob);try{await saveArt(blob)}catch{status.textContent='Artwork loaded for this session; browser storage unavailable.'}}catch{status.textContent='Unable to read that artwork.'}});
-loadArt().then(blob=>{if(blob instanceof Blob)display(blob)}).catch(()=>{status.textContent='Browser storage unavailable. Select the artwork.'});
-art.addEventListener('error',()=>{document.documentElement.classList.remove('ad-art-ready');status.textContent='Artwork did not load.'});
+
+async function showArtwork(){
+  try {
+    const response=await fetch('/__design/artwork',{credentials:'same-origin',cache:'no-store'});
+    if(response.ok && response.headers.get('content-type')?.includes('image/jpeg')){display(await response.blob());return}
+  }catch{}
+  try {const saved=await loadArt();if(saved instanceof Blob){display(saved);return}}catch{}
+  document.getElementById('ad-import-label').hidden=false;
+  document.getElementById('ad-private-loading').textContent='Original artwork is not yet stored on the server. Select the artwork to preview it now.';
+  status.textContent='Artwork storage not connected';
+}
+art.addEventListener('error',()=>{document.documentElement.classList.remove('ad-art-ready');document.getElementById('ad-import-label').hidden=false;status.textContent='Artwork did not load.'});
+showArtwork();
 if(art.complete&&art.naturalWidth)resize();new ResizeObserver(resize).observe(stage);new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(stage);requestAnimationFrame(tick);
 })();
+

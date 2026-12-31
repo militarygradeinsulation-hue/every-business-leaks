@@ -4,7 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handlePortalRequest } from "./lib/portal-access.server";
 import { auditPayment } from "./lib/audit-payment.server";
-import { designExit, designResponse } from "./site/forensics/private-design.server";
+import { designExit, designResponse, designGate, designArtwork } from "./site/forensics/private-design.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -54,6 +54,8 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (url.pathname.replace(/\/$/, "") === "/private-design") return designGate(request);
+      if (url.pathname === "/__design/artwork") return designArtwork(request);
       if (url.pathname === "/__design/exit") return designExit(request);
       // The public Portal option opens the existing Aetheris login. Do not
       // forward query strings, credentials or form bodies to the other origin.
@@ -93,3 +95,4 @@ export default {
     }
   },
 };
+

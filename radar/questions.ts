@@ -155,7 +155,7 @@ if (import.meta.main) {
         ? parse(
             r.text,
             new URL(feed).hostname +
-              (feed.includes("/forums/-/") ? "" : " " + feed.split("/forums/")[1].split(".")[0]),
+              (feed.includes("/forums/-/") ? "" : " " + (feed.split("/forums/")[1] ?? "").split(".")[0]),
           )
         : [];
     status.push(`${feed} → ${r.status} (${items.length} posts)`);

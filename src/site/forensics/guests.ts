@@ -22,6 +22,7 @@ const watch = (g: Guest) => `https://www.youtube.com/watch?v=${g.id}&t=${g.t}s`;
 
 export function guestSection(id = "guests") {
   const first = GUESTS[0];
+  if (!first) return "";
   return `<section class="wrap scene guestproof" id="${id}" aria-labelledby="${id}-h">
  <div class="gp-head reveal"><div class="tag">The ExtraOrdinary Podcast</div><h2 id="${id}-h">Our guests,<br><em>in their own words.</em></h2><p>Founders and CEOs sat down with Joseph Toney, Braden and Dean. Here is what they said on camera. Tap a video to watch the moment.</p></div>
  <div class="gp" data-gp>

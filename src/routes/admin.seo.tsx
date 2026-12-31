@@ -54,6 +54,7 @@ function SeoWorkspace() {
     enableDesign = useServerFn(enablePrivateDesign);
   const [admin, setAdmin] = useState<boolean | null>(null),
     [password, setPassword] = useState("");
+  const [designPin, setDesignPin] = useState("");
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const [site, setSite] = useState("https://businessforensics.tech/"),

@@ -1,6 +1,6 @@
 type Event={key:string;kind:'inquiry'|'podcast'|'click';topic:string;name?:string;email?:string;organization?:string;summary?:string};
 export async function sendCommandEvent(event:Event):Promise<boolean>{
- const secret=process.env.COMMAND_INTAKE_SECRET;
+ const secret=process.env["COMMAND_INTAKE_SECRET"];
  if(!secret||secret.length<32)return false;
  try{
  const raw=JSON.stringify(event),timestamp=String(Date.now()),enc=new TextEncoder();

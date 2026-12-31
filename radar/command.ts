@@ -32,7 +32,7 @@ export function digestEvent(day: string, hits: Hit[], cards: Card[]) {
 }
 
 if (import.meta.main) {
-  const secret = process.env.COMMAND_INTAKE_SECRET;
+  const secret = process.env["COMMAND_INTAKE_SECRET"];
   const event = digestEvent(
     today(),
     readJson<{ hits: Hit[] }>(`questions/${today()}.json`, { hits: [] }).hits,

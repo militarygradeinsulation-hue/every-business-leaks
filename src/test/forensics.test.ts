@@ -356,7 +356,7 @@ describe("SEO and answer-engine signals", () => {
     expect(org.sameAs).toContain(org.hasMap);
     expect(home.some(n=>n["@id"] === origin+"/ai-setup-audit#service")).toBe(true);
     const combo = home.find(n=>n["@id"] === origin+"/combined-ai-audit#service");
-    expect(combo?.offers).toMatchObject({ price: 2000, priceCurrency: "USD" });
+    expect(combo?.["offers"]).toMatchObject({ price: 2000, priceCurrency: "USD" });
     const work = await graphOf("/work");
     const list = work.find((n) => n["@type"] === "ItemList") as { numberOfItems: number; itemListElement: unknown[] };
     expect(list.itemListElement).toHaveLength(list.numberOfItems);

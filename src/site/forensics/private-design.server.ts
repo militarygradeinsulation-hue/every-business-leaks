@@ -11,14 +11,14 @@ function cookie(request: Request, name: string) {
 }
 
 export function designPinMatches(input: string) {
-  const expected = process.env.PRIVATE_DESIGN_PIN ?? "";
+  const expected = process.env["PRIVATE_DESIGN_PIN"] ?? "";
   if (!/^\d{4}$/.test(input) || !/^\d{4}$/.test(expected)) return false;
   return timingSafeEqual(Buffer.from(input), Buffer.from(expected));
 }
 function signature(adminCookie: string, expiry: number) {
-  const secret = process.env.SEO_SESSION_SECRET ?? "";
-  const password = process.env.SEO_ADMIN_PASSWORD ?? "";
-  const pin = process.env.PRIVATE_DESIGN_PIN ?? "";
+  const secret = process.env["SEO_SESSION_SECRET"] ?? "";
+  const password = process.env["SEO_ADMIN_PASSWORD"] ?? "";
+  const pin = process.env["PRIVATE_DESIGN_PIN"] ?? "";
   if (secret.length < 32 || password.length < 16 || !adminCookie || !/^\d{4}$/.test(pin)) return "";
   return createHmac("sha256", secret)
     .update(JSON.stringify(["private-design-v2", adminCookie, expiry, password, pin]))
@@ -40,7 +40,7 @@ export function clearDesignCookie() {
 export function isPrivateDesign(request: Request) {
   const token = cookie(request, COOKIE);
   const match = /^(\d{10})\.([a-f0-9]{64})$/.exec(token);
-  if (!match) return false;
+  if (!match || !match[2]) return false;
   const expiry = Number(match[1]);
   const now = Math.floor(Date.now() / 1000);
   if (expiry <= now || expiry > now + MAX_AGE) return false;

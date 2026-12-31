@@ -5,7 +5,7 @@ import { llmsTxt } from "@/site/forensics/llms.server";
 
 const html = async (p: string) => marketingDocument(p).text();
 const graph = (h: string) =>
-  JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])[
+  JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]!)[
     "@graph"
   ] as Record<string, unknown>[];
 
@@ -20,11 +20,11 @@ describe("Joseph Toney entity kit", () => {
 
   it("uses one Person entity shared with josephtoneymsbaibm.com", async () => {
     const person = graph(await html("/")).find(
-      (n) => n["@type"] === "Person" && n.name === "Joseph Toney",
+      (n) => n["@type"] === "Person" && n["name"] === "Joseph Toney",
     )!;
     expect(person["@id"]).toBe(entity.personId);
-    expect(person.jobTitle).toBe("Business Forensic Architect");
-    expect(person.description).toBe(entity.personDescription);
+    expect(person["jobTitle"]).toBe("Business Forensic Architect");
+    expect(person["description"]).toBe(entity.personDescription);
   });
 
   it("drops retired claims", async () => {

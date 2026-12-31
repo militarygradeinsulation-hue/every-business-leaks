@@ -8,7 +8,7 @@ const BBOX = "37.77,-88.10,41.77,-84.78";
 const METRO = { s: 39.55, w: -86.45, n: 40.15, e: -85.75 };
 const CRAFTS =
   "hvac|electrician|plumber|roofer|insulation|sprinkler|metal_construction|builder|hvac_contractor|scaffolder|glazier";
-const PER_RUN = Number(process.env.INDEX_PER_RUN ?? 40);
+const PER_RUN = Number(process.env["INDEX_PER_RUN"] ?? 40);
 const RECHECK_DAYS = 90;
 
 export type Company = {
@@ -130,8 +130,8 @@ async function listCompanies(): Promise<Company[]> {
   const byHost = new Map<string, Company>();
   for (const e of data.elements) {
     const t = e.tags;
-    let site = t.website ?? t["contact:website"];
-    if (!site || !t.name) continue;
+    let site = t["website"] ?? t["contact:website"];
+    if (!site || !t["name"]) continue;
     if (!/^https?:/i.test(site)) site = "https://" + site;
     let host: string;
     try {
@@ -142,10 +142,10 @@ async function listCompanies(): Promise<Company[]> {
     if (!byHost.has(host))
       byHost.set(host, {
         id: `${e.type}/${e.id}`,
-        name: t.name,
-        trade: t.craft ?? "construction",
+        name: t["name"],
+        trade: t["craft"] ?? "construction",
         website: site,
-        city: t["addr:city"],
+        ...(t["addr:city"] ? { city: t["addr:city"] } : {}),
       });
   }
   // Companies you add by hand: radar/companies.txt, one "Name | https://site | trade" per line.

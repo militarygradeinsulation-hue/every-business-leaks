@@ -18,3 +18,7 @@
 - [ ] Refresh the administrator password — the secure update form was declined; existing credentials remain unchanged.
 - [ ] Restore verified access to BusinessForensics.tech for the linked Aetheris Google account — Google's current property list reports it as unverified.
 - [ ] Verify signed-in analysis using real query/page exports, report export, and desktop/mobile layout after the password and Google access blockers are resolved.
+# Preview compilation repair
+
+- [x] Correct the reported strict type errors without changing existing behavior.
+- [x] Verify affected tests (60 passed), current build checks (build OK), and the homepage, administrator sign-in screen, and retired-page redirect in the preview.

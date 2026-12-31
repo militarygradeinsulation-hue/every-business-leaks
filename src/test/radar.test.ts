@@ -33,7 +33,7 @@ describe("lead radar", () => {
     const r = inspect(good + "x".repeat(600), "", 900, true);
     expect(r.score).toBe(checks.reduce((s, [, p]) => s + p, 0));
     const bare = inspect("<html>" + "x".repeat(600) + "© 2015</html>", "", 5200, true);
-    expect(bare.checks.tapToCall).toBe(false);
+    expect(bare.checks["tapToCall"]).toBe(false);
     expect(bare.gaps).toContain(
       "No tap-to-call phone number, so a buyer on a phone has to copy it.",
     );

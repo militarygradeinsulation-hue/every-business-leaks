@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 
 export const UA = "AetherisResponseIndex/1.0 (+https://businessforensics.tech/response-index)";
-export const DATA = process.env.RADAR_DATA ?? "radar-data";
+export const DATA = process.env["RADAR_DATA"] ?? "radar-data";
 
 export async function get(
   url: string,
@@ -32,8 +32,8 @@ export async function allowed(url: string): Promise<boolean> {
     const rules: string[] = [];
     let applies = false;
     for (const raw of r.status === 200 ? r.text.split(/\r?\n/) : []) {
-      const line = raw.split("#")[0].trim();
-      const [k, ...rest] = line.split(":");
+      const line = (raw.split("#")[0] ?? "").trim();
+      const [k = "", ...rest] = line.split(":");
       const v = rest.join(":").trim();
       if (/^user-agent$/i.test(k)) applies = v === "*" || /aetheris/i.test(v);
       else if (applies && /^disallow$/i.test(k) && v) rules.push(v);

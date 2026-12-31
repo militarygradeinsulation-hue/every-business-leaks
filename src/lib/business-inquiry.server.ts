@@ -134,7 +134,7 @@ export async function businessInquiry(request: Request) {
     const hash = Array.from(new Uint8Array(digest), (b) =>
       b.toString(16).padStart(2, "0"),
     ).join("");
-    commandReceived = await sendCommandEvent({key:"business-"+hash,kind:"inquiry",name,email,organization:company||undefined,topic,summary:topic==="Audit intake"?"Audit intake received; payment and consent require separate verification.":message.slice(0,2000)});
+    commandReceived = await sendCommandEvent({key:"business-"+hash,kind:"inquiry",name,email,...(company ? {organization:company} : {}),topic,summary:topic==="Audit intake"?"Audit intake received; payment and consent require separate verification.":message.slice(0,2000)});
     const result = await sendTemplateEmail("business-inquiry", inbox, {
       templateData: { name, email, company, topic, message },
       replyTo: email,

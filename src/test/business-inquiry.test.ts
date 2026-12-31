@@ -5,6 +5,10 @@ import { businessInquiry } from "@/lib/business-inquiry.server";
 import { inbox } from "@/site/forensics/contact";
 import { subjects } from "@/site/forensics/inquiry";
 
+vi.mock("@/lib/command-bridge.server", () => ({
+  sendCommandEvent: vi.fn().mockResolvedValue(false),
+}));
+
 vi.mock("@lovable.dev/email-js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@lovable.dev/email-js")>()),
   sendLovableEmail: vi.fn(),

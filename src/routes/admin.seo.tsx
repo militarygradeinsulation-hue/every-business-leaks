@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { analyzeSeo, seoAccess, seoLogin, seoLogout } from "@/lib/seo.functions";
+import { analyzeSeo, seoAccess, seoLogin, seoLogout, enablePrivateDesign } from "@/lib/seo.functions";
 import {
   analysisInput,
   parsePerformance,
@@ -50,7 +50,8 @@ function SeoWorkspace() {
   const access = useServerFn(seoAccess),
     login = useServerFn(seoLogin),
     logout = useServerFn(seoLogout),
-    analyze = useServerFn(analyzeSeo);
+    analyze = useServerFn(analyzeSeo),
+    enableDesign = useServerFn(enablePrivateDesign);
   const [admin, setAdmin] = useState<boolean | null>(null),
     [password, setPassword] = useState("");
   const [error, setError] = useState(""),
@@ -254,6 +255,16 @@ function SeoWorkspace() {
           </form>
         ) : (
           <>
+            <section className="mb-8 rounded-lg border border-border p-5">
+              <h2 className="text-lg font-semibold">Private site design</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Preview the forensic artwork and parallax design in this signed-in browser. Visitors keep the current design. Import the original artwork once in the preview; it is stored locally and never published.</p>
+              <Button className="mt-4" disabled={busy} onClick={async () => {
+                setBusy(true);
+                setError("");
+                try { await enableDesign(); window.location.assign("/"); }
+                catch { setError("Private design could not be opened. Please sign in again."); setBusy(false); }
+              }}>Open private forensic design</Button>
+            </section>
             <form onSubmit={submitAnalysis}>
               <fieldset disabled={busy} className="border-t border-border pt-7">
                 <div className="mb-6 flex items-center justify-between">

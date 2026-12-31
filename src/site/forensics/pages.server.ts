@@ -1,5 +1,6 @@
 import { redResourceDocument } from "./red-pages.server";
 import { bookSection, guestSection } from "./guests";
+import { legacyHomeLinks } from "./legacy-home-anchors";
 import { sharedBuilds } from "./shared-builds";
 import {
   guides,
@@ -1366,13 +1367,13 @@ export function marketingDocument(path: string, red = path !== "/"): Response {
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   if (path === "/leak-watch")
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
-  const html = documents.get(path);
+  const rawHtml = documents.get(path);
   const privatePage =
     path === "/audit-intake" ||
     path === "/audit-payment" ||
     path.startsWith("/audit-payment?type=");
-  if (!html) return new Response("Not found", { status: 404 });
-  const themed = red ? redResourceDocument(html) : html;
+  if (!rawHtml) return new Response("Not found", { status: 404 });
+  const themed = legacyHomeLinks(red ? redResourceDocument(rawHtml) : rawHtml);
   return new Response(privatePage ? themed : themed.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

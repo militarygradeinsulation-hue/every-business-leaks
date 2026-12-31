@@ -1,3 +1,4 @@
+import { redResourceDocument } from "./red-pages.server";
 import { bookSection, guestSection } from "./guests";
 import { sharedBuilds } from "./shared-builds";
 import {
@@ -1360,7 +1361,7 @@ documents.set(
 </section>
 ${contact}</main>${footer}`,
 );
-export function marketingDocument(path: string): Response {
+export function marketingDocument(path: string, red = path !== "/"): Response {
   if (path === "/fixes" || path.startsWith("/fixes/"))
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   if (path === "/leak-watch")
@@ -1371,7 +1372,8 @@ export function marketingDocument(path: string): Response {
     path === "/audit-payment" ||
     path.startsWith("/audit-payment?type=");
   if (!html) return new Response("Not found", { status: 404 });
-  return new Response(privatePage ? html : html.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
+  const themed = red ? redResourceDocument(html) : html;
+  return new Response(privatePage ? themed : themed.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": privatePage ? "private, no-store" : "public, max-age=0, must-revalidate",

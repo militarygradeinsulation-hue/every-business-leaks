@@ -26,22 +26,22 @@ export const Route = createFileRoute("/portal")({
 
 function PortfolioPortalFallback() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#07101d] p-6 text-white">
-      <section className="w-full max-w-xl rounded-3xl border border-white/20 bg-[#111d31] p-8 text-center">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-[#f17b86]">
+    <main className="flex min-h-screen items-center justify-center bg-[#060606] p-6 text-white">
+      <section className="w-full max-w-xl rounded-sm border border-[#f6efe4]/25 bg-[#120909] p-8 text-center">
+        <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-[#ff5b52]">
           Private portal
         </p>
         <h1 className="text-4xl font-extrabold uppercase tracking-tight">Continue to Aetheris.</h1>
-        <p className="mt-5 text-[#bdcadb]">
+        <p className="mt-5 text-[#cfc7ba]">
           Sign in directly on Aetheris Technology. No separate BusinessForensics login is required.
         </p>
         <a
           href="https://aetheris.technology/portal"
-          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#c44043] px-6 py-3 text-sm font-bold text-white"
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-sm bg-[#c8120d] px-6 py-3 text-sm font-bold text-white"
         >
           Open Secure Portal
         </a>
-        <a href="/" className="mt-7 block text-sm text-[#cbd5e1] underline">
+        <a href="/" className="mt-7 block text-sm text-[#f6efe4] underline">
           Back to Business Leaks
         </a>
       </section>

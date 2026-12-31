@@ -42,7 +42,7 @@ describe("Correct Every Business Leaks website branding", () => {
     expect(css).not.toContain("#f26a31");
     const portal = file("src/routes/portal.tsx");
     expect(portal).toContain('Continue to Aetheris.');
-    expect(portal).toContain('bg-[#07101d]');
+    expect(portal).toContain('bg-[#060606]');
     expect(portal).toContain('href="https://aetheris.technology/portal"');
     expect(portal).not.toContain("#e6bd68");
     expect(portal).not.toContain("JOSEPH TONEY");

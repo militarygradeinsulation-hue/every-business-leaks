@@ -259,7 +259,7 @@ function SeoWorkspace() {
           <>
             <section className="mb-8 rounded-lg border border-border p-5">
               <h2 className="text-lg font-semibold">Private site design</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Preview the forensic artwork and parallax design in this signed-in browser. Visitors keep the current design. Import the original artwork once in the preview; it is stored locally and never published.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Preview the forensic artwork and parallax design in this signed-in browser. Visitors keep the current design. Open the private view or use the direct PIN page at /private-design. The private design does not grant administrator access.</p>
               <label htmlFor="design-pin" className="mt-4 block text-sm font-medium">Private design code</label>
               <Input id="design-pin" type="password" inputMode="numeric" autoComplete="off" maxLength={4} value={designPin} onChange={(e) => setDesignPin(e.target.value.replace(/\D/g, "").slice(0,4))} className="mt-2 max-w-40" />
               <Button className="mt-4" disabled={busy || designPin.length !== 4} onClick={async () => {
@@ -574,3 +574,4 @@ function SeoWorkspace() {
     </div>
   );
 }
+

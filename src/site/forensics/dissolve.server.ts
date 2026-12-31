@@ -94,6 +94,29 @@ ${
   });
 }
 
+/**
+ * The hosting proxy can change the origin and host that reach the server. The browser sets
+ * Sec-Fetch-Site and a page cannot forge it, so it decides first; hosts are the fallback.
+ */
+function sameSite(request: Request): boolean {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  let from = "";
+  try {
+    from = new URL(request.headers.get("origin") ?? "").host;
+  } catch {
+    return false;
+  }
+  return [
+    new URL(request.url).host,
+    request.headers.get("host"),
+    request.headers.get("x-forwarded-host"),
+    "businessforensics.tech",
+    "www.businessforensics.tech",
+    "every-business-leaks.lovable.app",
+  ].includes(from);
+}
+
 /** Answers /style and the generated stylesheet. Returns undefined for every other address. */
 export async function styleRoute(request: Request): Promise<Response | undefined> {
   const path = new URL(request.url).pathname.replace(/\/$/, "");
@@ -109,15 +132,7 @@ export async function styleRoute(request: Request): Promise<Response | undefined
   if (read) return switchPage(request);
   if (request.method !== "POST")
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, POST" } });
-  // Compare hosts, not full origins: the proxy in front of the site ends HTTPS.
-  let from = "";
-  try {
-    from = new URL(request.headers.get("origin") ?? "").host;
-  } catch {
-    /* No usable origin. */
-  }
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!from || (from !== new URL(request.url).host && from !== host))
+  if (!sameSite(request))
     return new Response("Open /style on this website to change the style.", { status: 403 });
   const form = new URLSearchParams((await request.text()).slice(0, 2000));
   if (form.get("style") === "classic")

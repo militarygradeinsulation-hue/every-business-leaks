@@ -77,6 +77,20 @@ describe("dissolve style", () => {
     expect((await styleRoute(post("code=TEST-CODE", "https://evil.example")))!.status).toBe(403);
   });
 
+  it("accepts the live site when the hosting proxy changes the origin", async () => {
+    process.env["STYLE_SWITCH_CODE"] = "TEST-CODE";
+    const send = (site: string) =>
+      styleRoute(
+        new Request("http://worker.internal/style", {
+          method: "POST",
+          headers: { origin: "http://worker.internal:8080", "sec-fetch-site": site },
+          body: "code=TEST-CODE",
+        }),
+      );
+    expect((await send("same-origin"))!.status).toBe(303);
+    expect((await send("cross-site"))!.status).toBe(403);
+  });
+
   it("can become the public style with one setting", async () => {
     process.env["SITE_STYLE"] = "dissolve";
     const res = await styleResponse(new Request(base + "/"), marketingDocument("/"));

@@ -4,7 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handlePortalRequest } from "./lib/portal-access.server";
 import { auditPayment } from "./lib/audit-payment.server";
-import { designExit, designResponse } from "./site/forensics/private-design.server";
+import { designExit, designResponse, designGate, designArtwork } from "./site/forensics/private-design.server";
 import { styleResponse, styleRoute } from "./site/forensics/dissolve.server";
 
 type ServerEntry = {
@@ -55,6 +55,8 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (url.pathname.replace(/\/$/, "") === "/private-design") return designGate(request);
+      if (url.pathname === "/__design/artwork") return designArtwork(request);
       if (url.pathname === "/__design/exit") return designExit(request);
       const styled = await styleRoute(request);
       if (styled) return styled;
@@ -99,3 +101,4 @@ export default {
     }
   },
 };
+

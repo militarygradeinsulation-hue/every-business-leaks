@@ -17,5 +17,6 @@ export function redResourceDocument(html:string):string {
     .replaceAll(root+"/forensics/business-forensics.jpg",root+"/red-release/assets/aetheris-red-social.jpg")
     .replaceAll("A human profile in copper light, Aetheris Business Forensics","Aetheris Red, business forensics and system intelligence")
     .replaceAll('src="/forensics/booking.js"','src="/forensics/red-booking.js"')
+     .replace('<a href="/work">Our work</a>', '<a href="/work">Our work</a><a href="/?design=classic#leadership">Leadership</a>')
     .replaceAll('<a href="/#speed">Free leak scan</a>','<a href="/?design=classic#contact">Request a leak review</a>');
 }

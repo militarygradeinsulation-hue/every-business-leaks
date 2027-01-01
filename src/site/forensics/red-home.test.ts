@@ -156,3 +156,38 @@ describe("low-risk conversion path",()=>{
   expect(html).not.toContain("checkout.stripe.com");
  });
 });
+
+describe("conversion browser controls",()=>{
+ it("places the CTA over the existing hero and never starts an offer on the home page",()=>{
+  document.body.innerHTML='<div id="root"><main id="home"><section><div><h1>Legacy heading</h1></div></section><section id="reports">Evidence</section></main></div>';
+  localStorage.clear();
+  try{
+   new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
+   expect(document.querySelector(".ae-conversion-hero h1")?.textContent).toBe("Your business is leaking money.");
+   expect(document.querySelector(".ae-conversion-hero a")?.getAttribute("href")).toBe("/scans");
+   expect(document.querySelector("[data-ae-old-headline]")).toBeTruthy();
+   expect(document.querySelector(".ae-scan-banner")).toBeNull();
+   expect(localStorage.length).toBe(0);
+   expect(document.documentElement.hasAttribute("data-ae-home-compact")).toBe(true);
+   (document.querySelector("#ae-home-explore button") as HTMLButtonElement).click();
+   expect(document.documentElement.hasAttribute("data-ae-home-compact")).toBe(false);
+  }finally{document.body.innerHTML="";document.documentElement.removeAttribute("data-ae-home-compact");}
+ });
+ it("shows a scan quote timer only on the scan page and confirms a real request result",async()=>{
+  vi.useFakeTimers();
+  localStorage.clear();
+  document.body.innerHTML='<main data-ae-scan-page><div data-ae-scan-offer></div><form data-ae-first-look><input name="name" value="Test"><input name="email" value="test@example.com"><input name="topic" value="Business question"><input name="message" value="example.com"><button type="submit">Request</button><p role="status"></p></form></main>';
+  const fetcher=vi.fn(async()=>Response.json({sent:true}));vi.stubGlobal("fetch",fetcher);
+  try{
+   new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
+   expect(document.querySelector(".ae-scan-banner")).toBeTruthy();
+   expect(document.querySelector(".ae-scan-clock")?.textContent).toBe("05:00");
+   document.querySelector("form")!.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+   await vi.advanceTimersByTimeAsync(0);
+   expect(fetcher).toHaveBeenCalledTimes(1);
+   expect(document.querySelector('[role=status]')?.textContent).toContain("Request received");
+   vi.advanceTimersByTime(300001);
+   expect(document.querySelector(".ae-scan-banner")).toBeNull();
+  }finally{vi.clearAllTimers();vi.useRealTimers();vi.unstubAllGlobals();document.body.innerHTML="";localStorage.clear();}
+ });
+});

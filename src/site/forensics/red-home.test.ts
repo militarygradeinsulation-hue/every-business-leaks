@@ -103,6 +103,15 @@ describe("public red homepage", () => {
     expect(existsSync("public/forensics/signal-capture.js")).toBe(true);
     expect(existsSync("public/forensics/signal-capture.css")).toBe(true);
   });
+  it("exposes a disclosed referral offer in both live and fallback views", async () => {
+    const page=await (await redHomeDocument(new Request("https://businessforensics.tech/"))).text();
+    const script=readFileSync("public/forensics/signal-capture.js","utf8");
+    for(const value of ["https://lovable.dev/invite/NRXRILN","https://docs.lovable.dev/introduction/referral-program","Eligible new Lovable users receive 10 bonus build/chat credits when signing up through this invite. Aetheris may earn referral rewards. Terms and limits apply.","Claim 10 bonus Lovable credits"]) {
+      expect(page).toContain(value);
+      expect(script).toContain(value);
+    }
+    expect(script).toContain("referralPanel(),privacyPanel()");
+  });
   it("checks the exact remote capability without sending any visitor input",async()=>{
     const fetcher=vi.fn(async(url:string)=>Response.json(url.includes("forensic-scan-all")?{signalGoldenPrivate:1}:url.includes("company-leak-audit")?{signalGolden:1}:{version:1,privateMindCode:true,configured:true}));
     vi.stubGlobal("fetch",fetcher);

@@ -130,6 +130,13 @@
     });
     content.append(form);if(focus)input?.focus();
   }
+  function referralPanel(){
+    const wrap=node('aside','ae-signal-referral');wrap.setAttribute('aria-label','Lovable referral offer');
+    const link=node('a','ae-signal-link ae-signal-referral-cta','Claim 10 bonus Lovable credits');link.href='https://lovable.dev/invite/NRXRILN';link.target='_blank';link.rel='noopener noreferrer';
+    const detail=node('p','ae-signal-hint','Eligible new Lovable users receive 10 bonus build/chat credits when signing up through this invite. Aetheris may earn referral rewards. Terms and limits apply. ');
+    const terms=node('a','ae-signal-link','Referral terms');terms.href='https://docs.lovable.dev/introduction/referral-program';terms.target='_blank';terms.rel='noopener noreferrer';detail.append(terms);
+    wrap.append(link,detail);return wrap;
+  }
   function mainPanel(){
     const section=node('section','ae-signal-section');section.id='signal-capture';section.setAttribute('aria-labelledby','ae-signal-title');
     const inner=node('div','ae-signal-inner');const head=node('div','ae-signal-head');
@@ -138,7 +145,7 @@
     const tabs=node('div','ae-signal-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose a free tool');
     const content=node('div','ae-signal-reveal');content.id='ae-signal-reveal';
     for(const [key,o] of Object.entries(offers)){const b=node('button','ae-signal-tab',o.title);b.type='button';b.dataset.offer=key;b.setAttribute('aria-controls',content.id);b.addEventListener('click',()=>renderOffer(content,tabs,key,false));tabs.append(b);}
-    inner.append(head,tabs,content,privacyPanel());section.append(inner);
+    inner.append(head,tabs,content,referralPanel(),privacyPanel());section.append(inner);
     const prior=consent()?read(EXPERIENCE):null;
     if(prior&&offers[prior.tool]){chosen=prior.tool;const day=Math.floor(Date.now()/DAY);if(prior.day!==day){emit('signal-return');write(EXPERIENCE,{tool:prior.tool,day});}}
     renderOffer(content,tabs,chosen,false);

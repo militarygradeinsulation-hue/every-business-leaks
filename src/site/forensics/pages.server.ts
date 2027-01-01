@@ -1363,6 +1363,41 @@ documents.set(
 </section>
 ${contact}</main>${footer}`,
 );
+documents.set("/scans",
+  head("Find your business leaks | Aetheris Technology", "Start with a free diagnostic or a focused website and business report. Choose how deep to investigate before committing to a full audit.", [crumbs("Scans",root+"scans")], "scans")
+    .replace("</head>", '<link rel="stylesheet" href="/forensics/red-home-offers.css"></head>') +
+  baseHeader + `
+<section class="wrap scene ae-scan-page" data-ae-scan-page>
+ <div class="tag">BUSINESS FORENSICS / START HERE</div>
+ <h1>Find your business <em>leaks.</em></h1>
+ <p>Start small. Find the first place money is slipping away, then decide how far you want to investigate.</p>
+ <div class="ae-scan-grid">
+  <article class="ae-scan-card"><h2>Free self-check</h2><strong>$0</strong><p>Evaluate your own business and identify areas worth investigating. No payment required.</p><a class="ae-home-primary" href="/owner-score">Start free self-check →</a></article>
+  <article class="ae-scan-card"><h2>Free first look</h2><strong>$0</strong><p>Tell us what is not working. We'll confirm what we can review and the next step by email.</p><a class="ae-home-secondary" href="#first-look">Request a first look →</a></article>
+  <article class="ae-scan-card"><h2>See the evidence</h2><p>Read an actual published website investigation before choosing a service. Public findings are not a claim of recovered revenue.</p><a class="ae-home-secondary" href="/reports/stay-dry-roofing.pdf">Read the report →</a></article>
+ </div>
+ <div data-ae-scan-offer></div>
+ <h2>Choose a focused report</h2>
+ <p>Existing one-time Aetheris products. Sign in to the catalog to confirm current availability and pricing.</p>
+ <div class="ae-scan-grid">
+  <article class="ae-scan-card"><h3>Full Website Report</h3><strong>$59</strong><p>Website-level diagnostic and prioritized fixes.</p><a class="ae-home-primary" href="https://aetheris.technology/portal?tab=catalog">View in catalog →</a></article>
+  <article class="ae-scan-card"><h3>Digital Snapshot</h3><strong>$149</strong><p>Review search visibility, performance and conversion opportunities.</p><a class="ae-home-primary" href="https://aetheris.technology/portal?tab=catalog">View in catalog →</a></article>
+  <article class="ae-scan-card"><h3>Strategy Blueprint</h3><strong>$349</strong><p>Build a prioritized action roadmap from the findings.</p><a class="ae-home-primary" href="https://aetheris.technology/portal?tab=catalog">View in catalog →</a></article>
+ </div>
+ <h2 id="first-look">Tell us where it hurts.</h2>
+ <p>Want a review of your own business or a competitor's public presence? Submit a request and we will confirm scope. No payment is collected on this page.</p>
+ <form class="ae-scan-form" data-ae-first-look action="/" method="post">
+  <input type="hidden" name="topic" value="Business question">
+  <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+  <label>Work email<input name="email" required type="email" maxlength="254" autocomplete="email"></label>
+  <label>Company (optional)<input name="company" maxlength="160" autocomplete="organization"></label>
+  <label>Website and what you want to investigate<textarea name="message" required maxlength="1500" rows="4"></textarea></label>
+  <div hidden><label>Fax<input name="fax" tabindex="-1" autocomplete="off"></label></div>
+  <button class="ae-home-primary" type="submit">Request first look →</button><p role="status"></p>
+ </form>
+ <p>Already need a full operational investigation? <a href="/margin-leak-audit">Explore the full audit.</a></p>
+</section></main><script src="/forensics/red-home-offers.js" defer></script>` + footer,
+);
 export function marketingDocument(path: string, red = path !== "/"): Response {
   if (path === "/fixes" || path.startsWith("/fixes/"))
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });

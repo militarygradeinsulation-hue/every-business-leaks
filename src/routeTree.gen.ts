@@ -33,6 +33,7 @@ import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PodcastGuestRouteImport } from './routes/podcast-guest'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as SampleAuditRouteImport } from './routes/sample-audit'
+import { Route as ScansRouteImport } from './routes/scans'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StrategicAdvisoryRouteImport } from './routes/strategic-advisory'
@@ -206,6 +207,11 @@ const PortalRoute = PortalRouteImport.update({
 const SampleAuditRoute = SampleAuditRouteImport.update({
   id: '/sample-audit',
   path: '/sample-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScansRoute = ScansRouteImport.update({
+  id: '/scans',
+  path: '/scans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SecurityRoute = SecurityRouteImport.update({
@@ -516,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/scans': typeof ScansRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/strategic-advisory': typeof StrategicAdvisoryRoute
@@ -596,6 +603,7 @@ export interface FileRoutesByTo {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/scans': typeof ScansRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/strategic-advisory': typeof StrategicAdvisoryRoute
@@ -677,6 +685,7 @@ export interface FileRoutesById {
   '/podcast-guest': typeof PodcastGuestRoute
   '/portal': typeof PortalRoute
   '/sample-audit': typeof SampleAuditRoute
+  '/scans': typeof ScansRoute
   '/security': typeof SecurityRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/strategic-advisory': typeof StrategicAdvisoryRoute
@@ -759,6 +768,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/scans'
     | '/security'
     | '/sitemap.xml'
     | '/strategic-advisory'
@@ -839,6 +849,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/scans'
     | '/security'
     | '/sitemap.xml'
     | '/strategic-advisory'
@@ -919,6 +930,7 @@ export interface FileRouteTypes {
     | '/podcast-guest'
     | '/portal'
     | '/sample-audit'
+    | '/scans'
     | '/security'
     | '/sitemap.xml'
     | '/strategic-advisory'
@@ -1000,6 +1012,7 @@ export interface RootRouteChildren {
   PodcastGuestRoute: typeof PodcastGuestRoute
   PortalRoute: typeof PortalRoute
   SampleAuditRoute: typeof SampleAuditRoute
+  ScansRoute: typeof ScansRoute
   SecurityRoute: typeof SecurityRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StrategicAdvisoryRoute: typeof StrategicAdvisoryRoute
@@ -1224,6 +1237,13 @@ declare module '@tanstack/react-router' {
       path: '/sample-audit'
       fullPath: '/sample-audit'
       preLoaderRoute: typeof SampleAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scans': {
+      id: '/scans'
+      path: '/scans'
+      fullPath: '/scans'
+      preLoaderRoute: typeof ScansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/security': {
@@ -1632,6 +1652,7 @@ const rootRouteChildren: RootRouteChildren = {
   PodcastGuestRoute: PodcastGuestRoute,
   PortalRoute: PortalRoute,
   SampleAuditRoute: SampleAuditRoute,
+  ScansRoute: ScansRoute,
   SecurityRoute: SecurityRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StrategicAdvisoryRoute: StrategicAdvisoryRoute,

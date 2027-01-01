@@ -26,3 +26,28 @@ html[data-ae-home-compact] #root footer > :not(:last-child){display:none!importa
 .ae-offer-form input{background:#151010;color:#fff;border:1px solid #82726e;padding:12px;width:100%;box-sizing:border-box}
 .ae-offer-dialog button:focus-visible,.ae-offer-dialog input:focus-visible,.ae-scan-banner button:focus-visible,.ae-home-explore :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:560px){.ae-offer-actions{grid-template-columns:1fr}.ae-scan-banner{gap:8px}.ae-scan-banner .ae-home-primary{padding:7px 10px}}
+
+/* Keep the original Red artwork and layout. Only the default sales path changes. */
+#root [data-ae-old-headline]{display:none!important}
+.ae-conversion-hero h1{font-family:'Chakra Petch',system-ui,sans-serif;font-size:clamp(36px,5.1vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.035em;color:#f6efe4;max-width:12ch;margin:0 0 16px}
+.ae-conversion-hero h1 span{color:#ff5149}
+.ae-conversion-promise{font:700 clamp(20px,2.6vw,34px)/1.2 'Chakra Petch',system-ui,sans-serif;color:#f6efe4;margin:0 0 14px}
+.ae-conversion-description{font:500 17px/1.5 'Hanken Grotesk',system-ui,sans-serif;max-width:440px;color:#dbd1c9}
+.ae-conversion-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ae-conversion-actions a,.ae-scan-page a.ae-home-primary,.ae-scan-page a.ae-home-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+html[data-ae-home-compact] #root main#home > section:first-child .ae-glass-red{display:none!important}
+html[data-ae-home-compact] #root main#home > section:first-child [data-ae-pillar-panel]{display:none!important}
+.ae-scan-page{padding-block:clamp(36px,6vw,80px);max-width:1140px}
+.ae-scan-page h1{max-width:18ch;font-size:clamp(38px,5vw,72px);line-height:1.04;margin:0 0 18px}
+.ae-scan-page .ae-scan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.ae-scan-page .ae-scan-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid #792a26;background:#130d0d}
+.ae-scan-card h2,.ae-scan-card h3{margin:0}
+.ae-scan-card p{margin:0;line-height:1.5}
+.ae-scan-card strong{font:700 32px 'Chakra Petch',system-ui;color:#ff756d}
+.ae-scan-card a{margin-top:auto}
+.ae-scan-page .ae-scan-form{max-width:640px;display:grid;gap:14px;margin-top:20px}
+.ae-scan-form label{display:grid;gap:6px}
+.ae-scan-form input,.ae-scan-form textarea{box-sizing:border-box;width:100%;padding:12px;background:#151010;color:#fff;border:1px solid #82726e;font:inherit}
+.ae-scan-page .ae-scan-banner{margin:24px 0}
+@media(max-width:760px){.ae-scan-page .ae-scan-grid{grid-template-columns:1fr}.ae-conversion-description{font-size:15px}.ae-conversion-actions{gap:8px;margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.ae-conversion-hero *{animation:none!important;transition:none!important}}

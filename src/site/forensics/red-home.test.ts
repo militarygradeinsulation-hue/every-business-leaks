@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
+import { marketingDocument } from "./pages.server";
 import { redHomeDocument, redRelease } from "./red-home.server";
 
 describe("public red homepage", () => {
@@ -131,4 +132,27 @@ describe("public red homepage", () => {
     expect(page).toContain("/forensics/app.js");
     expect(page).not.toContain(redRelease.script);
   });
+});
+
+describe("low-risk conversion path",()=>{
+ it("directs visitors to the scan page and official evidence without changing the art",async()=>{
+  const page=await (await redHomeDocument(new Request("https://businessforensics.tech/"))).text();
+  expect(page).toContain("Your business is leaking money.");
+  expect(page).toContain('href="/scans">Find My Business Leaks');
+  expect(page).toContain('href="/reports/stay-dry-roofing.pdf"');
+  expect(page).toContain(redRelease.script);
+ });
+ it("delivers real low-risk choices with a native inquiry and catalog handoff",async()=>{
+  const response=marketingDocument("/scans");
+  expect(response.status).toBe(200);
+  const html=await response.text();
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  expect(doc.querySelector("h1")?.textContent).toBe("Find your business leaks.");
+  expect(doc.querySelector("form[data-ae-first-look]")?.getAttribute("method")).toBe("post");
+  expect(doc.querySelector('input[name=topic]')?.getAttribute("value")).toBe("Business question");
+  for(const price of ["$0","$59","$149","$349"])expect(html).toContain(price);
+  expect(doc.querySelectorAll('a[href="https://aetheris.technology/portal?tab=catalog"]')).toHaveLength(3);
+  expect(html).not.toContain("$249");
+  expect(html).not.toContain("checkout.stripe.com");
+ });
 });

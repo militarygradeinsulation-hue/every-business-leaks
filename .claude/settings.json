@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "aetheris-toolkit": {
+      "source": {
+        "source": "github",
+        "repo": "militarygradeinsulation-hue/Code-Red"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "hallmark@aetheris-toolkit": true,
+    "diagram-design@aetheris-toolkit": true,
+    "graphify@aetheris-toolkit": true,
+    "seo-audit-suite@aetheris-toolkit": true
+  }
+}

@@ -25,6 +25,14 @@
       return entry;
     } catch { return null; }
   }
+  const OFFERS = Object.freeze({
+    website: Object.freeze({name:'Full Website Report',amount:5900,scope:'Website-only report with documented findings and prioritized fixes.'}),
+    snapshot: Object.freeze({name:'Digital Snapshot',amount:14900,scope:'Digital visibility, content and conversion review with a fix list.'}),
+    competitor: Object.freeze({name:'Competitor Landing Page Analysis',amount:14900,scope:'Public competitor pages compared with your website. Confirm scope before payment.'}),
+    pilot: Object.freeze({name:'Focused Business Diagnostic',amount:19900,scope:'Human review of one business problem, with a written findings brief. Confirm scope and timing before payment.'})
+  });
+  function price(cents){return '$'+(cents/100).toFixed(cents%100===0?0:2);}
+  const discounted = cents => Math.round(cents*0.9);
   const make = (tag, cls, value) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -55,73 +63,93 @@
     dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
     dialog.showModal(); return panel;
   }
-  function request(entry) {
-    const title=entry.choice==='own'?'Your business leak review':entry.choice==='competitor'?'Competitor leak review':'Business leak scan';
+  function request(key, entry=null) {
+    const offer=OFFERS[key]; if(!offer)return;
+    const title=offer.name;
+    const amount=entry?discounted(offer.amount):offer.amount;
     const panel=openDialog(title);
-    panel.append(make('p','ae-offer-highlight','10% discount selected.'),make('p','','Submit your request. Aetheris will confirm the discounted quote by email. No payment is collected here.'));
+    panel.append(make('p','ae-offer-highlight',price(amount)+(entry?' · 10% discount selected':' · one-time service')),
+      make('p','',offer.scope),make('p','','Request this service. We will confirm scope, delivery and payment by email. No payment is collected here.'));
     const form=make('form','ae-offer-form');
-    const fields=[['name','Your name','text'],['email','Work email','email'],['website',entry.choice==='competitor'?'Competitor website':'Company website','text']];
+    const fields=[['name','Your name','text'],['email','Work email','email'],['website','Your company website','text']];
+    if(key==='competitor')fields.push(['competitor','Competitor website','text']);
     for(const [name,label,type] of fields){
       const l=make('label','',label), input=make('input','');
       input.name=name;input.type=type;input.required=true;input.maxLength=name==='name'?100:240;
+      if(name==='name')input.autocomplete='name';if(name==='email')input.autocomplete='email';
       l.append(input);form.append(l);
     }
-    const submit=make('button','ae-home-primary','Request discounted quote');submit.type='submit';
+    if(key==='pilot'){
+      const label=make('label','','What is your biggest concern?'), input=make('textarea','');
+      input.name='problem';input.required=true;input.maxLength=400;label.append(input);form.append(label);
+    }
+    const submit=make('button','ae-home-primary','Request '+title);submit.type='submit';
     const status=make('p','ae-offer-status');status.setAttribute('role','status');
     form.append(submit,status);panel.append(form);
     form.addEventListener('submit',async e=>{
       e.preventDefault(); if(submit.disabled)return;
       const data=new FormData(form), name=String(data.get('name')||'').trim(), email=String(data.get('email')||'').trim(), website=String(data.get('website')||'').trim();
-      const message=title+'\nWebsite: '+website+'\n10% one-time offer selected before expiry (browser-recorded; confirm at quote). Selected: '+new Date(entry.claimedAt).toISOString()+'; deadline: '+new Date(entry.expiresAt).toISOString();
+      const competitor=String(data.get('competitor')||'').trim(),problem=String(data.get('problem')||'').trim();
+      const lines=['Service requested: '+title,'Service price: '+price(amount)+' USD; confirm before payment.','Website: '+website];
+      if(competitor)lines.push('Competitor website: '+competitor);
+      if(problem)lines.push('Concern: '+problem);
+      if(entry)lines.push('10% one-time offer selected before expiry (browser-recorded; confirm at quote). Selected: '+new Date(entry.claimedAt).toISOString()+'; deadline: '+new Date(entry.expiresAt).toISOString());
       submit.disabled=true;status.textContent='Sending request…';
       try{
-        const result=await fetch('/',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({name,email,topic:'Business question',message,fax:''})});
+        const result=await fetch('/',{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({name,email,topic:'Business question',message:lines.join('\n'),fax:''})});
         const value=await result.json();
         if(!result.ok||value.sent!==true)throw Error(value.message||'Delivery was not confirmed.');
-        status.textContent='Request received. We will reply by email.';submit.textContent='Request sent';
+        status.textContent='Request received. We will reply by email to confirm the next step.';submit.textContent='Request sent';
       }catch{status.textContent='Delivery was not confirmed. Try again or email aetheris.technology@outlook.com.';submit.disabled=false;}
     });
   }
-  function showReview() {
-    if(document.hidden||dialog||document.querySelector('#root [role="dialog"]'))return;
-    const deadline=start(REVIEW,10000,false); if(deadline===null)return;
-    const panel=openDialog('Want to see your competitor’s leaks and gaps?');
-    panel.append(make('h3','ae-offer-highlight','Want to see yours?'),make('p','','Many businesses have leaks and gaps in their public data.'));
-    const clock=make('div','ae-offer-clock','00:10');clock.setAttribute('role','timer');
-    panel.append(make('p','','Choose within 10 seconds for 10% off your selected review.'),clock);
-    const actions=make('div','ae-offer-actions');
-    for(const [choice,label] of [['own','Find my business leaks'],['competitor','Investigate a competitor']]){
-      actions.append(button(label,()=>{const entry=claim(REVIEW,deadline,choice);if(entry)request(entry);else closeDialog();},choice==='own'?'ae-home-primary':'ae-home-secondary'));
-    }
-    panel.append(actions,button('Continue without discount',closeDialog,'ae-offer-dismiss'));
-    const update=()=>{clock.textContent=format(deadline-now());if(now()>=deadline)closeDialog();};
-    popupTimer=setInterval(update,100);update();
-  }
   function scanBanner() {
-    const deadline=start(SCAN,300000,true);
-    if(deadline===null)return;
-    const bar=make('aside','ae-scan-banner');bar.setAttribute('aria-label','Limited scan offer');
-    const text=make('span','','Get 10% off a paid business leak scan.');
+    const target=document.getElementById('ae-scan-offer');
+    if(!target)return;
+    const previous=read(SCAN);
+    if(previous?.claim?.choice==='scan'&&Number.isFinite(previous.claim.claimedAt)){
+      target.append(make('span','','Your 10% website report discount is selected.'),button('Request '+price(discounted(OFFERS.website.amount))+' report',()=>request('website',previous.claim),'ae-home-primary'));target.hidden=false;return;
+    }
+    const deadline=start(SCAN,300000,true);if(deadline===null)return;
+    const copy=make('span','','Get 10% off the $59 Full Website Report.');
     const time=make('span','ae-scan-clock');time.setAttribute('role','timer');
-    const action=button('Claim scan discount',()=>{
-      const entry=claim(SCAN,deadline,'scan'); if(!entry){bar.remove();return;}
-      bar.remove();clearInterval(tick);request(entry);
+    const action=button('Claim '+price(discounted(OFFERS.website.amount))+' report',()=>{
+      const entry=claim(SCAN,deadline,'scan'); if(!entry){target.hidden=true;return;}
+      clearInterval(tick);target.replaceChildren(make('span','','Your 10% website report discount is selected.'),button('Request '+price(discounted(OFFERS.website.amount))+' report',()=>request('website',entry),'ae-home-primary'));
+      request('website',entry);
     },'ae-home-primary');
-    bar.append(text,time,action);document.body.insertBefore(bar,document.getElementById('root'));
-    const update=()=>{const stored=read(SCAN);if(now()>=deadline||!stored||stored.claim){clearInterval(tick);bar.remove();return;}time.textContent=format(deadline-now());};
+    target.append(copy,time,action);target.hidden=false;
+    const update=()=>{const stored=read(SCAN);if(now()>=deadline||!stored||stored.claim){clearInterval(tick);target.hidden=true;return;}time.textContent=format(deadline-now());};
     const tick=setInterval(update,250);update();
+  }
+  function salesHero(hero){
+    const heading=hero.querySelector('h1');
+    const parent=heading?.parentElement;
+    if(!parent||parent.querySelector('.ae-sales-copy'))return;
+    const block=make('div','ae-sales-copy');
+    const h=make('h1','ae-sales-title');
+    h.append(document.createTextNode('Your business is '),make('span','','leaking money.'));
+    const sub=make('p','ae-sales-promise','We find why and fix it.');
+    const desc=make('p','ae-sales-desc','We find where you lose leads, waste money, and miss opportunities across marketing, sales, technology and operations.');
+    const actions=make('div','ae-sales-actions');
+    const primary=make('a','ae-home-primary','Find my business leaks →');primary.href='/scans';
+    const proof=make('a','ae-sales-proof','See a sample investigation');proof.href='/sample-audit';
+    actions.append(primary,proof);block.append(h,sub,desc,actions);
+    // Keep React-owned children intact; CSS hides only the previous hero copy.
+    parent.classList.add('ae-sales-hero');parent.append(block);
   }
   function compactHome(home) {
     if(document.getElementById('ae-home-explore'))return;
     const hero=home.querySelector(':scope > section'); if(!hero)return;
+    salesHero(hero);
     const open=()=>{document.documentElement.removeAttribute('data-ae-home-compact');toggle.textContent='Minimize additional content';toggle.setAttribute('aria-expanded','true');};
     const collapse=()=>{document.documentElement.setAttribute('data-ae-home-compact','');toggle.textContent='Explore more';toggle.setAttribute('aria-expanded','false');};
     const nav=make('nav','ae-home-explore');nav.id='ae-home-explore';nav.setAttribute('aria-label','Explore more');
     const toggle=button('Explore more',()=>{if(document.documentElement.hasAttribute('data-ae-home-compact'))open();else {collapse();hero.scrollIntoView({block:'start'});}},'ae-home-secondary');
     toggle.setAttribute('aria-expanded','false');
     nav.append(toggle);
-    for (const [label,id] of [['Free tools','signal-capture'],['Mindprint','mindprint'],['Leak scan','leaks'],['Command','command'],['Reports','reports'],['Pricing','pricing']]){
-      const link=make('a','',label);link.href='/?view=details#'+id;nav.append(link);
+    for (const [label,url] of [['Scans','/scans'],['Investigations','/margin-leak-audit'],['Evidence','/sample-audit'],['Command','/?view=details#command'],['About','/who-is-joseph-toney'],['Client Portal','/portal']]){
+      const link=make('a','',label);link.href=url;nav.append(link);
     }
     hero.after(nav);
     const hash=location.hash.slice(1);
@@ -138,14 +166,15 @@
   }
   function boot(){
     const home=document.querySelector('#root main#home'); if(!home||!home.querySelector(':scope > section'))return false;
-    compactHome(home);scanBanner();
-    // Leave open review forms alone; the original popup is disabled by the red homepage shell.
-    let tries=0;const wait=setInterval(()=>{
-      tries++;
-      if(!document.hidden&&!dialog&&!document.querySelector('#root [role="dialog"]')){clearInterval(wait);showReview();}
-      else if(tries>=60)clearInterval(wait);
-    },5000);
+    compactHome(home);
     return true;
+  }
+  if(document.getElementById('ae-scan-page')){
+    scanBanner();
+    for(const b of document.querySelectorAll('[data-ae-offer]')){
+      b.addEventListener('click',()=>request(b.dataset.aeOffer));
+    }
+    return;
   }
   if(!boot()){
     const observer=new MutationObserver(()=>{if(boot())observer.disconnect();});

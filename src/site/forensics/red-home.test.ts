@@ -10,6 +10,7 @@ describe("public red homepage", () => {
     expect(res.status).toBe(200);
     const page = await res.text();
     expect(page).toContain(redRelease.script);
+    expect(page.slice(0, page.indexOf("</head>"))).toContain('<meta name="realrank-verification" content="realrank-verify-f2cb5993a1f24514b767">');
     expect(page).toContain('<meta property="og:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-social.jpg">');
     expect(page).toContain('<meta property="og:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-mobile.jpg">');
     expect(page).toContain('<meta name="twitter:image" content="https://businessforensics.tech/red-release/assets/aetheris-red-social.jpg">');

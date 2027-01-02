@@ -45,6 +45,7 @@ export async function redHomeDocument(request: Request): Promise<Response> {
   const redDescription = "We find why and fix it. Start with a free business diagnostic, a focused report, or a published investigation.";
   const redAlt = "Aetheris Technology Red website preview in black, white, and crimson";
   const meta = head
+    .replace("</head>", '<meta name="realrank-verification" content="realrank-verify-f2cb5993a1f24514b767"></head>')
     .replace(/<link rel="stylesheet" href="\/forensics\/[^"]+">/g, "")
     .replaceAll("Business Data Leaks Found in 2 Minutes or Less | Aetheris", redTitle)
     .replaceAll("You have a data leak. We find publicly exposed company data that costs you money and leads, and that competitors can use. Most scans take 2 minutes or less.", redDescription)

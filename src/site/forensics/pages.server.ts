@@ -1,3 +1,4 @@
+import { focusedReports, focusedReportCards } from "./focused-reports";
 import { redResourceDocument } from "./red-pages.server";
 import { bookSection, guestSection } from "./guests";
 import { legacyHomeLinks } from "./legacy-home-anchors";
@@ -1377,13 +1378,9 @@ documents.set("/scans",
   <article class="ae-scan-card"><h2>See the evidence</h2><p>Read an actual published website investigation before choosing a service. Public findings are not a claim of recovered revenue.</p><a class="ae-home-secondary" href="/reports/stay-dry-roofing.pdf">Read the report →</a></article>
  </div>
  <div data-ae-scan-offer></div>
- <h2>Choose a focused report</h2>
- <p>Existing one-time Aetheris products. Request the report you want, without creating an account. We'll confirm availability, scope and pricing by email.</p>
- <div class="ae-scan-grid">
-  <article class="ae-scan-card"><h3>Full Website Report</h3><strong>$59</strong><p>Website-level diagnostic and prioritized fixes.</p><a class="ae-home-primary" href="#first-look" data-ae-report="Full Website Report">Request this report →</a></article>
-  <article class="ae-scan-card"><h3>Digital Snapshot</h3><strong>$149</strong><p>Review search visibility, performance and conversion opportunities.</p><a class="ae-home-primary" href="#first-look" data-ae-report="Digital Snapshot">Request this report →</a></article>
-  <article class="ae-scan-card"><h3>Strategy Blueprint</h3><strong>$349</strong><p>Build a prioritized action roadmap from the findings.</p><a class="ae-home-primary" href="#first-look" data-ae-report="Strategy Blueprint">Request this report →</a></article>
- </div>
+ <h2>Find the leaks. Know what to do next.</h2>
+ <p>Three focused reports to help you decide what to fix first. No account required. We confirm availability, scope and pricing by email.</p>
+ ${focusedReportCards()}
  <h2 id="first-look">Tell us where it hurts.</h2>
  <p>Want a review of your own business or a competitor's public presence? Submit a request and we will confirm scope. No payment is collected on this page.</p>
  <form class="ae-scan-form" data-ae-first-look action="/" method="post">
@@ -1398,7 +1395,7 @@ documents.set("/scans",
  <p>Already need a full operational investigation? <a href="/margin-leak-audit">Explore the full audit.</a></p>
 </section></main><script src="/forensics/red-home-offers.js" defer></script>` + footer,
 );
-export function marketingDocument(path: string, red = path !== "/"): Response {
+export function marketingDocument(path: string, red = path !== "/", requestedReport?: string | null): Response {
   if (path === "/fixes" || path.startsWith("/fixes/"))
     return new Response(null, { status: 301, headers: { Location: "/margin-leak-audit" } });
   if (path === "/leak-watch")
@@ -1409,7 +1406,9 @@ export function marketingDocument(path: string, red = path !== "/"): Response {
     path === "/audit-payment" ||
     path.startsWith("/audit-payment?type=");
   if (!rawHtml) return new Response("Not found", { status: 404 });
-  const themed = legacyHomeLinks(red ? redResourceDocument(rawHtml) : rawHtml);
+  const chosen = path === "/scans" ? focusedReports.find(report=>report.name===requestedReport) : undefined;
+  const selectedHtml = chosen ? rawHtml.replace('<option value="'+chosen.name+'">','<option value="'+chosen.name+'" selected>') : rawHtml;
+  const themed = legacyHomeLinks(red ? redResourceDocument(selectedHtml) : selectedHtml);
   return new Response(privatePage ? themed : themed.replace("</body>", '<script src="/forensics/activity.js" defer></script></body>'), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "-QIr7x-_nVeV7kX5RAu4Mv8Gr8y3-uLaLOLsjxwAJE8" },
+      { name: "realrank-verification", content: "realrank-verify-f2cb5993a1f24514b767" },
       { title: "Aetheris Technology | AI Audits and Enterprise Training" },
       { name: "description", content: "Paid AI audits, team training and strategic advisory." },
       { name: "author", content: "Aetheris Technology" },

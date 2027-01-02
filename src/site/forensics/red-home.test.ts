@@ -27,6 +27,32 @@ describe("public red homepage", () => {
     expect(existsSync("public"+redRelease.script)).toBe(true);
     expect(existsSync("public"+redRelease.style)).toBe(true);
   });
+  it("serves the supplied Phyco directory badge outside the replaceable root and safely falls back on image error", async () => {
+    const page=await (await redHomeDocument(new Request("https://businessforensics.tech/"))).text();
+    const doc=new DOMParser().parseFromString(page,"text/html");
+    const badge=doc.querySelector("#ae-phyco-badge");
+    expect(badge?.parentElement).toBe(doc.body);
+    expect(doc.querySelector("#root")?.contains(badge)).toBe(false);
+    expect(doc.querySelectorAll("#ae-phyco-badge")).toHaveLength(1);
+    const link=badge?.querySelector("a");
+    expect(link?.getAttribute("href")).toBe("https://phyco.org/review/businessforensics.tech?utm_source=badge&utm_medium=referral");
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toContain("noopener");
+    const image=link?.querySelector("img");
+    expect(image?.getAttribute("src")).toBe("https://phyco.org/badge/businessforensics.tech.svg?t=5aa4ec352ae83918afc023738c5020db6a543df7&style=pill&theme=light");
+    expect(image?.getAttribute("width")).toBe("176");
+    expect(image?.getAttribute("height")).toBe("34");
+    expect(image?.getAttribute("loading")).toBe("lazy");
+    expect(image?.getAttribute("referrerpolicy")).toBe("no-referrer");
+    document.body.innerHTML=badge!.outerHTML;
+    try{
+      new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
+      document.querySelector("#ae-phyco-badge img")!.dispatchEvent(new Event("error"));
+      expect(document.querySelector("#ae-phyco-badge img")?.hasAttribute("hidden")).toBe(true);
+      expect(document.querySelector("#ae-phyco-badge span")?.hasAttribute("hidden")).toBe(false);
+      expect(document.querySelector("#ae-phyco-badge span")?.textContent).toBe("View Aetheris on Phyco");
+    }finally{document.body.innerHTML="";}
+  });
   it("delivers the founder credential marquee and its motion controls in the Red bundle", () => {
     const script = readFileSync("public"+redRelease.script, "utf8");
     const css = readFileSync("public"+redRelease.style, "utf8");

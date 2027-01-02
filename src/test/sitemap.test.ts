@@ -54,6 +54,7 @@ describe("Public sitemap", () => {
       "/owner-score",
       "/podcast",
       "/sample-audit",
+      "/scans",
       "/security",
       "/strategic-advisory",
       "/who-is-joseph-toney",

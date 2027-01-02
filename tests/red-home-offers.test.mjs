@@ -31,3 +31,13 @@ test('independent offers expire at their exact deadlines',()=>{
   time(109999);assert.equal(api.claim(api.REVIEW,review,'competitor').choice,'competitor');
   time(400000);assert.equal(api.claim(api.SCAN,scan,'scan'),null);assert.equal(api.start(api.SCAN,300000,true),null);
 });
+
+test('conversion path removes interruption and starts discounts only on the scans route',()=>{
+ assert.ok(!source.includes('function showReview'));
+ assert.ok(source.includes("document.querySelector('[data-ae-scan-page]')"));
+ assert.ok(source.includes("scanBanner(scanPage.querySelector"));
+ assert.ok(!source.includes("compactHome(home);scanBanner"));
+ assert.ok(source.includes("primary.href='/scans'"));
+ assert.ok(source.includes("proof.href='/reports/stay-dry-roofing.pdf'"));
+ new vm.Script(source);
+});

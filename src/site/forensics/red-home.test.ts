@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
+import { marketingDocument } from "./pages.server";
 import { redHomeDocument, redRelease } from "./red-home.server";
 
 describe("public red homepage", () => {
@@ -131,4 +132,69 @@ describe("public red homepage", () => {
     expect(page).toContain("/forensics/app.js");
     expect(page).not.toContain(redRelease.script);
   });
+});
+
+describe("low-risk conversion path",()=>{
+ it("directs visitors to the scan page and official evidence without changing the art",async()=>{
+  const page=await (await redHomeDocument(new Request("https://businessforensics.tech/"))).text();
+  expect(page).toContain("Your business is leaking money.");
+  expect(page).toContain('href="/scans">Find My Business Leaks');
+  expect(page).toContain('href="/reports/stay-dry-roofing.pdf"');
+  expect(page).toContain(redRelease.script);
+ });
+ it("delivers real low-risk choices with a native inquiry without a staff login",async()=>{
+  const response=marketingDocument("/scans");
+  expect(response.status).toBe(200);
+  const html=await response.text();
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  expect(doc.querySelector("h1")?.textContent).toBe("Find your business leaks.");
+  expect(doc.querySelector("form[data-ae-first-look]")?.getAttribute("method")).toBe("post");
+  expect(doc.querySelector('select[name=topic] option')?.getAttribute("value")).toBe("Business question");
+  for(const price of ["$0","$59","$149","$349"])expect(html).toContain(price);
+  expect(doc.querySelectorAll('a[href="https://aetheris.technology/portal?tab=catalog"]')).toHaveLength(0);
+  for(const name of ["Full Website Report","Digital Snapshot","Strategy Blueprint"]){
+   expect(doc.querySelector('a[data-ae-report="'+name+'"]')?.getAttribute("href")).toBe("#first-look");
+   expect(doc.querySelector('select[name=topic] option[value="'+name+'"]')).not.toBeNull();
+  }
+  expect(html).not.toContain("$249");
+  expect(html).not.toContain("checkout.stripe.com");
+ });
+});
+
+describe("conversion browser controls",()=>{
+ it("places the CTA over the existing hero and never starts an offer on the home page",()=>{
+  document.body.innerHTML='<div id="root"><main id="home"><section><div><h1>Legacy heading</h1></div></section><section id="reports">Evidence</section></main></div>';
+  localStorage.clear();
+  try{
+   new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
+   expect(document.querySelector(".ae-conversion-hero h1")?.textContent).toBe("Your business is leaking money.");
+   expect(document.querySelector(".ae-conversion-hero a")?.getAttribute("href")).toBe("/scans");
+   expect(document.querySelector("[data-ae-old-headline]")).toBeTruthy();
+   expect(document.querySelector(".ae-scan-banner")).toBeNull();
+   expect(localStorage.length).toBe(0);
+   expect(document.documentElement.hasAttribute("data-ae-home-compact")).toBe(true);
+   (document.querySelector("#ae-home-explore button") as HTMLButtonElement).click();
+   expect(document.documentElement.hasAttribute("data-ae-home-compact")).toBe(false);
+  }finally{document.body.innerHTML="";document.documentElement.removeAttribute("data-ae-home-compact");}
+ });
+ it("shows a scan quote timer only on the scan page and confirms a real request result",async()=>{
+  vi.useFakeTimers();
+  localStorage.clear();
+  document.body.innerHTML='<main data-ae-scan-page><div data-ae-scan-offer></div><a href="#first-look" data-ae-report="Digital Snapshot">Request this report</a><form data-ae-first-look><input name="name" value="Test"><input name="email" value="test@example.com"><select name="topic"><option value="Business question">Free first look</option><option value="Digital Snapshot">Digital Snapshot</option></select><input name="message" value="example.com"><button type="submit">Request</button><p role="status"></p></form></main>';
+  const fetcher=vi.fn(async(_url:string,_init:RequestInit)=>Response.json({sent:true}));vi.stubGlobal("fetch",fetcher);
+  try{
+   new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
+   expect(document.querySelector(".ae-scan-banner")).toBeTruthy();
+   expect(document.querySelector(".ae-scan-clock")?.textContent).toBe("05:00");
+   (document.querySelector('[data-ae-report]') as HTMLAnchorElement).click();
+   expect((document.querySelector('select[name=topic]') as HTMLSelectElement).value).toBe("Digital Snapshot");
+   document.querySelector("form")!.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+   await vi.advanceTimersByTimeAsync(0);
+   expect(fetcher).toHaveBeenCalledTimes(1);
+   expect((fetcher.mock.calls[0][1].body as URLSearchParams).get("topic")).toBe("Digital Snapshot");
+   expect(document.querySelector('[role=status]')?.textContent).toContain("Request received");
+   vi.advanceTimersByTime(300001);
+   expect(document.querySelector(".ae-scan-banner")).toBeNull();
+  }finally{vi.clearAllTimers();vi.useRealTimers();vi.unstubAllGlobals();document.body.innerHTML="";localStorage.clear();}
+ });
 });

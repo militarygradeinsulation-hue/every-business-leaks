@@ -9,7 +9,7 @@ export const subjects = [
 ] as const;
 
 // Topics sent by other forms, not shown in the contact dropdown.
-export const formOnlySubjects = ["Owner Score results", "Audit intake"] as const;
+export const formOnlySubjects = ["Owner Score results", "Audit intake", "Full Website Report", "Digital Snapshot", "Strategy Blueprint"] as const;
 
 // Fit questions on the contact form. Fit decides the next step we show after sending.
 export const fit = {

@@ -144,6 +144,15 @@
   if(scanPage){
     scanBanner(scanPage.querySelector('[data-ae-scan-offer]')||scanPage);
     const form=scanPage.querySelector('form[data-ae-first-look]');
+    const topic=form?.querySelector('select[name="topic"]');
+    if(topic)for(const link of scanPage.querySelectorAll('[data-ae-report]')){
+      link.addEventListener('click',()=>{
+        if(Array.from(topic.options).some(option=>option.value===link.dataset.aeReport)){
+          topic.value=link.dataset.aeReport;
+          topic.focus({preventScroll:true});
+        }
+      });
+    }
     if(form)form.addEventListener('submit',async e=>{
       e.preventDefault();
       const submit=form.querySelector('button[type=submit]'), status=form.querySelector('[role=status]');

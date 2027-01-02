@@ -73,6 +73,12 @@ describe("Business contact form", () => {
     expect(toVisitor()).toHaveLength(subjects.length);
     for (const m of toVisitor()) expect(m.html).not.toContain("&lt;test&gt;");
   });
+  it.each(["Full Website Report","Digital Snapshot","Strategy Blueprint"])("accepts public requests for %s without payment or account",async(topic)=>{
+    const r=await submit({topic});
+    expect(await r.json()).toMatchObject({sent:true});
+    expect(toInbox().at(-1)?.subject).toContain(topic);
+    expect(toInbox().at(-1)?.reply_to).toBe(inquiry.email);
+  });
   it("supports native form posts and stable delivery keys", async () => {
     const html = await submit({}, { accept: "text/html" });
     expect(await html.text()).toContain("Request sent");

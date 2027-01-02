@@ -47,7 +47,7 @@ html[data-ae-home-compact] #root main#home > section:first-child [data-ae-pillar
 .ae-scan-card a{margin-top:auto}
 .ae-scan-page .ae-scan-form{max-width:640px;display:grid;gap:14px;margin-top:20px}
 .ae-scan-form label{display:grid;gap:6px}
-.ae-scan-form input,.ae-scan-form textarea{box-sizing:border-box;width:100%;padding:12px;background:#151010;color:#fff;border:1px solid #82726e;font:inherit}
+.ae-scan-form input,.ae-scan-form textarea,.ae-scan-form select{box-sizing:border-box;width:100%;padding:12px;background:#151010;color:#fff;border:1px solid #82726e;font:inherit}
 .ae-scan-page .ae-scan-banner{margin:24px 0}
 @media(max-width:760px){.ae-scan-page .ae-scan-grid{grid-template-columns:1fr}.ae-conversion-description{font-size:15px}.ae-conversion-actions{gap:8px;margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.ae-conversion-hero *{animation:none!important;transition:none!important}}

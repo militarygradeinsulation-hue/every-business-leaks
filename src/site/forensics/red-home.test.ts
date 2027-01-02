@@ -142,16 +142,20 @@ describe("low-risk conversion path",()=>{
   expect(page).toContain('href="/reports/stay-dry-roofing.pdf"');
   expect(page).toContain(redRelease.script);
  });
- it("delivers real low-risk choices with a native inquiry and catalog handoff",async()=>{
+ it("delivers real low-risk choices with a native inquiry without a staff login",async()=>{
   const response=marketingDocument("/scans");
   expect(response.status).toBe(200);
   const html=await response.text();
   const doc=new DOMParser().parseFromString(html,"text/html");
   expect(doc.querySelector("h1")?.textContent).toBe("Find your business leaks.");
   expect(doc.querySelector("form[data-ae-first-look]")?.getAttribute("method")).toBe("post");
-  expect(doc.querySelector('input[name=topic]')?.getAttribute("value")).toBe("Business question");
+  expect(doc.querySelector('select[name=topic] option')?.getAttribute("value")).toBe("Business question");
   for(const price of ["$0","$59","$149","$349"])expect(html).toContain(price);
-  expect(doc.querySelectorAll('a[href="https://aetheris.technology/portal?tab=catalog"]')).toHaveLength(3);
+  expect(doc.querySelectorAll('a[href="https://aetheris.technology/portal?tab=catalog"]')).toHaveLength(0);
+  for(const name of ["Full Website Report","Digital Snapshot","Strategy Blueprint"]){
+   expect(doc.querySelector('a[data-ae-report="'+name+'"]')?.getAttribute("href")).toBe("#first-look");
+   expect(doc.querySelector('select[name=topic] option[value="'+name+'"]')).not.toBeNull();
+  }
   expect(html).not.toContain("$249");
   expect(html).not.toContain("checkout.stripe.com");
  });
@@ -176,15 +180,18 @@ describe("conversion browser controls",()=>{
  it("shows a scan quote timer only on the scan page and confirms a real request result",async()=>{
   vi.useFakeTimers();
   localStorage.clear();
-  document.body.innerHTML='<main data-ae-scan-page><div data-ae-scan-offer></div><form data-ae-first-look><input name="name" value="Test"><input name="email" value="test@example.com"><input name="topic" value="Business question"><input name="message" value="example.com"><button type="submit">Request</button><p role="status"></p></form></main>';
-  const fetcher=vi.fn(async()=>Response.json({sent:true}));vi.stubGlobal("fetch",fetcher);
+  document.body.innerHTML='<main data-ae-scan-page><div data-ae-scan-offer></div><a href="#first-look" data-ae-report="Digital Snapshot">Request this report</a><form data-ae-first-look><input name="name" value="Test"><input name="email" value="test@example.com"><select name="topic"><option value="Business question">Free first look</option><option value="Digital Snapshot">Digital Snapshot</option></select><input name="message" value="example.com"><button type="submit">Request</button><p role="status"></p></form></main>';
+  const fetcher=vi.fn(async(_url:string,_init:RequestInit)=>Response.json({sent:true}));vi.stubGlobal("fetch",fetcher);
   try{
    new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
    expect(document.querySelector(".ae-scan-banner")).toBeTruthy();
    expect(document.querySelector(".ae-scan-clock")?.textContent).toBe("05:00");
+   (document.querySelector('[data-ae-report]') as HTMLAnchorElement).click();
+   expect((document.querySelector('select[name=topic]') as HTMLSelectElement).value).toBe("Digital Snapshot");
    document.querySelector("form")!.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
    await vi.advanceTimersByTimeAsync(0);
    expect(fetcher).toHaveBeenCalledTimes(1);
+   expect((fetcher.mock.calls[0][1].body as URLSearchParams).get("topic")).toBe("Digital Snapshot");
    expect(document.querySelector('[role=status]')?.textContent).toContain("Request received");
    vi.advanceTimersByTime(300001);
    expect(document.querySelector(".ae-scan-banner")).toBeNull();

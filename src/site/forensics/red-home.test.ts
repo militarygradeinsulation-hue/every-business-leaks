@@ -145,6 +145,15 @@ describe("low-risk conversion path",()=>{
   const doc=new DOMParser().parseFromString(page,"text/html");
   const band=doc.querySelector("#root #ae-home-reports");
   expect(band?.querySelectorAll(".ae-report-card")).toHaveLength(3);
+  expect(band?.querySelectorAll(".ae-report-art img")).toHaveLength(3);
+  for(const report of focusedReports){
+   const asset="/forensics/report-cards/"+report.image+".svg";
+   expect(existsSync("public"+asset)).toBe(true);
+   expect(band?.querySelector('img[src="'+asset+'"]')?.getAttribute("width")).toBe("640");
+   const svg=readFileSync("public"+asset,"utf8");
+   expect(svg).toContain('clipPath id="crop"');
+   expect(svg).not.toMatch(/87%|91%|3\.2x|100% Secure/);
+  }
   expect(doc.querySelector("template#ae-home-reports-template")).toBeTruthy();
   for(const report of focusedReports){
    const link=band?.querySelector('a[href="/scans?report='+encodeURIComponent(report.name)+'#first-look"]');

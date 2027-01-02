@@ -76,3 +76,18 @@ html[data-ae-home-compact] .ae-home-hero-priority .ae-conversion-hero h1{max-wid
 .ae-report-card a:focus-visible,.ae-report-heading a:focus-visible{outline:2px solid white;outline-offset:3px}
 #first-look{scroll-margin-top:90px}
 @media(max-width:760px){.ae-report-heading{align-items:flex-start;flex-direction:column;gap:14px}.ae-report-grid{grid-template-columns:1fr}.ae-report-meta strong{font-size:28px}.ae-report-card p{margin-bottom:0}.ae-home-report-inner{padding:24px 18px}}
+
+/* Project Card style, with the supplied product cover art presented as a clean thumbnail.
+   Thumbnail claims are illustrative, not customer data. No animation on reduced motion. */
+.ae-report-grid .ae-report-card,.ae-scan-page .ae-report-grid .ae-report-card{padding:0;gap:0;overflow:hidden;border:1px solid #672b28;border-radius:16px;background:linear-gradient(155deg,#191010,#0d0a0a 70%);box-shadow:0 5px 20px #0005;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ae-report-art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e7e3e4;border-bottom:1px solid #8d3934}
+.ae-report-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ae-report-content{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:12px;padding:clamp(17px,2vw,24px)}
+.ae-report-meta{align-items:center;gap:8px}
+.ae-report-card .ae-report-content h3{font-size:clamp(19px,1.85vw,25px)}
+.ae-report-card .ae-report-content p{flex:1;margin:0 0 5px;line-height:1.5}
+.ae-report-card .ae-report-content .ae-home-primary{display:inline-flex;align-self:flex-start;justify-content:flex-start;gap:9px;min-height:44px;background:#28100f;border:1px solid #ad382f;border-radius:7px;color:#ffb0a8;padding:9px 13px;text-align:left}
+.ae-report-card .ae-report-content .ae-home-primary:hover{background:#4c1916;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ae-report-arrow{display:inline-block;transition:transform .3s ease}
+@media(hover:hover) and (pointer:fine){.ae-report-grid .ae-report-card:hover,.ae-scan-page .ae-report-grid .ae-report-card:hover{transform:translateY(-5px);border-color:#e55347;box-shadow:0 16px 35px #0009}.ae-report-card:hover .ae-report-art img{transform:scale(1.045)}.ae-report-card a:hover .ae-report-arrow{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.ae-report-grid .ae-report-card,.ae-report-art img,.ae-report-arrow{transition:none!important;transform:none!important}}

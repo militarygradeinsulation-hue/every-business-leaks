@@ -91,3 +91,10 @@ html[data-ae-home-compact] .ae-home-hero-priority .ae-conversion-hero h1{max-wid
 .ae-report-arrow{display:inline-block;transition:transform .3s ease}
 @media(hover:hover) and (pointer:fine){.ae-report-grid .ae-report-card:hover,.ae-scan-page .ae-report-grid .ae-report-card:hover{transform:translateY(-5px);border-color:#e55347;box-shadow:0 16px 35px #0009}.ae-report-card:hover .ae-report-art img{transform:scale(1.045)}.ae-report-card a:hover .ae-report-arrow{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.ae-report-grid .ae-report-card,.ae-report-art img,.ae-report-arrow{transition:none!important;transform:none!important}}
+
+/* Directory verification remains below the Red footer, even in compact mode. */
+#ae-phyco-badge{background:#090707;border-top:1px solid #e819113d;padding:12px 18px;display:flex;align-items:center;justify-content:center}
+#ae-phyco-badge a{color:#e8dfd6;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font:600 13px 'Chakra Petch',system-ui,sans-serif}
+#ae-phyco-badge img{display:block;width:176px;height:34px;max-width:100%;object-fit:contain}
+#ae-phyco-badge [hidden]{display:none!important}
+#ae-phyco-badge a:focus-visible{outline:2px solid white;outline-offset:3px}

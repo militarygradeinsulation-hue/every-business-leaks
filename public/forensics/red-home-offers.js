@@ -122,7 +122,12 @@
     for (const [label,url] of [['Scans','/scans'],['Investigations','/margin-leak-audit'],['Evidence','/sample-audit'],['Command','/?view=details#command'],['About','/who-is-joseph-toney'],['Client Portal','/portal']]){
       const link=make('a','',label);link.href=url;nav.append(link);
     }
-    hero.after(nav);
+    const template=document.getElementById('ae-home-reports-template');
+    const offers=template?.content?.firstElementChild?.cloneNode(true);
+    if(offers){
+      hero.classList.add('ae-home-hero-priority');
+      hero.after(offers,nav);
+    }else hero.after(nav);
     const hash=location.hash.slice(1);
     if(new URLSearchParams(location.search).get('view')==='details'||(hash&&hash!=='home'))open();else collapse();
     if(hash&&hash!=='home')setTimeout(()=>document.getElementById(hash)?.scrollIntoView({block:'start'}),500);

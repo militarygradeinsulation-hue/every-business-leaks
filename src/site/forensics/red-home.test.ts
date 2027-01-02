@@ -1,3 +1,4 @@
+import { homeReportOffers, focusedReports } from "./focused-reports";
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { marketingDocument } from "./pages.server";
@@ -141,6 +142,18 @@ describe("low-risk conversion path",()=>{
   expect(page).toContain('href="/scans">Find My Business Leaks');
   expect(page).toContain('href="/reports/stay-dry-roofing.pdf"');
   expect(page).toContain(redRelease.script);
+  const doc=new DOMParser().parseFromString(page,"text/html");
+  const band=doc.querySelector("#root #ae-home-reports");
+  expect(band?.querySelectorAll(".ae-report-card")).toHaveLength(3);
+  expect(doc.querySelector("template#ae-home-reports-template")).toBeTruthy();
+  for(const report of focusedReports){
+   const link=band?.querySelector('a[href="/scans?report='+encodeURIComponent(report.name)+'#first-look"]');
+   expect(link?.textContent).toContain(report.cta);
+   const selected=new DOMParser().parseFromString(await marketingDocument("/scans",true,report.name).text(),"text/html");
+   expect(selected.querySelector('select[name=topic] option[selected]')?.getAttribute("value")).toBe(report.name);
+  }
+  const invalid=await marketingDocument("/scans",true,"<script>alert(1)</script>").text();
+  expect(invalid).not.toContain("<script>alert(1)</script>");
  });
  it("delivers real low-risk choices with a native inquiry without a staff login",async()=>{
   const response=marketingDocument("/scans");
@@ -163,13 +176,15 @@ describe("low-risk conversion path",()=>{
 
 describe("conversion browser controls",()=>{
  it("places the CTA over the existing hero and never starts an offer on the home page",()=>{
-  document.body.innerHTML='<div id="root"><main id="home"><section><div><h1>Legacy heading</h1></div></section><section id="reports">Evidence</section></main></div>';
+  document.body.innerHTML='<div id="root"><main id="home"><section><div><h1>Legacy heading</h1></div></section><section id="reports">Evidence</section></main></div><template id="ae-home-reports-template">'+homeReportOffers()+'</template>';
   localStorage.clear();
   try{
    new Function(readFileSync("public/forensics/red-home-offers.js","utf8"))();
    expect(document.querySelector(".ae-conversion-hero h1")?.textContent).toBe("Your business is leaking money.");
    expect(document.querySelector(".ae-conversion-hero a")?.getAttribute("href")).toBe("/scans");
    expect(document.querySelector("[data-ae-old-headline]")).toBeTruthy();
+   expect(document.querySelector("#home > section:first-child + #ae-home-reports")).toBeTruthy();
+   expect(document.querySelectorAll("#home #ae-home-reports .ae-report-card")).toHaveLength(3);
    expect(document.querySelector(".ae-scan-banner")).toBeNull();
    expect(localStorage.length).toBe(0);
    expect(document.documentElement.hasAttribute("data-ae-home-compact")).toBe(true);

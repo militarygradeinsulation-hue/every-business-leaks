@@ -145,6 +145,15 @@
     compactHome(home);
     return true;
   }
+  // This server-rendered footer is outside the React root and survives hydration.
+  const phycoBadge=document.getElementById('ae-phyco-badge');
+  const phycoImage=phycoBadge?.querySelector('img');
+  const phycoFallback=phycoBadge?.querySelector('span');
+  if(phycoImage&&phycoFallback){
+    const unavailable=()=>{phycoImage.hidden=true;phycoFallback.hidden=false;};
+    phycoImage.addEventListener('error',unavailable,{once:true});
+    if(phycoImage.complete&&phycoImage.naturalWidth===0)unavailable();
+  }
   const scanPage=document.querySelector('[data-ae-scan-page]');
   if(scanPage){
     scanBanner(scanPage.querySelector('[data-ae-scan-offer]')||scanPage);
